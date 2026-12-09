@@ -23,8 +23,8 @@ import time
 from assets import new_directory, sha256
 from codec_peer import DecodedPeer
 from fixture_peer import FixturePeer, FrameLog, load_steps
-from interactive_server import (PurchasePeer, entry_spawn, open_quest, open_reply_worker,
-                                open_shop, open_tutorial, open_zone_combat,
+from interactive_server import (DeferredReplies, PurchasePeer, entry_spawn, open_quest,
+                                open_reply_worker, open_shop, open_tutorial, open_zone_combat,
                                 open_persistence, portal_state, TUTORIAL_MAP_ID)
 from lab_startup import apply_startup
 from process_image import dump_image
@@ -159,6 +159,8 @@ def run(args: argparse.Namespace) -> dict:
     selector = selectors.DefaultSelector()
     clients = {}
     peers = {}
+    deferred_by_connection = {}
+    sock_by_connection = {}
     frame_logs = {}
     held_keys = set()
     lock = threading.Lock()
@@ -424,6 +426,19 @@ def run(args: argparse.Namespace) -> dict:
                                         persistence,
                                         quest=quest if quest is not None
                                         and quest.connection == connection_id else None)
+                                    # Deferred replies (skill second ticks,
+                                    # tutorial periodic syncs, roaming tick)
+                                    # ride the same slot session.handle arms;
+                                    # boot runs flushed them on contact only
+                                    # before, so periodic driver ticks never
+                                    # fired here.
+                                    deferred = DeferredReplies()
+                                    deferred_by_connection[connection_id] = deferred
+                                    sock_by_connection[connection_id] = sock
+                                    for driver in (tutorial, combat):
+                                        if (driver is not None
+                                                and driver.connection == connection_id):
+                                            driver.set_scheduler(deferred.schedule)
                                 else:
                                     peers[connection_id] = DecodedPeer(
                                         steps, out / f"codec-{connection_id}.log", on_frame, shop)
@@ -458,6 +473,20 @@ def run(args: argparse.Namespace) -> dict:
                                 item["reply_bytes"] = item.get("reply_bytes", 0) + len(reply)
                                 event("sent", connection=item["id"], bytes=len(reply), step=step,
                                       hex=reply.hex(), source=summary["reply_mode"] + " transcript fixture")
+                # Flush deferred driver replies (skill ticks, periodic
+                # syncs, roaming legs) due on every loop pass.
+                for client_item in list(clients.values()):
+                    deferred = deferred_by_connection.get(client_item["id"])
+                    if deferred is None:
+                        continue
+                    for step, reply in deferred.flush_due():
+                        sock_by_connection[client_item["id"]].sendall(reply)
+                        with (out / f"connection-{client_item['id']}.s2c.bin").open("ab") as handle:
+                            handle.write(reply)
+                        client_item["reply_bytes"] = (client_item.get("reply_bytes", 0)
+                                                      + len(reply))
+                        event("sent", connection=client_item["id"], bytes=len(reply),
+                              step=step, hex=reply.hex(), source="deferred")
             if stop_requested.is_set():
                 event("stop_requested")
             snapshot("final")

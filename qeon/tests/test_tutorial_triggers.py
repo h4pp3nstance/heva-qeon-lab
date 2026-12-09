@@ -12,6 +12,7 @@ from pathlib import Path
 import contextlib
 import io
 import json
+import os
 import sys
 import tempfile
 import threading
@@ -145,6 +146,19 @@ class BoxGeometryTest(unittest.TestCase):
 class TutorialTriggersTest(unittest.TestCase):
     def make_triggers(self, worker=None, clock=None, events=None,
                       practice_dummy=False):
+        # The roaming tick is QC_ROAM opt-in (client crash gate); these
+        # tests exercise it, so enable it for the class's drivers and
+        # restore the environment after each test.
+        previous = os.environ.get("QC_ROAM")
+        os.environ["QC_ROAM"] = "1"
+
+        def restore_roam_env():
+            if previous is None:
+                os.environ.pop("QC_ROAM", None)
+            else:
+                os.environ["QC_ROAM"] = previous
+
+        self.addCleanup(restore_roam_env)
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.events = []
@@ -209,10 +223,10 @@ class TutorialTriggersTest(unittest.TestCase):
         scheduled = []
         triggers.set_scheduler(
             lambda delay, step, reply: scheduled.append((delay, step, reply)))
-        # The platform sync is armed first; the fountain tick and the
-        # floor-fire cycle ride the same scheduler after it (see
-        # set_scheduler).
-        self.assertEqual(len(scheduled), 3)
+        # The platform sync is armed first; the fountain tick, the
+        # floor-fire cycle and the creature roam tick ride the same
+        # scheduler after it (see set_scheduler).
+        self.assertEqual(len(scheduled), 4)
         delay, step, reply = scheduled[0]
         self.assertEqual(delay, lab.TUTORIAL_PLATFORM_SYNC_FIRST_DELAY)
         self.assertEqual(step, "tutorial:object-status:3502")
@@ -221,22 +235,103 @@ class TutorialTriggersTest(unittest.TestCase):
         self.assertEqual(scheduled[2][1], "tutorial:fire-columns")
         self.assertEqual(scheduled[2][0],
                          lab.TUTORIAL_FIRE_FIRST_DELAY_SECONDS)
+        self.assertEqual(scheduled[3][1], "tutorial:roam-tick")
+        self.assertEqual(scheduled[3][0], lab.TUTORIAL_ROAM_TICK_SECONDS)
         self.assertEqual(reply(), b"script-wire")
         self.assertEqual(self.worker.requests,
                          [{"kind": "object-status", "objectId": 3502,
                            "state": 3, "flags": 0}])
-        self.assertEqual(len(scheduled), 4)
-        self.assertEqual(scheduled[3][0], lab.TUTORIAL_PLATFORM_SYNC_INTERVAL)
+        self.assertEqual(len(scheduled), 5)
+        self.assertEqual(scheduled[4][0], lab.TUTORIAL_PLATFORM_SYNC_INTERVAL)
         # Outside the tutorial map the tick sends nothing but stays armed.
         triggers.map_state = {"map_id": 97}
         skipped = []
         triggers.set_scheduler(
             lambda delay, step, reply: skipped.append((delay, step, reply)))
         self.assertIsNone(skipped[0][2]())
-        self.assertEqual(len(skipped), 4)
+        self.assertEqual(len(skipped), 5)
         self.assertEqual(len(self.worker.requests), 1)
         # The superseded chain from the first scheduler is dead.
-        self.assertIsNone(scheduled[3][2]())
+        self.assertIsNone(scheduled[4][2]())
+
+    def test_spawned_kasias_chase_the_player_and_bite_in_reach(self):
+        # Kasias1 carries walk/run speeds in its row; statues and crystals
+        # carry 0/0 and must never receive a movement leg. Before its
+        # scene activation spawn the tick leaves it alone entirely.
+        self.now = 100.0
+        triggers = self.make_triggers(clock=lambda: self.now)
+        scheduled = []
+        triggers.set_scheduler(
+            lambda delay, step, reply: scheduled.append((delay, step, reply)))
+        roam_reply = next(reply for _delay, step, reply in scheduled
+                          if step == "tutorial:roam-tick")
+        kasia = triggers.monsters["Key_Mon_M1_Kasias1"]
+        triggers.position = pack_position(7500, 4956, 5498)
+        self.assertIsNone(roam_reply())
+        self.assertEqual([r for r in self.worker.requests
+                          if r.get("kind") == "encode"], [])
+        triggers.spawned.add(kasia["id"])
+        self.assertIsNotNone(roam_reply())
+        encodes = [r for r in self.worker.requests if r.get("kind") == "encode"]
+        self.assertEqual(len(encodes), 1)
+        frame = encodes[0]["frames"][0]
+        self.assertEqual(frame["proto"], 0x4d)
+        body = bytes.fromhex(frame["body_hex"])
+        self.assertEqual(int.from_bytes(body[0:2], "little"), kasia["id"])
+        from labserver.proto import unpack_position
+        # One chase order: fallback packed pos = player position,
+        # tail 0, target = lab player world id 1 (body bytes 12..14).
+        self.assertEqual(unpack_position(body[2:10].hex()),
+                         (7500, 4956, 5498, 0))
+        self.assertEqual(int.from_bytes(body[12:14], "little"), 1)
+        statue_ids = {m["id"] for m in triggers.monsters.values()
+                      if m["row"] in (457, 458, 459)}
+        encode_ids = [int.from_bytes(bytes.fromhex(f["body_hex"])[0:2], "little")
+                      for req in encodes for f in req["frames"]]
+        self.assertTrue(statue_ids.isdisjoint(encode_ids))
+        # In reach the tick bites on the 2 s cooldown, not every tick.
+        triggers.vitals = {"hp": 9000, "mp": 0, "max_hp": 9000, "max_mp": 0}
+        triggers.player_hp = 9000
+        triggers.position = pack_position(8100, 4956, 5498)
+        self.now = 100.2
+        self.assertIsNotNone(roam_reply())
+        bites = [r for r in self.worker.requests if r.get("kind") == "damage"
+                 and r.get("attackerId") == kasia["id"]]
+        self.assertEqual(len(bites), 1)
+        self.assertIsNone(roam_reply())
+        self.assertEqual(len([r for r in self.worker.requests
+                              if r.get("kind") == "damage"
+                              and r.get("attackerId") == kasia["id"]]), 1)
+        # A cutscene pause freezes the chase completely.
+        triggers.paused = True
+        enc_before = len([r for r in self.worker.requests
+                          if r.get("kind") == "encode"])
+        self.assertIsNone(roam_reply())
+        self.assertEqual(len([r for r in self.worker.requests
+                              if r.get("kind") == "encode"]), enc_before)
+
+    def test_practice_dummy_never_chases_or_bites_from_the_tick(self):
+        # The dummy borrows the Kasias row (positive speeds): without the
+        # exclusion the tick made it chase and bite the player every 2 s.
+        self.now = 100.0
+        triggers = self.make_triggers(clock=lambda: self.now)
+        scheduled = []
+        triggers.set_scheduler(
+            lambda delay, step, reply: scheduled.append((delay, step, reply)))
+        roam_reply = next(reply for _delay, step, reply in scheduled
+                          if step == "tutorial:roam-tick")
+        dummy = triggers.monsters.get("LAB_PracticeDummy")
+        if dummy is None:
+            triggers.monsters["LAB_PracticeDummy"] = {
+                "key": "LAB_PracticeDummy", "row": 448, "id": 2048,
+                "x": 7500, "z": 4956, "hp": 8834, "max_hp": 8834, "exp": 0,
+                "death_event": "", "click_event": ""}
+            dummy = triggers.monsters["LAB_PracticeDummy"]
+        triggers.spawned.add(dummy["id"])
+        triggers.position = pack_position(7600, 4956, 5498)
+        self.assertIsNone(roam_reply())
+        self.assertEqual([r for r in self.worker.requests
+                          if r.get("kind") in ("encode", "damage")], [])
 
     def test_water_up_fountain_bounces_from_the_pit_on_a_cooldown(self):
         # TU_water_up (device 3503): the recorded server answers a grounded

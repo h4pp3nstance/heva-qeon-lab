@@ -165,6 +165,13 @@ def unpack_position(packed_hex: str) -> tuple | None:
     return x, z, y, heading
 
 
+def pack_position(x: int, z: int, y: int, heading: int = 0) -> bytes:
+    """Inverse of unpack_position: (x, z, y, heading) -> 8 packed bytes."""
+    packed = ((heading & 0x1FF) | ((x & 0x7FFFF) << 9)
+              | ((z & 0x7FFFF) << 28) | ((y & 0x1FFFF) << 47))
+    return packed.to_bytes(8, "little")
+
+
 def parse_position_frame(logical_hex: str) -> str | None:
     """Return the 8-byte packed position of a C2S position report, else None.
 

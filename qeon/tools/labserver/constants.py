@@ -499,6 +499,19 @@ TUTORIAL_PRACTICE_DUMMY_KEY = "LAB_PracticeDummy"
 TUTORIAL_PRACTICE_DUMMY_OFFSET = 150
 
 TUTORIAL_ATTACK_RANGE_UNITS = 400.0
+# Sight gate for the tutorial chase tick (NATIVE-ROAMING.md): movers spawned
+# by the entry burst sit in later rooms and must not rush the player across
+# the map. 15 m, the guard leash pattern from list_newai.xtb.
+TUTORIAL_ROAM_SIGHT_UNITS = 1500.0
+# Tutorial chase streams S2C 0x49 position steps at this cadence (the
+# 0x47 MoveTo leg is rejected by the client's nav validation for these
+# spawns and crashed boot probes; 0x49 snap+walk-anim is the broadcast
+# shape other players use in captures). See NATIVE-ROAMING.md.
+TUTORIAL_ROAM_TICK_SECONDS = 0.05
+# Kasias bite cadence from the live tutorial capture
+# (heva-live-20261021-131634): each Kasias lands a 59-damage hit every
+# ~2.70 s while engaged (statues: 32 every ~2.73 s).
+TUTORIAL_ROAM_ATTACK_COOLDOWN_SECONDS = 2.7
 # World id base of the entity spawns (world_packets.cjs ENTITY_ID_BASE): the
 # tutorial's NPC/MOB rows are entities 2000 + seq.
 TUTORIAL_ENTITY_ID_BASE = 2000
@@ -528,6 +541,33 @@ ZONE_SPIRAL_MAX_REACH = 240.0
 # attack frame carries 80 HP, so the counter stays well inside that estimate
 # and the same floor the tutorial uses stops it long before a death state.
 ZONE_COUNTER_DAMAGE = 24
+# Roaming/aggro tick (9 Des 2026; proof in NATIVE-ROAMING.md). The client has
+# no idle NPC AI of its own: S2C 0x47 (handler 0x4d9f1f) hands a creature
+# (type 6/7) a destination through AObjNPC vfunc+0x3c, which pathfinds and
+# walks there at the row speeds (heva_npc c26/c27); the packed heading bits
+# read 0 = walk, 1 = run, and the trailing word is 0 in every live capture.
+# The recorded server sends one 0x47 per destination leg (town NPC legs
+# 5-9 s apart in captures/heva-live-20261025-190213.txt) and run corrections
+# ~0.45 s apart while a creature chases (20261021-131634.txt). Sight/leash
+# numbers are lab choices: the .aip server scripts are not in the client
+# data, only the guard pattern in list_newai.xtb (sight 10 m, leash 15 m).
+ZONE_ROAM_TICK_SECONDS = 0.5
+# Cap on movement legs per tick: two legs in one flush crashed the
+# client inside MoveTo's ground snap while single legs survived
+# (roam-probe-06/07/08/09/10/11 vs 12). One per 0.5 s tick still gives
+# every creature a fresh destination every few seconds.
+ZONE_ROAM_MAX_LEGS_PER_TICK = 1
+ZONE_ROAM_CHASE_CORRECT_SECONDS = 0.45
+ZONE_ROAM_SIGHT_UNITS = 1000.0
+ZONE_ROAM_LEASH_UNITS = 2500.0
+ZONE_ROAM_ATTACK_COOLDOWN_SECONDS = 2.0
+ZONE_ROAM_IDLE_MIN_SECONDS = 1.0
+ZONE_ROAM_IDLE_MAX_SECONDS = 4.0
+ZONE_ROAM_WALK_FALLBACK = 200.0
+ZONE_ROAM_RUN_FALLBACK = 350.0
+# A creature starts biting once the player is inside its row attack range
+# (heva_npc c25) plus this body allowance, in packed units (1/100 m).
+ZONE_ROAM_BODY_ALLOWANCE_UNITS = 150.0
 # The open-world attacker, fitted from the live C4 dataset (25 Okt run: the
 # level-24 character's basic swings). Implied attack totals across both beach
 # rows span [189..205], and the script's roll is RANDOM(iMax - iMin) on top of
@@ -926,7 +966,9 @@ FALLBACK_ITEM = {"type": 4, "content": 1, "count": 1}
 WORKER_TIMEOUT = 10
 # How long the connection loop may block waiting for client traffic before it
 # flushes deferred replies (the second 0x66 tick / the 0x67 settle of a cast).
-CONNECTION_TICK = 0.25
+# 0.05 s since the tutorial roam stream (0x49 position steps) needs a finer
+# flush cadence to avoid visible teleport steps at run speed.
+CONNECTION_TICK = 0.05
 # Bag-page items (Kai Bag / bg_*): the bag grid is 5 page headers + 125 slots,
 # and page i only exists while header entry i carries an item key (0x4b0934
 # treats a zero key as an empty page). All 11 heva_itemetc rows whose 아이템타입

@@ -13,14 +13,16 @@ the first hit instead of the three-swing tutorial pacing.
 from pathlib import Path
 import json
 import math
+import os
 import random
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import interactive_server as lab  # noqa: E402
-from labserver.constants import TABLES  # noqa: E402
+from labserver.constants import TABLES, ZONE_ROAM_TICK_SECONDS  # noqa: E402
 
 TABLES_PRESENT = (TABLES / "list_level.xtb").is_file()
 
@@ -313,3 +315,131 @@ class OpenZoneCombatTest(unittest.TestCase):
                                                Path(directory.name), events,
                                                threading.Lock()))
         self.assertEqual(events, [])
+
+
+class ZoneRoamTest(unittest.TestCase):
+    """Roaming tick (NATIVE-ROAMING.md): one S2C 0x47 per destination leg,
+    walk heading 0 / run heading 1, hostile AI chases, defense AI only
+    after taking a hit."""
+
+    def make_mob(self, ai="AI_MON_Defense1", **overrides):
+        mob = {"key": "TEST#0", "id": 2100, "row": 40, "x": 5000, "z": 5000,
+               "hp": 500, "max_hp": 500, "def": 0, "exp": 1,
+               "home_x": 5000, "home_z": 5000, "y": 1000,
+               "radius": 1200.0, "range": 130.0, "walk": 200.0, "run": 400.0,
+               "ai": ai, "job": 0}
+        mob.update(overrides)
+        return mob
+
+    def make_combat(self, mob, seed=0):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.events = []
+        self.worker = StubWorker()
+        self.now = 100.0
+        combat = lab.ZoneCombat(self.worker, 2, "test-zone", {mob["id"]: mob},
+                                Path(directory.name) / "combat.jsonl",
+                                self.events.append, rng=random.Random(seed),
+                                clock=lambda: self.now)
+        self.addCleanup(combat.close)
+        return combat
+
+    def roam_frames(self):
+        frames = []
+        for request in self.worker.requests:
+            if request["kind"] == "encode":
+                frames.extend(request["frames"])
+        return frames
+
+    def test_pack_position_roundtrips_unpack(self):
+        from labserver.proto import pack_position, unpack_position
+        packed = pack_position(12345, -6789, 321, 511)
+        self.assertEqual(unpack_position(packed.hex()), (12345, -6789, 321, 511))
+
+    def test_wander_sends_one_walk_leg_inside_the_pool_radius(self):
+        mob = self.make_mob()
+        combat = self.make_combat(mob)
+        mob["next_wander"] = 99.0
+        pairs = combat._roam_tick()
+        self.assertEqual(len(pairs), 1)
+        frames = self.roam_frames()
+        self.assertEqual(len(frames), 1)
+        self.assertEqual(frames[0]["proto"], 0x47)
+        body = bytes.fromhex(frames[0]["body_hex"])
+        self.assertEqual(int.from_bytes(body[0:2], "little"), 2100)
+        self.assertEqual(body[10:12], b"\x00\x00")
+        from labserver.proto import unpack_position
+        x, z, _y, heading = unpack_position(body[2:10].hex())
+        self.assertEqual(heading, 0)
+        self.assertLessEqual(math.hypot(x - 5000, z - 5000), 1200.0 * 0.9 + 1)
+        # The leg is running: an immediate second tick sends nothing.
+        self.assertEqual(combat._roam_tick(), [])
+        self.assertEqual(len(self.roam_frames()), 1)
+        # The zero-length leg settles on the second tick and arms the
+        # idle pause; a tick after the pause sends the next leg.
+        self.now = 110.0
+        self.assertEqual(len(combat._roam_tick()), 1)
+        self.assertEqual(len(self.roam_frames()), 2)
+
+    def test_hostile_ai_chases_in_run_and_bites_in_range(self):
+        mob = self.make_mob(ai="AI_MON_Attack2")
+        mob["next_wander"] = 10 ** 9
+        combat = self.make_combat(mob)
+        combat.vitals = {"hp": 10000, "mp": 0, "max_hp": 10000, "max_mp": 0}
+        combat.player_hp = 10000
+        combat._player_xz = (5600.0, 5000.0)
+        combat._roam_tick()
+        self.assertTrue(mob["aggro"])
+        self.assertIn("zone_roam_aggro", [e["kind"] for e in self.events])
+        frames = self.roam_frames()
+        self.assertEqual(len(frames), 1)
+        from labserver.proto import unpack_position
+        body = bytes.fromhex(frames[0]["body_hex"])
+        self.assertEqual(unpack_position(body[2:10].hex()), (5600, 5000, 1000, 1))
+        # No correction inside the 0.45 s chase cadence.
+        self.now = 100.2
+        combat._roam_tick()
+        self.assertEqual(len(self.roam_frames()), 1)
+        # Player steps into reach: the tick bites, then respects cooldown.
+        combat._player_xz = (5150.0, 5000.0)
+        combat._roam_tick()
+        bites = [r for r in self.worker.requests
+                 if r["kind"] == "damage" and r["attackerId"] == 2100]
+        self.assertEqual(len(bites), 1)
+        combat._roam_tick()
+        self.assertEqual(len([r for r in self.worker.requests
+                              if r["kind"] == "damage" and r["attackerId"] == 2100]), 1)
+        self.now = 103.0
+        combat._player_xz = (5600.0, 5000.0)
+        combat._roam_tick()
+        self.assertEqual(len([r for r in self.worker.requests
+                              if r["kind"] == "damage" and r["attackerId"] == 2100]), 2)
+
+    def test_defense_ai_holds_until_it_takes_a_hit(self):
+        mob = self.make_mob(ai="AI_MON_Defense1")
+        mob["next_wander"] = 10 ** 9
+        combat = self.make_combat(mob)
+        combat._player_xz = (5600.0, 5000.0)
+        combat._roam_tick()
+        self.assertFalse(mob["aggro"])
+        self.assertEqual(self.roam_frames(), [])
+        # A landed swing aggros it; the tick now chases from 900 away.
+        combat.answer(swing_frame(pack_position(mob["x"], mob["z"] - 100, 1000),
+                                  target=mob["id"]))
+        self.assertTrue(mob["aggro"])
+        combat._player_xz = (5900.0, 5000.0)
+        self.now = 101.0
+        combat._roam_tick()
+        self.assertEqual(len(self.roam_frames()), 1)
+
+    def test_the_scheduler_starts_the_roam_loop(self):
+        mob = self.make_mob()
+        combat = self.make_combat(mob)
+        scheduled = []
+        with patch.dict(os.environ, {"QC_ROAM": "1"}):
+            combat.set_scheduler(lambda delay, step, reply: scheduled.append((delay, step)))
+        self.assertIn((ZONE_ROAM_TICK_SECONDS, "zone:roam"), scheduled)
+        # Without the opt-in the chain stays off (client crash gate).
+        scheduled.clear()
+        combat.set_scheduler(lambda delay, step, reply: scheduled.append((delay, step)))
+        self.assertNotIn((ZONE_ROAM_TICK_SECONDS, "zone:roam"), scheduled)

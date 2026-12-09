@@ -35,6 +35,15 @@ const COLUMN = {
   // subtracts half of (heva_formula.as Cal_Damage, fit against the 25 Oct
   // live capture; see NOTES.md).
   def: 18,
+  // Roaming facts (NATIVE-ROAMING.md): attack range, walk/run speeds, the
+  // AI id (list_newai.xtb), the moving-environment flag and the job column
+  // (2 = 선공 aggressive).
+  range: 25,
+  walk: 26,
+  run: 27,
+  ai: 28,
+  envMove: 37,
+  job: 46,
   deathEvent: 35,
   deathTarget: 36,
   conversation: 42,
@@ -70,6 +79,12 @@ function main(argv: string[]) {
       hp,
       mp: Number(data[COLUMN.mp] ?? 0),
       def: Number(data[COLUMN.def] ?? 0),
+      range: Number(data[COLUMN.range] ?? 0),
+      walk: Number(data[COLUMN.walk] ?? 0),
+      run: Number(data[COLUMN.run] ?? 0),
+      ai: String(data[COLUMN.ai] ?? ''),
+      envMove: Number(data[COLUMN.envMove] ?? 0),
+      job: Number(data[COLUMN.job] ?? 0),
       deathEvent,
       deathTarget: String(data[COLUMN.deathTarget] ?? ''),
       conversation,

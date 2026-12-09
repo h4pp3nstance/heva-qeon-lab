@@ -1801,8 +1801,11 @@ function buildEntitySpawn({ entityId, templateIndex, position, level, hitPoints,
     body.writeUInt8(creatureLevel, 0x17);        // level u8
     // Monsters carry the constant -2 here; NPC/non-creature rows keep 0
     // (live statue/Kasias bodies fe ff ff ff vs the priest body 00 00 00 00).
-    // Callers may override with `stat` (the lab practice dummy uses -1 so
-    // the client's relation check reads it as hostile — see tutorial.py).
+    // Callers may override with `stat`: on the Qeon client -2 spawns are
+    // NOT lockable with Z (user-verified on tutorial wyverns 449/450,
+    // 9-10 Des) while -1 spawns are (Kasias lazy spawns, practice dummy),
+    // so the lab scene builders pass -1 for monster rows. Builds differ;
+    // -1 is the verified-hostile relation for this client.
     body.writeInt32LE(stat !== undefined ? stat : (stats.monster ? -2 : 0), 0x18);
     packPosition(position).copy(body, 0x29);
     body.writeUInt16LE(integer(templateIndex, 'templateIndex', 1, 0xffff), 0x31);
@@ -1887,6 +1890,14 @@ function buildZonePause(mode, flag = 0xff) {
     return { proto: 0x22, body };
 }
 
+// Lab scene spawns override the monster stat to -1: on the Qeon client
+// the live-parity -2 is not Z-lockable (user-verified on tutorial
+// wyverns), while -1 is (Kasias lazy spawns). Non-monster rows keep the
+// builder default via undefined.
+function labHostileStat(templateIndex) {
+    return loadNpcStats()[String(templateIndex)]?.monster ? -1 : undefined;
+}
+
 function buildSceneNpcSpawns(sceneName) {
     const catalog = loadNpcCatalog(sceneName);
     if (!catalog) return [];
@@ -1917,6 +1928,7 @@ function buildSceneNpcSpawns(sceneName) {
         .map(npc => buildEntitySpawn({
         entityId: ENTITY_ID_BASE + npc.seq,
         templateIndex: npc.templateIndex,
+        stat: labHostileStat(npc.templateIndex),
         position: { x: Math.round(npc.x), y: Math.round(npc.height), z: Math.round(npc.z),
                     heading: headingDegreesToRaw(npc.headingDegrees) },
     }));
@@ -1940,6 +1952,7 @@ function buildSceneMobSpawns(sceneName) {
         return buildEntitySpawn({
             entityId: MOB_ID_BASE + mob.seq,
             templateIndex: mob.row,
+            stat: labHostileStat(mob.row),
             position: { x: Math.round(mob.x + distance * Math.cos(angle)),
                         y: Math.round(mob.height),
                         z: Math.round(mob.z + distance * Math.sin(angle)),
@@ -2688,6 +2701,7 @@ function buildZoneEntry({ scene, sceneName = null, gold = LAB_MAX_GOLD, cash = L
         : npcs.map(npc => buildEntitySpawn({
             entityId: npc.id,
             templateIndex: npc.templateIndex,
+            stat: labHostileStat(npc.templateIndex),
             position: npc.position,
         }));
     const mobSpawns = mobs === undefined
@@ -2695,6 +2709,7 @@ function buildZoneEntry({ scene, sceneName = null, gold = LAB_MAX_GOLD, cash = L
         : mobs.map(mob => buildEntitySpawn({
             entityId: mob.id,
             templateIndex: mob.templateIndex,
+            stat: labHostileStat(mob.templateIndex),
             position: mob.position,
         }));
     return [spawn, storage, mallFrame, ...ownedFrames, buildBagSync(), ready,

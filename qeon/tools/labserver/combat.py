@@ -19,12 +19,18 @@ from .constants import (
     TUTORIAL_MAP_ID, TUTORIAL_NPC_STATS, TUTORIAL_SWING_LEGACY_OPCODE,
     TUTORIAL_SWING_OPCODE, TUTORIAL_TARGET_OPCODE, TUTORIAL_TARGET_OFFSET,
     ZONE_ATTACK_MAX_EXCLUSIVE, ZONE_ATTACK_MIN, ZONE_COMBAT_RANGE_UNITS,
-    ZONE_COUNTER_DAMAGE, ZONE_MOB_ID_BASE, ZONE_SCENES,
-    ZONE_SPIRAL_ANGLE, ZONE_SPIRAL_MAX_REACH,
+    ZONE_COUNTER_DAMAGE, ZONE_MOB_ID_BASE,
+    ZONE_ROAM_ATTACK_COOLDOWN_SECONDS, ZONE_ROAM_BODY_ALLOWANCE_UNITS,
+    ZONE_ROAM_CHASE_CORRECT_SECONDS, ZONE_ROAM_IDLE_MAX_SECONDS,
+    ZONE_ROAM_IDLE_MIN_SECONDS, ZONE_ROAM_LEASH_UNITS,
+    ZONE_ROAM_MAX_LEGS_PER_TICK, ZONE_ROAM_RUN_FALLBACK,
+    ZONE_ROAM_SIGHT_UNITS, ZONE_ROAM_TICK_SECONDS, ZONE_ROAM_WALK_FALLBACK,
+    ZONE_SCENES, ZONE_SPIRAL_ANGLE, ZONE_SPIRAL_MAX_REACH,
 )
 from .fixture_data import entry_spawn, load_quick_slots, skill_for_slot
 from .formula import attack_total, basic_attack_damage
-from .proto import attack_damage, parse_position_frame, parse_skill_cast, unpack_position
+from .proto import (attack_damage, pack_position, parse_position_frame,
+                    parse_skill_cast, unpack_position)
 from .session import log
 from .tables import read_xtb
 
@@ -120,14 +126,26 @@ def load_zone_mobs(scene: dict, catalog_dir: Path, stats: dict) -> dict[int, dic
         entry = rows.get(str(mob.get("row")))
         if not entry or not entry.get("monster"):
             continue
-        x, z, _height = zone_mob_position(mob)
+        x, z, height = zone_mob_position(mob)
         world_id = ZONE_MOB_ID_BASE + int(mob.get("seq", 0))
         mobs[world_id] = {
             "key": f"{mob.get('name', 'mob')}#{mob.get('seq', 0)}",
             "id": world_id, "row": mob.get("row"), "x": x, "z": z,
             "hp": entry["hp"], "max_hp": entry["hp"],
             "def": entry.get("def", 0),
-            "exp": entry.get("exp", 0)}
+            "exp": entry.get("exp", 0),
+            # Roaming home/range and the row behaviour columns (heva_npc
+            # c25/c26/c27/c28/c46 via npc-stats.json). The pool centre is
+            # the leash anchor; x/z stay the encoder's spiral spawn point.
+            "home_x": int(round(mob.get("x") or x)),
+            "home_z": int(round(mob.get("z") or z)),
+            "y": height,
+            "radius": float(mob.get("radius") or 0),
+            "range": float(entry.get("range") or 0),
+            "walk": float(entry.get("walk") or 0),
+            "run": float(entry.get("run") or 0),
+            "ai": str(entry.get("ai") or ""),
+            "job": entry.get("job", 0)}
     return mobs
 
 
@@ -896,12 +914,62 @@ class ZoneCombat(PositionSamples):
         # "skill_id"} | None, supplied by the shop so combat stays free of
         # shop state. The provider owns the clone's cast cooldown.
         self.clone_provider = clone_provider
-
+        # Roaming state (NATIVE-ROAMING.md): logical position/leg per mob,
+        # advanced by the scheduler tick. setdefault keeps hand-built mob
+        # dicts (tests, clone fixtures) working without the catalog fields.
+        self._player_xz: tuple[float, float] | None = None
+        self._roam_generation = 0
+        self.schedule = None
+        for mob in self.mobs.values():
+            mob.setdefault("home_x", mob.get("x", 0))
+            mob.setdefault("home_z", mob.get("z", 0))
+            mob.setdefault("y", 0)
+            mob.setdefault("radius", 0.0)
+            mob.setdefault("range", 0.0)
+            mob.setdefault("walk", 0.0)
+            mob.setdefault("run", 0.0)
+            mob.setdefault("ai", "")
+            mob.setdefault("rx", float(mob.get("x", 0)))
+            mob.setdefault("rz", float(mob.get("z", 0)))
+            mob.setdefault("dest_x", None)
+            mob.setdefault("dest_z", None)
+            mob.setdefault("leg_from_x", mob["rx"])
+            mob.setdefault("leg_from_z", mob["rz"])
+            mob.setdefault("leg_started", 0.0)
+            mob.setdefault("leg_duration", 0.0)
+            mob.setdefault("next_wander", (mob.get("id", 0) % 7) * 0.9)
+            mob.setdefault("aggro", False)
+            mob.setdefault("last_attack", 0.0)
+            mob.setdefault("last_corr", 0.0)
     def set_scheduler(self, schedule) -> None:
         """Give the skill responder the connection's deferred send slot (the
         second hit tick and the settle go out about a second after the cast).
         """
         self.skills.schedule = schedule
+        if schedule is not None:
+            # (Re)start the roaming tick on this connection's deferred
+            # slot (NATIVE-ROAMING.md). The login connection dies before
+            # the world connection starts, so a started-once guard would
+            # strand the chain on the dead connection's queue; the
+            # generation check kills stale chains instead (the tutorial
+            # driver's platform/water/fire pattern).
+            self.schedule = schedule
+            self._roam_generation += 1
+            generation = self._roam_generation
+            now = self.clock()
+            for mob in self.mobs.values():
+                # Spread first legs over ~30 s: one flush carrying a leg
+                # for every fifth mob at once crashed the client in its
+                # MoveTo ground snap (roam-probe-06/09/10, first batch).
+                mob["next_wander"] = now + ((mob.get("id", 0) * 37) % 300) / 10.0 + 1.0
+            # QC_ROAM gates the tick: boot probes 06/09/10/11/13/14/15
+            # crashed the client nondeterministically inside MoveTo's
+            # ground snap after a handful of legs (control probe-16
+            # without legs survived). Keep it opt-in until the crash
+            # cause is pinned; see NATIVE-ROAMING.md.
+            if os.environ.get("QC_ROAM", "0") == "1":
+                schedule(ZONE_ROAM_TICK_SECONDS, "zone:roam",
+                         lambda: self._roam_tick_wire(generation))
 
     def close(self) -> None:
         self.combat_log.close()
@@ -916,6 +984,9 @@ class ZoneCombat(PositionSamples):
         if packed is not None:
             self.position = packed
             self._sample_position(packed)
+            decoded = unpack_position(packed)
+            if decoded is not None:
+                self._player_xz = (float(decoded[0]), float(decoded[1]))
         opcode = frame.get("opcode")
         if opcode == RESPAWN_REQUEST_OPCODE:
             if self.dead:
@@ -963,6 +1034,7 @@ class ZoneCombat(PositionSamples):
         if decoded is None:
             return
         x, z, _y, _heading = decoded
+        self._player_xz = (float(x), float(z))
         if len(payload) >= 13:
             world_id = int.from_bytes(payload[11:13], "little")
             monster = self.mobs.get(world_id)
@@ -1070,30 +1142,46 @@ class ZoneCombat(PositionSamples):
         With a profile attached the floor gives way: the killing bite is sent
         with the kill flag and enters the death state (C5).
         """
-        if self.dead or monster["id"] in self.countered:
+        if self.dead:
             return
+        # A landed hit makes even a defense-AI creature aggroed: the roaming
+        # tick chases the player from here on (NATIVE-ROAMING.md).
+        monster["aggro"] = True
+        if monster["id"] in self.countered:
+            return
+        if self._bite(monster, "zone_counter"):
+            self.countered.add(monster["id"])
+
+    def _bite(self, monster: dict, kind: str, sink: list | None = None) -> bool:
+        """One creature hit on the player, with the counter pacing/floor.
+
+        Shared by the hit-triggered counter (kind "zone_counter", once per
+        creature) and the roaming tick's repeat attacks ("zone_roam_attack",
+        cooldown-gated by the caller). Returns True when a frame went out.
+        """
         damage, floor = self._counter_pacing(ZONE_COUNTER_DAMAGE)
         can_die = self.progression is not None
         if not can_die and self.player_hp - damage < floor:
-            self.record({"kind": "zone_counter_skipped", "scene": self.scene,
+            self.record({"kind": f"{kind}_skipped", "scene": self.scene,
                          "target": monster["key"], "player_hp": self.player_hp})
-            return
+            return False
         killing = can_die and damage >= self.player_hp
         if killing:
             damage = self.player_hp
-        self.countered.add(monster["id"])
-        if self._damage(monster["id"], LAB_PLAYER_WORLD_ID, damage,
-                        flags=1 if killing else 0):
-            self.player_hp = max(0, self.player_hp - damage)
-            self.vitals["hp"] = self.player_hp
-            self.record({"kind": "zone_counter", "scene": self.scene,
-                         "target": monster["key"], "attacker": monster["id"],
-                         "damage": damage, "player_hp": self.player_hp,
-                         "killing": killing})
-            if killing:
-                self.dead = True
-                self.record({"kind": "zone_player_death", "scene": self.scene,
-                             "attacker": monster["id"]})
+        if not self._damage(monster["id"], LAB_PLAYER_WORLD_ID, damage,
+                            flags=1 if killing else 0, sink=sink):
+            return False
+        self.player_hp = max(0, self.player_hp - damage)
+        self.vitals["hp"] = self.player_hp
+        self.record({"kind": kind, "scene": self.scene,
+                     "target": monster["key"], "attacker": monster["id"],
+                     "damage": damage, "player_hp": self.player_hp,
+                     "killing": killing})
+        if killing:
+            self.dead = True
+            self.record({"kind": "zone_player_death", "scene": self.scene,
+                         "attacker": monster["id"]})
+        return True
 
     def _counter_pacing(self, fallback_damage: int) -> tuple[int, int]:
         """Counter-hit damage and the floor that keeps the character alive.
@@ -1111,8 +1199,158 @@ class ZoneCombat(PositionSamples):
             return fallback_damage, TUTORIAL_COUNTER_FLOOR
         return max(1, max_hp // 10), max(1, max_hp // 3)
 
+    # -- roaming tick (NATIVE-ROAMING.md) --
+    @staticmethod
+    def _hostile_ai(ai: str) -> bool:
+        """First-strike AI ids from heva_npc c28 / list_newai.xtb.
+
+        Defense ids (AI_MON_Defense*, AI_BOSS_Defense*) stay non-aggressive
+        even when the row's job column says 선공; they aggro by taking a hit.
+        """
+        return "Attack" in ai or "ARENA" in ai or ai.startswith("AI_MON_FAST")
+
+    @staticmethod
+    def _mob_speed(mob: dict, run: bool) -> float:
+        speed = float(mob.get("run" if run else "walk") or 0)
+        if speed <= 0:
+            speed = ZONE_ROAM_RUN_FALLBACK if run else ZONE_ROAM_WALK_FALLBACK
+        return speed
+
+    def _mob_advance(self, mob: dict, now: float) -> tuple[float, float]:
+        """Logical position at `now` along the active leg; settles arrival."""
+        if mob.get("dest_x") is None:
+            return mob["rx"], mob["rz"]
+        duration = mob.get("leg_duration") or 0.0
+        if duration <= 0 or now >= mob["leg_started"] + duration:
+            mob["rx"], mob["rz"] = mob["dest_x"], mob["dest_z"]
+            mob["dest_x"] = mob["dest_z"] = None
+            mob["next_wander"] = now + self.rng.uniform(
+                ZONE_ROAM_IDLE_MIN_SECONDS, ZONE_ROAM_IDLE_MAX_SECONDS)
+            return mob["rx"], mob["rz"]
+        frac = (now - mob["leg_started"]) / duration
+        mob["rx"] = mob["leg_from_x"] + (mob["dest_x"] - mob["leg_from_x"]) * frac
+        mob["rz"] = mob["leg_from_z"] + (mob["dest_z"] - mob["leg_from_z"]) * frac
+        return mob["rx"], mob["rz"]
+
+    def _roam_send(self, mob: dict, x: float, z: float, run: bool,
+                   now: float, wires: list) -> bool:
+        """One S2C 0x47 destination leg: [id][packed pos][u16 0].
+
+        The client pathfinds and walks the leg itself at the row speed
+        (handler 0x4d9f1f -> AObjNPC vfunc+0x3c); packed heading bit0 is the
+        walk/run selector the handler derives the moving flag from.
+        """
+        body = (int(mob["id"]).to_bytes(2, "little")
+                + pack_position(int(round(x)), int(round(z)),
+                                int(mob.get("y") or 0), 1 if run else 0)
+                + b"\x00\x00")
+        try:
+            reply = self.worker.build({"kind": "encode", "frames": [
+                {"proto": 0x47, "body_hex": body.hex()}]})
+        except (OSError, RuntimeError, ValueError) as error:
+            self.record({"kind": "zone_roam_failed", "target": mob["key"],
+                         "error": str(error)})
+            return False
+        wire = reply.get("wire")
+        if wire is None and reply.get("response_hex"):
+            wire = bytes.fromhex(reply["response_hex"])
+        if wire is None:
+            return False
+        wires.append(wire)
+        dist = math.hypot(x - mob["rx"], z - mob["rz"])
+        mob["leg_from_x"], mob["leg_from_z"] = mob["rx"], mob["rz"]
+        mob["dest_x"], mob["dest_z"] = float(x), float(z)
+        mob["leg_started"] = now
+        speed = self._mob_speed(mob, run)
+        mob["leg_duration"] = dist / speed if speed > 0 else 0.0
+        mob["last_corr"] = now
+        self.record({"kind": "zone_roam_chase" if run else "zone_roam",
+                     "scene": self.scene, "target": mob["key"],
+                     "world_id": mob["id"], "dest": [round(x), round(z)],
+                     "run": run})
+        return True
+
+    def _roam_tick(self, now: float | None = None) -> list[tuple[str, bytes]]:
+        """One roaming step over every living creature; (label, wire) pairs."""
+        if now is None:
+            now = self.clock()
+        move_wires: list[bytes] = []
+        bite_wires: list[tuple[str, bytes]] = []
+        wander_sent = 0
+        player = self._player_xz
+        for mob in self.mobs.values():
+            if mob.get("hp", 1) <= 0 or mob.get("dead"):
+                continue
+            x, z = self._mob_advance(mob, now)
+            home_x, home_z = float(mob["home_x"]), float(mob["home_z"])
+            if self.dead:
+                mob["aggro"] = False
+            if (mob.get("aggro")
+                    and math.hypot(x - home_x, z - home_z) > ZONE_ROAM_LEASH_UNITS):
+                mob["aggro"] = False
+                self._roam_send(mob, home_x, home_z, False, now, move_wires)
+                continue
+            if (not mob.get("aggro") and player is not None and not self.dead
+                    and self._hostile_ai(str(mob.get("ai") or ""))
+                    and math.hypot(x - player[0], z - player[1])
+                    <= ZONE_ROAM_SIGHT_UNITS):
+                mob["aggro"] = True
+                self.record({"kind": "zone_roam_aggro", "scene": self.scene,
+                             "target": mob["key"], "world_id": mob["id"],
+                             "ai": mob.get("ai")})
+            if mob.get("aggro") and player is not None and not self.dead:
+                reach = (float(mob.get("range") or 0)
+                         + ZONE_ROAM_BODY_ALLOWANCE_UNITS)
+                if math.hypot(x - player[0], z - player[1]) > reach:
+                    if now - mob.get("last_corr", 0.0) >= ZONE_ROAM_CHASE_CORRECT_SECONDS:
+                        self._roam_send(mob, player[0], player[1], True,
+                                        now, move_wires)
+                    continue
+                if now - mob.get("last_attack", 0.0) >= ZONE_ROAM_ATTACK_COOLDOWN_SECONDS:
+                    mob["last_attack"] = now
+                    self._bite(mob, "zone_roam_attack", sink=bite_wires)
+                continue
+            if mob.get("dest_x") is None and now >= mob.get("next_wander", 0.0):
+                if wander_sent >= ZONE_ROAM_MAX_LEGS_PER_TICK:
+                    # Stay due; a later tick in this flush's rotation
+                    # serves this mob once the early legs are walking.
+                    continue
+                radius = float(mob.get("radius") or 0)
+                if radius > 0:
+                    # Destinations alternate between the pool centre and
+                    # this mob's own spiral spawn — the two points proven
+                    # to be on land. Random in-radius points and other
+                    # mobs' spiral points crashed the client in MoveTo's
+                    # ground snap (roam-probe-06/07/09/10/11/13: the
+                    # (4820,16631) spiral point is fatal every time,
+                    # centre and own-spawn points are not).
+                    if math.hypot(x - home_x, z - home_z) > 1.0:
+                        dx, dz = home_x, home_z
+                    else:
+                        dx, dz = float(mob["x"]), float(mob["z"])
+                else:
+                    dx, dz = x, z
+                    mob["next_wander"] = now + self.rng.uniform(
+                        ZONE_ROAM_IDLE_MIN_SECONDS, ZONE_ROAM_IDLE_MAX_SECONDS)
+                if self._roam_send(mob, dx, dz, False, now, move_wires):
+                    wander_sent += 1
+        moves = [(f"zone:roam:{index}", wire)
+                 for index, wire in enumerate(move_wires)]
+        return moves + bite_wires
+
+    def _roam_tick_wire(self, generation: int | None = None) -> bytes | None:
+        """DeferredReplies callable: reschedule, then emit this step's wires."""
+        if generation is not None and generation != self._roam_generation:
+            return None
+        if self.schedule is not None:
+            self.schedule(ZONE_ROAM_TICK_SECONDS, "zone:roam",
+                          lambda: self._roam_tick_wire(generation))
+        pairs = self._roam_tick()
+        wires = [wire for _label, wire in pairs if wire]
+        return b"".join(wires) if wires else None
+
     def _damage(self, attacker_id: int, target_id: int, damage: int,
-                flags: int = 0) -> bool:
+                flags: int = 0, sink: list | None = None) -> bool:
         if not target_id or damage <= 0:
             return False
         try:
@@ -1123,7 +1361,11 @@ class ZoneCombat(PositionSamples):
             self.record({"kind": "zone_damage_failed", "target": target_id,
                          "error": str(error)})
             return False
-        self.outbox.append((f"zone:damage:{attacker_id}->{target_id}", reply["wire"]))
+        wire = reply.get("wire")
+        if wire is None and reply.get("response_hex"):
+            wire = bytes.fromhex(reply["response_hex"])
+        entry = (f"zone:damage:{attacker_id}->{target_id}", wire)
+        (sink if sink is not None else self.outbox).append(entry)
         return True
 
     def _reward(self, monster: dict) -> None:

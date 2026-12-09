@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import threading
 import time
 from pathlib import Path
@@ -26,7 +27,9 @@ from .constants import (
     TUTORIAL_PLATFORM_OBJECT_ID, TUTORIAL_PLATFORM_STATUS_STATE,
     TUTORIAL_PLATFORM_SYNC_FIRST_DELAY, TUTORIAL_PLATFORM_SYNC_INTERVAL,
     TUTORIAL_PRACTICE_DUMMY_ROW, TUTORIAL_PRACTICE_DUMMY_SEQ,
-    TUTORIAL_SAMPLE_STEP, TUTORIAL_SWING_LEGACY_OPCODE, TUTORIAL_SWING_OPCODE,
+    TUTORIAL_ROAM_SIGHT_UNITS, TUTORIAL_ROAM_TICK_SECONDS,
+    TUTORIAL_SAMPLE_STEP,
+    TUTORIAL_SWING_LEGACY_OPCODE, TUTORIAL_SWING_OPCODE,
     TUTORIAL_SCENE_RELEASE_PAGES, TUTORIAL_TALK_KILLS, TUTORIAL_TALK_OPCODE,
     TUTORIAL_TALK_PAGES, TUTORIAL_TALK_PREREQS, TUTORIAL_TARGET_OFFSET,
     TUTORIAL_DEVICE_USE_OPCODE, TUTORIAL_TARGET_OPCODE,
@@ -48,9 +51,10 @@ from .constants import (
     TUTORIAL_WATER_TICK_SECONDS, TUTORIAL_WATER_X, TUTORIAL_WATER_Z,
     TUTORIAL_WALK_RISE,
     TUTORIAL_WALK_SPAN, TUTORIAL_WALK_SPEED,
+    TUTORIAL_ROAM_ATTACK_COOLDOWN_SECONDS, ZONE_ROAM_BODY_ALLOWANCE_UNITS,
 )
 from .fixture_data import entry_spawn
-from .proto import parse_position_frame, unpack_position
+from .proto import pack_position, parse_position_frame, unpack_position
 from .session import log
 from .shop import portal_state
 
@@ -354,6 +358,9 @@ class TutorialTriggers(PositionSamples):
         # Floor-fire columns (TR_FIRE_UP_2) and their periodic status
         # tick generation (see _fire_status).
         self._fire_generation = 0
+        # Creature chase tick generation (Kasias/BOSS walk to the player
+        # with S2C 0x47 legs; see _roam_tick and NATIVE-ROAMING.md).
+        self._roam_tick_generation = 0
         self._fire_devices = [device for device in TUTORIAL_GATE_DEVICES
                               if device["row"] == 527]
         self.position: str | None = None
@@ -417,6 +424,13 @@ class TutorialTriggers(PositionSamples):
         schedule(TUTORIAL_FIRE_FIRST_DELAY_SECONDS,
                  "tutorial:fire-columns",
                  lambda: self._fire_status(fire_generation))
+        self._roam_tick_generation += 1
+        roam_generation = self._roam_tick_generation
+        # QC_ROAM opt-in, same crash gate as ZoneCombat (NATIVE-ROAMING.md).
+        if os.environ.get("QC_ROAM", "0") == "1":
+            schedule(TUTORIAL_ROAM_TICK_SECONDS,
+                     "tutorial:roam-tick",
+                     lambda: self._roam_tick(roam_generation))
 
     def _platform_status(self, generation: int) -> bytes | None:
         """Send one S2C 0x3d status frame for the TU_Step platform and
@@ -1055,15 +1069,16 @@ class TutorialTriggers(PositionSamples):
     def _counter_pacing(self, fallback_damage: int) -> tuple[int, int]:
         """Counter-hit damage and the floor that keeps the character alive.
 
-        The lab character carries the live character's pool (9869 HP), so the
-        old fixed 8/24 point bites are invisible on the client's bar. The
-        counter now takes a tenth of the pool (and the floor a third), which
-        keeps the bar moving and leaves room for a potion to matter.
+        Sized from the live tutorial capture (heva-live-20261021-131634):
+        a Kasias basic hit lands 59 damage on the 9869 HP live character
+        (statues: 32), i.e. ~0.6% of the pool — the previous tenth-of-pool
+        pacing (986) both looked wrong and hit the survival floor after
+        a few bites, so creatures appeared to stop attacking entirely.
         """
         max_hp = int(self.vitals.get("max_hp", 0) or 0)
         if max_hp <= TUTORIAL_LAB_PLAYER_HP:
             return fallback_damage, TUTORIAL_COUNTER_FLOOR
-        return max(1, max_hp // 10), max(1, max_hp // 3)
+        return max(1, max_hp * 59 // 9869), max(1, max_hp // 3)
 
     def _damage(self, attacker_id: int, target_id: int | None, damage: int,
                 flags: int = 0) -> bool:
@@ -1120,6 +1135,176 @@ class TutorialTriggers(PositionSamples):
             self.record({"kind": "tutorial_counter", "target": monster["key"],
                          "attacker": monster.get("id"), "damage": damage,
                          "player_hp": self.player_hp})
+
+    def _roam_speeds(self, monster: dict) -> tuple[float, float, float]:
+        """Row walk/run speeds and bite reach for one creature.
+
+        Only creatures whose heva_npc row carries a positive speed move at
+        all (Kasias 206/397 and the BloodKnight 232/442 do; the statues and
+        crystals are built with 0/0 and stay where the script put them).
+        """
+        entry = self.stats_rows.get(str(monster.get("row"))) or {}
+        walk = float(entry.get("walk") or 0)
+        run = float(entry.get("run") or 0)
+        reach = float(entry.get("range") or 0) + ZONE_ROAM_BODY_ALLOWANCE_UNITS
+        return walk, run, reach
+
+    def _roam_advance(self, monster: dict, now: float, tx: float, tz: float,
+                      speed: float) -> tuple[float, float]:
+        """Step the logical position toward (tx, tz) at row speed for the
+        elapsed tick interval; keeps x/z current so the swing fallback
+        measures from where the creature actually is."""
+        last = monster.setdefault("roam_last_tick", now)
+        monster["roam_last_tick"] = now
+        dt = max(0.0, now - last)
+        dx, dz = tx - monster["roam_x"], tz - monster["roam_z"]
+        dist = math.hypot(dx, dz)
+        if dist > 0 and speed > 0 and dt > 0:
+            move = min(speed * dt, dist)
+            monster["roam_x"] += dx / dist * move
+            monster["roam_z"] += dz / dist * move
+        monster["x"], monster["z"] = monster["roam_x"], monster["roam_z"]
+        return monster["roam_x"], monster["roam_z"]
+
+    def _roam_send(self, monster: dict, x: float, z: float, heading: int,
+                   wires: list) -> bool:
+        """One S2C 0x4d chase order: target the player entity.
+
+        The 0x4d handler (0x4e1549) projects the packed fallback point
+        onto the navmesh itself (FUN_4964bf) and, with a live target
+        entity, derives the destination from the target's current
+        position every client tick — the server never has to guess the
+        mesh height-level index that 0x47 legs failed on (REA:
+        pathengine.dll validation indexes height bands by vec[2];
+        recorded servers send 29 for these Kasias, we sent 5498/27).
+        Body: [id][packed pos][tail u16 0][target id u16] (20 B frame,
+        handler drops len==18).
+        """
+        body = (int(monster["id"]).to_bytes(2, "little")
+                + pack_position(int(round(x)), int(round(z)),
+                                int(round(float(monster.get("y") or 0))), heading)
+                + b"\x00\x00"
+                + int(LAB_PLAYER_WORLD_ID).to_bytes(2, "little"))
+        try:
+            reply = self.worker.build({"kind": "encode", "frames": [
+                {"proto": 0x4d, "body_hex": body.hex()}]})
+        except (OSError, RuntimeError, ValueError) as error:
+            self.record({"kind": "tutorial_roam_failed", "target": monster["key"],
+                         "error": str(error)})
+            return False
+        wire = reply.get("wire")
+        if wire is None and reply.get("response_hex"):
+            wire = bytes.fromhex(reply["response_hex"])
+        if wire is None:
+            return False
+        wires.append(wire)
+        self.record({"kind": "tutorial_roam", "target": monster["key"],
+                     "world_id": monster["id"], "pos": [round(x), round(z)],
+                     "heading": heading})
+        return True
+
+    def _roam_bite(self, monster: dict) -> bytes | None:
+        """One repeat hit on the player, counter pacing rules, wire out."""
+        damage, floor = self._counter_pacing(TUTORIAL_COUNTER_DAMAGE)
+        if self.player_hp - damage < floor:
+            self.record({"kind": "tutorial_roam_attack_skipped",
+                         "target": monster["key"], "player_hp": self.player_hp})
+            return None
+        try:
+            reply = self.worker.build(
+                {"kind": "damage", "attackerId": monster.get("id"),
+                 "targetId": LAB_PLAYER_WORLD_ID, "flags": 0, "damage": damage})
+        except (OSError, RuntimeError, ValueError) as error:
+            self.record({"kind": "tutorial_roam_attack_failed",
+                         "target": monster["key"], "error": str(error)})
+            return None
+        wire = reply.get("wire")
+        if wire is None and reply.get("response_hex"):
+            wire = bytes.fromhex(reply["response_hex"])
+        if wire is None:
+            return None
+        self.player_hp -= damage
+        self.vitals["hp"] = self.player_hp
+        self.record({"kind": "tutorial_roam_attack", "target": monster["key"],
+                     "attacker": monster.get("id"), "damage": damage,
+                     "player_hp": self.player_hp})
+        return wire
+
+    def _roam_tick(self, generation: int) -> bytes | None:
+        """Chase tick: spawned movers get one 0x4d chase order (target =
+        the player) and then follow it client-side; the server keeps a
+        logical position only for bite timing. Kasias/BloodKnight
+        (positive row speeds) chase; statues, crystals and the
+        practice dummy carry speed 0 and never move. A zone pause
+        (cutscene) freezes the tick, mirroring SetPause in the .gm
+        script.
+        """
+        if generation != self._roam_tick_generation or self._schedule is None:
+            return None
+        self._schedule(TUTORIAL_ROAM_TICK_SECONDS, "tutorial:roam-tick",
+                       lambda: self._roam_tick(generation))
+        if self.paused:
+            return None
+        if (self.map_state is not None
+                and self.map_state.get("map_id") not in (None, TUTORIAL_MAP_ID)):
+            return None
+        if self.position is None:
+            return None
+        decoded = unpack_position(self.position)
+        if decoded is None:
+            return None
+        px, pz = float(decoded[0]), float(decoded[1])
+        now = self.clock()
+        wires: list[bytes] = []
+        for monster in list(self.monsters.values()):
+            if monster["hp"] <= 0 or monster.get("dead") or monster.get("id") is None:
+                continue
+            if monster["key"] == TUTORIAL_PRACTICE_DUMMY_KEY:
+                # The lab dummy borrows the Kasias row (speeds and all) but
+                # is a stationary target by definition; its only answer is
+                # the swing counter in _hit.
+                continue
+            if not self._fightable(monster):
+                continue
+            walk, run, reach = self._roam_speeds(monster)
+            if walk <= 0 and run <= 0:
+                continue
+            monster.setdefault("roam_x", float(monster["x"]))
+            monster.setdefault("roam_z", float(monster["z"]))
+            monster.setdefault("roam_dest_x", None)
+            monster.setdefault("roam_dest_z", None)
+            monster.setdefault("roam_leg_from_x", monster["roam_x"])
+            monster.setdefault("roam_leg_from_z", monster["roam_z"])
+            monster.setdefault("roam_leg_started", 0.0)
+            monster.setdefault("roam_leg_duration", 0.0)
+            monster.setdefault("roam_last_corr", 0.0)
+            monster.setdefault("roam_last_attack", 0.0)
+            # The streamed position carries the placement height, never 0.
+            placement = self.objects.get(monster["key"]) or {}
+            monster.setdefault("y", placement.get("y", 0))
+            dist0 = math.hypot(monster["roam_x"] - px, monster["roam_z"] - pz)
+            if dist0 > TUTORIAL_ROAM_SIGHT_UNITS \
+                    and monster["key"].lower() not in self.lazy_keys:
+                # Later-room movers stay put until the player is in sight.
+                # Scene-spawned creatures (Kasias, BOSS) were switched on
+                # by the script to fight now, at any distance in the room.
+                monster["roam_last_tick"] = now
+                continue
+            x, z = self._roam_advance(monster, now, px, pz, run or walk)
+            dist = math.hypot(x - px, z - pz)
+            if dist > reach:
+                chase_pos = monster.get("roam_chase_pos")
+                if (chase_pos is None
+                        or math.hypot(px - chase_pos[0], pz - chase_pos[1]) > 500.0):
+                    if self._roam_send(monster, px, pz, 0, wires):
+                        monster["roam_chase_pos"] = (px, pz)
+                continue
+            if now - monster["roam_last_attack"] >= TUTORIAL_ROAM_ATTACK_COOLDOWN_SECONDS:
+                monster["roam_last_attack"] = now
+                wire = self._roam_bite(monster)
+                if wire:
+                    wires.append(wire)
+        return b"".join(wires) if wires else None
 
     def _talk(self, frame: dict) -> None:
         """Answer the client's talk request for an NPC.
