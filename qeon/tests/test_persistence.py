@@ -522,14 +522,17 @@ class WorldRestoreTest(unittest.TestCase):
         self.assertFalse(self.persistence.close_requested)
         self.persistence.handle({"opcode": 0x0b, "bodyHex": "00" * 38})
         # Live flow: 0x1c on the world conn is swallowed (no reply
-        # there); the following 0x01 arms the close and queues the
-        # 0x1c+char-list push for the LOGIN connection.
+        # there) and immediately arms the close + queues the
+        # 0x1c+char-list push for a LOGIN connection. It must not
+        # wait for a trailing 0x01: the Qeon client never sends one
+        # (user run 20261210-064211) and the old gating hung it.
         replies = self.persistence.handle({"opcode": 0x1C, "bodyHex": "0000000000"})
         self.assertEqual(replies, [])
-        self.assertFalse(self.persistence.close_requested)
+        self.assertTrue(self.persistence.close_requested)
+        # A trailing 0x01 (Clonia clients send one ~200 ms later) is
+        # swallowed and leaves the queued push untouched.
         replies = self.persistence.handle({"opcode": 0x01, "bodyHex": "00000000"})
         self.assertEqual(replies, [])
-        self.assertTrue(self.persistence.close_requested)
         wire = self.persistence.take_pending_leave_push()
         self.assertIsNotNone(wire)
         self.assertIsNone(self.persistence.take_pending_leave_push())

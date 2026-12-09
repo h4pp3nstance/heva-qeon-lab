@@ -93,6 +93,15 @@ def write_run_digest(out: Path) -> None:
 
 T0 = time.monotonic()
 
+# Return-to-select timing (live captures): the server FINs the world
+# socket ~150-500 ms after the client's 0x1c (some clients send a
+# trailing 0x01 in between). The queued 0x1c+char-list push goes to a
+# freshly accepted login connection immediately; on the still-open
+# login connection it waits this long first, in case the client
+# reconnects instead (both variants occur live).
+LEAVE_CLOSE_DELAY = 0.35
+LEAVE_PUSH_GRACE = 0.6
+
 def handle(conn: socket.socket, conn_id: int, steps: list[dict], out: Path,
            events: list, lock: threading.Lock, stop: threading.Event,
            shop: QashShop | None = None, warps: PortalWarps | None = None,
@@ -101,6 +110,7 @@ def handle(conn: socket.socket, conn_id: int, steps: list[dict], out: Path,
            persistence: Persistence | None = None,
            quest=None, gm: GmConsole | None = None, inbox=None,
            is_login_conn: bool = False) -> None:
+    conn_started_at = time.monotonic()
     frame_log = FrameLog(out / f"frames-{conn_id}.jsonl")
 
     def on_frame(frame, cid=conn_id):
@@ -138,11 +148,21 @@ def handle(conn: socket.socket, conn_id: int, steps: list[dict], out: Path,
         # Return-to-character-selection push (0x1c + char list) queued
         # by Persistence when the world connection asked to leave.
         # Delivered only on a login-role connection, on this thread.
+        # A login connection accepted AFTER the leave request gets it
+        # at once (live variant: client reconnects, server's first
+        # bytes are 0x1c+0x12). The login connection that predates the
+        # leave gets it after LEAVE_PUSH_GRACE, in case no reconnect
+        # comes (live variant: push on the still-open login conn).
         if not is_login_conn or persistence is None:
             return
-        wire = persistence.take_pending_leave_push()
-        if wire:
-            send("persist-leave-push", wire)
+        if persistence.pending_leave_push is None or not persistence.leave_at:
+            return
+        fresh_conn = conn_started_at >= persistence.leave_at
+        aged = time.monotonic() - persistence.leave_at > LEAVE_PUSH_GRACE
+        if fresh_conn or aged:
+            wire = persistence.take_pending_leave_push()
+            if wire:
+                send("persist-leave-push", wire)
 
     try:
         conn.settimeout(CONNECTION_TICK)
@@ -157,10 +177,11 @@ def handle(conn: socket.socket, conn_id: int, steps: list[dict], out: Path,
                 if (persistence is not None
                         and persistence.close_for == conn_id
                         and persistence.leave_at
-                        and time.monotonic() - persistence.leave_at > 1.0):
-                    # The client's trailing 0x01 never arrived; close
-                    # the world socket anyway (live server FINs do not
-                    # wait forever either).
+                        and time.monotonic() - persistence.leave_at
+                        > LEAVE_CLOSE_DELAY):
+                    # Grace for the client's trailing 0x01 (some
+                    # clients send one, the Qeon client does not);
+                    # then FIN the world socket, no app reply.
                     break
                 continue
             except (ConnectionResetError, OSError):
@@ -186,10 +207,13 @@ def handle(conn: socket.socket, conn_id: int, steps: list[dict], out: Path,
             drain_leave_push()
             for step, reply in deferred.flush_due():
                 send(step, reply)
-            if persistence is not None and persistence.close_for == conn_id:
+            if (persistence is not None and persistence.close_for == conn_id
+                    and persistence.leave_at
+                    and time.monotonic() - persistence.leave_at
+                    > LEAVE_CLOSE_DELAY):
                 # "Back to select" from THIS world connection: end it
-                # (no app reply on the world socket; the leave push
-                # goes to the login connection instead).
+                # after the grace above (no app reply on the world
+                # socket; the leave push goes to a login connection).
                 break
     finally:
         if persistence is not None:

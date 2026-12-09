@@ -549,20 +549,26 @@ class Persistence:
             # flow (6 Clonia captures): the client sends 0x1c, then a
             # 0x01 ~200 ms later; the server FINs the world socket
             # with NO application reply and pushes 0x1c + the char
-            # list on the LOGIN connection. Swallow both here; the
-            # 0x01 branch below arms the close + pending push.
+            # list on the LOGIN connection. The Qeon client sends NO
+            # trailing 0x01 (user run 20261210-064211: 0x1c at t=28.8,
+            # then silence until disconnect) — the version that armed
+            # the close only on 0x01 waited forever. Arm the close
+            # and queue the push right here; the session loop FINs
+            # this socket after a short grace for the trailing 0x01.
             if not self._leave_pending:
                 self._leave_pending = True
                 self.leave_at = time.monotonic()
+                self.close_requested = True
+                with self.lock:
+                    listing = build_char_list_body(self.characters)
+                self.pending_leave_push = self._encode_frames(
+                    [(SESSION_OPCODE, b"\0" * 5), (CHAR_LIST_OPCODE, listing)])
                 self.log_event({"kind": "persist_leave_world"})
             return []
         if opcode == 0x01 and self._leave_pending:
-            self._leave_pending = False
-            self.close_requested = True
-            with self.lock:
-                listing = build_char_list_body(self.characters)
-            self.pending_leave_push = self._encode_frames(
-                [(SESSION_OPCODE, b"\0" * 5), (CHAR_LIST_OPCODE, listing)])
+            # Trailing frame some clients send ~200 ms after the 0x1c
+            # leave request (Clonia captures). Swallow it; the close
+            # is already armed and the push already queued.
             return []
         if opcode == SESSION_OPCODE:
             # On the login connection (not in world): answer in place.
@@ -927,6 +933,7 @@ class Persistence:
                 self.close_requested = False
                 self.close_for = None
                 self._leave_pending = False
+                self.leave_at = 0.0
                 self.pending_leave_push = None
         if known and self.shop is not None:
             # Switch the live shop to this character's world; None restores
