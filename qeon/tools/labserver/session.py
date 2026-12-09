@@ -99,7 +99,7 @@ def handle(conn: socket.socket, conn_id: int, steps: list[dict], out: Path,
            tutorial: TutorialTriggers | None = None,
            combat: ZoneCombat | None = None,
            persistence: Persistence | None = None,
-           quest=None, gm: GmConsole | None = None) -> None:
+           quest=None, gm: GmConsole | None = None, inbox=None) -> None:
     frame_log = FrameLog(out / f"frames-{conn_id}.jsonl")
 
     def on_frame(frame, cid=conn_id):
@@ -125,12 +125,20 @@ def handle(conn: socket.socket, conn_id: int, steps: list[dict], out: Path,
         log(events, lock, {"kind": "sent", "connection": conn_id, "step": step,
                            "bytes": len(reply), "hex": reply.hex()})
 
+    def drain_console_inbox() -> None:
+        # Terminal-console calls/wires (labserver/console.py) execute here so
+        # socket writes stay on this thread, serialized with peer replies.
+        if inbox is not None:
+            from .console import drain_inbox
+            drain_inbox(inbox, send)
+
     try:
         conn.settimeout(CONNECTION_TICK)
         while not stop.is_set():
             try:
                 data = conn.recv(65536)
             except socket.timeout:
+                drain_console_inbox()
                 for step, reply in deferred.flush_due():
                     send(step, reply)
                 continue
@@ -153,6 +161,7 @@ def handle(conn: socket.socket, conn_id: int, steps: list[dict], out: Path,
                 continue
             for step, reply in replies:
                 send(step, reply)
+            drain_console_inbox()
             for step, reply in deferred.flush_due():
                 send(step, reply)
             if persistence is not None and persistence.close_requested:

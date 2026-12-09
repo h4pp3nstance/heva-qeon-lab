@@ -87,6 +87,8 @@ from fixture_peer import FrameLog, load_steps
 from lab_startup import apply_startup
 
 from .constants import DELIVERIES, ROOT, START_FIXTURES
+from .console import (SessionHandle, SessionRegistry, TerminalContext,
+                      build_dispatcher, socket_kick, start_terminal_console)
 from .gm import GmConsole
 from .peer import PurchasePeer
 from .persistence import load_state, open_persistence
@@ -311,7 +313,10 @@ def main(argv=None) -> int:
                              "--no-practice-dummy disables). The recorded tutorial map "
                              "keeps every monster more than two thousand units away, so "
                              "without it a cast skill never has a target in range.")
+    parser.add_argument("--no-console", action="store_true",
+                        help="Disable the HEVA> terminal console. It only starts on a "
                              "real TTY anyway (pipes/CI stay off); this flag plus "
+                             "HEVA_NO_CONSOLE=1 force it off in a terminal.")
     args = parser.parse_args(argv)
 
     # SIGTERM (e.g. a shell `timeout`) must run the cleanup path so the summary
@@ -369,6 +374,7 @@ def main(argv=None) -> int:
         parser.error(f"wine not found: {wine}")
 
     stop = threading.Event()
+    console_stop = threading.Event()
     log(events, lock, {"kind": "interactive_start", "fixture": str(fixture_path),
                        "start": start,
                        "per_character_tutorial": per_character_tutorial,
@@ -426,6 +432,23 @@ def main(argv=None) -> int:
                    build=worker.build if worker is not None else None,
                    log_event=lambda event: log(events, lock, event))
 
+    # Terminal console (HEVA> ): same domain objects as the in-game !chat
+    # console, driven from stdin. start_terminal_console returns None unless
+    # stdin is a TTY, so server-only/probe runs on pipes are unaffected.
+    sessions = SessionRegistry()
+    terminal = TerminalContext(
+        registry=sessions, started_at=time.monotonic(), persistence=persistence,
+        map_state=map_state, shop=shop, warps=warps, worker=worker, gm=gm,
+        log_event=lambda event: log(events, lock, event))
+    console_thread = None
+    if not args.no_console:
+        console_thread = start_terminal_console(
+            build_dispatcher(terminal), stop_event=console_stop,
+            enabled=not args.no_console)
+        if console_thread is not None:
+            print("Terminal console aktif: ketik 'help' di prompt HEVA> "
+                  "(Ctrl-D menutup console, bukan server).", flush=True)
+
     def accept_loop() -> None:
         conn_id = 0
         while not stop.is_set():
@@ -466,16 +489,25 @@ def main(argv=None) -> int:
                 # (armed for its map) must not answer inside map 36.
                 conn_combat = None
                 conn_warps = None
-            threading.Thread(target=handle,
-                             args=(conn, conn_id, steps, out, events, lock, stop, shop,
-                                   conn_warps,
-                                   conn_tutorial,
-                                   conn_combat,
-                                   persistence,
-                                   quest if quest is not None
-                                   and quest.connection == conn_id else None,
-                                   gm),
-                             daemon=True).start()
+            session_handle = sessions.register(SessionHandle(
+                conn_id=conn_id, peer=f"{addr[0]}:{addr[1]}",
+                character=lambda: ((persistence.selected_character() or {}).get("name")
+                                   if persistence is not None else None),
+                _kick=socket_kick(conn)))
+
+            def run_conn(session_handle=session_handle, conn_id=conn_id, steps=steps,
+                         conn_warps=conn_warps, conn_tutorial=conn_tutorial,
+                         conn_combat=conn_combat):
+                try:
+                    handle(conn, conn_id, steps, out, events, lock, stop, shop,
+                           conn_warps, conn_tutorial, conn_combat, persistence,
+                           quest if quest is not None
+                           and quest.connection == conn_id else None,
+                           gm, inbox=session_handle.inbox)
+                finally:
+                    sessions.unregister(conn_id)
+
+            threading.Thread(target=run_conn, daemon=True).start()
 
     accept_thread = threading.Thread(target=accept_loop, daemon=True)
     accept_thread.start()
@@ -523,6 +555,7 @@ def main(argv=None) -> int:
         print("Stopping...", flush=True)
     finally:
         stop.set()
+        console_stop.set()
         server.close()
         if worker is not None:
             worker.close()

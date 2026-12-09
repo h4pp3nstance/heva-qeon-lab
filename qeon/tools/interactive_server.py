@@ -122,6 +122,10 @@ from labserver.persistence import (  # noqa: F401
     parse_create_name, parse_select_id, step_opcode,
 )
 from labserver.peer import PurchasePeer  # noqa: F401
+from labserver.console import (  # noqa: F401
+    Dispatcher, SessionHandle, SessionRegistry, TerminalContext,
+    build_dispatcher, parse_command, start_terminal_console,
+)
 from labserver.gm import GmConsole, parse_chat  # noqa: F401
 from labserver.app import main, run_replay  # noqa: F401
 

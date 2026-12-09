@@ -339,5 +339,44 @@ class WalletBodyTest(unittest.TestCase):
         self.assertEqual(shop.cash, 5)
 
 
+class LiveChatLayoutTest(unittest.TestCase):
+    """The launched HevaID client sends chat as [u8 0][text NUL], not the
+    sesi-referensi [u16 0][u8 type][text] layout. Bodies below are verbatim
+    from qeon/artifacts/interactive-20261209-183511/frames-2.jsonl, where
+    the player typed status / help / !help / kick / warp in game chat and
+    nothing answered because parse_chat dropped every frame."""
+
+    def live_frame(self, body_hex: str) -> dict:
+        return {"opcode": 0x33, "bodyHex": body_hex}
+
+    def test_live_one_byte_prefix_layout_is_read(self):
+        self.assertEqual(lab.parse_chat(self.live_frame("002168656c7000")), "!help")
+        self.assertEqual(lab.parse_chat(self.live_frame("0073746174757300")), "status")
+        self.assertEqual(lab.parse_chat(self.live_frame("0021676d00")), "!gm")
+
+    def test_live_non_chat_frame_is_ignored(self):
+        # A 0x33 frame whose first byte is not the normal-chat type.
+        self.assertIsNone(lab.parse_chat(
+            self.live_frame("47040000000074006500730074000000")))
+
+    def test_legacy_layout_still_reads_and_other_types_still_ignored(self):
+        self.assertEqual(lab.parse_chat(chat_frame("!pos")), "!pos")
+        self.assertIsNone(lab.parse_chat(chat_frame("hi", kind=1)))
+
+    def test_help_command_now_answers_over_live_layout(self):
+        events = []
+        console = lab.GmConsole(build=StubBuild(), log_event=events.append)
+        replies = console.answer(self.live_frame("002168656c7000"))
+        self.assertEqual(events[0]["command"], "!help")
+        self.assertTrue(replies)
+
+    def test_terminal_aliases_work_in_chat(self):
+        shop = StubShop()
+        build = StubBuild()
+        console = lab.GmConsole(shop=shop, build=build)
+        console.answer(self.live_frame("00216164646974656d2063755f4850506f74696f6e5f4c6f776572203300"))
+        self.assertEqual(shop.granted, [("cu_HPPotion_Lower", 3)])
+
+
 if __name__ == "__main__":
     unittest.main()

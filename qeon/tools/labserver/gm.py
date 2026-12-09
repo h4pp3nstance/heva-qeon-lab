@@ -1,7 +1,11 @@
 """Chat GM console: in-game ``!commands`` drive the lab session.
 
-The client sends normal chat as C2S 0x33 (captures/sesi-referensi
-.c2s.txt): body ``[u16 0][u8 type][text NUL]``, type 0 = normal chat. The
+The client sends normal chat as C2S 0x33. Two body layouts are seen: the
+sesi-referensi capture's ``[u16 0][u8 type][text NUL]`` and the layout the
+launched HevaID client actually sends today, ``[u8 0][text NUL]`` (live in
+qeon/artifacts/interactive-20261209-183511 frames-2: ``00`` + "status",
+"!help", "warp pirke"). ``parse_chat`` accepts both; the old 3-byte-only
+check silently dropped every real chat frame. The
 console runs only normal-chat commands, logs them, and answers through S2C 0x33
 subtype 0. The subtype-0 string sits at frame+9 (body+3), the layout the live
 capture shows for player chat; ``objectId`` is the speaker unit.
@@ -27,7 +31,12 @@ if TYPE_CHECKING:
 CHAT_OPCODE = 0x33
 
 HELP = ("!help !pos !heal !hp <n> !mp <n> !item <nama> [n] !gold <n> "
-        "!cash <n> !exp <n> !map <mapId> !warp <nama portal> !save")
+        "!cash <n> !exp <n> !map <mapId> !warp <nama portal> !announce <teks> "
+        "!kick (terminal saja) !save")
+
+# Terminal-console names (labserver/console.py) work in chat too where the
+# underlying helper exists; kick has no session handle here by design.
+ALIASES = {"additem": "item", "status": "pos"}
 
 
 def parse_chat(frame: dict) -> str | None:
@@ -35,12 +44,18 @@ def parse_chat(frame: dict) -> str | None:
     if frame.get("opcode") != CHAT_OPCODE:
         return None
     try:
-        body = bytes.fromhex(frame.get("bodyHex") or "")
+        body = bytes.fromhex(frame.get("bodyHex") or frame.get("body_hex") or "")
     except (TypeError, ValueError):
         return None
-    if len(body) < 4 or body[0:2] != b"\x00\x00" or body[2] != 0:
+    if len(body) < 2:
         return None
-    text = body[3:].split(b"\x00", 1)[0].decode("utf-8", "replace").strip()
+    if body[:3] == b"\x00\x00\x00":
+        payload = body[3:]  # sesi-referensi layout: [u16 0][u8 type=0][text]
+    elif body[0] == 0:
+        payload = body[1:]  # launched-client layout: [u8 0][text NUL]
+    else:
+        return None
+    text = payload.split(b"\x00", 1)[0].decode("utf-8", "replace").strip()
     return text or None
 
 
@@ -64,7 +79,8 @@ class GmConsole:
             return []
         command, *args = text.split()
         self.log_event({"kind": "gm_command", "command": command, "args": args})
-        handler = getattr(self, f"_cmd_{command[1:].lower()}", self._cmd_unknown)
+        name = ALIASES.get(command[1:].lower(), command[1:].lower())
+        handler = getattr(self, f"_cmd_{name}", self._cmd_unknown)
         try:
             return handler(args)
         except (OSError, RuntimeError, TypeError, ValueError) as error:
@@ -239,6 +255,15 @@ class GmConsole:
         if reply is None:
             return self._replies(f"portal {args[0]} tidak ada di map ini")
         return self._replies(f"warp {args[0]}", reply[1])
+
+    def _cmd_announce(self, args: list[str]) -> list[tuple[str, bytes]]:
+        text = " ".join(args).strip()
+        if not text:
+            return self._replies("pakai: !announce <teks>")
+        return self._replies(text)
+
+    def _cmd_kick(self, args: list[str]) -> list[tuple[str, bytes]]:
+        return self._replies("!kick hanya dari console terminal (prompt HEVA> )")
 
     def _cmd_unknown(self, args: list[str]) -> list[tuple[str, bytes]]:
         return self._replies(f"perintah tidak dikenal. {HELP}")

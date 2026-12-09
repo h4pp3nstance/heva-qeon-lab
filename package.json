@@ -13,7 +13,7 @@
     "start:legacy": "ts-node -r tsconfig-paths/register --transpile-only src/main/server.ts",
     "test:py": "python3 -B -m pytest qeon/tests -q --ignore=qeon/tests/test_boot_probe.py --ignore=qeon/tests/test_mcp_qeon_logs.py --ignore=qeon/tests/test_mcp_qeon_logs_win.py",
     "test:py:spawn": "python3 -B -m pytest qeon/tests/test_boot_probe.py qeon/tests/test_mcp_qeon_logs.py qeon/tests/test_mcp_qeon_logs_win.py -q",
-    "test:node:fast": "node -r ts-node/register/transpile-only --test --test-timeout=30000 qeon/tests/wire_codec.test.cjs tools/httpTranscript.test.ts",
+    "test:node:fast": "node -r ts-node/register/transpile-only --test --test-timeout=30000 qeon/tests/wire_codec.test.cjs qeon/tests/console_commands.test.cjs tools/httpTranscript.test.ts",
     "test:node:worker": "node -r ts-node/register/transpile-only --test --test-timeout=60000 qeon/tests/world_packets.test.cjs qeon/tests/s2c_decode_cli.test.cjs",
     "test:node:fixtures": "node -r ts-node/register/transpile-only --test --test-timeout=600000 qeon/tests/server_replies.test.cjs",
     "test:pbz": "node -r ts-node/register/transpile-only --test --test-timeout=120000 tools/pbz-extract.test.ts",
