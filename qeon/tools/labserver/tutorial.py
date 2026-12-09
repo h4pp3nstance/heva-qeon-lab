@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import math
-import os
 import threading
 import time
 from pathlib import Path
@@ -425,11 +424,13 @@ class TutorialTriggers(PositionSamples):
                  lambda: self._fire_status(fire_generation))
         self._roam_tick_generation += 1
         roam_generation = self._roam_tick_generation
-        # QC_ROAM opt-in, same crash gate as ZoneCombat (NATIVE-ROAMING.md).
-        if os.environ.get("QC_ROAM", "0") == "1":
-            schedule(TUTORIAL_ROAM_TICK_SECONDS,
-                     "tutorial:roam-tick",
-                     lambda: self._roam_tick(roam_generation))
+        # Tutorial chase runs by default: it is one 0x4d order per
+        # activation, user-verified smooth and crash-free across manual
+        # sessions. (ZoneCombat's 0x47 wander stays QC_ROAM-gated until
+        # its boot-probe crashes are explained; see NATIVE-ROAMING.md.)
+        schedule(TUTORIAL_ROAM_TICK_SECONDS,
+                 "tutorial:roam-tick",
+                 lambda: self._roam_tick(roam_generation))
 
     def _platform_status(self, generation: int) -> bytes | None:
         """Send one S2C 0x3d status frame for the TU_Step platform and
