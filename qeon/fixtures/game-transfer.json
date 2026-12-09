@@ -1,0 +1,37 @@
+[
+  {
+    "request_logical_hex": "0e000300000007091100e8030000",
+    "response_hex": "c1c3086505e425b95ebbb16352c6ab1eb270e95b"
+  },
+  {
+    "request_logical_hex": "0a000400000001000000",
+    "response_hex": "c1c3006109d735b95ebbb42a1790ea1eb333a176535ca5"
+  },
+  {
+    "request_logical_hex": "0b000a0000000100000001",
+    "response_hex": "c2c30861199535b85ebbb1"
+  },
+  {
+    "request_logical_hex": "060012000000",
+    "request_packet_index": 1,
+    "response_hex": "c2c3106709d835b95ebbb12b1790ea"
+  },
+  {
+    "request_logical_hex": "0c0011000000746573746500",
+    "response_hex": "c3c31064097635"
+  },
+  {
+    "request_logical_hex": "150013000000000000000000000000746573746500",
+    "response_hex": "c2831066118b35b85ebbb12b1690eb1eb370e95b7c6da55965b121f40796374a53a05907c46f15bd99f191e4f7c800a393d03930c69e8560fd2c018be7f83982830039fc1f6af5bbcdf3717bd7c51d7f7330a9cc028595bb8756e1ebc7d122846160194506e0d5091f98510cb75efc79536089473eab451400383161a7aca5e943c0f9825424c166f9"
+  },
+  {
+    "request_logical_hex": "0b00150000000100000000",
+    "response_hex": "c0c308621dda657a5fbbb12b057f27b58242de755343958754b1",
+    "response_logical_hex": "1a000f00000050c30100000012efcdab3132372e302e302e3100",
+    "description": "Native primary game transfer: port 50000, lab transfer value 1, seed abcdef12, NUL-terminated loopback host",
+    "limitations": [
+      "Transfer value 1 is a controlled lab choice, not proven to be a character or account id",
+      "Followup connection is recorded/decoded passively; no world-entry response is supplied"
+    ]
+  }
+]

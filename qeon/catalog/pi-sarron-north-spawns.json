@@ -1,0 +1,2921 @@
+{
+ "source": {
+  "mif": "ground/pirke/sarron_north/sarron_north.mif",
+  "mifSha256": "3ddf432473b953708ef3d9bf42084245258ccd5986b5d230e01309a12029b6c9",
+  "zone": "Pi_Sarron_north",
+  "zoneRow": 76,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [
+  {
+   "seq": 0,
+   "templateIndex": 2374,
+   "name": "NPC_PI_TWINSPAN_N_N",
+   "key": "None_Key",
+   "x": 9896.0,
+   "z": 22751.0,
+   "unusedField": 320.0,
+   "height": 1071.22,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 1,
+   "templateIndex": 2352,
+   "name": "NPC_PI_KAI_N_SHARRON2",
+   "key": "None_Key",
+   "x": 11242.0,
+   "z": 22566.0,
+   "unusedField": 320.0,
+   "height": 1066.07,
+   "headingDegrees": 243.0
+  },
+  {
+   "seq": 2,
+   "templateIndex": 2354,
+   "name": "NPC_PI_QUESTBOARD_N_SHARRON2",
+   "key": "None_Key",
+   "x": 10827.0,
+   "z": 22983.0,
+   "unusedField": 320.0,
+   "height": 1075.41,
+   "headingDegrees": 191.0
+  },
+  {
+   "seq": 3,
+   "templateIndex": 2370,
+   "name": "NPC_PI_ALTA_N_N",
+   "key": "None_Key",
+   "x": 4488.0,
+   "z": 8666.0,
+   "unusedField": 107.0,
+   "height": 1260.85,
+   "headingDegrees": 248.0
+  },
+  {
+   "seq": 4,
+   "templateIndex": 168,
+   "name": "MON_PI_LIZARDMAN_N_MASTER",
+   "key": "None_Key",
+   "x": 15728.0,
+   "z": 7387.0,
+   "unusedField": 236.0,
+   "height": 3922.07,
+   "headingDegrees": 165.0
+  },
+  {
+   "seq": 5,
+   "templateIndex": 2369,
+   "name": "NPC_PI_ROMANE_N_N",
+   "key": "None_Key",
+   "x": 18601.0,
+   "z": 3766.0,
+   "unusedField": 296.0,
+   "height": 5543.29,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 6,
+   "templateIndex": 2367,
+   "name": "NPC_PI_GALLARUS_N_N",
+   "key": "None_Key",
+   "x": 9256.0,
+   "z": 8463.0,
+   "unusedField": 173.0,
+   "height": 5140.82,
+   "headingDegrees": 197.0
+  },
+  {
+   "seq": 7,
+   "templateIndex": 2368,
+   "name": "NPC_PI_TIGORES_N_N",
+   "key": "None_Key",
+   "x": 9650.0,
+   "z": 2376.0,
+   "unusedField": 208.0,
+   "height": 2119.38,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 8,
+   "templateIndex": 2371,
+   "name": "NPC_PI_KARGOS_N_N",
+   "key": "None_Key",
+   "x": 3284.0,
+   "z": 12316.0,
+   "unusedField": 37.0,
+   "height": 1579.07,
+   "headingDegrees": 236.0
+  },
+  {
+   "seq": 9,
+   "templateIndex": 3293,
+   "name": "NPC_N_MINERAL_N_N_PART10",
+   "key": "None_Key",
+   "x": 5383.0,
+   "z": 7786.0,
+   "unusedField": 93.0,
+   "height": 2301.8,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 10,
+   "templateIndex": 3293,
+   "name": "NPC_N_MINERAL_N_N_PART10",
+   "key": "None_Key",
+   "x": 11542.0,
+   "z": 3589.0,
+   "unusedField": 214.0,
+   "height": 1605.05,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 11,
+   "templateIndex": 3295,
+   "name": "NPC_N_GOLD_N_N_PART10",
+   "key": "None_Key",
+   "x": 7659.0,
+   "z": 8316.0,
+   "unusedField": 4.0,
+   "height": 4525.53,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 12,
+   "templateIndex": 3295,
+   "name": "NPC_N_GOLD_N_N_PART10",
+   "key": "None_Key",
+   "x": 12799.0,
+   "z": 4517.0,
+   "unusedField": 214.0,
+   "height": 2002.46,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 13,
+   "templateIndex": 3294,
+   "name": "NPC_N_WOOD_N_N_PART10",
+   "key": "None_Key",
+   "x": 7263.0,
+   "z": 116.0,
+   "unusedField": 206.0,
+   "height": 1610.49,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 14,
+   "templateIndex": 3294,
+   "name": "NPC_N_WOOD_N_N_PART10",
+   "key": "None_Key",
+   "x": 6202.0,
+   "z": 5458.0,
+   "unusedField": 62.0,
+   "height": 2297.7,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 15,
+   "templateIndex": 3294,
+   "name": "NPC_N_WOOD_N_N_PART10",
+   "key": "None_Key",
+   "x": 9076.0,
+   "z": 5163.0,
+   "unusedField": 57.0,
+   "height": 2301.81,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 16,
+   "templateIndex": 3294,
+   "name": "NPC_N_WOOD_N_N_PART10",
+   "key": "None_Key",
+   "x": 10530.0,
+   "z": 6893.0,
+   "unusedField": 8.0,
+   "height": 3577.3,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 17,
+   "templateIndex": 3294,
+   "name": "NPC_N_WOOD_N_N_PART10",
+   "key": "None_Key",
+   "x": 10085.0,
+   "z": 8036.0,
+   "unusedField": 323.0,
+   "height": 4529.09,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 18,
+   "templateIndex": 3339,
+   "name": "MON_PI_SMALL_BOX_N_PART10",
+   "key": "None_Key",
+   "x": 3280.0,
+   "z": 13701.0,
+   "unusedField": 116.0,
+   "height": 1042.01,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 19,
+   "templateIndex": 3340,
+   "name": "MON_PI_MEDIUM_BOX_N_PART10",
+   "key": "None_Key",
+   "x": 3194.0,
+   "z": 13556.0,
+   "unusedField": 116.0,
+   "height": 1041.08,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 20,
+   "templateIndex": 3340,
+   "name": "MON_PI_MEDIUM_BOX_N_PART10",
+   "key": "None_Key",
+   "x": 966.0,
+   "z": 10617.0,
+   "unusedField": 72.0,
+   "height": 1018.31,
+   "headingDegrees": 123.0
+  },
+  {
+   "seq": 21,
+   "templateIndex": 3339,
+   "name": "MON_PI_SMALL_BOX_N_PART10",
+   "key": "None_Key",
+   "x": 850.0,
+   "z": 10742.0,
+   "unusedField": 72.0,
+   "height": 1017.02,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 22,
+   "templateIndex": 3341,
+   "name": "MON_PI_LARGE_BOX_N_PART10",
+   "key": "None_Key",
+   "x": 3791.0,
+   "z": 11239.0,
+   "unusedField": 58.0,
+   "height": 1018.53,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 23,
+   "templateIndex": 3339,
+   "name": "MON_PI_SMALL_BOX_N_PART10",
+   "key": "None_Key",
+   "x": 3580.0,
+   "z": 11250.0,
+   "unusedField": 58.0,
+   "height": 1017.8,
+   "headingDegrees": 218.0
+  },
+  {
+   "seq": 24,
+   "templateIndex": 3341,
+   "name": "MON_PI_LARGE_BOX_N_PART10",
+   "key": "None_Key",
+   "x": 8078.0,
+   "z": 1813.0,
+   "unusedField": 206.0,
+   "height": 1611.24,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 25,
+   "templateIndex": 3341,
+   "name": "MON_PI_LARGE_BOX_N_PART10",
+   "key": "None_Key",
+   "x": 11032.0,
+   "z": 3092.0,
+   "unusedField": 204.0,
+   "height": 1603.89,
+   "headingDegrees": 150.0
+  },
+  {
+   "seq": 26,
+   "templateIndex": 3340,
+   "name": "MON_PI_MEDIUM_BOX_N_PART10",
+   "key": "None_Key",
+   "x": 11175.0,
+   "z": 3230.0,
+   "unusedField": 204.0,
+   "height": 1606.81,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 27,
+   "templateIndex": 3340,
+   "name": "MON_PI_MEDIUM_BOX_N_PART10",
+   "key": "None_Key",
+   "x": 21377.0,
+   "z": 6791.0,
+   "unusedField": 272.0,
+   "height": 2358.69,
+   "headingDegrees": 162.0
+  },
+  {
+   "seq": 28,
+   "templateIndex": 3339,
+   "name": "MON_PI_SMALL_BOX_N_PART10",
+   "key": "None_Key",
+   "x": 21386.0,
+   "z": 6964.0,
+   "unusedField": 272.0,
+   "height": 2360.84,
+   "headingDegrees": 206.0
+  },
+  {
+   "seq": 29,
+   "templateIndex": 3339,
+   "name": "MON_PI_SMALL_BOX_N_PART10",
+   "key": "None_Key",
+   "x": 18133.0,
+   "z": 7248.0,
+   "unusedField": 247.0,
+   "height": 2992.2,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 30,
+   "templateIndex": 3340,
+   "name": "MON_PI_MEDIUM_BOX_N_PART10",
+   "key": "None_Key",
+   "x": 18119.0,
+   "z": 7396.0,
+   "unusedField": 247.0,
+   "height": 2989.82,
+   "headingDegrees": 164.0
+  },
+  {
+   "seq": 31,
+   "templateIndex": 3294,
+   "name": "NPC_N_WOOD_N_N_PART10",
+   "key": "None_Key",
+   "x": 15667.0,
+   "z": 6668.0,
+   "unusedField": 253.0,
+   "height": 3312.0,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 32,
+   "templateIndex": 2029,
+   "name": "NPC_HA_KOON06_BR_CAT",
+   "key": "None_Key",
+   "x": 20450.0,
+   "z": 5523.0,
+   "unusedField": 282.0,
+   "height": 6167.5,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 33,
+   "templateIndex": 2759,
+   "name": "NPC_PI_RIMIR_N_BLUESHIELD",
+   "key": "None_Key",
+   "x": 1439.0,
+   "z": 15231.0,
+   "unusedField": 156.0,
+   "height": 978.33,
+   "headingDegrees": 316.0
+  },
+  {
+   "seq": 34,
+   "templateIndex": 3293,
+   "name": "NPC_N_MINERAL_N_N_PART10",
+   "key": "None_Key",
+   "x": 9037.0,
+   "z": 7465.0,
+   "unusedField": 146.0,
+   "height": 4943.56,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 35,
+   "templateIndex": 2372,
+   "name": "NPC_PI_BOSPORUS_N_N",
+   "key": "None_Key",
+   "x": 16572.0,
+   "z": 6777.0,
+   "unusedField": 241.0,
+   "height": 3313.99,
+   "headingDegrees": 135.0
+  },
+  {
+   "seq": 36,
+   "templateIndex": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "key": "None_Key",
+   "x": 16076.0,
+   "z": 7803.0,
+   "unusedField": 236.0,
+   "height": 3914.38,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 37,
+   "templateIndex": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "key": "None_Key",
+   "x": 15541.0,
+   "z": 7825.0,
+   "unusedField": 239.0,
+   "height": 3917.17,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 38,
+   "templateIndex": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "key": "None_Key",
+   "x": 15339.0,
+   "z": 7591.0,
+   "unusedField": 239.0,
+   "height": 3920.22,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 39,
+   "templateIndex": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "key": "None_Key",
+   "x": 16139.0,
+   "z": 7578.0,
+   "unusedField": 236.0,
+   "height": 3918.86,
+   "headingDegrees": 161.0
+  },
+  {
+   "seq": 40,
+   "templateIndex": 1569,
+   "name": "MON_PI_FIELDBOSS_LIZARDELITE",
+   "key": "NPC_FIELDBOSS_LIZARDELITE",
+   "x": 8798.0,
+   "z": 754.0,
+   "unusedField": 206.0,
+   "height": 1610.81,
+   "headingDegrees": 180.0
+  }
+ ],
+ "mobs": [
+  {
+   "seq": 0,
+   "pool": 0,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 970.9,
+   "z": 13207.5,
+   "height": 1033.1,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 1,
+   "pool": 0,
+   "poolIndex": 1,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 970.9,
+   "z": 13207.5,
+   "height": 1033.1,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 2,
+   "pool": 0,
+   "poolIndex": 2,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 970.9,
+   "z": 13207.5,
+   "height": 1033.1,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 3,
+   "pool": 1,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 1189.96,
+   "z": 11418.74,
+   "height": 1022.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 4,
+   "pool": 1,
+   "poolIndex": 1,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 1189.96,
+   "z": 11418.74,
+   "height": 1022.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 5,
+   "pool": 1,
+   "poolIndex": 2,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 1189.96,
+   "z": 11418.74,
+   "height": 1022.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 6,
+   "pool": 2,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 2511.57,
+   "z": 10252.12,
+   "height": 938.15,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 7,
+   "pool": 2,
+   "poolIndex": 1,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 2511.57,
+   "z": 10252.12,
+   "height": 938.15,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 8,
+   "pool": 2,
+   "poolIndex": 2,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 2511.57,
+   "z": 10252.12,
+   "height": 938.15,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 9,
+   "pool": 3,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 2687.91,
+   "z": 9661.33,
+   "height": 931.76,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 10,
+   "pool": 3,
+   "poolIndex": 1,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 2687.91,
+   "z": 9661.33,
+   "height": 931.76,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 11,
+   "pool": 3,
+   "poolIndex": 2,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 2687.91,
+   "z": 9661.33,
+   "height": 931.76,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 12,
+   "pool": 4,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 4107.42,
+   "z": 7125.77,
+   "height": 2304.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 13,
+   "pool": 4,
+   "poolIndex": 1,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 4107.42,
+   "z": 7125.77,
+   "height": 2304.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 14,
+   "pool": 4,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 4107.42,
+   "z": 7125.77,
+   "height": 2304.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 15,
+   "pool": 5,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 4085.81,
+   "z": 6527.85,
+   "height": 2305.09,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 16,
+   "pool": 5,
+   "poolIndex": 1,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 4085.81,
+   "z": 6527.85,
+   "height": 2305.09,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 17,
+   "pool": 5,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 4085.81,
+   "z": 6527.85,
+   "height": 2305.09,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 18,
+   "pool": 6,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 6909.84,
+   "z": 4468.79,
+   "height": 2301.04,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 19,
+   "pool": 6,
+   "poolIndex": 1,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 6909.84,
+   "z": 4468.79,
+   "height": 2301.04,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 20,
+   "pool": 6,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 6909.84,
+   "z": 4468.79,
+   "height": 2301.04,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 21,
+   "pool": 7,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 6712.41,
+   "z": 3828.88,
+   "height": 2305.58,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 22,
+   "pool": 7,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 6712.41,
+   "z": 3828.88,
+   "height": 2305.58,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 23,
+   "pool": 7,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 6712.41,
+   "z": 3828.88,
+   "height": 2305.58,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 24,
+   "pool": 8,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 6257.95,
+   "z": 8237.59,
+   "height": 3577.37,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 25,
+   "pool": 8,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 6257.95,
+   "z": 8237.59,
+   "height": 3577.37,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 26,
+   "pool": 8,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 6257.95,
+   "z": 8237.59,
+   "height": 3577.37,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 27,
+   "pool": 8,
+   "poolIndex": 3,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 6257.95,
+   "z": 8237.59,
+   "height": 3577.37,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 28,
+   "pool": 9,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 10699.96,
+   "z": 6504.85,
+   "height": 3576.99,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 29,
+   "pool": 9,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 10699.96,
+   "z": 6504.85,
+   "height": 3576.99,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 30,
+   "pool": 9,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 10699.96,
+   "z": 6504.85,
+   "height": 3576.99,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 31,
+   "pool": 9,
+   "poolIndex": 3,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 10699.96,
+   "z": 6504.85,
+   "height": 3576.99,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 32,
+   "pool": 10,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 11128.42,
+   "z": 6893.53,
+   "height": 3576.84,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 33,
+   "pool": 10,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 11128.42,
+   "z": 6893.53,
+   "height": 3576.84,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 34,
+   "pool": 10,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 11128.42,
+   "z": 6893.53,
+   "height": 3576.84,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 35,
+   "pool": 11,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 9656.37,
+   "z": 7146.42,
+   "height": 4537.42,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 36,
+   "pool": 11,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 9656.37,
+   "z": 7146.42,
+   "height": 4537.42,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 37,
+   "pool": 11,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 9656.37,
+   "z": 7146.42,
+   "height": 4537.42,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 38,
+   "pool": 12,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 10053.43,
+   "z": 7461.66,
+   "height": 4529.6,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 39,
+   "pool": 12,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 10053.43,
+   "z": 7461.66,
+   "height": 4529.6,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 40,
+   "pool": 12,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 10053.43,
+   "z": 7461.66,
+   "height": 4529.6,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 41,
+   "pool": 13,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 14917.11,
+   "z": 5306.63,
+   "height": 2960.15,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 42,
+   "pool": 13,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 14917.11,
+   "z": 5306.63,
+   "height": 2960.15,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 43,
+   "pool": 13,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 14917.11,
+   "z": 5306.63,
+   "height": 2960.15,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 44,
+   "pool": 14,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 15463.7,
+   "z": 5033.59,
+   "height": 2881.9,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 45,
+   "pool": 14,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 15463.7,
+   "z": 5033.59,
+   "height": 2881.9,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 46,
+   "pool": 14,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 15463.7,
+   "z": 5033.59,
+   "height": 2881.9,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 47,
+   "pool": 15,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 16901.52,
+   "z": 5376.8,
+   "height": 2707.25,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 48,
+   "pool": 15,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 16901.52,
+   "z": 5376.8,
+   "height": 2707.25,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 49,
+   "pool": 15,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 16901.52,
+   "z": 5376.8,
+   "height": 2707.25,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 50,
+   "pool": 16,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 8297.7,
+   "z": 664.45,
+   "height": 1610.76,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 51,
+   "pool": 16,
+   "poolIndex": 1,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 8297.7,
+   "z": 664.45,
+   "height": 1610.76,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 52,
+   "pool": 16,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 8297.7,
+   "z": 664.45,
+   "height": 1610.76,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 53,
+   "pool": 16,
+   "poolIndex": 3,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 8297.7,
+   "z": 664.45,
+   "height": 1610.76,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 54,
+   "pool": 17,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 13318.14,
+   "z": 2016.71,
+   "height": 1610.8,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 55,
+   "pool": 17,
+   "poolIndex": 1,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 13318.14,
+   "z": 2016.71,
+   "height": 1610.8,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 56,
+   "pool": 17,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 13318.14,
+   "z": 2016.71,
+   "height": 1610.8,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 57,
+   "pool": 17,
+   "poolIndex": 3,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 13318.14,
+   "z": 2016.71,
+   "height": 1610.8,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 58,
+   "pool": 18,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 13002.15,
+   "z": 2568.48,
+   "height": 1611.13,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 59,
+   "pool": 18,
+   "poolIndex": 1,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 13002.15,
+   "z": 2568.48,
+   "height": 1611.13,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 60,
+   "pool": 18,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 13002.15,
+   "z": 2568.48,
+   "height": 1611.13,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 61,
+   "pool": 18,
+   "poolIndex": 3,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 13002.15,
+   "z": 2568.48,
+   "height": 1611.13,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 62,
+   "pool": 19,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 14813.84,
+   "z": 6751.83,
+   "height": 3313.39,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 63,
+   "pool": 19,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 14813.84,
+   "z": 6751.83,
+   "height": 3313.39,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 64,
+   "pool": 19,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 14813.84,
+   "z": 6751.83,
+   "height": 3313.39,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 65,
+   "pool": 20,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 17305.66,
+   "z": 7099.31,
+   "height": 3301.29,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 66,
+   "pool": 20,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 17305.66,
+   "z": 7099.31,
+   "height": 3301.29,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 67,
+   "pool": 20,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 17305.66,
+   "z": 7099.31,
+   "height": 3301.29,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 68,
+   "pool": 21,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 19101.96,
+   "z": 7477.85,
+   "height": 2633.85,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 69,
+   "pool": 21,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 19101.96,
+   "z": 7477.85,
+   "height": 2633.85,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 70,
+   "pool": 21,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 19101.96,
+   "z": 7477.85,
+   "height": 2633.85,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 71,
+   "pool": 22,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 19763.79,
+   "z": 7603.45,
+   "height": 2642.77,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 72,
+   "pool": 22,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 19763.79,
+   "z": 7603.45,
+   "height": 2642.77,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 73,
+   "pool": 22,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 19763.79,
+   "z": 7603.45,
+   "height": 2642.77,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 74,
+   "pool": 23,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 21025.42,
+   "z": 7409.7,
+   "height": 2630.74,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 75,
+   "pool": 23,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 21025.42,
+   "z": 7409.7,
+   "height": 2630.74,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 76,
+   "pool": 23,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 21025.42,
+   "z": 7409.7,
+   "height": 2630.74,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 77,
+   "pool": 24,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 5364.52,
+   "z": 5541.26,
+   "height": 2302.58,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 78,
+   "pool": 24,
+   "poolIndex": 1,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 5364.52,
+   "z": 5541.26,
+   "height": 2302.58,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 79,
+   "pool": 24,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 5364.52,
+   "z": 5541.26,
+   "height": 2302.58,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 80,
+   "pool": 25,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 4932.99,
+   "z": 4986.67,
+   "height": 2305.67,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 81,
+   "pool": 25,
+   "poolIndex": 1,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 4932.99,
+   "z": 4986.67,
+   "height": 2305.67,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 82,
+   "pool": 25,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 4932.99,
+   "z": 4986.67,
+   "height": 2305.67,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 83,
+   "pool": 26,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 2322.01,
+   "z": 13542.8,
+   "height": 1041.43,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 84,
+   "pool": 26,
+   "poolIndex": 1,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 2322.01,
+   "z": 13542.8,
+   "height": 1041.43,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 85,
+   "pool": 27,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 11956.37,
+   "z": 5634.14,
+   "height": 2306.86,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 86,
+   "pool": 27,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 11956.37,
+   "z": 5634.14,
+   "height": 2306.86,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 87,
+   "pool": 27,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 11956.37,
+   "z": 5634.14,
+   "height": 2306.86,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 88,
+   "pool": 28,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 8806.01,
+   "z": 4217.28,
+   "height": 2304.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 89,
+   "pool": 28,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 8806.01,
+   "z": 4217.28,
+   "height": 2304.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 90,
+   "pool": 28,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 8806.01,
+   "z": 4217.28,
+   "height": 2304.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 91,
+   "pool": 29,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 8815.09,
+   "z": 3403.6,
+   "height": 2305.74,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 92,
+   "pool": 29,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 8815.09,
+   "z": 3403.6,
+   "height": 2305.74,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 93,
+   "pool": 29,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 8815.09,
+   "z": 3403.6,
+   "height": 2305.74,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 94,
+   "pool": 30,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 10569.18,
+   "z": 4749.79,
+   "height": 2306.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 95,
+   "pool": 30,
+   "poolIndex": 1,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 10569.18,
+   "z": 4749.79,
+   "height": 2306.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 96,
+   "pool": 30,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 10569.18,
+   "z": 4749.79,
+   "height": 2306.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 97,
+   "pool": 31,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 10704.0,
+   "z": 3900.55,
+   "height": 2306.51,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 98,
+   "pool": 31,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 10704.0,
+   "z": 3900.55,
+   "height": 2306.51,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 99,
+   "pool": 31,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 10704.0,
+   "z": 3900.55,
+   "height": 2306.51,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 100,
+   "pool": 32,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 12265.39,
+   "z": 6380.69,
+   "height": 2306.98,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 101,
+   "pool": 32,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 12265.39,
+   "z": 6380.69,
+   "height": 2306.98,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 102,
+   "pool": 32,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 12265.39,
+   "z": 6380.69,
+   "height": 2306.98,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 103,
+   "pool": 33,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 10758.52,
+   "z": 1627.73,
+   "height": 1611.13,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 104,
+   "pool": 33,
+   "poolIndex": 1,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 10758.52,
+   "z": 1627.73,
+   "height": 1611.13,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 105,
+   "pool": 33,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 10758.52,
+   "z": 1627.73,
+   "height": 1611.13,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 106,
+   "pool": 34,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 1916.29,
+   "z": 11476.44,
+   "height": 1022.36,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 107,
+   "pool": 34,
+   "poolIndex": 1,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 1916.29,
+   "z": 11476.44,
+   "height": 1022.36,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 108,
+   "pool": 34,
+   "poolIndex": 2,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 1916.29,
+   "z": 11476.44,
+   "height": 1022.36,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 109,
+   "pool": 35,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 1522.06,
+   "z": 12650.26,
+   "height": 1034.46,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 110,
+   "pool": 35,
+   "poolIndex": 1,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 1522.06,
+   "z": 12650.26,
+   "height": 1034.46,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 111,
+   "pool": 36,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 7029.34,
+   "z": 1774.08,
+   "height": 1611.1,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 112,
+   "pool": 36,
+   "poolIndex": 1,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 7029.34,
+   "z": 1774.08,
+   "height": 1611.1,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 113,
+   "pool": 36,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 7029.34,
+   "z": 1774.08,
+   "height": 1611.1,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 114,
+   "pool": 37,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 9324.06,
+   "z": 602.08,
+   "height": 1610.75,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 115,
+   "pool": 37,
+   "poolIndex": 1,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 9324.06,
+   "z": 602.08,
+   "height": 1610.75,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 116,
+   "pool": 37,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 9324.06,
+   "z": 602.08,
+   "height": 1610.75,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 117,
+   "pool": 38,
+   "poolIndex": 0,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 11531.94,
+   "z": 1312.2,
+   "height": 1610.56,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 118,
+   "pool": 38,
+   "poolIndex": 1,
+   "row": 165,
+   "name": "MON_PI_LIZARDMAN_N_N",
+   "x": 11531.94,
+   "z": 1312.2,
+   "height": 1610.56,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 119,
+   "pool": 38,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 11531.94,
+   "z": 1312.2,
+   "height": 1610.56,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 120,
+   "pool": 39,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 15587.57,
+   "z": 6264.2,
+   "height": 3289.71,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 121,
+   "pool": 39,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 15587.57,
+   "z": 6264.2,
+   "height": 3289.71,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 122,
+   "pool": 39,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 15587.57,
+   "z": 6264.2,
+   "height": 3289.71,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 123,
+   "pool": 40,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 22165.03,
+   "z": 7223.43,
+   "height": 2374.06,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 124,
+   "pool": 40,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 22165.03,
+   "z": 7223.43,
+   "height": 2374.06,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 125,
+   "pool": 40,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 22165.03,
+   "z": 7223.43,
+   "height": 2374.06,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 126,
+   "pool": 41,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 7546.44,
+   "z": 7925.13,
+   "height": 4524.33,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 127,
+   "pool": 41,
+   "poolIndex": 1,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 7546.44,
+   "z": 7925.13,
+   "height": 4524.33,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 128,
+   "pool": 42,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 6480.71,
+   "z": 7587.4,
+   "height": 3577.06,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 129,
+   "pool": 42,
+   "poolIndex": 1,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 6480.71,
+   "z": 7587.4,
+   "height": 3577.06,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 130,
+   "pool": 43,
+   "poolIndex": 0,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 7346.11,
+   "z": 6560.99,
+   "height": 3510.5,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 131,
+   "pool": 43,
+   "poolIndex": 1,
+   "row": 166,
+   "name": "MON_PI_LIZARDMAN_N_WARRIOR",
+   "x": 7346.11,
+   "z": 6560.99,
+   "height": 3510.5,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 132,
+   "pool": 43,
+   "poolIndex": 2,
+   "row": 167,
+   "name": "MON_PI_LIZARDMAN_N_ARCHER",
+   "x": 7346.11,
+   "z": 6560.99,
+   "height": 3510.5,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 818,
+   "mifRow": 818,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 10.0,
+   "x": 1966.0,
+   "y": 1125.0,
+   "z": 16274.0,
+   "worldId": 101,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  },
+  {
+   "seq": 1,
+   "row": 801,
+   "mifRow": 801,
+   "name": "BG_PLAN",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 110.0,
+   "x": 8557.0,
+   "y": 5064.0,
+   "z": 9241.0,
+   "worldId": 102,
+   "clientComment": "식물대포",
+   "actionType": 1,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\Device\\BG_PLAN\\BG_PLAN_BBox.PBM"
+  },
+  {
+   "seq": 2,
+   "row": 801,
+   "mifRow": 801,
+   "name": "BG_PLAN",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 65.0,
+   "x": 22632.56,
+   "y": 2498.85,
+   "z": 8006.71,
+   "worldId": 103,
+   "clientComment": "식물대포",
+   "actionType": 1,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\Device\\BG_PLAN\\BG_PLAN_BBox.PBM"
+  },
+  {
+   "seq": 3,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 22971.0,
+   "y": 2364.0,
+   "z": 7317.0,
+   "worldId": 104,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 4,
+   "row": 844,
+   "mifRow": 844,
+   "name": "BG_tornado_gate_BLUE_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 115.0,
+   "x": 8590.0,
+   "y": 3695.0,
+   "z": 6590.0,
+   "worldId": 105,
+   "clientComment": "회오리_게이트_푸른색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 5,
+   "row": 844,
+   "mifRow": 844,
+   "name": "BG_tornado_gate_BLUE_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 60.0,
+   "x": 8516.0,
+   "y": 1412.0,
+   "z": 23342.0,
+   "worldId": 106,
+   "clientComment": "회오리_게이트_푸른색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 6,
+   "row": 818,
+   "mifRow": 818,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 0.0,
+   "x": 24408.0,
+   "y": 2319.0,
+   "z": 7711.0,
+   "worldId": 107,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  },
+  {
+   "seq": 7,
+   "row": 127,
+   "mifRow": 127,
+   "name": "Pi_north_stone",
+   "key": "None_Key",
+   "kind": 6,
+   "headingDegrees": 320.0,
+   "x": 17699.0,
+   "y": 2639.0,
+   "z": 5940.0,
+   "worldId": 108,
+   "clientComment": "샤론북쪽_날돌",
+   "actionType": 6,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 8,
+   "row": 127,
+   "mifRow": 127,
+   "name": "Pi_north_stone",
+   "key": "None_Key",
+   "kind": 6,
+   "headingDegrees": 35.0,
+   "x": 18090.0,
+   "y": 2736.0,
+   "z": 6432.0,
+   "worldId": 109,
+   "clientComment": "샤론북쪽_날돌",
+   "actionType": 6,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 9,
+   "row": 801,
+   "mifRow": 801,
+   "name": "BG_PLAN",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 295.0,
+   "x": 1565.0,
+   "y": 1092.0,
+   "z": 8713.0,
+   "worldId": 110,
+   "clientComment": "식물대포",
+   "actionType": 1,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\Device\\BG_PLAN\\BG_PLAN_BBox.PBM"
+  },
+  {
+   "seq": 10,
+   "row": 801,
+   "mifRow": 801,
+   "name": "BG_PLAN",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 270.0,
+   "x": 12180.36,
+   "y": 3533.2,
+   "z": 7540.48,
+   "worldId": 111,
+   "clientComment": "식물대포",
+   "actionType": 1,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\Device\\BG_PLAN\\BG_PLAN_BBox.PBM"
+  },
+  {
+   "seq": 11,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 11310.0,
+   "y": 3577.0,
+   "z": 7447.0,
+   "worldId": 112,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 12,
+   "row": 801,
+   "mifRow": 801,
+   "name": "BG_PLAN",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 320.0,
+   "x": 13107.17,
+   "y": 2307.65,
+   "z": 5325.82,
+   "worldId": 113,
+   "clientComment": "식물대포",
+   "actionType": 1,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\Device\\BG_PLAN\\BG_PLAN_BBox.PBM"
+  },
+  {
+   "seq": 13,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 5.0,
+   "x": 12604.0,
+   "y": 1935.0,
+   "z": 3950.0,
+   "worldId": 114,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 14,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 18500.08,
+   "y": 5538.68,
+   "z": 3023.77,
+   "worldId": 115,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 15,
+   "row": 840,
+   "mifRow": 840,
+   "name": "BG_tornado_gate_GREEN_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 105.0,
+   "x": 21259.0,
+   "y": 6458.0,
+   "z": 5708.0,
+   "worldId": 116,
+   "clientComment": "회오리_게이트_녹색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 16,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 2278.04,
+   "y": 967.56,
+   "z": 8949.97,
+   "worldId": 117,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 17,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 8714.0,
+   "y": 5153.0,
+   "z": 8445.0,
+   "worldId": 118,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 18,
+   "row": 801,
+   "mifRow": 801,
+   "name": "BG_PLAN",
+   "key": "Level_1",
+   "kind": 1,
+   "headingDegrees": 105.0,
+   "x": 17242.29,
+   "y": 4814.52,
+   "z": 1906.37,
+   "worldId": 119,
+   "clientComment": "식물대포",
+   "actionType": 1,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\Device\\BG_PLAN\\BG_PLAN_BBox.PBM"
+  }
+ ]
+}

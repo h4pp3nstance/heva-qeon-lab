@@ -1,0 +1,18 @@
+{
+  "description": "Observed Qeon primary version request and candidate lab server-list response",
+  "request_capture": "qeon/artifacts/boot-primary-lab-01/connection-1.c2s.bin",
+  "request_sha256": "4007e521931460a6d3e080e8ba883a63e7d6c7c1365a576511ce8d4191873d50",
+  "request_hex": "8cf66e291663a9bd5a425268c829565c7457cc",
+  "request_logical_hex": "0e000300000007091100e8030000",
+  "request_packet_index": 0,
+  "request_checksum": 99,
+  "request_undecoded_tail_hex": "565c7457cc",
+  "response_hex": "c1c3086505e425b95ebbb16352c6ab1eb270e95b",
+  "response_logical_hex": "1400080000001000000000484556410001000000",
+  "response_source": "ChannelProtocol.sendServerList, existing lab encoder with both random fields zero",
+  "limitations": [
+    "Logical bytes 4..5 are decoder zero-fill, not recovered wire fields",
+    "Request tail is outside the existing decoder checksum coverage",
+    "Response is an experimental lab fixture; client acceptance belongs to each runtime observation"
+  ]
+}

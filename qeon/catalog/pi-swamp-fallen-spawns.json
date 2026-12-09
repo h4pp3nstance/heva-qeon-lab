@@ -1,0 +1,16 @@
+{
+ "source": {
+  "mif": "ground/pirke/pi_swamp_fallen/pi_swamp_fallen.mif",
+  "mifSha256": "94deaedd2ab71f285a0229e3d47a87dfd485e34d92da9cd33eb31dbc34d799e4",
+  "zone": "Pi_Swamp_Fallen",
+  "zoneRow": 86,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [],
+ "mobs": [],
+ "devices": []
+}

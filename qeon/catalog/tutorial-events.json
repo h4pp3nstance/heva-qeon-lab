@@ -1,0 +1,1131 @@
+{
+ "events": {
+  "WarpTown": {
+   "action": "event_GameStartPoint_Change",
+   "note": "End of the tutorial: the start point moves to Chico_Beach03 (zone row 4). The KR sibling WarpTown_01 -> T_Chino is not part of this client.",
+   "offset": "0x2ecc",
+   "value": "Chico_Beach03"
+  },
+  "WarpTown_01": {
+   "action": "event_GameStartPoint_Change",
+   "note": "End of the tutorial: the start point moves to Chico_Beach03 (zone row 4). The KR sibling WarpTown_01 -> T_Chino is not part of this client.",
+   "offset": "0x2ffe",
+   "value": "T_Chico"
+  }
+ },
+ "handlers": {
+  "CL_Tu_M1_Irise": "On_Scene04",
+  "CL_Tu_M1_Irise-1": "On_Scene03",
+  "Mon_Crystal1_Dead": "On_Scene05",
+  "Mon_Crystal2_Dead": "On_Scene05_2",
+  "Mon_Crystal3_Dead": "On_Scene05_3",
+  "Mon_Crystal4_Dead": "On_Scene05_4",
+  "Mon_M1_BloodKnight_Dead": "ON_SCENE08"
+ },
+ "records": {
+  "CL_Tu_M1_Cai": {
+   "actions": [
+    {
+     "name": "TUTORIAL_MSG_M2_1",
+     "type": "trigger"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x2230"
+  },
+  "CL_Tu_M1_Irise": {
+   "actions": [
+    {
+     "row": "NPC_Tu_Crystal_N_1",
+     "type": "spawn"
+    },
+    {
+     "row": "MON_Tu_Crystal_N_1",
+     "type": "spawn"
+    },
+    {
+     "name": "On_Scene04",
+     "type": "handler"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow1",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow9",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Dev_M1_TipBox5",
+     "on": true,
+     "type": "object"
+    }
+   ],
+   "kind": 1,
+   "offset": "0x1700"
+  },
+  "CL_Tu_M1_Irise-0": {
+   "actions": [
+    {
+     "id": "cu_HPPotion_Deluxe",
+     "type": "item"
+    },
+    {
+     "id": "TIP_Tutorial018",
+     "type": "tip"
+    }
+   ],
+   "kind": 1,
+   "offset": "0x1c47"
+  },
+  "CL_Tu_M1_Irise-1": {
+   "actions": [
+    {
+     "id": "cu_HPPotion_Deluxe",
+     "type": "item"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow1",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "name": "On_Scene03",
+     "type": "handler"
+    }
+   ],
+   "kind": 1,
+   "offset": "0x1a68"
+  },
+  "CL_Tu_M1_Irise-2": {
+   "actions": [
+    {
+     "key": "Key_Eff_M1_Arrow1",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Mon_M1_PotDesperate1",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Mon_M1_PotDesperate2",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Mon_M1_PotDesperate3",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow4",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow5",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow6",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "name": "TIP_ATTACK",
+     "type": "trigger"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x1da6"
+  },
+  "MSG_M2_3": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial014",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x3133"
+  },
+  "Mon_Crystal1_Dead": {
+   "actions": [
+    {
+     "key": "Key_Dev_M1_ColBox1",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Dev_M1_Gate",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "name": "On_Scene05",
+     "type": "handler"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow10",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow16",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow9",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_DemonGateLeft",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Dev_M1_HUGEBox1",
+     "on": true,
+     "type": "object"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x1a0"
+  },
+  "Mon_Crystal2_Dead": {
+   "actions": [
+    {
+     "key": "Key_Dev_M2_ColBox1",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Dev_M2_Gate",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "name": "On_Scene05_2",
+     "type": "handler"
+    },
+    {
+     "key": "Key_Eff_M1_DemonGateRight",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M2_Arrow2",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M2_Arrow3",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M2_Arrow4",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Dev_M2_HUGEBox1",
+     "on": true,
+     "type": "object"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x60f"
+  },
+  "Mon_Crystal3_Dead": {
+   "actions": [
+    {
+     "name": "On_Scene05_3",
+     "type": "handler"
+    },
+    {
+     "key": "Key_Eff_M1_DemonGateTop",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M3_Arrow4",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M3_Arrow5",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "id": "@Tutorial_W_D2@",
+     "type": "text"
+    },
+    {
+     "key": "Key_Eff_M3_Warp",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Dev_M3_HUGEBox1",
+     "on": true,
+     "type": "object"
+    }
+   ],
+   "kind": 0,
+   "offset": "0xa7e"
+  },
+  "Mon_Crystal4_Dead": {
+   "actions": [
+    {
+     "key": "Key_Dev_M4_ColBox1",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Dev_M4_Gate",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "name": "On_Scene05_4",
+     "type": "handler"
+    },
+    {
+     "key": "Key_Eff_M1_DemonGate",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M4_Arrow4",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M4_Arrow5",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M4_Arrow1",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Dev_M1_ColBox1",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Dev_M1_Gate",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Dev_M4_HUGEBox1",
+     "on": true,
+     "type": "object"
+    }
+   ],
+   "kind": 0,
+   "offset": "0xe64"
+  },
+  "Mon_HeadStone1_Dead": {
+   "actions": [],
+   "kind": 1,
+   "offset": "0x13e5"
+  },
+  "Mon_HeadStone1_Dead-0": {
+   "actions": [],
+   "kind": 0,
+   "offset": "0x1424"
+  },
+  "Mon_HeadStone2_Dead": {
+   "actions": [],
+   "kind": 1,
+   "offset": "0x1465"
+  },
+  "Mon_HeadStone2_Dead-0": {
+   "actions": [],
+   "kind": 0,
+   "offset": "0x14a4"
+  },
+  "Mon_HeadStone3_Dead": {
+   "actions": [],
+   "kind": 1,
+   "offset": "0x14e5"
+  },
+  "Mon_HeadStone3_Dead-0": {
+   "actions": [
+    {
+     "key": "Key_Eff_M3_Arrow1",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M3_Arrow2",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M3_Arrow3",
+     "on": true,
+     "type": "object"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x1524"
+  },
+  "Mon_M1_BloodKnight_Dead": {
+   "actions": [
+    {
+     "name": "ON_SCENE08",
+     "type": "handler"
+    },
+    {
+     "key": "Key_Dev_M1_ColBox4",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Portal",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow10",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow15",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "id": "TIP_Tutorial021",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x2b65"
+  },
+  "Mon_M1_Kasias_Dead": {
+   "actions": [],
+   "kind": 1,
+   "offset": "0x1a"
+  },
+  "Mon_M1_Kasias_Dead_1": {
+   "actions": [
+    {
+     "key": "Key_Eff_M1_Arrow1",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "name": "TIP_CONVERSATION2",
+     "type": "trigger"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x58"
+  },
+  "Mon_M1_StateDemon_Dead": {
+   "actions": [],
+   "kind": 0,
+   "offset": "0x41bd"
+  },
+  "Mon_M1_StateDesperate1_Dead": {
+   "actions": [
+    {
+     "key": "Key_Eff_M1_Arrow5",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "name": "TIP_GETTING",
+     "type": "trigger"
+    }
+   ],
+   "kind": 1,
+   "offset": "0x3337"
+  },
+  "Mon_M1_StateDesperate1_Dead-0": {
+   "actions": [
+    {
+     "key": "Key_Eff_M1_Arrow4",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow5",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow6",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Mon_M1_PotPalor",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow8",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "name": "TIP_SKILLCOMBO",
+     "type": "trigger"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x3496"
+  },
+  "Mon_M1_StateDesperate2_Dead": {
+   "actions": [
+    {
+     "key": "Key_Eff_M1_Arrow4",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "name": "TIP_GETTING",
+     "type": "trigger"
+    }
+   ],
+   "kind": 1,
+   "offset": "0x380b"
+  },
+  "Mon_M1_StateDesperate2_Dead-0": {
+   "actions": [
+    {
+     "key": "Key_Eff_M1_Arrow4",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow5",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow6",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Mon_M1_PotPalor",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow8",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "name": "TIP_SKILLCOMBO",
+     "type": "trigger"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x396a"
+  },
+  "Mon_M1_StateDesperate3_Dead": {
+   "actions": [
+    {
+     "key": "Key_Eff_M1_Arrow6",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "name": "TIP_GETTING",
+     "type": "trigger"
+    }
+   ],
+   "kind": 1,
+   "offset": "0x3cdf"
+  },
+  "Mon_M1_StateDesperate3_Dead-0": {
+   "actions": [
+    {
+     "key": "Key_Eff_M1_Arrow4",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow5",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow6",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Mon_M1_PotPalor",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow8",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "name": "TIP_SKILLCOMBO",
+     "type": "trigger"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x3e48"
+  },
+  "Mon_M1_StatePalor_Dead": {
+   "actions": [
+    {
+     "key": "Key_Eff_M1_Arrow8",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow1",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "name": "TIP_ITEMUSE",
+     "type": "trigger"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x41e9"
+  },
+  "Mon_M2_WivernKing_Dead": {
+   "actions": [
+    {
+     "row": "NPC_Tu_Crystal_N_2",
+     "type": "spawn"
+    },
+    {
+     "row": "MON_Tu_Crystal_N_2",
+     "type": "spawn"
+    },
+    {
+     "key": "Key_Dev_M2_Window",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Dev_M2_WindowBox",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M2_Arrow2",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "name": "TIP_CRYSTAL",
+     "type": "trigger"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x22e5"
+  },
+  "Mon_M3_Arken_Dead": {
+   "actions": [],
+   "kind": 0,
+   "offset": "0x2651"
+  },
+  "Mon_M4_AncientGolem_Dead": {
+   "actions": [
+    {
+     "row": "NPC_Tu_Crystal_N_4",
+     "type": "spawn"
+    },
+    {
+     "row": "MON_Tu_Crystal_N_4",
+     "type": "spawn"
+    },
+    {
+     "key": "Key_Eff_M4_Arrow1",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M4_Arrow2",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M4_Arrow3",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "id": "TIP_Tutorial012",
+     "type": "tip"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow16",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow10",
+     "on": true,
+     "type": "object"
+    },
+    {
+     "key": "Key_Eff_M1_Arrow7",
+     "on": true,
+     "type": "object"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x266e"
+  },
+  "ON_BLOOD": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial017",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x4e93"
+  },
+  "ON_GOLEM": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial016",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x4de8"
+  },
+  "Off_Eff_M4_Arrow2": {
+   "actions": [
+    {
+     "key": "Key_Eff_M4_Arrow2",
+     "on": false,
+     "type": "object"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x4b2e"
+  },
+  "Off_Eff_M4_Arrow3": {
+   "actions": [
+    {
+     "key": "Key_Eff_M4_Arrow3",
+     "on": false,
+     "type": "object"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x4c8d"
+  },
+  "On_Eff_M4_Arrow2": {
+   "actions": [
+    {
+     "key": "Key_Eff_M4_Arrow2",
+     "on": true,
+     "type": "object"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x4a7f"
+  },
+  "On_Eff_M4_Arrow3": {
+   "actions": [
+    {
+     "key": "Key_Eff_M4_Arrow3",
+     "on": true,
+     "type": "object"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x4bde"
+  },
+  "TIP_ATTACK": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial004",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x4f3e"
+  },
+  "TIP_ATTACK2": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial013",
+     "type": "tip"
+    }
+   ],
+   "kind": 1,
+   "offset": "0x5099"
+  },
+  "TIP_CANNON": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial011",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x328a"
+  },
+  "TIP_CONRTOL": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial021",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x486e"
+  },
+  "TIP_CONRTOL2": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial001",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x491c"
+  },
+  "TIP_CONVERSATION": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial003",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x451d"
+  },
+  "TIP_CONVERSATION2": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial023",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x45d0"
+  },
+  "TIP_CRYSTAL": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial012",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x514d"
+  },
+  "TIP_GETTING": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial005",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x49cb"
+  },
+  "TIP_ITEMUSE": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial007",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x4feb"
+  },
+  "TIP_JUMP": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial002",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x43c6"
+  },
+  "TIP_JUMP2": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial008",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x4471"
+  },
+  "TIP_LEVER": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial010",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x31de"
+  },
+  "TIP_SKILL": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial006",
+     "type": "tip"
+    },
+    {
+     "name": "TUTORIAL_MSG_M1_7",
+     "type": "trigger"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x4684"
+  },
+  "TIP_SKILLCOMBO": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial006",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x47bd"
+  },
+  "TIP_SKIP": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial019",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x52ac"
+  },
+  "TIP_SWAP": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial009",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x4d3d"
+  },
+  "TIP_WARP": {
+   "actions": [
+    {
+     "id": "TIP_Tutorial015",
+     "type": "tip"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x5201"
+  },
+  "WarpTown": {
+   "actions": [
+    {
+     "action": "event_GameStartPoint_Change",
+     "type": "startpoint",
+     "value": "Chico_Beach03"
+    }
+   ],
+   "kind": 1,
+   "offset": "0x2ecc"
+  },
+  "WarpTown_01": {
+   "actions": [
+    {
+     "action": "event_GameStartPoint_Change",
+     "type": "startpoint",
+     "value": "T_Chico"
+    },
+    {
+     "type": "unknown",
+     "value": "ach03"
+    }
+   ],
+   "kind": 0,
+   "offset": "0x2ffe"
+  }
+ },
+ "source": {
+  "extracted": "qeon/work/evt-raw/event/dungeon/tutoral.evt",
+  "note": "Zone event table of tutorial_map. The recorded zone script raises the triggers by name (DoUserEventTrigger(hZone, \"TIP_CONRTOL2\")) and the table resolves each one to client-facing actions. The tip ids live in data/tip_list.xtb rows 129..151 (TIP_Tutorial001..023, no 020/022) and the tip images in localize/indonesia/tips/tutorialtips_001..019.dds.",
+  "records": 56,
+  "table": "Event/Dungeon/Tutoral.evt"
+ },
+ "tips": {
+  "CL_Tu_M1_Irise-0": {
+   "offset": "0x1c47",
+   "tip": "TIP_Tutorial018"
+  },
+  "MSG_M2_3": {
+   "offset": "0x3133",
+   "tip": "TIP_Tutorial014"
+  },
+  "Mon_M1_BloodKnight_Dead": {
+   "offset": "0x2b65",
+   "tip": "TIP_Tutorial021"
+  },
+  "Mon_M4_AncientGolem_Dead": {
+   "offset": "0x266e",
+   "tip": "TIP_Tutorial012"
+  },
+  "ON_BLOOD": {
+   "offset": "0x4e93",
+   "tip": "TIP_Tutorial017"
+  },
+  "ON_GOLEM": {
+   "offset": "0x4de8",
+   "tip": "TIP_Tutorial016"
+  },
+  "TIP_ATTACK": {
+   "offset": "0x4f3e",
+   "tip": "TIP_Tutorial004"
+  },
+  "TIP_ATTACK2": {
+   "offset": "0x5099",
+   "tip": "TIP_Tutorial013"
+  },
+  "TIP_CANNON": {
+   "offset": "0x328a",
+   "tip": "TIP_Tutorial011"
+  },
+  "TIP_CONRTOL": {
+   "offset": "0x486e",
+   "tip": "TIP_Tutorial021"
+  },
+  "TIP_CONRTOL2": {
+   "offset": "0x491c",
+   "tip": "TIP_Tutorial001"
+  },
+  "TIP_CONVERSATION": {
+   "offset": "0x451d",
+   "tip": "TIP_Tutorial003"
+  },
+  "TIP_CONVERSATION2": {
+   "offset": "0x45d0",
+   "tip": "TIP_Tutorial023"
+  },
+  "TIP_CRYSTAL": {
+   "offset": "0x514d",
+   "tip": "TIP_Tutorial012"
+  },
+  "TIP_GETTING": {
+   "offset": "0x49cb",
+   "tip": "TIP_Tutorial005"
+  },
+  "TIP_ITEMUSE": {
+   "offset": "0x4feb",
+   "tip": "TIP_Tutorial007"
+  },
+  "TIP_JUMP": {
+   "offset": "0x43c6",
+   "tip": "TIP_Tutorial002"
+  },
+  "TIP_JUMP2": {
+   "offset": "0x4471",
+   "tip": "TIP_Tutorial008"
+  },
+  "TIP_LEVER": {
+   "offset": "0x31de",
+   "tip": "TIP_Tutorial010"
+  },
+  "TIP_SKILL": {
+   "offset": "0x4684",
+   "tip": "TIP_Tutorial006"
+  },
+  "TIP_SKILLCOMBO": {
+   "offset": "0x47bd",
+   "tip": "TIP_Tutorial006"
+  },
+  "TIP_SKIP": {
+   "offset": "0x52ac",
+   "tip": "TIP_Tutorial019"
+  },
+  "TIP_SWAP": {
+   "offset": "0x4d3d",
+   "tip": "TIP_Tutorial009"
+  },
+  "TIP_WARP": {
+   "offset": "0x5201",
+   "tip": "TIP_Tutorial015"
+  }
+ },
+ "triggers": {
+  "CL_Tu_M1_Cai": {
+   "action": "TUTORIAL_MSG_M2_1",
+   "offset": "0x2230"
+  },
+  "CL_Tu_M1_Irise-2": {
+   "action": "TIP_ATTACK",
+   "offset": "0x1da6"
+  },
+  "Mon_M1_Kasias_Dead_1": {
+   "action": "TIP_CONVERSATION2",
+   "offset": "0x58"
+  },
+  "Mon_M1_StateDesperate1_Dead": {
+   "action": "TIP_GETTING",
+   "offset": "0x3337"
+  },
+  "Mon_M1_StateDesperate1_Dead-0": {
+   "action": "TIP_SKILLCOMBO",
+   "offset": "0x3496"
+  },
+  "Mon_M1_StateDesperate2_Dead": {
+   "action": "TIP_GETTING",
+   "offset": "0x380b"
+  },
+  "Mon_M1_StateDesperate2_Dead-0": {
+   "action": "TIP_SKILLCOMBO",
+   "offset": "0x396a"
+  },
+  "Mon_M1_StateDesperate3_Dead": {
+   "action": "TIP_GETTING",
+   "offset": "0x3cdf"
+  },
+  "Mon_M1_StateDesperate3_Dead-0": {
+   "action": "TIP_SKILLCOMBO",
+   "offset": "0x3e48"
+  },
+  "Mon_M1_StatePalor_Dead": {
+   "action": "TIP_ITEMUSE",
+   "offset": "0x41e9"
+  },
+  "Mon_M2_WivernKing_Dead": {
+   "action": "TIP_CRYSTAL",
+   "offset": "0x22e5"
+  },
+  "TIP_SKILL": {
+   "action": "TUTORIAL_MSG_M1_7",
+   "offset": "0x4684"
+  }
+ }
+}

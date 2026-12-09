@@ -1,0 +1,196 @@
+[
+    {
+        "type": "wait_packet",
+        "connection": 1,
+        "opcode": 3,
+        "timeout": 60
+    },
+    {
+        "at_seconds": 3,
+        "type": "click",
+        "x": 640,
+        "y": 283
+    },
+    {
+        "at_seconds": 5,
+        "type": "click",
+        "x": 710,
+        "y": 603
+    },
+    {
+        "type": "wait_packet",
+        "connection": 1,
+        "opcode": 4,
+        "timeout": 60
+    },
+    {
+        "at_seconds": 3,
+        "type": "click",
+        "x": 570,
+        "y": 283
+    },
+    {
+        "at_seconds": 5,
+        "type": "click",
+        "x": 710,
+        "y": 603
+    },
+    {
+        "type": "wait_packet",
+        "connection": 1,
+        "opcode": 10,
+        "timeout": 60
+    },
+    {
+        "at_seconds": 4,
+        "type": "click",
+        "x": 930,
+        "y": 204
+    },
+    {
+        "at_seconds": 6,
+        "type": "click",
+        "x": 845,
+        "y": 585
+    },
+    {
+        "at_seconds": 9,
+        "type": "click",
+        "x": 940,
+        "y": 195
+    },
+    {
+        "at_seconds": 10,
+        "type": "text",
+        "text": "teste"
+    },
+    {
+        "at_seconds": 11,
+        "type": "click",
+        "x": 1030,
+        "y": 195
+    },
+    {
+        "type": "wait_packet",
+        "connection": 1,
+        "opcode": 17,
+        "timeout": 60
+    },
+    {
+        "at_seconds": 3,
+        "type": "click",
+        "x": 640,
+        "y": 444
+    },
+    {
+        "at_seconds": 5,
+        "type": "click",
+        "x": 1000,
+        "y": 587
+    },
+    {
+        "type": "wait_packet",
+        "connection": 1,
+        "opcode": 19,
+        "timeout": 60
+    },
+    {
+        "at_seconds": 4,
+        "type": "click",
+        "x": 930,
+        "y": 204
+    },
+    {
+        "at_seconds": 5,
+        "type": "click",
+        "x": 1005,
+        "y": 695
+    },
+    {
+        "type": "wait_packet",
+        "connection": 2,
+        "opcode": 11,
+        "timeout": 90
+    },
+    {
+        "at_seconds": 7,
+        "type": "click",
+        "x": 950,
+        "y": 540
+    },
+    {
+        "at_seconds": 10.0,
+        "type": "key",
+        "key": "a"
+    },
+    {
+        "at_seconds": 11.5,
+        "type": "key",
+        "key": "s"
+    },
+    {
+        "at_seconds": 13.0,
+        "type": "key",
+        "key": "d"
+    },
+    {
+        "at_seconds": 14.5,
+        "type": "key",
+        "key": "f"
+    },
+    {
+        "at_seconds": 16.0,
+        "type": "key",
+        "key": "q"
+    },
+    {
+        "at_seconds": 17.5,
+        "type": "key",
+        "key": "w"
+    },
+    {
+        "at_seconds": 19.0,
+        "type": "key",
+        "key": "e"
+    },
+    {
+        "at_seconds": 20.5,
+        "type": "key",
+        "key": "r"
+    },
+    {
+        "at_seconds": 22.0,
+        "type": "key",
+        "key": "t"
+    },
+    {
+        "at_seconds": 23.5,
+        "type": "key",
+        "key": "g"
+    },
+    {
+        "at_seconds": 25.0,
+        "type": "key",
+        "key": "z"
+    },
+    {
+        "at_seconds": 26.5,
+        "type": "key",
+        "key": "x"
+    },
+    {
+        "at_seconds": 28.0,
+        "type": "key",
+        "key": "1"
+    },
+    {
+        "at_seconds": 29.5,
+        "type": "key",
+        "key": "2"
+    },
+    {
+        "at_seconds": 31.0,
+        "type": "key",
+        "key": "3"
+    }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "request_logical_hex": "0e000300000007091100e8030000",
+    "response_hex": "c1c3086505e425b95ebbb16352c6ab1eb270e95b",
+    "description": "Version -> server-list"
+  },
+  {
+    "request_logical_hex": "0a000400000001000000",
+    "response_hex": "c1c3006109d735b95ebbb42a1790ea1eb333a176535ca5",
+    "description": "Server 1 -> channel-list"
+  },
+  {
+    "request_logical_hex": "0b000a0000000100000001",
+    "response_hex": "c2c30861199535b85ebbb1",
+    "response_logical_hex": "0b000c0000000001000000",
+    "description": "Native join-server result 0x0c: status 0 plus experimental dword id 1",
+    "native_handler_va": "0x5bf67c",
+    "limitations": ["Meaning of result dword is not fully established; value 1 is a lab choice"]
+  },
+  {
+    "request_logical_hex": "060012000000",
+    "request_hex": "ae44c132b4e0af8955",
+    "request_packet_index": 1,
+    "response_hex": "c2c3106709d835b95ebbb12b1790ea",
+    "response_logical_hex": "0f0012000000000000000000000000",
+    "description": "Wait for the native client character-list request before returning an empty list"
+  }
+]

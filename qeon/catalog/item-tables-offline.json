@@ -1,0 +1,3063 @@
+{
+  "generated_by": "qeon/tools/item-catalog-offline.ts",
+  "generated_at": "2026-10-17T16:56:23.785Z",
+  "note": "Skema tabel item + kandidat penanda cash (offline). Client memakai byte row+0x16; tidak ada kolom cash eksplisit di .xtb.",
+  "tables": [
+    {
+      "type": 0,
+      "file": "heva_weapon_new.xtb",
+      "rows": 2401,
+      "namedRows": 1336,
+      "columns": [
+        {
+          "index": 0,
+          "name": "ITEM_ID"
+        },
+        {
+          "index": 1,
+          "name": "Resource ID"
+        },
+        {
+          "index": 2,
+          "name": "아이콘"
+        },
+        {
+          "index": 3,
+          "name": "FILE DROP ID"
+        },
+        {
+          "index": 4,
+          "name": "잔상 효과번호"
+        },
+        {
+          "index": 5,
+          "name": "타격파일 이펙트ID"
+        },
+        {
+          "index": 6,
+          "name": "총알파일 이펙트ID"
+        },
+        {
+          "index": 7,
+          "name": "장착리스트 이펙트ID"
+        },
+        {
+          "index": 8,
+          "name": "가능직업"
+        },
+        {
+          "index": 9,
+          "name": "드롭/팔기/거래제한"
+        },
+        {
+          "index": 10,
+          "name": "습득시 이벤트 ID"
+        },
+        {
+          "index": 11,
+          "name": "아이템 타입"
+        },
+        {
+          "index": 12,
+          "name": "장착레벨"
+        },
+        {
+          "index": 13,
+          "name": "상점가격"
+        },
+        {
+          "index": 14,
+          "name": "사정거리"
+        },
+        {
+          "index": 15,
+          "name": "공격속도"
+        },
+        {
+          "index": 16,
+          "name": "물리공격력(최소)"
+        },
+        {
+          "index": 17,
+          "name": "물리공격력(최대)"
+        },
+        {
+          "index": 18,
+          "name": "물리방어력"
+        },
+        {
+          "index": 19,
+          "name": "마법공격력(최소)"
+        },
+        {
+          "index": 20,
+          "name": "마법공격력(최대)"
+        },
+        {
+          "index": 21,
+          "name": "명중력"
+        },
+        {
+          "index": 22,
+          "name": "크리티컬"
+        },
+        {
+          "index": 23,
+          "name": "분해id"
+        },
+        {
+          "index": 24,
+          "name": "강화id"
+        },
+        {
+          "index": 25,
+          "name": "아이템등급"
+        },
+        {
+          "index": 26,
+          "name": "지정옵션"
+        },
+        {
+          "index": 27,
+          "name": "제조ID"
+        },
+        {
+          "index": 28,
+          "name": "봉인"
+        },
+        {
+          "index": 29,
+          "name": "세트ID"
+        },
+        {
+          "index": 30,
+          "name": "적용 버전"
+        }
+      ],
+      "cashColumnNames": [],
+      "signals": {
+        "nameContainsCash": 125,
+        "nameStartsWithCASH_": 0,
+        "commentContainsCash": 122,
+        "iconDirCash": 0,
+        "itemTypeGe1000": 0
+      }
+    },
+    {
+      "type": 1,
+      "file": "heva_armor_new.xtb",
+      "rows": 2273,
+      "namedRows": 1486,
+      "columns": [
+        {
+          "index": 0,
+          "name": "ITEM_ID"
+        },
+        {
+          "index": 1,
+          "name": "Resource ID"
+        },
+        {
+          "index": 2,
+          "name": "아이콘"
+        },
+        {
+          "index": 3,
+          "name": "FILE DROP ID"
+        },
+        {
+          "index": 4,
+          "name": "장착리스트이펙트ID"
+        },
+        {
+          "index": 5,
+          "name": "착용직업 그룹ID"
+        },
+        {
+          "index": 6,
+          "name": "드롭/팔기/거래 제한"
+        },
+        {
+          "index": 7,
+          "name": "습득시 이벤트 ID"
+        },
+        {
+          "index": 8,
+          "name": "아이템 타입"
+        },
+        {
+          "index": 9,
+          "name": "능력치 타입"
+        },
+        {
+          "index": 10,
+          "name": "장착 레벨"
+        },
+        {
+          "index": 11,
+          "name": "상점가격"
+        },
+        {
+          "index": 12,
+          "name": "방어력"
+        },
+        {
+          "index": 13,
+          "name": "회피력"
+        },
+        {
+          "index": 14,
+          "name": "MP 절감율"
+        },
+        {
+          "index": 15,
+          "name": "명중력"
+        },
+        {
+          "index": 16,
+          "name": "이동속도"
+        },
+        {
+          "index": 17,
+          "name": "분해id"
+        },
+        {
+          "index": 18,
+          "name": "강화id"
+        },
+        {
+          "index": 19,
+          "name": "아이템 등급"
+        },
+        {
+          "index": 20,
+          "name": "지정옵션"
+        },
+        {
+          "index": 21,
+          "name": "제조ID"
+        },
+        {
+          "index": 22,
+          "name": "봉인"
+        },
+        {
+          "index": 23,
+          "name": "세트ID"
+        },
+        {
+          "index": 24,
+          "name": "적용 버전"
+        }
+      ],
+      "cashColumnNames": [],
+      "signals": {
+        "nameContainsCash": 0,
+        "nameStartsWithCASH_": 0,
+        "commentContainsCash": 0,
+        "iconDirCash": 0,
+        "itemTypeGe1000": 0
+      }
+    },
+    {
+      "type": 2,
+      "file": "heva_accessory.xtb",
+      "rows": 1163,
+      "namedRows": 936,
+      "columns": [
+        {
+          "index": 0,
+          "name": "ITEM_ID"
+        },
+        {
+          "index": 1,
+          "name": "아이콘"
+        },
+        {
+          "index": 2,
+          "name": "FILE DROP ID"
+        },
+        {
+          "index": 3,
+          "name": "요구직업그룹ID"
+        },
+        {
+          "index": 4,
+          "name": "드롭/팔기/거래 제한"
+        },
+        {
+          "index": 5,
+          "name": "습득시 발생 이벤트 ID"
+        },
+        {
+          "index": 6,
+          "name": "아이템 타입"
+        },
+        {
+          "index": 7,
+          "name": "장착가능레벨"
+        },
+        {
+          "index": 8,
+          "name": "상점가격"
+        },
+        {
+          "index": 9,
+          "name": "MAX HP"
+        },
+        {
+          "index": 10,
+          "name": "MAX MP"
+        },
+        {
+          "index": 11,
+          "name": "물리공격력"
+        },
+        {
+          "index": 12,
+          "name": "마법공격력"
+        },
+        {
+          "index": 13,
+          "name": "방어력"
+        },
+        {
+          "index": 14,
+          "name": "이동속도"
+        },
+        {
+          "index": 15,
+          "name": "근력"
+        },
+        {
+          "index": 16,
+          "name": "체력"
+        },
+        {
+          "index": 17,
+          "name": "민첩"
+        },
+        {
+          "index": 18,
+          "name": "지능"
+        },
+        {
+          "index": 19,
+          "name": "회복"
+        },
+        {
+          "index": 20,
+          "name": "분해ID"
+        },
+        {
+          "index": 21,
+          "name": "강화ID"
+        },
+        {
+          "index": 22,
+          "name": "아이템등급"
+        },
+        {
+          "index": 23,
+          "name": "지정옵션"
+        },
+        {
+          "index": 24,
+          "name": "제조ID"
+        },
+        {
+          "index": 25,
+          "name": "봉인"
+        },
+        {
+          "index": 26,
+          "name": "세트ID"
+        },
+        {
+          "index": 27,
+          "name": "적용 버전"
+        }
+      ],
+      "cashColumnNames": [],
+      "signals": {
+        "nameContainsCash": 0,
+        "nameStartsWithCASH_": 0,
+        "commentContainsCash": 0,
+        "iconDirCash": 0,
+        "itemTypeGe1000": 0
+      }
+    },
+    {
+      "type": 3,
+      "file": "heva_costume_id.xtb",
+      "rows": 1901,
+      "namedRows": 1249,
+      "columns": [
+        {
+          "index": 0,
+          "name": "ITEM_ID"
+        },
+        {
+          "index": 1,
+          "name": "Resource ID(남)"
+        },
+        {
+          "index": 2,
+          "name": "Resource ID(여)"
+        },
+        {
+          "index": 3,
+          "name": "아이콘(남)"
+        },
+        {
+          "index": 4,
+          "name": "아이콘(여)"
+        },
+        {
+          "index": 5,
+          "name": "FILE DROP ID"
+        },
+        {
+          "index": 6,
+          "name": "장착리스트 이팩트"
+        },
+        {
+          "index": 7,
+          "name": "요구직업"
+        },
+        {
+          "index": 8,
+          "name": "드롭/팔기/\r\n거래 제한"
+        },
+        {
+          "index": 9,
+          "name": "아이템 타입"
+        },
+        {
+          "index": 10,
+          "name": "장착 레벨"
+        },
+        {
+          "index": 11,
+          "name": "성별제한"
+        },
+        {
+          "index": 12,
+          "name": "상점가격"
+        },
+        {
+          "index": 13,
+          "name": "최대 HP"
+        },
+        {
+          "index": 14,
+          "name": "최대 MP"
+        },
+        {
+          "index": 15,
+          "name": "방어력"
+        },
+        {
+          "index": 16,
+          "name": "회피력"
+        },
+        {
+          "index": 17,
+          "name": "이동속도"
+        },
+        {
+          "index": 18,
+          "name": "MP절감"
+        },
+        {
+          "index": 19,
+          "name": "물리공격력"
+        },
+        {
+          "index": 20,
+          "name": "마법공격력"
+        },
+        {
+          "index": 21,
+          "name": "명중력"
+        },
+        {
+          "index": 22,
+          "name": "치명타"
+        },
+        {
+          "index": 23,
+          "name": "공격속도"
+        },
+        {
+          "index": 24,
+          "name": "분해ID"
+        },
+        {
+          "index": 25,
+          "name": "아이템등급"
+        },
+        {
+          "index": 26,
+          "name": "지정옵션ID"
+        },
+        {
+          "index": 27,
+          "name": "세트 ID"
+        },
+        {
+          "index": 28,
+          "name": "사용 기간"
+        },
+        {
+          "index": 29,
+          "name": "대응성별 ID"
+        },
+        {
+          "index": 30,
+          "name": "무기 총알 이팩트"
+        },
+        {
+          "index": 31,
+          "name": "적용버전"
+        }
+      ],
+      "cashColumnNames": [],
+      "signals": {
+        "nameContainsCash": 624,
+        "nameStartsWithCASH_": 624,
+        "commentContainsCash": 0,
+        "iconDirCash": 657,
+        "itemTypeGe1000": 0
+      }
+    },
+    {
+      "type": 4,
+      "file": "heva_itemetc.xtb",
+      "rows": 3311,
+      "namedRows": 1942,
+      "columns": [
+        {
+          "index": 0,
+          "name": "ITEM_ID"
+        },
+        {
+          "index": 1,
+          "name": "아이콘"
+        },
+        {
+          "index": 2,
+          "name": "FILE DROP ID"
+        },
+        {
+          "index": 3,
+          "name": "아이템타입"
+        },
+        {
+          "index": 4,
+          "name": "요구직업 그룹ID"
+        },
+        {
+          "index": 5,
+          "name": "사용가능 레벨"
+        },
+        {
+          "index": 6,
+          "name": "드롭/팔기/거래 제한"
+        },
+        {
+          "index": 7,
+          "name": "습득시 발생 이벤트 ID"
+        },
+        {
+          "index": 8,
+          "name": "상점가격"
+        },
+        {
+          "index": 9,
+          "name": "중첩 갯수"
+        },
+        {
+          "index": 10,
+          "name": "적용능력치 번호1"
+        },
+        {
+          "index": 11,
+          "name": "수치1"
+        },
+        {
+          "index": 12,
+          "name": "비율1"
+        },
+        {
+          "index": 13,
+          "name": "적용능력치 번호2"
+        },
+        {
+          "index": 14,
+          "name": "수치2"
+        },
+        {
+          "index": 15,
+          "name": "비율2"
+        },
+        {
+          "index": 16,
+          "name": "스킬 아이디(스크롤/스킬북)"
+        },
+        {
+          "index": 17,
+          "name": "사용시 효과 이펙트 ID"
+        },
+        {
+          "index": 18,
+          "name": "사용시 트리거 ID"
+        },
+        {
+          "index": 19,
+          "name": "쿨타임 그룹 번호"
+        },
+        {
+          "index": 20,
+          "name": "쿨타임/제조타입"
+        },
+        {
+          "index": 21,
+          "name": "워프할 존 ID"
+        },
+        {
+          "index": 22,
+          "name": "가방 슬롯 갯수"
+        },
+        {
+          "index": 23,
+          "name": "대화파일"
+        },
+        {
+          "index": 24,
+          "name": "퀘스트 그룹 ID"
+        },
+        {
+          "index": 25,
+          "name": "겜블ID시작"
+        },
+        {
+          "index": 26,
+          "name": "겜블ID끝"
+        },
+        {
+          "index": 27,
+          "name": "만료기간"
+        },
+        {
+          "index": 28,
+          "name": "분해ID"
+        },
+        {
+          "index": 29,
+          "name": "제조ID"
+        },
+        {
+          "index": 30,
+          "name": "적용 버전"
+        }
+      ],
+      "cashColumnNames": [],
+      "signals": {
+        "nameContainsCash": 271,
+        "nameStartsWithCASH_": 271,
+        "commentContainsCash": 69,
+        "iconDirCash": 363,
+        "itemTypeGe1000": 386
+      }
+    },
+    {
+      "type": 5,
+      "file": "clone_list.xtb",
+      "rows": 851,
+      "namedRows": 607,
+      "columns": [
+        {
+          "index": 0,
+          "name": "ITEM_ID"
+        },
+        {
+          "index": 1,
+          "name": "Resource ID"
+        },
+        {
+          "index": 2,
+          "name": "아이콘"
+        },
+        {
+          "index": 3,
+          "name": "FILE DROP ID"
+        },
+        {
+          "index": 4,
+          "name": "아이템타입"
+        },
+        {
+          "index": 5,
+          "name": "요구직업 ID"
+        },
+        {
+          "index": 6,
+          "name": "기준레벨 "
+        },
+        {
+          "index": 7,
+          "name": "드롭/팔기/거래 제한"
+        },
+        {
+          "index": 8,
+          "name": "습득시 발생 이벤트 ID"
+        },
+        {
+          "index": 9,
+          "name": "상점가격"
+        },
+        {
+          "index": 10,
+          "name": "스케일"
+        },
+        {
+          "index": 11,
+          "name": "직업번호"
+        },
+        {
+          "index": 12,
+          "name": "최대HP"
+        },
+        {
+          "index": 13,
+          "name": "최대MP"
+        },
+        {
+          "index": 14,
+          "name": "물리공격력"
+        },
+        {
+          "index": 15,
+          "name": "마법공격력"
+        },
+        {
+          "index": 16,
+          "name": "공격속도"
+        },
+        {
+          "index": 17,
+          "name": "명중력"
+        },
+        {
+          "index": 18,
+          "name": "크리티컬"
+        },
+        {
+          "index": 19,
+          "name": "회피력"
+        },
+        {
+          "index": 20,
+          "name": "방어력"
+        },
+        {
+          "index": 21,
+          "name": "스킬보정 수치"
+        },
+        {
+          "index": 22,
+          "name": "스킬보정 비율"
+        },
+        {
+          "index": 23,
+          "name": "화염 저항"
+        },
+        {
+          "index": 24,
+          "name": "냉기 저항"
+        },
+        {
+          "index": 25,
+          "name": "번개 저항"
+        },
+        {
+          "index": 26,
+          "name": "자연 저항"
+        },
+        {
+          "index": 27,
+          "name": "사정거리"
+        },
+        {
+          "index": 28,
+          "name": "뛰기속도"
+        },
+        {
+          "index": 29,
+          "name": "HP회복력"
+        },
+        {
+          "index": 30,
+          "name": "MP회복력"
+        },
+        {
+          "index": 31,
+          "name": "아이템등급"
+        },
+        {
+          "index": 32,
+          "name": "클론특성(1=버프형 2=공격형 3=방어형 4=힐러형 5=라이딩)"
+        },
+        {
+          "index": 33,
+          "name": "셋트 ID"
+        },
+        {
+          "index": 34,
+          "name": "종족"
+        },
+        {
+          "index": 35,
+          "name": "염색 가능"
+        },
+        {
+          "index": 36,
+          "name": "액세서리강화"
+        }
+      ],
+      "cashColumnNames": [],
+      "signals": {
+        "nameContainsCash": 0,
+        "nameStartsWithCASH_": 0,
+        "commentContainsCash": 0,
+        "iconDirCash": 0,
+        "itemTypeGe1000": 0
+      }
+    }
+  ],
+  "scan_hits": [
+    {
+      "file": "@verify_table.xtb",
+      "rows": 183,
+      "columnHits": [],
+      "cellHits": {
+        "1:아이템 ID": {
+          "count": 15,
+          "samples": [
+            "1h_Cash_ComicFish",
+            "kn_Cash_Cowboy",
+            "1h_CashWP_ComicFish"
+          ]
+        }
+      },
+      "commentCash": 1
+    },
+    {
+      "file": "@verify_table_tw.xtb",
+      "rows": 183,
+      "columnHits": [],
+      "cellHits": {
+        "1:아이템 ID": {
+          "count": 14,
+          "samples": [
+            "1h_Cash_ComicFish",
+            "kn_Cash_Cowboy",
+            "1h_CashWP_ComicFish"
+          ]
+        }
+      },
+      "commentCash": 1
+    },
+    {
+      "file": "bullet_list.xtb",
+      "rows": 453,
+      "columnHits": [],
+      "cellHits": {
+        "0:ID": {
+          "count": 6,
+          "samples": [
+            "cash_pirate_card_B",
+            "cash_sea_card_B",
+            "cash_sea_cube_B"
+          ]
+        },
+        "1:Effect ID": {
+          "count": 6,
+          "samples": [
+            "cash_pirate_card_B",
+            "cash_sea_card_B",
+            "cash_sea_cube_B"
+          ]
+        }
+      },
+      "commentCash": 13
+    },
+    {
+      "file": "cash_store.xtb",
+      "rows": 350,
+      "columnHits": [],
+      "cellHits": {
+        "2:아이템 ID": {
+          "count": 237,
+          "samples": [
+            "CASH_RepairKit_etc",
+            "CASH_RepairKit_etc",
+            "CASH_RepairKit2_etc"
+          ]
+        }
+      },
+      "commentCash": 42
+    },
+    {
+      "file": "cash_store_id.xtb",
+      "rows": 601,
+      "columnHits": [],
+      "cellHits": {
+        "2:아이템 ID": {
+          "count": 397,
+          "samples": [
+            "CASH_RepairKit_etc",
+            "CASH_RepairKit_etc",
+            "CASH_Scroll_RemoteCShop"
+          ]
+        }
+      },
+      "commentCash": 81
+    },
+    {
+      "file": "cash_store_jp.xtb",
+      "rows": 409,
+      "columnHits": [],
+      "cellHits": {
+        "2:아이템 ID": {
+          "count": 165,
+          "samples": [
+            "CASH_RepairKit_etc",
+            "CASH_RepairKit_etc",
+            "CASH_RepairKit2_etc"
+          ]
+        }
+      },
+      "commentCash": 56
+    },
+    {
+      "file": "cash_store_kr.xtb",
+      "rows": 409,
+      "columnHits": [],
+      "cellHits": {
+        "2:아이템 ID": {
+          "count": 156,
+          "samples": [
+            "CASH_RepairKit_etc",
+            "CASH_RepairKit_etc",
+            "CASH_RepairKit2_etc"
+          ]
+        }
+      },
+      "commentCash": 56
+    },
+    {
+      "file": "cash_store_tw.xtb",
+      "rows": 409,
+      "columnHits": [],
+      "cellHits": {
+        "2:아이템 ID": {
+          "count": 181,
+          "samples": [
+            "CASH_RepairKit_etc",
+            "CASH_RepairKit_etc",
+            "CASH_RepairKit2_etc"
+          ]
+        }
+      },
+      "commentCash": 54
+    },
+    {
+      "file": "clone_book.xtb",
+      "rows": 177,
+      "columnHits": [],
+      "cellHits": {
+        "3:페이지 보상아이템ID": {
+          "count": 12,
+          "samples": [
+            "CASH_Scroll_CloneEXP_100",
+            "CASH_Scroll_CloneEXP_100",
+            "CASH_Scroll_CloneEXP_100"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "clone_list.xtb",
+      "rows": 851,
+      "columnHits": [],
+      "cellHits": {
+        "2:아이콘": {
+          "count": 10,
+          "samples": [
+            "interface\\Icon\\Pet\\CASH_D_bear.dds",
+            "interface\\Icon\\Pet\\CASH_D_Ludolf.dds",
+            "interface\\Icon\\Pet\\CASH_D_LudolfRare.dds"
+          ]
+        }
+      },
+      "commentCash": 1
+    },
+    {
+      "file": "exchange_item.xtb",
+      "rows": 548,
+      "columnHits": [],
+      "cellHits": {
+        "1:줄 아이템ID": {
+          "count": 10,
+          "samples": [
+            "CASH_GoldenKey_01",
+            "CASH_Avatar_helmet_WeddingM_T2",
+            "CASH_Avatar_top_WeddingM_T2"
+          ]
+        },
+        "5:받을 아이템1 ID": {
+          "count": 11,
+          "samples": [
+            "CASH_Avatar_helmet_FairyM",
+            "CASH_GoldenKey_01",
+            "CASH_GoldenKey_01"
+          ]
+        },
+        "7:받을 아이템2 ID": {
+          "count": 1,
+          "samples": [
+            "CASH_Avatar_top_FairyM"
+          ]
+        },
+        "9:받을 아이템3 ID": {
+          "count": 1,
+          "samples": [
+            "CASH_Avatar_hand_FairyM"
+          ]
+        },
+        "11:받을 아이템4 ID": {
+          "count": 1,
+          "samples": [
+            "CASH_Avatar_shoes_FairyM"
+          ]
+        },
+        "0:ID": {
+          "count": 9,
+          "samples": [
+            "EventTrade_Valen_CASH_Avatar_helmet_WeddingM",
+            "EventTrade_Valen_CASH_Avatar_top_WeddingM",
+            "EventTrade_Valen_CASH_Avatar_hand_WeddingM"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "exchange_item_id.xtb",
+      "rows": 1021,
+      "columnHits": [],
+      "cellHits": {
+        "1:줄 아이템ID": {
+          "count": 19,
+          "samples": [
+            "CASH_GoldenKey_01",
+            "CASH_Avatar_helmet_WeddingM_T2",
+            "CASH_Avatar_top_WeddingM_T2"
+          ]
+        },
+        "5:받을 아이템1 ID": {
+          "count": 11,
+          "samples": [
+            "CASH_Avatar_helmet_FairyM",
+            "CASH_GoldenKey_01",
+            "CASH_GoldenKey_01"
+          ]
+        },
+        "7:받을 아이템2 ID": {
+          "count": 2,
+          "samples": [
+            "CASH_Avatar_top_FairyM",
+            "CASH_GoldenKey_01"
+          ]
+        },
+        "9:받을 아이템3 ID": {
+          "count": 1,
+          "samples": [
+            "CASH_Avatar_hand_FairyM"
+          ]
+        },
+        "11:받을 아이템4 ID": {
+          "count": 1,
+          "samples": [
+            "CASH_Avatar_shoes_FairyM"
+          ]
+        },
+        "0:ID": {
+          "count": 9,
+          "samples": [
+            "EventTrade_Valen_CASH_Avatar_helmet_WeddingM",
+            "EventTrade_Valen_CASH_Avatar_top_WeddingM",
+            "EventTrade_Valen_CASH_Avatar_hand_WeddingM"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "exchange_item_jp.xtb",
+      "rows": 548,
+      "columnHits": [],
+      "cellHits": {
+        "1:줄 아이템ID": {
+          "count": 10,
+          "samples": [
+            "CASH_GoldenKey_01",
+            "CASH_Avatar_helmet_WeddingM",
+            "CASH_Avatar_top_WeddingM"
+          ]
+        },
+        "5:받을 아이템1 ID": {
+          "count": 10,
+          "samples": [
+            "CASH_GoldenKey_01",
+            "CASH_GoldenKey_01",
+            "CASH_GoldenKey_01"
+          ]
+        },
+        "0:ID": {
+          "count": 9,
+          "samples": [
+            "EventTrade_Valen_CASH_Avatar_helmet_WeddingM",
+            "EventTrade_Valen_CASH_Avatar_top_WeddingM",
+            "EventTrade_Valen_CASH_Avatar_hand_WeddingM"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "exchange_item_tw.xtb",
+      "rows": 548,
+      "columnHits": [],
+      "cellHits": {
+        "1:줄 아이템ID": {
+          "count": 10,
+          "samples": [
+            "CASH_GoldenKey_01",
+            "CASH_Avatar_helmet_WeddingM",
+            "CASH_Avatar_top_WeddingM"
+          ]
+        },
+        "5:받을 아이템1 ID": {
+          "count": 10,
+          "samples": [
+            "CASH_GoldenKey_01",
+            "CASH_GoldenKey_01",
+            "CASH_GoldenKey_01"
+          ]
+        },
+        "0:ID": {
+          "count": 9,
+          "samples": [
+            "EventTrade_Valen_CASH_Avatar_helmet_WeddingM",
+            "EventTrade_Valen_CASH_Avatar_top_WeddingM",
+            "EventTrade_Valen_CASH_Avatar_hand_WeddingM"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "file_back.xtb",
+      "rows": 71,
+      "columnHits": [],
+      "cellHits": {
+        "2:메쉬파일": {
+          "count": 1,
+          "samples": [
+            "avatar\\common\\back\\samurai\\CASH_Avatar_back_warriorsM.PBM"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "file_body.xtb",
+      "rows": 601,
+      "columnHits": [],
+      "cellHits": {
+        "0:NAME ID": {
+          "count": 17,
+          "samples": [
+            "CASH_Avatar_body_Pirate",
+            "CASH_Avatar_body_Halloween",
+            "CASH_Avatar_body_Samurai"
+          ]
+        },
+        "2:남자메쉬파일": {
+          "count": 6,
+          "samples": [
+            "avatar\\common\\body\\pirate\\CASH_Avatar_body_PirateM.PBM",
+            "avatar\\common\\body\\samurai\\CASH_Avatar_body_warriorsM.PBM",
+            "avatar\\common\\body\\SAO\\CASH_Avatar_body_SAO_M.PBM"
+          ]
+        },
+        "3:여자메쉬파일": {
+          "count": 3,
+          "samples": [
+            "avatar\\common\\body\\pirate\\CASH_Avatar_body_PirateW.PBM"
+          ]
+        },
+        "1:텍스쳐경로": {
+          "count": 1,
+          "samples": [
+            "avatar\\common\\body\\CASH_Avatar_body_Alice\\"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "file_effect.xtb",
+      "rows": 4801,
+      "columnHits": [],
+      "cellHits": {
+        "0:File ID": {
+          "count": 17,
+          "samples": [
+            "CASH_CRACKER_01",
+            "cash_buff",
+            "cash_pirate_card_B"
+          ]
+        },
+        "2:사운드 ID": {
+          "count": 1,
+          "samples": [
+            "SND_CASH_FOKJUC"
+          ]
+        },
+        "1:이펙트 파일": {
+          "count": 28,
+          "samples": [
+            "effect/particle/system/cha_cash_set.ptc",
+            "effect/particle/system/cha_cash_set2.ptc",
+            "effect\\particle\\item\\weapon\\lv30_cash_staff.ptc"
+          ]
+        }
+      },
+      "commentCash": 19
+    },
+    {
+      "file": "file_eye_item.xtb",
+      "rows": 50,
+      "columnHits": [],
+      "cellHits": {
+        "0:NAME_ID": {
+          "count": 4,
+          "samples": [
+            "CASH_Avatar_eyepatch_b_Pirate",
+            "CASH_Avatar_eyepatch_bl_Pirate",
+            "CASH_Avatar_eyepatch_r_Pirate"
+          ]
+        },
+        "2:메쉬파일": {
+          "count": 4,
+          "samples": [
+            "avatar\\common\\eye\\CASH_Avatar_eyepatch_PirateM.PBM",
+            "avatar\\common\\eye\\CASH_Avatar_eyepatch_PirateM.PBM",
+            "avatar\\common\\eye\\CASH_Avatar_eyepatch_PirateM.PBM"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "file_hair.xtb",
+      "rows": 148,
+      "columnHits": [],
+      "cellHits": {
+        "0:NAME ID": {
+          "count": 3,
+          "samples": [
+            "CASH_Maid_blondhair_W",
+            "CASH_maid_hair_M",
+            "CASH_Avatar_hair_China"
+          ]
+        },
+        "1:텍스쳐경로": {
+          "count": 2,
+          "samples": [
+            "avatar\\common\\hair\\CASH_Maid_blondhair_W\\",
+            "avatar\\common\\hair\\CASH_maid_hair_M\\"
+          ]
+        },
+        "7:여타입1메쉬": {
+          "count": 1,
+          "samples": []
+        },
+        "8:여타입2메쉬": {
+          "count": 1,
+          "samples": []
+        },
+        "9:여타입3메쉬": {
+          "count": 1,
+          "samples": []
+        },
+        "10:여타입4메쉬": {
+          "count": 1,
+          "samples": []
+        },
+        "11:여타입5메쉬": {
+          "count": 1,
+          "samples": []
+        },
+        "2:남타입1메쉬": {
+          "count": 1,
+          "samples": [
+            "avatar\\common\\hair\\CASH_maid_hair_M\\CASH_maid_hair_M.PBM"
+          ]
+        },
+        "3:남타입2메쉬": {
+          "count": 1,
+          "samples": [
+            "avatar\\common\\hair\\CASH_maid_hair_M\\CASH_maid_hair_M_02.PBM"
+          ]
+        },
+        "4:남타입3메쉬": {
+          "count": 1,
+          "samples": [
+            "avatar\\common\\hair\\CASH_maid_hair_M\\CASH_maid_hair_M_03.PBM"
+          ]
+        },
+        "5:남타입4메쉬": {
+          "count": 1,
+          "samples": [
+            "avatar\\common\\hair\\CASH_maid_hair_M\\CASH_maid_hair_M_04.PBM"
+          ]
+        },
+        "6:남타입5메쉬": {
+          "count": 1,
+          "samples": [
+            "avatar\\common\\hair\\CASH_maid_hair_M\\CASH_maid_hair_M_05.PBM"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "file_hair_tw.xtb",
+      "rows": 102,
+      "columnHits": [],
+      "cellHits": {
+        "0:NAME ID": {
+          "count": 2,
+          "samples": [
+            "CASH_Maid_blondhair_W",
+            "CASH_maid_hair_M"
+          ]
+        },
+        "1:텍스쳐경로": {
+          "count": 2,
+          "samples": [
+            "avatar\\common\\hair\\CASH_Maid_blondhair_W\\",
+            "avatar\\common\\hair\\CASH_maid_hair_M\\"
+          ]
+        },
+        "7:여타입1메쉬": {
+          "count": 1,
+          "samples": []
+        },
+        "8:여타입2메쉬": {
+          "count": 1,
+          "samples": []
+        },
+        "9:여타입3메쉬": {
+          "count": 1,
+          "samples": []
+        },
+        "10:여타입4메쉬": {
+          "count": 1,
+          "samples": []
+        },
+        "11:여타입5메쉬": {
+          "count": 1,
+          "samples": []
+        },
+        "2:남타입1메쉬": {
+          "count": 1,
+          "samples": [
+            "avatar\\common\\hair\\CASH_maid_hair_M\\CASH_maid_hair_M.PBM"
+          ]
+        },
+        "3:남타입2메쉬": {
+          "count": 1,
+          "samples": [
+            "avatar\\common\\hair\\CASH_maid_hair_M\\CASH_maid_hair_M_02.PBM"
+          ]
+        },
+        "4:남타입3메쉬": {
+          "count": 1,
+          "samples": [
+            "avatar\\common\\hair\\CASH_maid_hair_M\\CASH_maid_hair_M_03.PBM"
+          ]
+        },
+        "5:남타입4메쉬": {
+          "count": 1,
+          "samples": [
+            "avatar\\common\\hair\\CASH_maid_hair_M\\CASH_maid_hair_M_04.PBM"
+          ]
+        },
+        "6:남타입5메쉬": {
+          "count": 1,
+          "samples": [
+            "avatar\\common\\hair\\CASH_maid_hair_M\\CASH_maid_hair_M_05.PBM"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "file_hand.xtb",
+      "rows": 615,
+      "columnHits": [],
+      "cellHits": {
+        "0:NAME ID": {
+          "count": 29,
+          "samples": [
+            "CASH_Avatar_hand_PirateW",
+            "CASH_Avatar_hand_PirateM",
+            "CASH_Avatar_hand_HalloweenW"
+          ]
+        },
+        "2:메쉬파일": {
+          "count": 9,
+          "samples": [
+            "avatar\\common\\hand\\pirate\\CASH_Avatar_hand_PirateW.PBM",
+            "avatar\\common\\hand\\pirate\\CASH_Avatar_hand_PirateM.PBM",
+            "avatar\\common\\hand\\samurai\\CASH_Avatar_hand_warriorsM.PBM"
+          ]
+        },
+        "1:텍스쳐경로": {
+          "count": 2,
+          "samples": [
+            "avatar\\common\\hand\\CASH_Avatar_hand_Alice\\",
+            "avatar\\common\\hand\\CASH_Avatar_hand_Alice\\"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "file_helmet.xtb",
+      "rows": 824,
+      "columnHits": [],
+      "cellHits": {
+        "0:NAME ID": {
+          "count": 40,
+          "samples": [
+            "CASH_Avatar_helmet_PirateW",
+            "CASH_Avatar_helmet_PirateM",
+            "CASH_redangel_hairband"
+          ]
+        },
+        "2:메쉬파일": {
+          "count": 14,
+          "samples": [
+            "avatar\\common\\helmet\\Pirate\\CASH_Avatar_helmet_PirateW.PBM",
+            "avatar\\common\\helmet\\Pirate\\CASH_Avatar_helmet_PirateM.PBM",
+            "avatar\\common\\helmet\\CASH_angelhead.PBM"
+          ]
+        },
+        "1:텍스쳐경로": {
+          "count": 2,
+          "samples": [
+            "avatar\\common\\helmet\\CASH_Avatar_cap\\",
+            "avatar\\common\\helmet\\CASH_Avatar_cap\\"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "file_npc.xtb",
+      "rows": 1321,
+      "columnHits": [],
+      "cellHits": {
+        "22:오른장비": {
+          "count": 2,
+          "samples": [
+            "2h_CashWP_Samurai",
+            "1hsf_Cash_Saint03"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "file_pants.xtb",
+      "rows": 603,
+      "columnHits": [],
+      "cellHits": {
+        "0:NAME ID": {
+          "count": 14,
+          "samples": [
+            "CASH_Avatar_dn_Halloween",
+            "CASH_Avatar_dn_Christmas",
+            "CASH_Avatar_dn_Christmas_01"
+          ]
+        },
+        "2:남자메쉬파일": {
+          "count": 3,
+          "samples": [
+            "avatar\\common\\pants\\SAO\\CASH_Avatar_pants_SAO_M.PBM"
+          ]
+        },
+        "3:여자메쉬파일": {
+          "count": 1,
+          "samples": []
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "file_shoes.xtb",
+      "rows": 626,
+      "columnHits": [],
+      "cellHits": {
+        "0:NAME ID": {
+          "count": 38,
+          "samples": [
+            "CASH_Avatar_shoes_PirateW",
+            "CASH_Avatar_shoes_PirateM",
+            "CASH_Avatar_shoes_HalloweenW"
+          ]
+        },
+        "2:메쉬파일": {
+          "count": 9,
+          "samples": [
+            "avatar\\common\\shoes\\pirate\\CASH_Avatar_shoes_PirateW.PBM",
+            "avatar\\common\\shoes\\pirate\\CASH_Avatar_shoes_PirateM.PBM",
+            "avatar\\common\\shoes\\samurai\\CASH_Avatar_shoes_warriorsM.PBM"
+          ]
+        },
+        "1:텍스쳐경로": {
+          "count": 2,
+          "samples": [
+            "avatar\\common\\shoes\\CASH_Avatar_shoes_Alice\\",
+            "avatar\\common\\shoes\\CASH_Avatar_shoes_Alice\\"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "file_sound.xtb",
+      "rows": 3673,
+      "columnHits": [],
+      "cellHits": {
+        "0:Name ID": {
+          "count": 1,
+          "samples": [
+            "SND_CASH_FOKJUC"
+          ]
+        },
+        "1:파일이름": {
+          "count": 1,
+          "samples": [
+            "sound\\cash_fokjuc.wav"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "file_weapon.xtb",
+      "rows": 2901,
+      "columnHits": [],
+      "cellHits": {
+        "0:NAME_ID": {
+          "count": 69,
+          "samples": [
+            "1h_mace_cash_16",
+            "wand_cash_hold1",
+            "staff_cash_16"
+          ]
+        },
+        "2:메쉬파일": {
+          "count": 63,
+          "samples": [
+            "item\\mace\\1h_mace_cash_16.PBM",
+            "item\\staff\\wand_cash_16.PBM",
+            "item\\staff\\staff_cash_16.PBM"
+          ]
+        },
+        "1:텍스쳐폴더": {
+          "count": 24,
+          "samples": [
+            "item\\staff\\wand_cash_16\\",
+            "item\\claw\\claw_cash_16\\",
+            "item\\staff\\wand_cash\\"
+          ]
+        },
+        "8:본(뼈대) 파일": {
+          "count": 12,
+          "samples": [
+            "avatar\\aniweapon\\card_cash_cowboy\\card_cash_cowboy.PBS",
+            "avatar\\aniweapon\\cube_cash_cowboy\\cube_cash_cowboy.PBS",
+            "avatar\\aniweapon\\CASH_cube_Martian\\CASH_cube_Martian.PBS"
+          ]
+        },
+        "9:정지모션ID": {
+          "count": 8,
+          "samples": [
+            "02_card_cash_cowboy_stop01",
+            "01_cube_cash_cowboy_stop",
+            "02_cash_sea_card_stop01"
+          ]
+        },
+        "10:전투대기모션ID": {
+          "count": 8,
+          "samples": [
+            "02_card_cash_cowboy_acstop01",
+            "01_cube_cash_cowboy_acstop",
+            "02_cash_sea_card_acstop01"
+          ]
+        },
+        "11:공격모션ID": {
+          "count": 8,
+          "samples": [
+            "02_card_cash_cowboy_attack_1",
+            "01_cube_cash_cowboy_attack_01",
+            "02_cash_sea_card_attack_1"
+          ]
+        }
+      },
+      "commentCash": 91
+    },
+    {
+      "file": "heva_costume.xtb",
+      "rows": 567,
+      "columnHits": [],
+      "cellHits": {
+        "0:ITEM_ID": {
+          "count": 179,
+          "samples": [
+            "CASH_Avatar_helmet_FairyM",
+            "CASH_Avatar_top_FairyM",
+            "CASH_Avatar_hand_FairyM"
+          ]
+        },
+        "3:아이콘(남)": {
+          "count": 179,
+          "samples": [
+            "interface\\Icon\\Avatar\\CASH\\Top\\CASH_Avatar_top_FairyM.dds",
+            "interface\\Icon\\Avatar\\CASH\\Hand\\CASH_Avatar_hand_FairyM.dds",
+            "interface\\Icon\\Avatar\\CASH\\Top\\CASH_Avatar_top_CowboyM.dds"
+          ]
+        },
+        "4:아이콘(여)": {
+          "count": 48,
+          "samples": [
+            "interface\\Icon\\Avatar\\CASH\\Body\\CASH_Avatar_body_FairyW.dds",
+            "interface\\Icon\\Avatar\\CASH\\Hand\\CASH_Avatar_hand_FairyW.dds",
+            "interface\\Icon\\Avatar\\CASH\\Top\\CASH_Avatar_top_CowboyW.dds"
+          ]
+        },
+        "27:세트 ID": {
+          "count": 18,
+          "samples": [
+            "SET_Cash_Fairy",
+            "SET_Cash_Fairy",
+            "SET_Cash_Fairy"
+          ]
+        },
+        "1:Resource ID(남)": {
+          "count": 15,
+          "samples": [
+            "CASH_Avatar_helmet_PirateM",
+            "CASH_Avatar_body_Pirate",
+            "CASH_Avatar_hand_PirateM"
+          ]
+        },
+        "2:Resource ID(여)": {
+          "count": 6,
+          "samples": [
+            "CASH_Avatar_helmet_PirateW",
+            "CASH_Avatar_hand_PirateW",
+            "CASH_Avatar_shoes_PirateW"
+          ]
+        },
+        "29:대응성별 ID": {
+          "count": 8,
+          "samples": [
+            "CASH_Avatar_helmet_SeraUniformW",
+            "CASH_Avatar_top_SeraUniformW",
+            "CASH_Avatar_pant_SeraUniformW"
+          ]
+        }
+      },
+      "commentCash": 2
+    },
+    {
+      "file": "heva_costume_id.xtb",
+      "rows": 1901,
+      "columnHits": [],
+      "cellHits": {
+        "0:ITEM_ID": {
+          "count": 624,
+          "samples": [
+            "CASH_Avatar_helmet_FairyM",
+            "CASH_Avatar_top_FairyM",
+            "CASH_Avatar_hand_FairyM"
+          ]
+        },
+        "3:아이콘(남)": {
+          "count": 858,
+          "samples": [
+            "interface\\Icon\\Avatar\\CASH\\Top\\CASH_Avatar_top_FairyM.dds",
+            "interface\\Icon\\Avatar\\CASH\\Hand\\CASH_Avatar_hand_FairyM.dds",
+            "interface\\Icon\\Avatar\\CASH\\Top\\CASH_Avatar_top_CowboyM.dds"
+          ]
+        },
+        "4:아이콘(여)": {
+          "count": 344,
+          "samples": [
+            "interface\\Icon\\Avatar\\CASH\\Body\\CASH_Avatar_body_FairyW.dds",
+            "interface\\Icon\\Avatar\\CASH\\Hand\\CASH_Avatar_hand_FairyW.dds",
+            "interface\\Icon\\Avatar\\CASH\\Top\\CASH_Avatar_top_CowboyW.dds"
+          ]
+        },
+        "27:세트 ID": {
+          "count": 374,
+          "samples": [
+            "SET_Cash_Hero",
+            "SET_Cash_Hero",
+            "SET_Cash_Hero"
+          ]
+        },
+        "1:Resource ID(남)": {
+          "count": 264,
+          "samples": [
+            "CASH_Avatar_helmet_PirateM",
+            "CASH_Avatar_body_Pirate",
+            "CASH_Avatar_hand_PirateM"
+          ]
+        },
+        "2:Resource ID(여)": {
+          "count": 78,
+          "samples": [
+            "CASH_Avatar_helmet_PirateW",
+            "CASH_Avatar_hand_PirateW",
+            "CASH_Avatar_shoes_PirateW"
+          ]
+        },
+        "30:무기 총알 이팩트": {
+          "count": 12,
+          "samples": [
+            "cash_sea_card_B",
+            "cash_sea_cube_B",
+            "cash_pirate_card_B"
+          ]
+        },
+        "6:장착리스트 이팩트": {
+          "count": 12,
+          "samples": [
+            "CASH_1hd_Martian_effect",
+            "CASH_2hd_Martian_effect",
+            "CASH_gun_Martian_effect"
+          ]
+        }
+      },
+      "commentCash": 1
+    },
+    {
+      "file": "heva_costume_jp.xtb",
+      "rows": 851,
+      "columnHits": [],
+      "cellHits": {
+        "0:ITEM_ID": {
+          "count": 299,
+          "samples": [
+            "CASH_Avatar_helmet_FairyM",
+            "CASH_Avatar_top_FairyM",
+            "CASH_Avatar_hand_FairyM"
+          ]
+        },
+        "3:아이콘(남)": {
+          "count": 375,
+          "samples": [
+            "interface\\Icon\\Avatar\\CASH\\Top\\CASH_Avatar_top_FairyM.dds",
+            "interface\\Icon\\Avatar\\CASH\\Hand\\CASH_Avatar_hand_FairyM.dds",
+            "interface\\Icon\\Avatar\\CASH\\Top\\CASH_Avatar_top_CowboyM.dds"
+          ]
+        },
+        "4:아이콘(여)": {
+          "count": 160,
+          "samples": [
+            "interface\\Icon\\Avatar\\CASH\\Body\\CASH_Avatar_body_FairyW.dds",
+            "interface\\Icon\\Avatar\\CASH\\Hand\\CASH_Avatar_hand_FairyW.dds",
+            "interface\\Icon\\Avatar\\CASH\\Top\\CASH_Avatar_top_CowboyW.dds"
+          ]
+        },
+        "27:세트 ID": {
+          "count": 152,
+          "samples": [
+            "SET_Cash_JP_Fairy",
+            "SET_Cash_JP_Fairy",
+            "SET_Cash_JP_Fairy"
+          ]
+        },
+        "1:Resource ID(남)": {
+          "count": 113,
+          "samples": [
+            "CASH_Avatar_helmet_PirateM",
+            "CASH_Avatar_body_Pirate",
+            "CASH_Avatar_hand_PirateM"
+          ]
+        },
+        "2:Resource ID(여)": {
+          "count": 32,
+          "samples": [
+            "CASH_Avatar_helmet_PirateW",
+            "CASH_Avatar_hand_PirateW",
+            "CASH_Avatar_shoes_PirateW"
+          ]
+        },
+        "30:무기 총알 이팩트": {
+          "count": 6,
+          "samples": [
+            "cash_sea_card_B",
+            "cash_sea_cube_B",
+            "cash_pirate_card_B"
+          ]
+        },
+        "6:장착리스트 이팩트": {
+          "count": 6,
+          "samples": [
+            "CASH_1hd_Martian_effect",
+            "CASH_2hd_Martian_effect",
+            "CASH_gun_Martian_effect"
+          ]
+        }
+      },
+      "commentCash": 76
+    },
+    {
+      "file": "heva_costume_kr.xtb",
+      "rows": 1842,
+      "columnHits": [],
+      "cellHits": {
+        "0:ITEM_ID": {
+          "count": 587,
+          "samples": [
+            "CASH_Avatar_helmet_FairyM",
+            "CASH_Avatar_top_FairyM",
+            "CASH_Avatar_hand_FairyM"
+          ]
+        },
+        "3:아이콘(남)": {
+          "count": 769,
+          "samples": [
+            "interface\\Icon\\Avatar\\CASH\\Top\\CASH_Avatar_top_FairyM.dds",
+            "interface\\Icon\\Avatar\\CASH\\Hand\\CASH_Avatar_hand_FairyM.dds",
+            "interface\\Icon\\Avatar\\CASH\\Top\\CASH_Avatar_top_CowboyM.dds"
+          ]
+        },
+        "4:아이콘(여)": {
+          "count": 330,
+          "samples": [
+            "interface\\Icon\\Avatar\\CASH\\Body\\CASH_Avatar_body_FairyW.dds",
+            "interface\\Icon\\Avatar\\CASH\\Hand\\CASH_Avatar_hand_FairyW.dds",
+            "interface\\Icon\\Avatar\\CASH\\Top\\CASH_Avatar_top_CowboyW.dds"
+          ]
+        },
+        "27:세트 ID": {
+          "count": 288,
+          "samples": [
+            "SET_Cash_JP_Fairy",
+            "SET_Cash_JP_Fairy",
+            "SET_Cash_JP_Fairy"
+          ]
+        },
+        "1:Resource ID(남)": {
+          "count": 233,
+          "samples": [
+            "CASH_Avatar_helmet_PirateM",
+            "CASH_Avatar_body_Pirate",
+            "CASH_Avatar_hand_PirateM"
+          ]
+        },
+        "2:Resource ID(여)": {
+          "count": 66,
+          "samples": [
+            "CASH_Avatar_helmet_PirateW",
+            "CASH_Avatar_hand_PirateW",
+            "CASH_Avatar_shoes_PirateW"
+          ]
+        },
+        "30:무기 총알 이팩트": {
+          "count": 7,
+          "samples": [
+            "cash_sea_card_B",
+            "cash_sea_cube_B",
+            "cash_pirate_card_B"
+          ]
+        },
+        "6:장착리스트 이팩트": {
+          "count": 12,
+          "samples": [
+            "CASH_1hd_Martian_effect",
+            "CASH_2hd_Martian_effect",
+            "CASH_gun_Martian_effect"
+          ]
+        }
+      },
+      "commentCash": 76
+    },
+    {
+      "file": "heva_costume_tw.xtb",
+      "rows": 851,
+      "columnHits": [],
+      "cellHits": {
+        "0:ITEM_ID": {
+          "count": 298,
+          "samples": [
+            "CASH_Avatar_helmet_FairyM",
+            "CASH_Avatar_top_FairyM",
+            "CASH_Avatar_hand_FairyM"
+          ]
+        },
+        "3:아이콘(남)": {
+          "count": 376,
+          "samples": [
+            "interface\\Icon\\Avatar\\CASH\\Top\\CASH_Avatar_top_FairyM.dds",
+            "interface\\Icon\\Avatar\\CASH\\Hand\\CASH_Avatar_hand_FairyM.dds",
+            "interface\\Icon\\Avatar\\CASH\\Top\\CASH_Avatar_top_CowboyM.dds"
+          ]
+        },
+        "4:아이콘(여)": {
+          "count": 152,
+          "samples": [
+            "interface\\Icon\\Avatar\\CASH\\Body\\CASH_Avatar_body_FairyW.dds",
+            "interface\\Icon\\Avatar\\CASH\\Hand\\CASH_Avatar_hand_FairyW.dds",
+            "interface\\Icon\\Avatar\\CASH\\Top\\CASH_Avatar_top_CowboyW.dds"
+          ]
+        },
+        "27:세트 ID": {
+          "count": 141,
+          "samples": [
+            "SET_Cash_Fairy",
+            "SET_Cash_Fairy",
+            "SET_Cash_Fairy"
+          ]
+        },
+        "1:Resource ID(남)": {
+          "count": 116,
+          "samples": [
+            "CASH_Avatar_helmet_PirateM",
+            "CASH_Avatar_body_Pirate",
+            "CASH_Avatar_hand_PirateM"
+          ]
+        },
+        "2:Resource ID(여)": {
+          "count": 33,
+          "samples": [
+            "CASH_Avatar_helmet_PirateW",
+            "CASH_Avatar_hand_PirateW",
+            "CASH_Avatar_shoes_PirateW"
+          ]
+        },
+        "29:대응성별 ID": {
+          "count": 8,
+          "samples": [
+            "CASH_Avatar_helmet_SeraUniformW",
+            "CASH_Avatar_top_SeraUniformW",
+            "CASH_Avatar_pant_SeraUniformW"
+          ]
+        },
+        "30:무기 총알 이팩트": {
+          "count": 6,
+          "samples": [
+            "cash_sea_card_B",
+            "cash_sea_cube_B",
+            "cash_pirate_card_B"
+          ]
+        },
+        "6:장착리스트 이팩트": {
+          "count": 6,
+          "samples": [
+            "CASH_1hd_Martian_effect",
+            "CASH_2hd_Martian_effect",
+            "CASH_gun_Martian_effect"
+          ]
+        }
+      },
+      "commentCash": 78
+    },
+    {
+      "file": "heva_drop.xtb",
+      "rows": 1081,
+      "columnHits": [],
+      "cellHits": {
+        "3:Item ID1": {
+          "count": 14,
+          "samples": [
+            "1h_Cash_ComicFish",
+            "CASH_Avatar_back_FairyWing",
+            "1h_Cash_Pirate"
+          ]
+        },
+        "5:Item ID2": {
+          "count": 13,
+          "samples": [
+            "2h_Cash_ComicFish",
+            "CASH_Avatar_back_Dragonflywing",
+            "2h_Cash_Pirate"
+          ]
+        },
+        "7:Item ID3": {
+          "count": 14,
+          "samples": [
+            "gn_Cash_ComicFish",
+            "CASH_Avatar_back_Bluewing",
+            "gn_Cash_Pirate"
+          ]
+        },
+        "9:Item ID4": {
+          "count": 11,
+          "samples": [
+            "kn_Cash_ComicFish",
+            "kn_Cash_Pirate",
+            "CASH_Scroll_MAttackUP1H"
+          ]
+        },
+        "11:Item ID5": {
+          "count": 10,
+          "samples": [
+            "2hsf_Cash_ComicFish",
+            "2hsf_Cash_Pirate",
+            "CASH_Scroll_RatingUP1H"
+          ]
+        },
+        "13:Item ID6": {
+          "count": 10,
+          "samples": [
+            "1hsf_Cash_ComicFish",
+            "1hsf_Cash_Pirate",
+            "CASH_Scroll_CriticalUP1H"
+          ]
+        },
+        "15:Item ID7": {
+          "count": 4,
+          "samples": [
+            "CASH_Avatar_helmet_FairyBlue",
+            "CASH_Scroll_DefenceUP1H",
+            "CASH_package_CowboyPack_06"
+          ]
+        },
+        "17:Item ID8": {
+          "count": 1,
+          "samples": [
+            "CASH_Avatar_helmet_FairyPink"
+          ]
+        },
+        "19:Item ID9": {
+          "count": 1,
+          "samples": [
+            "CASH_Avatar_helmet_FairyGreen"
+          ]
+        }
+      },
+      "commentCash": 1
+    },
+    {
+      "file": "heva_drop_new.xtb",
+      "rows": 1121,
+      "columnHits": [],
+      "cellHits": {
+        "3:Item ID1": {
+          "count": 14,
+          "samples": [
+            "1h_Cash_ComicFish",
+            "CASH_Avatar_back_FairyWing",
+            "1h_Cash_Pirate"
+          ]
+        },
+        "5:Item ID2": {
+          "count": 13,
+          "samples": [
+            "2h_Cash_ComicFish",
+            "CASH_Avatar_back_Dragonflywing",
+            "2h_Cash_Pirate"
+          ]
+        },
+        "7:Item ID3": {
+          "count": 14,
+          "samples": [
+            "gn_Cash_ComicFish",
+            "CASH_Avatar_back_Bluewing",
+            "gn_Cash_Pirate"
+          ]
+        },
+        "9:Item ID4": {
+          "count": 11,
+          "samples": [
+            "kn_Cash_ComicFish",
+            "kn_Cash_Pirate",
+            "CASH_Scroll_MAttackUP1H"
+          ]
+        },
+        "11:Item ID5": {
+          "count": 10,
+          "samples": [
+            "2hsf_Cash_ComicFish",
+            "2hsf_Cash_Pirate",
+            "CASH_Scroll_RatingUP1H"
+          ]
+        },
+        "13:Item ID6": {
+          "count": 10,
+          "samples": [
+            "1hsf_Cash_ComicFish",
+            "1hsf_Cash_Pirate",
+            "CASH_Scroll_CriticalUP1H"
+          ]
+        },
+        "15:Item ID7": {
+          "count": 4,
+          "samples": [
+            "CASH_Avatar_helmet_FairyBlue",
+            "CASH_Scroll_DefenceUP1H",
+            "CASH_package_CowboyPack_06"
+          ]
+        },
+        "17:Item ID8": {
+          "count": 1,
+          "samples": [
+            "CASH_Avatar_helmet_FairyPink"
+          ]
+        },
+        "19:Item ID9": {
+          "count": 1,
+          "samples": [
+            "CASH_Avatar_helmet_FairyGreen"
+          ]
+        }
+      },
+      "commentCash": 1
+    },
+    {
+      "file": "heva_drop_tw.xtb",
+      "rows": 1077,
+      "columnHits": [],
+      "cellHits": {
+        "3:Item ID1": {
+          "count": 14,
+          "samples": [
+            "1h_Cash_ComicFish",
+            "CASH_Avatar_back_FairyWing",
+            "1h_Cash_Pirate"
+          ]
+        },
+        "5:Item ID2": {
+          "count": 13,
+          "samples": [
+            "2h_Cash_ComicFish",
+            "CASH_Avatar_back_Dragonflywing",
+            "2h_Cash_Pirate"
+          ]
+        },
+        "7:Item ID3": {
+          "count": 14,
+          "samples": [
+            "gn_Cash_ComicFish",
+            "CASH_Avatar_back_Bluewing",
+            "gn_Cash_Pirate"
+          ]
+        },
+        "9:Item ID4": {
+          "count": 11,
+          "samples": [
+            "kn_Cash_ComicFish",
+            "kn_Cash_Pirate",
+            "CASH_Scroll_MAttackUP1H"
+          ]
+        },
+        "11:Item ID5": {
+          "count": 10,
+          "samples": [
+            "2hsf_Cash_ComicFish",
+            "2hsf_Cash_Pirate",
+            "CASH_Scroll_RatingUP1H"
+          ]
+        },
+        "13:Item ID6": {
+          "count": 10,
+          "samples": [
+            "1hsf_Cash_ComicFish",
+            "1hsf_Cash_Pirate",
+            "CASH_Scroll_CriticalUP1H"
+          ]
+        },
+        "15:Item ID7": {
+          "count": 4,
+          "samples": [
+            "CASH_Avatar_helmet_FairyBlue",
+            "CASH_Scroll_DefenceUP1H",
+            "CASH_package_CowboyPack_06"
+          ]
+        },
+        "17:Item ID8": {
+          "count": 1,
+          "samples": [
+            "CASH_Avatar_helmet_FairyPink"
+          ]
+        },
+        "19:Item ID9": {
+          "count": 1,
+          "samples": [
+            "CASH_Avatar_helmet_FairyGreen"
+          ]
+        }
+      },
+      "commentCash": 1
+    },
+    {
+      "file": "heva_gamble.xtb",
+      "rows": 5285,
+      "columnHits": [],
+      "cellHits": {
+        "1:결과 아이템 ID": {
+          "count": 1324,
+          "samples": [
+            "Cash_test_hair",
+            "Cash_test_he",
+            "Cash_test_face"
+          ]
+        }
+      },
+      "commentCash": 7
+    },
+    {
+      "file": "heva_gamble_id.xtb",
+      "rows": 7401,
+      "columnHits": [],
+      "cellHits": {
+        "1:결과 아이템 ID": {
+          "count": 2293,
+          "samples": [
+            "Cash_test_hair",
+            "Cash_test_he",
+            "Cash_test_face"
+          ]
+        },
+        "0:겜블 ID": {
+          "count": 18,
+          "samples": [
+            "CASH_BlessCloneBox_V01_01",
+            "CASH_BlessCloneBox_V01_02",
+            "CASH_BlessCloneBox_V01_03"
+          ]
+        }
+      },
+      "commentCash": 7
+    },
+    {
+      "file": "heva_gamble_jp.xtb",
+      "rows": 5285,
+      "columnHits": [],
+      "cellHits": {
+        "1:결과 아이템 ID": {
+          "count": 1314,
+          "samples": [
+            "CASH_GoldenKey_01",
+            "CASH_Etc_Savingstone",
+            "CASH_Etc_Savingstone03"
+          ]
+        }
+      },
+      "commentCash": 6
+    },
+    {
+      "file": "heva_gamble_tw.xtb",
+      "rows": 5285,
+      "columnHits": [],
+      "cellHits": {
+        "1:결과 아이템 ID": {
+          "count": 1314,
+          "samples": [
+            "CASH_GoldenKey_01",
+            "CASH_Etc_Savingstone",
+            "CASH_Etc_Savingstone03"
+          ]
+        }
+      },
+      "commentCash": 7
+    },
+    {
+      "file": "heva_gameevent.xtb",
+      "rows": 80,
+      "columnHits": [],
+      "cellHits": {
+        "6:[A]보상 아이템": {
+          "count": 10,
+          "samples": [
+            "CASH_SoulStone_etc",
+            "CASH_JP_RANDOMBOX_FAIRY",
+            "CASH_SOULSTONE_ETC"
+          ]
+        },
+        "9:[B]보상 아이템": {
+          "count": 5,
+          "samples": [
+            "CASH_Etc_Savingstone",
+            "CASH_GoldenKey_01",
+            "CASH_JP_RANDOMBOX_PIRATE"
+          ]
+        },
+        "12:[C]보상 아이템": {
+          "count": 3,
+          "samples": [
+            "CASH_GOLDENKEY_01",
+            "CASH_JP_RANDOMBOX_DEVIL",
+            "CASH_SCROLL_CLONERENAME"
+          ]
+        }
+      },
+      "commentCash": 5
+    },
+    {
+      "file": "heva_itemetc.xtb",
+      "rows": 3311,
+      "columnHits": [],
+      "cellHits": {
+        "1:아이콘": {
+          "count": 365,
+          "samples": [
+            "interface\\Icon\\CASH\\ETC\\CASH_hppotion_a_etc.dds",
+            "interface\\Icon\\CASH\\ETC\\CASH_mppotion_a_etc.dds",
+            "interface\\Icon\\CASH\\ETC\\CASH_hppotion_a_etc.dds"
+          ]
+        },
+        "17:사용시 효과 이펙트 ID": {
+          "count": 2,
+          "samples": [
+            "CASH_CRACKER_01",
+            "CASH_CRACKER_01"
+          ]
+        },
+        "21:워프할 존 ID": {
+          "count": 12,
+          "samples": [
+            "CASH_GoldenKey_01",
+            "CASH_GoldenKey_01",
+            "CASH_GoldenKey_01"
+          ]
+        },
+        "0:ITEM_ID": {
+          "count": 271,
+          "samples": [
+            "CASH_RandomBox_Hair",
+            "CASH_RandomBox_Fairy",
+            "CASH_RandomBox_Pirate"
+          ]
+        },
+        "25:겜블ID시작": {
+          "count": 2,
+          "samples": [
+            "CASH_BlessCloneBox_V01_01",
+            "CASH_BlessCloneBox_V02_02"
+          ]
+        },
+        "26:겜블ID끝": {
+          "count": 2,
+          "samples": [
+            "CASH_BlessCloneBox_V01_End",
+            "CASH_BlessCloneBox_V02_End"
+          ]
+        }
+      },
+      "commentCash": 77
+    },
+    {
+      "file": "heva_title.xtb",
+      "rows": 918,
+      "columnHits": [],
+      "cellHits": {
+        "9:보상1 ID": {
+          "count": 2,
+          "samples": [
+            "CASH_Scroll_CloneRename",
+            "CASH_Scroll_CloneRename"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "heva_title_id.xtb",
+      "rows": 918,
+      "columnHits": [],
+      "cellHits": {
+        "9:보상1 ID": {
+          "count": 2,
+          "samples": [
+            "CASH_Scroll_CloneRename",
+            "CASH_Scroll_CloneRename"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "heva_upgrade.xtb",
+      "rows": 361,
+      "columnHits": [],
+      "cellHits": {},
+      "commentCash": 15
+    },
+    {
+      "file": "heva_upgrade_id.xtb",
+      "rows": 401,
+      "columnHits": [],
+      "cellHits": {},
+      "commentCash": 15
+    },
+    {
+      "file": "heva_upgrade_tw.xtb",
+      "rows": 361,
+      "columnHits": [],
+      "cellHits": {},
+      "commentCash": 15
+    },
+    {
+      "file": "heva_weapon.xtb",
+      "rows": 2293,
+      "columnHits": [],
+      "cellHits": {
+        "1:Resource ID": {
+          "count": 85,
+          "samples": [
+            "claw_cash_60",
+            "claw_cash_hold",
+            "staff_cash_Lv60"
+          ]
+        },
+        "2:아이콘": {
+          "count": 132,
+          "samples": [
+            "interface\\Icon\\Weapon\\Main_Weapon\\claw_cash_hold.dds",
+            "interface\\Icon\\Weapon\\Main_Weapon\\ob_VolcanicAsh.dds",
+            "interface\\Icon\\Weapon\\Main_Weapon\\ob_VolcanicAsh.dds"
+          ]
+        },
+        "0:ITEM_ID": {
+          "count": 125,
+          "samples": [
+            "ob_VolcanicAsh",
+            "ob_R_VolcanicAsh",
+            "1h_Cash_ComicFish"
+          ]
+        },
+        "29:세트ID": {
+          "count": 42,
+          "samples": [
+            "SET_Cash_Fairy",
+            "SET_Cash_Pirate",
+            "SET_Cash_halloween"
+          ]
+        },
+        "6:총알파일 이펙트ID": {
+          "count": 5,
+          "samples": [
+            "cash_sea_cube_B",
+            "cash_sea_card_B",
+            "cash_pirate_cube_B"
+          ]
+        }
+      },
+      "commentCash": 124
+    },
+    {
+      "file": "heva_weapon_new.xtb",
+      "rows": 2401,
+      "columnHits": [],
+      "cellHits": {
+        "1:Resource ID": {
+          "count": 85,
+          "samples": [
+            "claw_cash_60",
+            "claw_cash_hold",
+            "staff_cash_Lv60"
+          ]
+        },
+        "2:아이콘": {
+          "count": 132,
+          "samples": [
+            "interface\\Icon\\Weapon\\Main_Weapon\\claw_cash_hold.dds",
+            "interface\\Icon\\Weapon\\Main_Weapon\\ob_VolcanicAsh.dds",
+            "interface\\Icon\\Weapon\\Main_Weapon\\ob_VolcanicAsh.dds"
+          ]
+        },
+        "0:ITEM_ID": {
+          "count": 125,
+          "samples": [
+            "ob_VolcanicAsh",
+            "ob_R_VolcanicAsh",
+            "1h_Cash_ComicFish"
+          ]
+        },
+        "29:세트ID": {
+          "count": 42,
+          "samples": [
+            "SET_Cash_Fairy",
+            "SET_Cash_Pirate",
+            "SET_Cash_halloween"
+          ]
+        },
+        "6:총알파일 이펙트ID": {
+          "count": 5,
+          "samples": [
+            "cash_sea_cube_B",
+            "cash_sea_card_B",
+            "cash_pirate_cube_B"
+          ]
+        }
+      },
+      "commentCash": 124
+    },
+    {
+      "file": "item_option.xtb",
+      "rows": 1877,
+      "columnHits": [],
+      "cellHits": {
+        "0:ID": {
+          "count": 134,
+          "samples": [
+            "OP_Cash_Fairy3",
+            "OP_Cash_Fairy4",
+            "OP_Cash_Fairy5"
+          ]
+        }
+      },
+      "commentCash": 59
+    },
+    {
+      "file": "list_effect.xtb",
+      "rows": 745,
+      "columnHits": [],
+      "cellHits": {
+        "0:Name ID": {
+          "count": 6,
+          "samples": [
+            "CASH_gun_Martian_effect",
+            "CASH_2hd_Martian_effect",
+            "CASH_1hd_Martian_effect"
+          ]
+        },
+        "8:이펙트 ID3": {
+          "count": 6,
+          "samples": [
+            "CASH_gun_Martian_effect",
+            "CASH_2hd_Martian_effect",
+            "CASH_1hd_Martian_effect"
+          ]
+        }
+      },
+      "commentCash": 1
+    },
+    {
+      "file": "list_setitemtable.xtb",
+      "rows": 238,
+      "columnHits": [],
+      "cellHits": {
+        "0:세트 아이디": {
+          "count": 60,
+          "samples": [
+            "SET_Cash_Fairy",
+            "SET_Cash_Pirate",
+            "SET_Cash_halloween"
+          ]
+        },
+        "2:3피스 옵션 ID": {
+          "count": 25,
+          "samples": [
+            "OP_Cash_Fairy3",
+            "OP_Cash_Pirate3",
+            "OP_Cash_Samurai3"
+          ]
+        },
+        "3:4피스 옵션 ID": {
+          "count": 58,
+          "samples": [
+            "OP_Cash_Fairy4",
+            "OP_Cash_Pirate4",
+            "OP_Cash_Halloween4"
+          ]
+        },
+        "4:5피스 옵션 ID": {
+          "count": 44,
+          "samples": [
+            "OP_Cash_Fairy5",
+            "OP_Cash_Pirate5",
+            "OP_Cash_Halloween5"
+          ]
+        },
+        "5:6피스 옵션 ID": {
+          "count": 9,
+          "samples": [
+            "OP_Cash_Halloween6",
+            "OP_Cash_Cowboy6",
+            "OP_Cash_Saint6"
+          ]
+        }
+      },
+      "commentCash": 62
+    },
+    {
+      "file": "list_store.xtb",
+      "rows": 177,
+      "columnHits": [],
+      "cellHits": {
+        "2:아이템ID 1@": {
+          "count": 2,
+          "samples": [
+            "EventTrade_Valen_CASH_Avatar_helmet_WeddingM",
+            "AvatarTrade_CASH_Avatar_helmet_Samurai"
+          ]
+        },
+        "3:아이템ID 2": {
+          "count": 3,
+          "samples": [
+            "EventTrade_Valen_CASH_Avatar_top_WeddingM",
+            "AvatarTrade_CASH_Avatar_top_Samurai",
+            "Halloween_Trade_CASH_Avatar_helmet_Helloween"
+          ]
+        },
+        "4:아이템ID 3": {
+          "count": 2,
+          "samples": [
+            "EventTrade_Valen_CASH_Avatar_hand_WeddingM",
+            "AvatarTrade_CASH_Avatar_hand_Samurai"
+          ]
+        },
+        "5:아이템ID 4": {
+          "count": 2,
+          "samples": [
+            "EventTrade_Valen_CASH_Avatar_shoes_WeddingM",
+            "AvatarTrade_CASH_Avatar_shoes_Samurai"
+          ]
+        },
+        "9:아이템ID 8": {
+          "count": 1,
+          "samples": [
+            "ob_VolcanicAsh"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "list_store_id.xtb",
+      "rows": 201,
+      "columnHits": [],
+      "cellHits": {
+        "9:아이템ID 8": {
+          "count": 1,
+          "samples": [
+            "ob_VolcanicAsh"
+          ]
+        },
+        "2:아이템ID 1@": {
+          "count": 1,
+          "samples": [
+            "AvatarTrade_CASH_Avatar_helmet_Samurai"
+          ]
+        },
+        "3:아이템ID 2": {
+          "count": 2,
+          "samples": [
+            "AvatarTrade_CASH_Avatar_top_Samurai",
+            "Halloween_Trade_CASH_Avatar_helmet_Helloween"
+          ]
+        },
+        "4:아이템ID 3": {
+          "count": 1,
+          "samples": [
+            "AvatarTrade_CASH_Avatar_hand_Samurai"
+          ]
+        },
+        "5:아이템ID 4": {
+          "count": 1,
+          "samples": [
+            "AvatarTrade_CASH_Avatar_shoes_Samurai"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "list_store_kr.xtb",
+      "rows": 177,
+      "columnHits": [],
+      "cellHits": {
+        "2:아이템ID 1@": {
+          "count": 2,
+          "samples": [
+            "EventTrade_Valen_CASH_Avatar_helmet_WeddingM",
+            "AvatarTrade_CASH_Avatar_helmet_Samurai"
+          ]
+        },
+        "3:아이템ID 2": {
+          "count": 3,
+          "samples": [
+            "EventTrade_Valen_CASH_Avatar_top_WeddingM",
+            "AvatarTrade_CASH_Avatar_top_Samurai",
+            "Halloween_Trade_CASH_Avatar_helmet_Helloween"
+          ]
+        },
+        "4:아이템ID 3": {
+          "count": 2,
+          "samples": [
+            "EventTrade_Valen_CASH_Avatar_hand_WeddingM",
+            "AvatarTrade_CASH_Avatar_hand_Samurai"
+          ]
+        },
+        "5:아이템ID 4": {
+          "count": 2,
+          "samples": [
+            "EventTrade_Valen_CASH_Avatar_shoes_WeddingM",
+            "AvatarTrade_CASH_Avatar_shoes_Samurai"
+          ]
+        },
+        "9:아이템ID 8": {
+          "count": 1,
+          "samples": [
+            "ob_VolcanicAsh"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "list_store_tw.xtb",
+      "rows": 177,
+      "columnHits": [],
+      "cellHits": {
+        "2:아이템ID 1@": {
+          "count": 2,
+          "samples": [
+            "EventTrade_Valen_CASH_Avatar_helmet_WeddingM",
+            "AvatarTrade_CASH_Avatar_helmet_Samurai"
+          ]
+        },
+        "3:아이템ID 2": {
+          "count": 3,
+          "samples": [
+            "EventTrade_Valen_CASH_Avatar_top_WeddingM",
+            "AvatarTrade_CASH_Avatar_top_Samurai",
+            "Halloween_Trade_CASH_Avatar_helmet_Helloween"
+          ]
+        },
+        "4:아이템ID 3": {
+          "count": 2,
+          "samples": [
+            "EventTrade_Valen_CASH_Avatar_hand_WeddingM",
+            "AvatarTrade_CASH_Avatar_hand_Samurai"
+          ]
+        },
+        "5:아이템ID 4": {
+          "count": 2,
+          "samples": [
+            "EventTrade_Valen_CASH_Avatar_shoes_WeddingM",
+            "AvatarTrade_CASH_Avatar_shoes_Samurai"
+          ]
+        },
+        "9:아이템ID 8": {
+          "count": 1,
+          "samples": [
+            "ob_VolcanicAsh"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "motion_hero.xtb",
+      "rows": 6001,
+      "columnHits": [],
+      "cellHits": {
+        "0:문자열 키": {
+          "count": 48,
+          "samples": [
+            "01_cube_cash_cowboy_stop",
+            "01_cube_cash_cowboy_acstop",
+            "01_cube_cash_cowboy_attack_01"
+          ]
+        },
+        "2:남자 모션 파일": {
+          "count": 72,
+          "samples": [
+            "motion\\weapon\\cube_cash_cowboy\\cube_cash_cowboy_stop.PBA",
+            "motion\\weapon\\cube_cash_cowboy\\cube_cash_cowboy_acstop.PBA",
+            "motion\\weapon\\cash_pirate_cube\\cash_pirate_cube_stop.PBA"
+          ]
+        },
+        "6:스크립트함수": {
+          "count": 14,
+          "samples": [
+            "cash_pirate_cube",
+            "cash_pirate_cube",
+            "cash_pirate_cube"
+          ]
+        },
+        "8:스크립트함수": {
+          "count": 4,
+          "samples": [
+            "cash_sea_card_stop",
+            "cash_sea_card_stop",
+            "cash_sea_card_stop"
+          ]
+        }
+      },
+      "commentCash": 60
+    },
+    {
+      "file": "quest_ep2.xtb",
+      "rows": 2301,
+      "columnHits": [],
+      "cellHits": {
+        "14:보상_1": {
+          "count": 4,
+          "samples": [
+            "CASH_SkillPiontBook_etc",
+            "CASH_SkillPiontBook_etc",
+            "CASH_SkillPiontBook_etc"
+          ]
+        },
+        "28:택일 보상_4": {
+          "count": 2,
+          "samples": [
+            "CASH_worldwarp_etc",
+            "CASH_GoldenKey_01"
+          ]
+        },
+        "30:택일 보상_5": {
+          "count": 3,
+          "samples": [
+            "CASH_GoldenKey_01",
+            "CASH_Etc_Savingstone",
+            "CASH_Etc_Savingstone03"
+          ]
+        },
+        "32:택일 보상_6": {
+          "count": 3,
+          "samples": [
+            "CASH_Etc_Savingstone",
+            "CASH_Etc_Savingstone03",
+            "CASH_SoulStone_etc"
+          ]
+        },
+        "26:택일 보상_3": {
+          "count": 1,
+          "samples": [
+            "CASH_worldwarp_etc"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "quest_ep2_id.xtb",
+      "rows": 2301,
+      "columnHits": [],
+      "cellHits": {
+        "14:보상_1": {
+          "count": 4,
+          "samples": [
+            "CASH_SkillPiontBook_etc",
+            "CASH_SkillPiontBook_etc",
+            "CASH_SkillPiontBook_etc"
+          ]
+        },
+        "28:택일 보상_4": {
+          "count": 2,
+          "samples": [
+            "CASH_worldwarp_etc",
+            "CASH_GoldenKey_01"
+          ]
+        },
+        "30:택일 보상_5": {
+          "count": 3,
+          "samples": [
+            "CASH_GoldenKey_01",
+            "CASH_Etc_Savingstone",
+            "CASH_Etc_Savingstone03"
+          ]
+        },
+        "32:택일 보상_6": {
+          "count": 3,
+          "samples": [
+            "CASH_Etc_Savingstone",
+            "CASH_Etc_Savingstone03",
+            "CASH_SoulStone_etc"
+          ]
+        },
+        "26:택일 보상_3": {
+          "count": 1,
+          "samples": [
+            "CASH_worldwarp_etc"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "region_drop.xtb",
+      "rows": 2346,
+      "columnHits": [],
+      "cellHits": {
+        "0:아이템 ID": {
+          "count": 123,
+          "samples": [
+            "1h_CashWP_ComicFish",
+            "2h_CashWP_ComicFish",
+            "gn_CashWP_ComicFish"
+          ]
+        }
+      },
+      "commentCash": 123
+    },
+    {
+      "file": "skill_list.xtb",
+      "rows": 6051,
+      "columnHits": [],
+      "cellHits": {
+        "1:아이콘": {
+          "count": 13,
+          "samples": [
+            "interface\\Icon\\CASH\\etc\\CHSH_SB_KARA.dds",
+            "interface\\Icon\\CASH\\etc\\CHSH_SB_ABRA.dds",
+            "interface\\Icon\\CASH\\etc\\CHSH_SB_CHU.dds"
+          ]
+        }
+      },
+      "commentCash": 0
+    },
+    {
+      "file": "system_option.xtb",
+      "rows": 60,
+      "columnHits": [],
+      "cellHits": {
+        "0:ID": {
+          "count": 3,
+          "samples": [
+            "Server_OP_CashShop",
+            "Server_OP_CashSale",
+            "Server_OP_CashStore"
+          ]
+        },
+        "1:KOREA-TEST": {
+          "count": 1,
+          "samples": [
+            "CASH_STORE_KR.XTB"
+          ]
+        },
+        "2:KOREA-DEMO": {
+          "count": 1,
+          "samples": [
+            "CASH_STORE_KR.XTB"
+          ]
+        },
+        "3:TAIWAN-TEST": {
+          "count": 1,
+          "samples": [
+            "CASH_STORE_KR.XTB"
+          ]
+        },
+        "4:TAIWAN": {
+          "count": 1,
+          "samples": [
+            "CASH_STORE_KR.XTB"
+          ]
+        },
+        "5:JAPAN-IBT": {
+          "count": 1,
+          "samples": [
+            "CASH_STORE_JP.XTB"
+          ]
+        },
+        "6:JAPAN": {
+          "count": 1,
+          "samples": [
+            "CASH_STORE_JP.XTB"
+          ]
+        },
+        "7:ENGLISH-TEST": {
+          "count": 1,
+          "samples": [
+            "CASH_STORE_JP.XTB"
+          ]
+        },
+        "8:ENGLISH": {
+          "count": 1,
+          "samples": [
+            "CASH_STORE_JP.XTB"
+          ]
+        },
+        "9:CHINA": {
+          "count": 1,
+          "samples": [
+            "CASH_STORE_KR.XTB"
+          ]
+        },
+        "10:JAPAN-OBT": {
+          "count": 1,
+          "samples": [
+            "CASH_STORE_JP.XTB"
+          ]
+        },
+        "11:KOREA_BETA": {
+          "count": 1,
+          "samples": [
+            "CASH_STORE_KR.XTB"
+          ]
+        },
+        "12:KOREA_CS": {
+          "count": 1,
+          "samples": [
+            "CASH_STORE_KR.XTB"
+          ]
+        },
+        "13:INDONESIA-TEST": {
+          "count": 1,
+          "samples": [
+            "CASH_STORE_ID.XTB"
+          ]
+        },
+        "14:INDONESIA-CS": {
+          "count": 1,
+          "samples": [
+            "CASH_STORE_ID.XTB"
+          ]
+        },
+        "15:PHILIPPINE-TEST": {
+          "count": 1,
+          "samples": [
+            "CASH_STORE_KR.XTB"
+          ]
+        },
+        "16:PHILIPPINE-CS": {
+          "count": 1,
+          "samples": [
+            "CASH_STORE_KR.XTB"
+          ]
+        }
+      },
+      "commentCash": 4
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "qeon-quick-slots/1",
+  "note": "Default lab action bar. skills[] is the bar itself: the first entries are the skill icons (in bar order), then the item icons. skills[].id is the AListSkill id, i.e. the row index of data/skill_list.xtb (the client table holds 6051 rows, stride 0xd8). items[].index is the row index inside the item type table, the same packed handle the inventory records use, and items[].kind is that item type (4 = consumable). Two skill lists exist and they are not the same: learned is the character's own skill records (the 0x15 body block 0x308, 20 records of 30 bytes) that the client turns into skill-window command objects, while owned is the owned-skill list in the order the client holds it (the 0x16 subtype-0xe0 frame) - the bar only draws a skill the character owns and the client's own cast frame (C2S 0x62) carries the index of the skill inside that owned list, so owned[slot] is the skill a cast used. The two lists are separate because the archived 2013 client crashes while loading a 0x15 skill record whose skill id it cannot resolve (skill 2334 kills the client at load with an access violation in the window/message layer, so it cannot sit in the 0x15 block even though the client can cast it from the hotbar). skillInfo holds the same skill row facts for every owned skill: targetType is skill_list.xtb column 19 (1 = self, 2 = enemy), range is column 20 in world units and area is column 21 (the AoE radius; some attack rows leave column 20 empty and only give the area). Bar slot 1 is 2334 (SK_W_ACT_WINDSPIN_TU), the attack skill the live tutorial itself casts at a monster: the live owned list (0x16 subtype-0xe0) is [2331, 2334, 2332, 2333] in every live capture and the live cast frame (C2S 0x62) starts with the owned index 0x01, i.e. 2334. The client casts 2334 as a self/AoE attack (AListSkill row+0x41 = 1) while the server data calls it an enemy skill (column 19 = 2), so the server resolves the victim itself (the selected creature, else the nearest one inside the skill's range or area). The other live tutorial skills (2331, 2332, 2333) must stay out of the bar and the owned list: they are newer-game rows this client build cannot use at all. The old rows 201/246/37/31 stay in the learned list (the skill window) but are gone from the bar and the owned list: their client row+0x40 is 8, which routes the cast through the client's ground pick, and that path needs a per-object cell id (position+0x3c) this client build never sets, so every such cast is refused with STRID_CHAT_NEED_TARGET ('Need an opponent to use the skill'). items[].bag names the bag item the bar entry mirrors (the live bag sends the same rows: 4:8, 4:28, 4:92), so the server can refresh the bar copy of the stack count after a use; items[].heal is the effect amount from the item table row (offset +0x28) and items[].effect says which pool it restores (+0x44: 11 = HP, 12 = MP).",
+  "skills": [
+    {
+      "id": 2334,
+      "name": "SK_W_ACT_WINDSPIN_TU",
+      "targetType": 2,
+      "range": 0,
+      "area": 350
+    },
+    {
+      "id": 49,
+      "name": "SK_c_act_QUICKMOVE_01",
+      "targetType": 1,
+      "range": 0
+    }
+  ],
+  "learned": [
+    201,
+    244,
+    246,
+    37,
+    31,
+    49,
+    13
+  ],
+  "owned": [
+    2334,
+    49,
+    13
+  ],
+  "skillInfo": {
+    "2334": {
+      "name": "SK_W_ACT_WINDSPIN_TU",
+      "type": 4,
+      "targetType": 2,
+      "range": 0,
+      "area": 350
+    },
+    "49": {
+      "name": "SK_c_act_QUICKMOVE_01",
+      "type": 7,
+      "targetType": 1,
+      "range": 0
+    },
+    "201": {
+      "name": "SK_c_act_PowerStamp_01",
+      "targetType": 2,
+      "range": 200
+    },
+    "244": {
+      "name": "SK_c_act_HeavyStamp_01",
+      "targetType": 2,
+      "range": 200
+    },
+    "246": {
+      "name": "SK_c_act_HeavyStamp_03",
+      "targetType": 2,
+      "range": 200
+    },
+    "37": {
+      "name": "SK_c_act_QUADATTACK_01",
+      "targetType": 2,
+      "range": 180
+    },
+    "31": {
+      "name": "SK_c_act_DUALATTACK_01",
+      "targetType": 2,
+      "range": 160
+    },
+    "13": {
+      "name": "SK_C_ACT_Making",
+      "type": 21,
+      "targetType": 1,
+      "range": 0
+    }
+  },
+  "items": [
+    {
+      "kind": 4,
+      "index": 8,
+      "name": "CU_HPPOTION_DELUXE",
+      "heal": 2500,
+      "effect": "hp",
+      "bag": {
+        "type": 4,
+        "content": 8
+      }
+    },
+    {
+      "kind": 4,
+      "index": 28,
+      "name": "CU_MPPOTION_DELUXE",
+      "heal": 2500,
+      "effect": "mp",
+      "bag": {
+        "type": 4,
+        "content": 28
+      }
+    }
+  ]
+}

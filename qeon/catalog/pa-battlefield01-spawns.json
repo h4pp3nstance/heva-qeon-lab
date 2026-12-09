@@ -1,0 +1,119 @@
+{
+ "source": {
+  "mif": "ground/haz/pa_battlefield01/pa_battlefield01.mif",
+  "mifSha256": "c55bd4cab96a38604ce91bf4447f84668680d55a89137bf124c0e60abf72713b",
+  "zone": "Pa_Battlefield01",
+  "zoneRow": 250,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [
+  {
+   "seq": 0,
+   "templateIndex": 3368,
+   "name": "MON_WO_PVP_BOX_01",
+   "key": "None_Key",
+   "x": 6784.0,
+   "z": 4542.0,
+   "unusedField": 9.0,
+   "height": 1826.06,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 1,
+   "templateIndex": 3369,
+   "name": "MON_WO_PVP_BOX_02",
+   "key": "None_Key",
+   "x": 6761.0,
+   "z": 4268.0,
+   "unusedField": 8.0,
+   "height": 1827.53,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 2,
+   "templateIndex": 2736,
+   "name": "NPC_BATTLE_SUMMON_N_BOX",
+   "key": "None_Key",
+   "x": 8815.0,
+   "z": 12617.0,
+   "unusedField": 35.0,
+   "height": 4784.58,
+   "headingDegrees": 180.0
+  }
+ ],
+ "mobs": [],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 602,
+   "mifRow": 602,
+   "name": "SELL_DUN02_DOOR_NEW",
+   "key": "DVC_GATE_11",
+   "kind": 4,
+   "headingDegrees": 120.0,
+   "x": 4028.0,
+   "y": 2741.0,
+   "z": 4575.0,
+   "worldId": 101,
+   "clientComment": "셀레스테던젼2층문_new",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_800_2000_1000.PBM"
+  },
+  {
+   "seq": 1,
+   "row": 602,
+   "mifRow": 602,
+   "name": "SELL_DUN02_DOOR_NEW",
+   "key": "DVC_GATE_12",
+   "kind": 4,
+   "headingDegrees": 240.0,
+   "x": 13845.0,
+   "y": 2722.0,
+   "z": 4560.0,
+   "worldId": 102,
+   "clientComment": "셀레스테던젼2층문_new",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_800_2000_1000.PBM"
+  },
+  {
+   "seq": 2,
+   "row": 293,
+   "mifRow": 293,
+   "name": "Haz__BF_up_down_stone",
+   "key": "None_Key",
+   "kind": 6,
+   "headingDegrees": 0.0,
+   "x": 8994.0,
+   "y": 2096.0,
+   "z": 2671.0,
+   "worldId": 103,
+   "clientComment": "배틀필드상하이동발판(돌맹이)",
+   "actionType": 6,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 3,
+   "row": 293,
+   "mifRow": 293,
+   "name": "Haz__BF_up_down_stone",
+   "key": "None_Key",
+   "kind": 6,
+   "headingDegrees": 0.0,
+   "x": 8968.0,
+   "y": 2048.0,
+   "z": 5951.0,
+   "worldId": 104,
+   "clientComment": "배틀필드상하이동발판(돌맹이)",
+   "actionType": 6,
+   "jumpPower": null,
+   "collisionMesh": ""
+  }
+ ]
+}

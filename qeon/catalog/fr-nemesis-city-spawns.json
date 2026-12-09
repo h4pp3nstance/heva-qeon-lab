@@ -1,0 +1,4185 @@
+{
+ "source": {
+  "mif": "ground/frein/fr_nemesis_city/fr_nemesis_city.mif",
+  "mifSha256": "6968ec30dfad533c2fa41b4bf79da1e7597c5f725e5a47a770d86084f91c49e2",
+  "zone": "Fr_Nemesis_city",
+  "zoneRow": 280,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [
+  {
+   "seq": 0,
+   "templateIndex": 1254,
+   "name": "MON_FR_SOUL_N_BOSS",
+   "key": "None_Key",
+   "x": 39284.0,
+   "z": 27106.0,
+   "unusedField": 513.0,
+   "height": 4740.62,
+   "headingDegrees": 214.0
+  },
+  {
+   "seq": 1,
+   "templateIndex": 2777,
+   "name": "NPC_FR_RETURNSTONE_N_NEMESIS",
+   "key": "None_Key",
+   "x": 12121.0,
+   "z": 5247.0,
+   "unusedField": 11.0,
+   "height": 2920.43,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 2,
+   "templateIndex": 2780,
+   "name": "NPC_FR_KIENA_N_N",
+   "key": "None_Key",
+   "x": 6682.0,
+   "z": 7408.0,
+   "unusedField": 54.0,
+   "height": 2841.36,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 3,
+   "templateIndex": 2788,
+   "name": "NPC_FR_PEOPLE_N_01",
+   "key": "None_Key",
+   "x": 4808.0,
+   "z": 4318.0,
+   "unusedField": 7.0,
+   "height": 2603.75,
+   "headingDegrees": 178.0
+  },
+  {
+   "seq": 4,
+   "templateIndex": 2789,
+   "name": "NPC_FR_PEOPLE_N_02",
+   "key": "None_Key",
+   "x": 3290.0,
+   "z": 4329.0,
+   "unusedField": 7.0,
+   "height": 2605.07,
+   "headingDegrees": 181.0
+  },
+  {
+   "seq": 5,
+   "templateIndex": 2789,
+   "name": "NPC_FR_PEOPLE_N_02",
+   "key": "None_Key",
+   "x": 4461.0,
+   "z": 6345.0,
+   "unusedField": 7.0,
+   "height": 2893.36,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 6,
+   "templateIndex": 2787,
+   "name": "NPC_FR_GUARD_N_02",
+   "key": "None_Key",
+   "x": 2589.0,
+   "z": 6455.0,
+   "unusedField": 7.0,
+   "height": 2987.14,
+   "headingDegrees": 112.0
+  },
+  {
+   "seq": 7,
+   "templateIndex": 2786,
+   "name": "NPC_FR_GUARD_N_01",
+   "key": "None_Key",
+   "x": 2585.0,
+   "z": 6752.0,
+   "unusedField": 7.0,
+   "height": 2981.47,
+   "headingDegrees": 117.0
+  },
+  {
+   "seq": 8,
+   "templateIndex": 2785,
+   "name": "NPC_FR_RAHAR_N_NEMESIS",
+   "key": "None_Key",
+   "x": 10883.0,
+   "z": 8200.0,
+   "unusedField": 11.0,
+   "height": 2927.84,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 9,
+   "templateIndex": 2782,
+   "name": "NPC_FR_JUAN_N_N",
+   "key": "None_Key",
+   "x": 9052.0,
+   "z": 7670.0,
+   "unusedField": 312.0,
+   "height": 2949.68,
+   "headingDegrees": 221.0
+  },
+  {
+   "seq": 10,
+   "templateIndex": 2784,
+   "name": "NPC_FR_TEBE_N_N",
+   "key": "None_Key",
+   "x": 2002.0,
+   "z": 7900.0,
+   "unusedField": 5.0,
+   "height": 2976.49,
+   "headingDegrees": 163.0
+  },
+  {
+   "seq": 11,
+   "templateIndex": 2783,
+   "name": "NPC_FR_SELLION_N_N",
+   "key": "None_Key",
+   "x": 13551.0,
+   "z": 7672.0,
+   "unusedField": 344.0,
+   "height": 2925.99,
+   "headingDegrees": 213.0
+  },
+  {
+   "seq": 12,
+   "templateIndex": 2781,
+   "name": "NPC_FR_NUKE_N_N",
+   "key": "None_Key",
+   "x": 3972.0,
+   "z": 8161.0,
+   "unusedField": 7.0,
+   "height": 2939.21,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 13,
+   "templateIndex": 2778,
+   "name": "NPC_FR_CITY_N_NEMESIS",
+   "key": "None_Key",
+   "x": 9674.0,
+   "z": 4832.0,
+   "unusedField": 353.0,
+   "height": 2783.78,
+   "headingDegrees": 168.0
+  },
+  {
+   "seq": 14,
+   "templateIndex": 2776,
+   "name": "NPC_FR_KAI_N_NEMESIS",
+   "key": "None_Key",
+   "x": 10915.0,
+   "z": 5081.0,
+   "unusedField": 11.0,
+   "height": 2882.03,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 15,
+   "templateIndex": 2773,
+   "name": "NPC_FR_TEACHER_N_WORRIOR",
+   "key": "None_Key",
+   "x": 3242.0,
+   "z": 11044.0,
+   "unusedField": 29.0,
+   "height": 3998.39,
+   "headingDegrees": 155.0
+  },
+  {
+   "seq": 16,
+   "templateIndex": 2774,
+   "name": "NPC_FR_TEACHER_N_MAGICIAN",
+   "key": "None_Key",
+   "x": 5660.0,
+   "z": 11149.0,
+   "unusedField": 48.0,
+   "height": 4006.6,
+   "headingDegrees": 178.0
+  },
+  {
+   "seq": 17,
+   "templateIndex": 2775,
+   "name": "NPC_FR_TEACHER_N_HUNTER",
+   "key": "None_Key",
+   "x": 11888.0,
+   "z": 10696.0,
+   "unusedField": 16.0,
+   "height": 4186.39,
+   "headingDegrees": 186.0
+  },
+  {
+   "seq": 18,
+   "templateIndex": 2772,
+   "name": "NPC_CI_YANSEN_N_MAYOR",
+   "key": "None_Key",
+   "x": 9177.0,
+   "z": 12393.0,
+   "unusedField": 85.0,
+   "height": 5240.94,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 19,
+   "templateIndex": 2786,
+   "name": "NPC_FR_GUARD_N_01",
+   "key": "None_Key",
+   "x": 6137.0,
+   "z": 12416.0,
+   "unusedField": 86.0,
+   "height": 5290.23,
+   "headingDegrees": 107.0
+  },
+  {
+   "seq": 20,
+   "templateIndex": 2787,
+   "name": "NPC_FR_GUARD_N_02",
+   "key": "None_Key",
+   "x": 6162.0,
+   "z": 12693.0,
+   "unusedField": 86.0,
+   "height": 5289.2,
+   "headingDegrees": 102.0
+  },
+  {
+   "seq": 21,
+   "templateIndex": 2779,
+   "name": "NPC_FR_QUESTBOARD_N_NEMESIS",
+   "key": "None_Key",
+   "x": 12226.0,
+   "z": 8041.0,
+   "unusedField": 337.0,
+   "height": 2919.69,
+   "headingDegrees": 184.0
+  },
+  {
+   "seq": 22,
+   "templateIndex": 2806,
+   "name": "NPC_FR_NEMESIS_N_ALBERT",
+   "key": "None_Key",
+   "x": 30886.0,
+   "z": 19800.0,
+   "unusedField": 430.0,
+   "height": 3045.3,
+   "headingDegrees": 151.0
+  },
+  {
+   "seq": 23,
+   "templateIndex": 2807,
+   "name": "NPC_FR_NEMESIS_N_SIAHNA",
+   "key": "None_Key",
+   "x": 30820.0,
+   "z": 20037.0,
+   "unusedField": 430.0,
+   "height": 3101.5,
+   "headingDegrees": 125.0
+  },
+  {
+   "seq": 24,
+   "templateIndex": 2808,
+   "name": "NPC_FR_NEMESIS_N_HUW",
+   "key": "None_Key",
+   "x": 32091.0,
+   "z": 14966.0,
+   "unusedField": 449.0,
+   "height": 2098.36,
+   "headingDegrees": 101.0
+  },
+  {
+   "seq": 25,
+   "templateIndex": 2809,
+   "name": "NPC_FR_NEMESIS_N_JEROM",
+   "key": "None_Key",
+   "x": 32226.0,
+   "z": 15200.0,
+   "unusedField": 447.0,
+   "height": 2095.24,
+   "headingDegrees": 133.0
+  },
+  {
+   "seq": 26,
+   "templateIndex": 2810,
+   "name": "NPC_FR_NEMESIS_N_KOON",
+   "key": "None_Key",
+   "x": 31439.0,
+   "z": 9005.0,
+   "unusedField": 477.0,
+   "height": 1698.83,
+   "headingDegrees": 41.0
+  },
+  {
+   "seq": 27,
+   "templateIndex": 2791,
+   "name": "NPC_FR_NEMESIS_N_FARRELL",
+   "key": "None_Key",
+   "x": 6233.0,
+   "z": 5625.0,
+   "unusedField": 54.0,
+   "height": 2611.66,
+   "headingDegrees": 156.0
+  },
+  {
+   "seq": 28,
+   "templateIndex": 2792,
+   "name": "NPC_FR_NEMESIS_N_BLUEKNIGHT",
+   "key": "None_Key",
+   "x": 6116.0,
+   "z": 5249.0,
+   "unusedField": 54.0,
+   "height": 2621.57,
+   "headingDegrees": 335.0
+  },
+  {
+   "seq": 29,
+   "templateIndex": 2792,
+   "name": "NPC_FR_NEMESIS_N_BLUEKNIGHT",
+   "key": "None_Key",
+   "x": 6347.0,
+   "z": 5361.0,
+   "unusedField": 54.0,
+   "height": 2617.1,
+   "headingDegrees": 334.0
+  },
+  {
+   "seq": 30,
+   "templateIndex": 2792,
+   "name": "NPC_FR_NEMESIS_N_BLUEKNIGHT",
+   "key": "None_Key",
+   "x": 6571.0,
+   "z": 5473.0,
+   "unusedField": 54.0,
+   "height": 2612.97,
+   "headingDegrees": 334.0
+  },
+  {
+   "seq": 31,
+   "templateIndex": 2792,
+   "name": "NPC_FR_NEMESIS_N_BLUEKNIGHT",
+   "key": "None_Key",
+   "x": 6206.0,
+   "z": 5045.0,
+   "unusedField": 54.0,
+   "height": 2614.25,
+   "headingDegrees": 336.0
+  },
+  {
+   "seq": 32,
+   "templateIndex": 2792,
+   "name": "NPC_FR_NEMESIS_N_BLUEKNIGHT",
+   "key": "None_Key",
+   "x": 6436.0,
+   "z": 5160.0,
+   "unusedField": 54.0,
+   "height": 2610.79,
+   "headingDegrees": 335.0
+  },
+  {
+   "seq": 33,
+   "templateIndex": 2792,
+   "name": "NPC_FR_NEMESIS_N_BLUEKNIGHT",
+   "key": "None_Key",
+   "x": 6676.0,
+   "z": 5261.0,
+   "unusedField": 54.0,
+   "height": 2609.9,
+   "headingDegrees": 335.0
+  },
+  {
+   "seq": 34,
+   "templateIndex": 2793,
+   "name": "NPC_FR_NEMESIS_N_BLUEPRIEST",
+   "key": "None_Key",
+   "x": 6295.0,
+   "z": 4841.0,
+   "unusedField": 54.0,
+   "height": 2611.26,
+   "headingDegrees": 336.0
+  },
+  {
+   "seq": 35,
+   "templateIndex": 2793,
+   "name": "NPC_FR_NEMESIS_N_BLUEPRIEST",
+   "key": "None_Key",
+   "x": 6532.0,
+   "z": 4949.0,
+   "unusedField": 54.0,
+   "height": 2610.18,
+   "headingDegrees": 335.0
+  },
+  {
+   "seq": 36,
+   "templateIndex": 2793,
+   "name": "NPC_FR_NEMESIS_N_BLUEPRIEST",
+   "key": "None_Key",
+   "x": 6779.0,
+   "z": 5060.0,
+   "unusedField": 54.0,
+   "height": 2609.75,
+   "headingDegrees": 334.0
+  },
+  {
+   "seq": 37,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 23697.0,
+   "z": 16292.0,
+   "unusedField": 608.0,
+   "height": 2633.91,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 38,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 30028.0,
+   "z": 19492.0,
+   "unusedField": 430.0,
+   "height": 3004.82,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 39,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 30117.0,
+   "z": 19363.0,
+   "unusedField": 430.0,
+   "height": 2994.89,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 40,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 27771.0,
+   "z": 12783.0,
+   "unusedField": 453.0,
+   "height": 2107.79,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 41,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 27893.0,
+   "z": 12857.0,
+   "unusedField": 453.0,
+   "height": 2107.79,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 42,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 29799.0,
+   "z": 11786.0,
+   "unusedField": 465.0,
+   "height": 1936.26,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 43,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 35680.0,
+   "z": 10649.0,
+   "unusedField": 460.0,
+   "height": 1702.79,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 44,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 35787.0,
+   "z": 10707.0,
+   "unusedField": 460.0,
+   "height": 1708.61,
+   "headingDegrees": 143.0
+  },
+  {
+   "seq": 45,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 38418.0,
+   "z": 15411.0,
+   "unusedField": 442.0,
+   "height": 2826.41,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 46,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 36198.0,
+   "z": 21634.0,
+   "unusedField": 435.0,
+   "height": 3054.19,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 47,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 38816.0,
+   "z": 23995.0,
+   "unusedField": 623.0,
+   "height": 3975.19,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 48,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 36727.0,
+   "z": 27375.0,
+   "unusedField": 515.0,
+   "height": 4485.94,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 49,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 26025.0,
+   "z": 19814.0,
+   "unusedField": 562.0,
+   "height": 3490.59,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 50,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 26692.0,
+   "z": 23693.0,
+   "unusedField": 488.0,
+   "height": 3315.0,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 51,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 32668.0,
+   "z": 26194.0,
+   "unusedField": 566.0,
+   "height": 3979.84,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 52,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 32275.0,
+   "z": 28284.0,
+   "unusedField": 527.0,
+   "height": 4763.86,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 53,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 32018.0,
+   "z": 14792.0,
+   "unusedField": 449.0,
+   "height": 2094.02,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 54,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 34097.0,
+   "z": 22804.0,
+   "unusedField": 492.0,
+   "height": 3484.77,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 55,
+   "templateIndex": 3352,
+   "name": "MON_WO_MEDIUM_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 23722.0,
+   "z": 16149.0,
+   "unusedField": 608.0,
+   "height": 2634.12,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 56,
+   "templateIndex": 3352,
+   "name": "MON_WO_MEDIUM_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 30196.0,
+   "z": 19454.0,
+   "unusedField": 430.0,
+   "height": 3009.67,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 57,
+   "templateIndex": 3352,
+   "name": "MON_WO_MEDIUM_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 38812.0,
+   "z": 24165.0,
+   "unusedField": 623.0,
+   "height": 3968.34,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 58,
+   "templateIndex": 3352,
+   "name": "MON_WO_MEDIUM_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 38297.0,
+   "z": 15369.0,
+   "unusedField": 442.0,
+   "height": 2823.06,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 59,
+   "templateIndex": 3352,
+   "name": "MON_WO_MEDIUM_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 38472.0,
+   "z": 15513.0,
+   "unusedField": 442.0,
+   "height": 2827.51,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 60,
+   "templateIndex": 3352,
+   "name": "MON_WO_MEDIUM_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 37609.0,
+   "z": 26213.0,
+   "unusedField": 517.0,
+   "height": 4464.23,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 61,
+   "templateIndex": 3352,
+   "name": "MON_WO_MEDIUM_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 37576.0,
+   "z": 26084.0,
+   "unusedField": 517.0,
+   "height": 4449.52,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 62,
+   "templateIndex": 3352,
+   "name": "MON_WO_MEDIUM_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 27778.0,
+   "z": 12966.0,
+   "unusedField": 453.0,
+   "height": 2107.78,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 63,
+   "templateIndex": 3352,
+   "name": "MON_WO_MEDIUM_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 35543.0,
+   "z": 13012.0,
+   "unusedField": 456.0,
+   "height": 1895.34,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 64,
+   "templateIndex": 3352,
+   "name": "MON_WO_MEDIUM_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 35695.0,
+   "z": 12964.0,
+   "unusedField": 483.0,
+   "height": 1895.34,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 65,
+   "templateIndex": 3352,
+   "name": "MON_WO_MEDIUM_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 27384.0,
+   "z": 27908.0,
+   "unusedField": 532.0,
+   "height": 4404.78,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 66,
+   "templateIndex": 3352,
+   "name": "MON_WO_MEDIUM_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 27278.0,
+   "z": 27815.0,
+   "unusedField": 532.0,
+   "height": 4393.05,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 67,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 23576.0,
+   "z": 16163.0,
+   "unusedField": 608.0,
+   "height": 2634.3,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 68,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 36364.0,
+   "z": 21708.0,
+   "unusedField": 435.0,
+   "height": 3070.6,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 69,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 31948.0,
+   "z": 14915.0,
+   "unusedField": 449.0,
+   "height": 2095.93,
+   "headingDegrees": 159.0
+  },
+  {
+   "seq": 70,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 35751.0,
+   "z": 10531.0,
+   "unusedField": 460.0,
+   "height": 1704.21,
+   "headingDegrees": 169.0
+  },
+  {
+   "seq": 71,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 35410.0,
+   "z": 13149.0,
+   "unusedField": 456.0,
+   "height": 2007.77,
+   "headingDegrees": 181.0
+  },
+  {
+   "seq": 72,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 29919.0,
+   "z": 11855.0,
+   "unusedField": 454.0,
+   "height": 1936.26,
+   "headingDegrees": 148.0
+  },
+  {
+   "seq": 73,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 32822.0,
+   "z": 26209.0,
+   "unusedField": 491.0,
+   "height": 3991.64,
+   "headingDegrees": 156.0
+  },
+  {
+   "seq": 74,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 32135.0,
+   "z": 28208.0,
+   "unusedField": 527.0,
+   "height": 4745.84,
+   "headingDegrees": 156.0
+  },
+  {
+   "seq": 75,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 26185.0,
+   "z": 19802.0,
+   "unusedField": 562.0,
+   "height": 3498.18,
+   "headingDegrees": 162.0
+  },
+  {
+   "seq": 76,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 26564.0,
+   "z": 23593.0,
+   "unusedField": 488.0,
+   "height": 3314.7,
+   "headingDegrees": 201.0
+  },
+  {
+   "seq": 77,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 26729.0,
+   "z": 23833.0,
+   "unusedField": 488.0,
+   "height": 3318.79,
+   "headingDegrees": 160.0
+  },
+  {
+   "seq": 78,
+   "templateIndex": 3352,
+   "name": "MON_WO_MEDIUM_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 34229.0,
+   "z": 22867.0,
+   "unusedField": 492.0,
+   "height": 3494.47,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 79,
+   "templateIndex": 1255,
+   "name": "MON_FR_IRONPIRATE_FIELD_SCOUT",
+   "key": "None_Key",
+   "x": 33722.0,
+   "z": 14104.0,
+   "unusedField": 452.0,
+   "height": 1978.91,
+   "headingDegrees": 208.0
+  },
+  {
+   "seq": 80,
+   "templateIndex": 1255,
+   "name": "MON_FR_IRONPIRATE_FIELD_SCOUT",
+   "key": "None_Key",
+   "x": 33444.0,
+   "z": 14013.0,
+   "unusedField": 452.0,
+   "height": 1978.91,
+   "headingDegrees": 106.0
+  },
+  {
+   "seq": 81,
+   "templateIndex": 1255,
+   "name": "MON_FR_IRONPIRATE_FIELD_SCOUT",
+   "key": "None_Key",
+   "x": 34654.0,
+   "z": 12884.0,
+   "unusedField": 456.0,
+   "height": 1895.34,
+   "headingDegrees": 149.0
+  },
+  {
+   "seq": 82,
+   "templateIndex": 1255,
+   "name": "MON_FR_IRONPIRATE_FIELD_SCOUT",
+   "key": "None_Key",
+   "x": 34968.0,
+   "z": 12802.0,
+   "unusedField": 456.0,
+   "height": 1895.34,
+   "headingDegrees": 222.0
+  },
+  {
+   "seq": 83,
+   "templateIndex": 1255,
+   "name": "MON_FR_IRONPIRATE_FIELD_SCOUT",
+   "key": "None_Key",
+   "x": 28536.0,
+   "z": 11088.0,
+   "unusedField": 463.0,
+   "height": 1936.27,
+   "headingDegrees": 175.0
+  },
+  {
+   "seq": 84,
+   "templateIndex": 1256,
+   "name": "MON_FR_IRONPIRATE_FIELD_PLUNDER",
+   "key": "None_Key",
+   "x": 28351.0,
+   "z": 10878.0,
+   "unusedField": 463.0,
+   "height": 1936.27,
+   "headingDegrees": 70.0
+  },
+  {
+   "seq": 85,
+   "templateIndex": 1256,
+   "name": "MON_FR_IRONPIRATE_FIELD_PLUNDER",
+   "key": "None_Key",
+   "x": 32559.0,
+   "z": 12373.0,
+   "unusedField": 605.0,
+   "height": 1742.67,
+   "headingDegrees": 341.0
+  },
+  {
+   "seq": 86,
+   "templateIndex": 1256,
+   "name": "MON_FR_IRONPIRATE_FIELD_PLUNDER",
+   "key": "None_Key",
+   "x": 32827.0,
+   "z": 12431.0,
+   "unusedField": 605.0,
+   "height": 1742.67,
+   "headingDegrees": 345.0
+  },
+  {
+   "seq": 87,
+   "templateIndex": 1256,
+   "name": "MON_FR_IRONPIRATE_FIELD_PLUNDER",
+   "key": "None_Key",
+   "x": 30975.0,
+   "z": 11993.0,
+   "unusedField": 454.0,
+   "height": 1936.26,
+   "headingDegrees": 82.0
+  },
+  {
+   "seq": 88,
+   "templateIndex": 1256,
+   "name": "MON_FR_IRONPIRATE_FIELD_PLUNDER",
+   "key": "None_Key",
+   "x": 31019.0,
+   "z": 11747.0,
+   "unusedField": 454.0,
+   "height": 1936.27,
+   "headingDegrees": 76.0
+  },
+  {
+   "seq": 89,
+   "templateIndex": 3358,
+   "name": "NPC_N_MINERAL_N_N_PART14",
+   "key": "None_Key",
+   "x": 23919.0,
+   "z": 17519.0,
+   "unusedField": 423.0,
+   "height": 2734.62,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 90,
+   "templateIndex": 3358,
+   "name": "NPC_N_MINERAL_N_N_PART14",
+   "key": "None_Key",
+   "x": 32225.0,
+   "z": 20022.0,
+   "unusedField": 430.0,
+   "height": 2519.36,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 91,
+   "templateIndex": 3358,
+   "name": "NPC_N_MINERAL_N_N_PART14",
+   "key": "None_Key",
+   "x": 37118.0,
+   "z": 27544.0,
+   "unusedField": 511.0,
+   "height": 4755.25,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 92,
+   "templateIndex": 3359,
+   "name": "NPC_N_WOOD_N_N_PART14",
+   "key": "None_Key",
+   "x": 40089.0,
+   "z": 16501.0,
+   "unusedField": 578.0,
+   "height": 2983.47,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 93,
+   "templateIndex": 3359,
+   "name": "NPC_N_WOOD_N_N_PART14",
+   "key": "None_Key",
+   "x": 29542.0,
+   "z": 28841.0,
+   "unusedField": 534.0,
+   "height": 4540.94,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 94,
+   "templateIndex": 3359,
+   "name": "NPC_N_WOOD_N_N_PART14",
+   "key": "None_Key",
+   "x": 35177.0,
+   "z": 14177.0,
+   "unusedField": 450.0,
+   "height": 2303.27,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 95,
+   "templateIndex": 3360,
+   "name": "NPC_N_GOLD_N_N_PART14",
+   "key": "None_Key",
+   "x": 40103.0,
+   "z": 25322.0,
+   "unusedField": 512.0,
+   "height": 4832.8,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 96,
+   "templateIndex": 2834,
+   "name": "NPC_FR_DUNGEON_N_CHALLENGE",
+   "key": "None_Key",
+   "x": 5797.0,
+   "z": 12937.0,
+   "unusedField": 86.0,
+   "height": 5296.97,
+   "headingDegrees": 183.0
+  },
+  {
+   "seq": 97,
+   "templateIndex": 2804,
+   "name": "NPC_FR_NEMESIS_N_ARPIRH",
+   "key": "None_Key",
+   "x": 38607.0,
+   "z": 33116.0,
+   "unusedField": 652.0,
+   "height": 4581.39,
+   "headingDegrees": 203.0
+  },
+  {
+   "seq": 98,
+   "templateIndex": 2805,
+   "name": "NPC_FR_NEMESIS_N_ARPIRHSTONE",
+   "key": "None_Key",
+   "x": 38474.0,
+   "z": 33516.0,
+   "unusedField": 651.0,
+   "height": 4581.39,
+   "headingDegrees": 164.0
+  },
+  {
+   "seq": 99,
+   "templateIndex": 2814,
+   "name": "NPC_FR_PEOPLE_N_03",
+   "key": "None_Key",
+   "x": 6762.0,
+   "z": 10163.0,
+   "unusedField": 33.0,
+   "height": 3997.25,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 100,
+   "templateIndex": 2814,
+   "name": "NPC_FR_PEOPLE_N_03",
+   "key": "None_Key",
+   "x": 8587.0,
+   "z": 6330.0,
+   "unusedField": 296.0,
+   "height": 2925.96,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 101,
+   "templateIndex": 2788,
+   "name": "NPC_FR_PEOPLE_N_01",
+   "key": "None_Key",
+   "x": 11304.0,
+   "z": 6788.0,
+   "unusedField": 11.0,
+   "height": 2921.09,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 102,
+   "templateIndex": 2789,
+   "name": "NPC_FR_PEOPLE_N_02",
+   "key": "None_Key",
+   "x": 7433.0,
+   "z": 10739.0,
+   "unusedField": 17.0,
+   "height": 4022.18,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 103,
+   "templateIndex": 2786,
+   "name": "NPC_FR_GUARD_N_01",
+   "key": "None_Key",
+   "x": 8384.0,
+   "z": 9892.0,
+   "unusedField": 17.0,
+   "height": 4067.47,
+   "headingDegrees": 289.0
+  },
+  {
+   "seq": 104,
+   "templateIndex": 2787,
+   "name": "NPC_FR_GUARD_N_02",
+   "key": "None_Key",
+   "x": 8288.0,
+   "z": 9608.0,
+   "unusedField": 17.0,
+   "height": 4053.63,
+   "headingDegrees": 279.0
+  },
+  {
+   "seq": 105,
+   "templateIndex": 2831,
+   "name": "NPC_FR_AVRIL_N_GUARD",
+   "key": "None_Key",
+   "x": 11622.0,
+   "z": 2606.0,
+   "unusedField": 381.0,
+   "height": 2130.79,
+   "headingDegrees": 130.0
+  },
+  {
+   "seq": 106,
+   "templateIndex": 2831,
+   "name": "NPC_FR_AVRIL_N_GUARD",
+   "key": "None_Key",
+   "x": 10782.0,
+   "z": 1558.0,
+   "unusedField": 377.0,
+   "height": 2171.45,
+   "headingDegrees": 158.0
+  },
+  {
+   "seq": 107,
+   "templateIndex": 2831,
+   "name": "NPC_FR_AVRIL_N_GUARD",
+   "key": "None_Key",
+   "x": 12992.0,
+   "z": 2283.0,
+   "unusedField": 375.0,
+   "height": 2333.1,
+   "headingDegrees": 154.0
+  },
+  {
+   "seq": 108,
+   "templateIndex": 2831,
+   "name": "NPC_FR_AVRIL_N_GUARD",
+   "key": "None_Key",
+   "x": 12440.0,
+   "z": 1080.0,
+   "unusedField": 375.0,
+   "height": 2103.18,
+   "headingDegrees": 265.0
+  },
+  {
+   "seq": 109,
+   "templateIndex": 2822,
+   "name": "NPC_FR_SNOW_N_GUARD",
+   "key": "None_Key",
+   "x": 11228.0,
+   "z": 1282.0,
+   "unusedField": 375.0,
+   "height": 2160.41,
+   "headingDegrees": 266.0
+  },
+  {
+   "seq": 110,
+   "templateIndex": 2822,
+   "name": "NPC_FR_SNOW_N_GUARD",
+   "key": "None_Key",
+   "x": 12058.0,
+   "z": 1030.0,
+   "unusedField": 375.0,
+   "height": 2134.11,
+   "headingDegrees": 98.0
+  },
+  {
+   "seq": 111,
+   "templateIndex": 2822,
+   "name": "NPC_FR_SNOW_N_GUARD",
+   "key": "None_Key",
+   "x": 12790.0,
+   "z": 1653.0,
+   "unusedField": 375.0,
+   "height": 2352.32,
+   "headingDegrees": 252.0
+  },
+  {
+   "seq": 112,
+   "templateIndex": 2822,
+   "name": "NPC_FR_SNOW_N_GUARD",
+   "key": "None_Key",
+   "x": 12029.0,
+   "z": 2685.0,
+   "unusedField": 375.0,
+   "height": 2103.83,
+   "headingDegrees": 218.0
+  },
+  {
+   "seq": 113,
+   "templateIndex": 2822,
+   "name": "NPC_FR_SNOW_N_GUARD",
+   "key": "None_Key",
+   "x": 13195.0,
+   "z": 2090.0,
+   "unusedField": 375.0,
+   "height": 2320.34,
+   "headingDegrees": 301.0
+  },
+  {
+   "seq": 114,
+   "templateIndex": 2851,
+   "name": "NPC_FR_TEACHER_N_SUMMON",
+   "key": "None_Key",
+   "x": 4562.0,
+   "z": 10959.0,
+   "unusedField": 15.0,
+   "height": 3979.18,
+   "headingDegrees": 189.0
+  },
+  {
+   "seq": 115,
+   "templateIndex": 1583,
+   "name": "MON_FR_FIELDBOSS_SHAIA",
+   "key": "NPC_FIELDBOSS_SHAIA",
+   "x": 38116.0,
+   "z": 23490.0,
+   "unusedField": 485.0,
+   "height": 3970.08,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 116,
+   "templateIndex": 1279,
+   "name": "MON_FR_TARGET_BARBASA_N",
+   "key": "None_Key",
+   "x": 27689.0,
+   "z": 18150.0,
+   "unusedField": 425.0,
+   "height": 2863.61,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 117,
+   "templateIndex": 1280,
+   "name": "MON_FR_TARGET_RUSHOUN_N",
+   "key": "None_Key",
+   "x": 28598.0,
+   "z": 12739.0,
+   "unusedField": 453.0,
+   "height": 2107.79,
+   "headingDegrees": 180.0
+  }
+ ],
+ "mobs": [
+  {
+   "seq": 0,
+   "pool": 0,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 25936.62,
+   "z": 16329.0,
+   "height": 2535.71,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 1,
+   "pool": 0,
+   "poolIndex": 1,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 25936.62,
+   "z": 16329.0,
+   "height": 2535.71,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 2,
+   "pool": 1,
+   "poolIndex": 0,
+   "row": 1255,
+   "name": "MON_FR_IRONPIRATE_FIELD_SCOUT",
+   "x": 31340.63,
+   "z": 12999.54,
+   "height": 1822.07,
+   "radius": 400.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 3,
+   "pool": 1,
+   "poolIndex": 1,
+   "row": 1255,
+   "name": "MON_FR_IRONPIRATE_FIELD_SCOUT",
+   "x": 31340.63,
+   "z": 12999.54,
+   "height": 1822.07,
+   "radius": 400.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 4,
+   "pool": 2,
+   "poolIndex": 0,
+   "row": 0,
+   "name": "",
+   "x": 29184.52,
+   "z": 12478.31,
+   "height": 2107.79,
+   "radius": 400.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 5,
+   "pool": 2,
+   "poolIndex": 1,
+   "row": 0,
+   "name": "",
+   "x": 29184.52,
+   "z": 12478.31,
+   "height": 2107.79,
+   "radius": 400.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 6,
+   "pool": 3,
+   "poolIndex": 0,
+   "row": 1255,
+   "name": "MON_FR_IRONPIRATE_FIELD_SCOUT",
+   "x": 33631.84,
+   "z": 11902.33,
+   "height": 1742.67,
+   "radius": 400.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 7,
+   "pool": 3,
+   "poolIndex": 1,
+   "row": 1255,
+   "name": "MON_FR_IRONPIRATE_FIELD_SCOUT",
+   "x": 33631.84,
+   "z": 11902.33,
+   "height": 1742.67,
+   "radius": 400.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 8,
+   "pool": 4,
+   "poolIndex": 0,
+   "row": 0,
+   "name": "",
+   "x": 35290.48,
+   "z": 11060.83,
+   "height": 1689.47,
+   "radius": 400.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 9,
+   "pool": 4,
+   "poolIndex": 1,
+   "row": 0,
+   "name": "",
+   "x": 35290.48,
+   "z": 11060.83,
+   "height": 1689.47,
+   "radius": 400.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 10,
+   "pool": 4,
+   "poolIndex": 2,
+   "row": 0,
+   "name": "",
+   "x": 35290.48,
+   "z": 11060.83,
+   "height": 1689.47,
+   "radius": 400.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 11,
+   "pool": 5,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 28145.84,
+   "z": 17742.5,
+   "height": 2837.96,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 12,
+   "pool": 5,
+   "poolIndex": 1,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 28145.84,
+   "z": 17742.5,
+   "height": 2837.96,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 13,
+   "pool": 5,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 28145.84,
+   "z": 17742.5,
+   "height": 2837.96,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 14,
+   "pool": 6,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 29941.48,
+   "z": 17605.21,
+   "height": 2605.42,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 15,
+   "pool": 6,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 29941.48,
+   "z": 17605.21,
+   "height": 2605.42,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 16,
+   "pool": 6,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 29941.48,
+   "z": 17605.21,
+   "height": 2605.42,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 17,
+   "pool": 7,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 30297.06,
+   "z": 17659.19,
+   "height": 2613.27,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 18,
+   "pool": 7,
+   "poolIndex": 1,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 30297.06,
+   "z": 17659.19,
+   "height": 2613.27,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 19,
+   "pool": 8,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 32919.24,
+   "z": 19210.07,
+   "height": 2490.36,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 20,
+   "pool": 8,
+   "poolIndex": 1,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 32919.24,
+   "z": 19210.07,
+   "height": 2490.36,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 21,
+   "pool": 9,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 27574.72,
+   "z": 21147.64,
+   "height": 3145.93,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 22,
+   "pool": 9,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 27574.72,
+   "z": 21147.64,
+   "height": 3145.93,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 23,
+   "pool": 10,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 27377.65,
+   "z": 21527.38,
+   "height": 3220.96,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 24,
+   "pool": 10,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 27377.65,
+   "z": 21527.38,
+   "height": 3220.96,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 25,
+   "pool": 10,
+   "poolIndex": 2,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 27377.65,
+   "z": 21527.38,
+   "height": 3220.96,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 26,
+   "pool": 11,
+   "poolIndex": 0,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 27258.24,
+   "z": 23510.42,
+   "height": 3367.12,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 27,
+   "pool": 11,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 27258.24,
+   "z": 23510.42,
+   "height": 3367.12,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 28,
+   "pool": 12,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 27705.2,
+   "z": 23656.85,
+   "height": 3405.27,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 29,
+   "pool": 12,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 27705.2,
+   "z": 23656.85,
+   "height": 3405.27,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 30,
+   "pool": 12,
+   "poolIndex": 2,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 27705.2,
+   "z": 23656.85,
+   "height": 3405.27,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 31,
+   "pool": 13,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 29597.38,
+   "z": 24383.2,
+   "height": 3583.79,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 32,
+   "pool": 13,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 29597.38,
+   "z": 24383.2,
+   "height": 3583.79,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 33,
+   "pool": 14,
+   "poolIndex": 0,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 29201.69,
+   "z": 24134.04,
+   "height": 3543.66,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 34,
+   "pool": 14,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 29201.69,
+   "z": 24134.04,
+   "height": 3543.66,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 35,
+   "pool": 15,
+   "poolIndex": 0,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 38074.99,
+   "z": 27360.25,
+   "height": 4743.57,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    30
+   ]
+  },
+  {
+   "seq": 36,
+   "pool": 15,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 38074.99,
+   "z": 27360.25,
+   "height": 4743.57,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    30
+   ]
+  },
+  {
+   "seq": 37,
+   "pool": 16,
+   "poolIndex": 0,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 39461.7,
+   "z": 26191.14,
+   "height": 4757.84,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    30
+   ]
+  },
+  {
+   "seq": 38,
+   "pool": 16,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 39461.7,
+   "z": 26191.14,
+   "height": 4757.84,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    30
+   ]
+  },
+  {
+   "seq": 39,
+   "pool": 17,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 25539.85,
+   "z": 15990.46,
+   "height": 2531.49,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 40,
+   "pool": 17,
+   "poolIndex": 1,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 25539.85,
+   "z": 15990.46,
+   "height": 2531.49,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 41,
+   "pool": 18,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 25257.22,
+   "z": 17246.22,
+   "height": 2493.43,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 42,
+   "pool": 18,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 25257.22,
+   "z": 17246.22,
+   "height": 2493.43,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 43,
+   "pool": 19,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 24855.77,
+   "z": 16986.53,
+   "height": 2546.24,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 44,
+   "pool": 19,
+   "poolIndex": 1,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 24855.77,
+   "z": 16986.53,
+   "height": 2546.24,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 45,
+   "pool": 20,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 27631.24,
+   "z": 17644.83,
+   "height": 2841.83,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 46,
+   "pool": 20,
+   "poolIndex": 1,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 27631.24,
+   "z": 17644.83,
+   "height": 2841.83,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 47,
+   "pool": 21,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 32255.53,
+   "z": 18068.53,
+   "height": 2499.89,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 48,
+   "pool": 21,
+   "poolIndex": 1,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 32255.53,
+   "z": 18068.53,
+   "height": 2499.89,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 49,
+   "pool": 21,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 32255.53,
+   "z": 18068.53,
+   "height": 2499.89,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 50,
+   "pool": 22,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 37342.16,
+   "z": 20266.49,
+   "height": 3045.74,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 51,
+   "pool": 22,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 37342.16,
+   "z": 20266.49,
+   "height": 3045.74,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 52,
+   "pool": 23,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 36948.36,
+   "z": 19978.29,
+   "height": 3067.89,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 53,
+   "pool": 23,
+   "poolIndex": 1,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 36948.36,
+   "z": 19978.29,
+   "height": 3067.89,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 54,
+   "pool": 23,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 36948.36,
+   "z": 19978.29,
+   "height": 3067.89,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 55,
+   "pool": 24,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 35890.36,
+   "z": 20682.72,
+   "height": 2975.84,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 56,
+   "pool": 24,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 35890.36,
+   "z": 20682.72,
+   "height": 2975.84,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 57,
+   "pool": 24,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 35890.36,
+   "z": 20682.72,
+   "height": 2975.84,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 58,
+   "pool": 25,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 36218.73,
+   "z": 21029.54,
+   "height": 3010.22,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 59,
+   "pool": 25,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 36218.73,
+   "z": 21029.54,
+   "height": 3010.22,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 60,
+   "pool": 26,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 34307.41,
+   "z": 20343.09,
+   "height": 2726.81,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 61,
+   "pool": 26,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 34307.41,
+   "z": 20343.09,
+   "height": 2726.81,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 62,
+   "pool": 27,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 34455.96,
+   "z": 19893.7,
+   "height": 2757.89,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 63,
+   "pool": 27,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 34455.96,
+   "z": 19893.7,
+   "height": 2757.89,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 64,
+   "pool": 28,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 36217.23,
+   "z": 23911.04,
+   "height": 3788.12,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 65,
+   "pool": 28,
+   "poolIndex": 1,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 36217.23,
+   "z": 23911.04,
+   "height": 3788.12,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 66,
+   "pool": 29,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 36337.34,
+   "z": 23512.36,
+   "height": 3758.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 67,
+   "pool": 29,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 36337.34,
+   "z": 23512.36,
+   "height": 3758.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 68,
+   "pool": 29,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 36337.34,
+   "z": 23512.36,
+   "height": 3758.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 69,
+   "pool": 30,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 32491.44,
+   "z": 16399.98,
+   "height": 2449.85,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 70,
+   "pool": 30,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 32491.44,
+   "z": 16399.98,
+   "height": 2449.85,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 71,
+   "pool": 31,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 32273.7,
+   "z": 16803.91,
+   "height": 2442.24,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 72,
+   "pool": 31,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 32273.7,
+   "z": 16803.91,
+   "height": 2442.24,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 73,
+   "pool": 32,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 33397.88,
+   "z": 17111.2,
+   "height": 2514.2,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 74,
+   "pool": 32,
+   "poolIndex": 1,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 33397.88,
+   "z": 17111.2,
+   "height": 2514.2,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 75,
+   "pool": 33,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 33529.68,
+   "z": 16740.81,
+   "height": 2507.92,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 76,
+   "pool": 33,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 33529.68,
+   "z": 16740.81,
+   "height": 2507.92,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 77,
+   "pool": 34,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 34406.93,
+   "z": 23623.03,
+   "height": 3568.18,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 78,
+   "pool": 34,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 34406.93,
+   "z": 23623.03,
+   "height": 3568.18,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 79,
+   "pool": 34,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 34406.93,
+   "z": 23623.03,
+   "height": 3568.18,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 80,
+   "pool": 35,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 33894.49,
+   "z": 23638.02,
+   "height": 3503.01,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    12
+   ]
+  },
+  {
+   "seq": 81,
+   "pool": 35,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 33894.49,
+   "z": 23638.02,
+   "height": 3503.01,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    12
+   ]
+  },
+  {
+   "seq": 82,
+   "pool": 36,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 32489.22,
+   "z": 23321.4,
+   "height": 3447.77,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 83,
+   "pool": 36,
+   "poolIndex": 1,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 32489.22,
+   "z": 23321.4,
+   "height": 3447.77,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 84,
+   "pool": 36,
+   "poolIndex": 2,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 32489.22,
+   "z": 23321.4,
+   "height": 3447.77,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 85,
+   "pool": 37,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 31996.91,
+   "z": 23133.16,
+   "height": 3412.38,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    12
+   ]
+  },
+  {
+   "seq": 86,
+   "pool": 37,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 31996.91,
+   "z": 23133.16,
+   "height": 3412.38,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    12
+   ]
+  },
+  {
+   "seq": 87,
+   "pool": 37,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 31996.91,
+   "z": 23133.16,
+   "height": 3412.38,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    12
+   ]
+  },
+  {
+   "seq": 88,
+   "pool": 38,
+   "poolIndex": 0,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 30253.21,
+   "z": 22655.06,
+   "height": 3257.52,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 89,
+   "pool": 38,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 30253.21,
+   "z": 22655.06,
+   "height": 3257.52,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 90,
+   "pool": 39,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 29740.76,
+   "z": 22450.36,
+   "height": 3250.35,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 91,
+   "pool": 39,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 29740.76,
+   "z": 22450.36,
+   "height": 3250.35,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 92,
+   "pool": 39,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 29740.76,
+   "z": 22450.36,
+   "height": 3250.35,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 93,
+   "pool": 40,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 37660.48,
+   "z": 16270.46,
+   "height": 2768.23,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 94,
+   "pool": 40,
+   "poolIndex": 1,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 37660.48,
+   "z": 16270.46,
+   "height": 2768.23,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 95,
+   "pool": 40,
+   "poolIndex": 2,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 37660.48,
+   "z": 16270.46,
+   "height": 2768.23,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 96,
+   "pool": 41,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 37646.43,
+   "z": 16794.22,
+   "height": 2806.62,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 97,
+   "pool": 41,
+   "poolIndex": 1,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 37646.43,
+   "z": 16794.22,
+   "height": 2806.62,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 98,
+   "pool": 42,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 36022.71,
+   "z": 17246.63,
+   "height": 2726.17,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 99,
+   "pool": 42,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 36022.71,
+   "z": 17246.63,
+   "height": 2726.17,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 100,
+   "pool": 42,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 36022.71,
+   "z": 17246.63,
+   "height": 2726.17,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 101,
+   "pool": 43,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 35884.1,
+   "z": 16763.45,
+   "height": 2701.28,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 102,
+   "pool": 43,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 35884.1,
+   "z": 16763.45,
+   "height": 2701.28,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 103,
+   "pool": 44,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 36823.98,
+   "z": 16720.56,
+   "height": 2721.98,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 104,
+   "pool": 44,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 36823.98,
+   "z": 16720.56,
+   "height": 2721.98,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 105,
+   "pool": 45,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 36258.64,
+   "z": 26596.98,
+   "height": 4365.97,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 106,
+   "pool": 45,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 36258.64,
+   "z": 26596.98,
+   "height": 4365.97,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 107,
+   "pool": 45,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 36258.64,
+   "z": 26596.98,
+   "height": 4365.97,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 108,
+   "pool": 46,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 35742.7,
+   "z": 26410.13,
+   "height": 4339.82,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 109,
+   "pool": 46,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 35742.7,
+   "z": 26410.13,
+   "height": 4339.82,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 110,
+   "pool": 47,
+   "poolIndex": 0,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 34606.52,
+   "z": 26204.05,
+   "height": 4186.48,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 111,
+   "pool": 47,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 34606.52,
+   "z": 26204.05,
+   "height": 4186.48,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 112,
+   "pool": 48,
+   "poolIndex": 0,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 34098.48,
+   "z": 26051.93,
+   "height": 4183.62,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 113,
+   "pool": 48,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 34098.48,
+   "z": 26051.93,
+   "height": 4183.62,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 114,
+   "pool": 49,
+   "poolIndex": 0,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 32608.22,
+   "z": 25514.48,
+   "height": 3983.48,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 115,
+   "pool": 49,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 32608.22,
+   "z": 25514.48,
+   "height": 3983.48,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 116,
+   "pool": 50,
+   "poolIndex": 0,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 33012.45,
+   "z": 25649.82,
+   "height": 4042.82,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 117,
+   "pool": 50,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 33012.45,
+   "z": 25649.82,
+   "height": 4042.82,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 118,
+   "pool": 50,
+   "poolIndex": 2,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 33012.45,
+   "z": 25649.82,
+   "height": 4042.82,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 119,
+   "pool": 51,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 31445.3,
+   "z": 25104.29,
+   "height": 3906.93,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 120,
+   "pool": 51,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 31445.3,
+   "z": 25104.29,
+   "height": 3906.93,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 121,
+   "pool": 52,
+   "poolIndex": 0,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 31003.97,
+   "z": 24861.0,
+   "height": 3838.42,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 122,
+   "pool": 52,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 31003.97,
+   "z": 24861.0,
+   "height": 3838.42,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 123,
+   "pool": 53,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 25618.52,
+   "z": 20417.96,
+   "height": 3455.76,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 124,
+   "pool": 53,
+   "poolIndex": 1,
+   "row": 1251,
+   "name": "MON_FR_SOUL_N_SOLDIER",
+   "x": 25618.52,
+   "z": 20417.96,
+   "height": 3455.76,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 125,
+   "pool": 53,
+   "poolIndex": 2,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 25618.52,
+   "z": 20417.96,
+   "height": 3455.76,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 126,
+   "pool": 54,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 25097.02,
+   "z": 20138.7,
+   "height": 3400.3,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 127,
+   "pool": 54,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 25097.02,
+   "z": 20138.7,
+   "height": 3400.3,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 128,
+   "pool": 54,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 25097.02,
+   "z": 20138.7,
+   "height": 3400.3,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 129,
+   "pool": 55,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 23458.06,
+   "z": 19659.07,
+   "height": 3423.67,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 130,
+   "pool": 55,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 23458.06,
+   "z": 19659.07,
+   "height": 3423.67,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 131,
+   "pool": 55,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 23458.06,
+   "z": 19659.07,
+   "height": 3423.67,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 132,
+   "pool": 56,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 23695.88,
+   "z": 20170.25,
+   "height": 3413.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 133,
+   "pool": 56,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 23695.88,
+   "z": 20170.25,
+   "height": 3413.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 134,
+   "pool": 56,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 23695.88,
+   "z": 20170.25,
+   "height": 3413.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 135,
+   "pool": 57,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 23954.9,
+   "z": 21825.22,
+   "height": 3506.31,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 136,
+   "pool": 57,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 23954.9,
+   "z": 21825.22,
+   "height": 3506.31,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 137,
+   "pool": 57,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 23954.9,
+   "z": 21825.22,
+   "height": 3506.31,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 138,
+   "pool": 58,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 23450.07,
+   "z": 21711.41,
+   "height": 3429.62,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 139,
+   "pool": 58,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 23450.07,
+   "z": 21711.41,
+   "height": 3429.62,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 140,
+   "pool": 58,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 23450.07,
+   "z": 21711.41,
+   "height": 3429.62,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 141,
+   "pool": 59,
+   "poolIndex": 0,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 24485.45,
+   "z": 24672.28,
+   "height": 3974.87,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 142,
+   "pool": 59,
+   "poolIndex": 1,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 24485.45,
+   "z": 24672.28,
+   "height": 3974.87,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 143,
+   "pool": 60,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 24874.15,
+   "z": 24343.52,
+   "height": 3969.05,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 144,
+   "pool": 60,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 24874.15,
+   "z": 24343.52,
+   "height": 3969.05,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 145,
+   "pool": 60,
+   "poolIndex": 2,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 24874.15,
+   "z": 24343.52,
+   "height": 3969.05,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 146,
+   "pool": 61,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 28445.24,
+   "z": 27580.36,
+   "height": 4545.65,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 147,
+   "pool": 61,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 28445.24,
+   "z": 27580.36,
+   "height": 4545.65,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 148,
+   "pool": 61,
+   "poolIndex": 2,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 28445.24,
+   "z": 27580.36,
+   "height": 4545.65,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 149,
+   "pool": 61,
+   "poolIndex": 3,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 28445.24,
+   "z": 27580.36,
+   "height": 4545.65,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 150,
+   "pool": 62,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 28902.48,
+   "z": 27732.83,
+   "height": 4565.89,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 151,
+   "pool": 62,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 28902.48,
+   "z": 27732.83,
+   "height": 4565.89,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 152,
+   "pool": 63,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 30401.47,
+   "z": 28427.09,
+   "height": 4593.34,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 153,
+   "pool": 63,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 30401.47,
+   "z": 28427.09,
+   "height": 4593.34,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 154,
+   "pool": 63,
+   "poolIndex": 2,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 30401.47,
+   "z": 28427.09,
+   "height": 4593.34,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 155,
+   "pool": 63,
+   "poolIndex": 3,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 30401.47,
+   "z": 28427.09,
+   "height": 4593.34,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    17
+   ]
+  },
+  {
+   "seq": 156,
+   "pool": 64,
+   "poolIndex": 0,
+   "row": 1252,
+   "name": "MON_FR_SOUL_N_ARCHER",
+   "x": 30605.48,
+   "z": 27978.92,
+   "height": 4611.18,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 157,
+   "pool": 64,
+   "poolIndex": 1,
+   "row": 1253,
+   "name": "MON_FR_SOUL_N_COMMANDER",
+   "x": 30605.48,
+   "z": 27978.92,
+   "height": 4611.18,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 805,
+   "mifRow": 805,
+   "name": "BG_cannon_F_snow",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 90.0,
+   "x": 35414.46,
+   "y": 2413.17,
+   "z": 15197.48,
+   "worldId": 101,
+   "clientComment": "설원대포(정면)",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 1,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 5.0,
+   "x": 34848.0,
+   "y": 2304.0,
+   "z": 14686.0,
+   "worldId": 102,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 2,
+   "row": 818,
+   "mifRow": 818,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 0.0,
+   "x": 33385.0,
+   "y": 4861.0,
+   "z": 29478.0,
+   "worldId": 103,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  },
+  {
+   "seq": 3,
+   "row": 805,
+   "mifRow": 805,
+   "name": "BG_cannon_F_snow",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 310.0,
+   "x": 24405.0,
+   "y": 3996.97,
+   "z": 26450.55,
+   "worldId": 104,
+   "clientComment": "설원대포(정면)",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 4,
+   "row": 805,
+   "mifRow": 805,
+   "name": "BG_cannon_F_snow",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 125.0,
+   "x": 39461.56,
+   "y": 3045.1,
+   "z": 17535.49,
+   "worldId": 105,
+   "clientComment": "설원대포(정면)",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 5,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 358.5,
+   "x": 25389.0,
+   "y": 3878.0,
+   "z": 26645.0,
+   "worldId": 106,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 6,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 39806.4,
+   "y": 2959.11,
+   "z": 16804.17,
+   "worldId": 107,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 7,
+   "row": 805,
+   "mifRow": 805,
+   "name": "BG_cannon_F_snow",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 315.0,
+   "x": 22546.61,
+   "y": 3085.32,
+   "z": 16040.32,
+   "worldId": 108,
+   "clientComment": "설원대포(정면)",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 8,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 22927.14,
+   "y": 2941.76,
+   "z": 15652.24,
+   "worldId": 109,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 9,
+   "row": 805,
+   "mifRow": 805,
+   "name": "BG_cannon_F_snow",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 340.0,
+   "x": 4217.2,
+   "y": 5277.59,
+   "z": 13956.58,
+   "worldId": 110,
+   "clientComment": "설원대포(정면)",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 10,
+   "row": 805,
+   "mifRow": 805,
+   "name": "BG_cannon_F_snow",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 150.0,
+   "x": 8881.0,
+   "y": 2879.0,
+   "z": 4953.0,
+   "worldId": 111,
+   "clientComment": "설원대포(정면)",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 11,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 9469.29,
+   "y": 2790.54,
+   "z": 5250.88,
+   "worldId": 112,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 12,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 4897.21,
+   "y": 5252.06,
+   "z": 13250.97,
+   "worldId": 113,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 13,
+   "row": 840,
+   "mifRow": 840,
+   "name": "BG_tornado_gate_GREEN_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 345.0,
+   "x": 30987.0,
+   "y": 2001.0,
+   "z": 9280.0,
+   "worldId": 114,
+   "clientComment": "회오리_게이트_녹색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 14,
+   "row": 805,
+   "mifRow": 805,
+   "name": "BG_cannon_F_snow",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 13786.0,
+   "y": 3746.78,
+   "z": 12643.94,
+   "worldId": 115,
+   "clientComment": "설원대포(정면)",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 15,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 5800.94,
+   "y": 2615.09,
+   "z": 4882.13,
+   "worldId": 116,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 16,
+   "row": 867,
+   "mifRow": 867,
+   "name": "arrow_down_loop_01_BLUE",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 345.0,
+   "x": 38470.0,
+   "y": 4752.0,
+   "z": 33517.0,
+   "worldId": 117,
+   "clientComment": "파랑_화살표아래로_500*500*500_항상반복",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 17,
+   "row": 806,
+   "mifRow": 806,
+   "name": "Tr_Fr_Jump",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 34772.0,
+   "y": 1699.0,
+   "z": 10624.0,
+   "worldId": 118,
+   "clientComment": "점프대_설원",
+   "actionType": 1,
+   "jumpPower": 500,
+   "collisionMesh": "ground\\Trip\\Device\\BG_jump_spring\\BG_jump_spring_BBox01.PBM"
+  },
+  {
+   "seq": 18,
+   "row": 603,
+   "mifRow": 603,
+   "name": "BG_GATE_FF_01_on_off",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 343.5,
+   "x": 10668.0,
+   "y": 2408.0,
+   "z": 3024.0,
+   "worldId": 119,
+   "clientComment": "필드_필드_게이트_장치",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 19,
+   "row": 676,
+   "mifRow": 676,
+   "name": "CP_boss_bbox01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 345.0,
+   "x": 10484.0,
+   "y": 2290.0,
+   "z": 2430.0,
+   "worldId": 120,
+   "clientComment": "커플던전_투명문",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_800_2000_1000.PBM"
+  }
+ ]
+}

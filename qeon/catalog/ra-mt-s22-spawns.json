@@ -1,0 +1,923 @@
+{
+ "source": {
+  "mif": "ground/ramos/ra_mt_s22/ra_mt_s22.mif",
+  "mifSha256": "38398dd09d2c15b27c22c4e4cc0c7ba1ad87d9edb554934f117315de1ba79b7e",
+  "zone": "Ra_Mt_S22",
+  "zoneRow": 145,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [
+  {
+   "seq": 0,
+   "templateIndex": 2635,
+   "name": "BG_RA_GLADIATOR_N_SWORD",
+   "key": "None_Key",
+   "x": 12242.0,
+   "z": 6103.0,
+   "unusedField": 59.0,
+   "height": 1200.68,
+   "headingDegrees": 229.0
+  },
+  {
+   "seq": 1,
+   "templateIndex": 2635,
+   "name": "BG_RA_GLADIATOR_N_SWORD",
+   "key": "None_Key",
+   "x": 14557.0,
+   "z": 3615.0,
+   "unusedField": 58.0,
+   "height": 1122.95,
+   "headingDegrees": 251.0
+  }
+ ],
+ "mobs": [
+  {
+   "seq": 0,
+   "pool": 0,
+   "poolIndex": 0,
+   "row": 251,
+   "name": "MON_RA_GLADIATOR_N_BOW",
+   "x": 11394.27,
+   "z": 5641.77,
+   "height": 1137.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 1,
+   "pool": 0,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 11394.27,
+   "z": 5641.77,
+   "height": 1137.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 2,
+   "pool": 0,
+   "poolIndex": 2,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 11394.27,
+   "z": 5641.77,
+   "height": 1137.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 3,
+   "pool": 1,
+   "poolIndex": 0,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 11332.73,
+   "z": 2576.34,
+   "height": 786.52,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 4,
+   "pool": 1,
+   "poolIndex": 1,
+   "row": 251,
+   "name": "MON_RA_GLADIATOR_N_BOW",
+   "x": 11332.73,
+   "z": 2576.34,
+   "height": 786.52,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 5,
+   "pool": 2,
+   "poolIndex": 0,
+   "row": 251,
+   "name": "MON_RA_GLADIATOR_N_BOW",
+   "x": 13949.6,
+   "z": 3116.07,
+   "height": 1046.22,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 6,
+   "pool": 2,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 13949.6,
+   "z": 3116.07,
+   "height": 1046.22,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 7,
+   "pool": 2,
+   "poolIndex": 2,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 13949.6,
+   "z": 3116.07,
+   "height": 1046.22,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 8,
+   "pool": 3,
+   "poolIndex": 0,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 6014.16,
+   "z": 7961.24,
+   "height": 1470.73,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 9,
+   "pool": 3,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 6014.16,
+   "z": 7961.24,
+   "height": 1470.73,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 10,
+   "pool": 4,
+   "poolIndex": 0,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 3550.63,
+   "z": 6353.49,
+   "height": 1491.89,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 11,
+   "pool": 4,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 3550.63,
+   "z": 6353.49,
+   "height": 1491.89,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 12,
+   "pool": 5,
+   "poolIndex": 0,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 6402.76,
+   "z": 7449.82,
+   "height": 1487.26,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 13,
+   "pool": 5,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 6402.76,
+   "z": 7449.82,
+   "height": 1487.26,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 14,
+   "pool": 6,
+   "poolIndex": 0,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 3670.87,
+   "z": 7042.22,
+   "height": 1474.0,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 15,
+   "pool": 6,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 3670.87,
+   "z": 7042.22,
+   "height": 1474.0,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 16,
+   "pool": 7,
+   "poolIndex": 0,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 4949.92,
+   "z": 6159.2,
+   "height": 1482.6,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 17,
+   "pool": 7,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 4949.92,
+   "z": 6159.2,
+   "height": 1482.6,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 18,
+   "pool": 7,
+   "poolIndex": 2,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 4949.92,
+   "z": 6159.2,
+   "height": 1482.6,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 19,
+   "pool": 8,
+   "poolIndex": 0,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 6418.54,
+   "z": 6156.1,
+   "height": 1486.59,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 20,
+   "pool": 8,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 6418.54,
+   "z": 6156.1,
+   "height": 1486.59,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 21,
+   "pool": 8,
+   "poolIndex": 2,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 6418.54,
+   "z": 6156.1,
+   "height": 1486.59,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 22,
+   "pool": 9,
+   "poolIndex": 0,
+   "row": 251,
+   "name": "MON_RA_GLADIATOR_N_BOW",
+   "x": 11954.85,
+   "z": 5344.99,
+   "height": 1138.73,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 23,
+   "pool": 9,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 11954.85,
+   "z": 5344.99,
+   "height": 1138.73,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 24,
+   "pool": 9,
+   "poolIndex": 2,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 11954.85,
+   "z": 5344.99,
+   "height": 1138.73,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 25,
+   "pool": 10,
+   "poolIndex": 0,
+   "row": 251,
+   "name": "MON_RA_GLADIATOR_N_BOW",
+   "x": 12440.09,
+   "z": 3890.2,
+   "height": 1112.22,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 26,
+   "pool": 10,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 12440.09,
+   "z": 3890.2,
+   "height": 1112.22,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 27,
+   "pool": 10,
+   "poolIndex": 2,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 12440.09,
+   "z": 3890.2,
+   "height": 1112.22,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 28,
+   "pool": 11,
+   "poolIndex": 0,
+   "row": 251,
+   "name": "MON_RA_GLADIATOR_N_BOW",
+   "x": 12970.18,
+   "z": 4286.42,
+   "height": 1118.47,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 29,
+   "pool": 11,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 12970.18,
+   "z": 4286.42,
+   "height": 1118.47,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 30,
+   "pool": 11,
+   "poolIndex": 2,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 12970.18,
+   "z": 4286.42,
+   "height": 1118.47,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 31,
+   "pool": 12,
+   "poolIndex": 0,
+   "row": 251,
+   "name": "MON_RA_GLADIATOR_N_BOW",
+   "x": 13419.51,
+   "z": 2664.5,
+   "height": 1034.23,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 32,
+   "pool": 12,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 13419.51,
+   "z": 2664.5,
+   "height": 1034.23,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 33,
+   "pool": 12,
+   "poolIndex": 2,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 13419.51,
+   "z": 2664.5,
+   "height": 1034.23,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 34,
+   "pool": 13,
+   "poolIndex": 0,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 10868.15,
+   "z": 2293.42,
+   "height": 794.21,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 35,
+   "pool": 13,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 10868.15,
+   "z": 2293.42,
+   "height": 794.21,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 36,
+   "pool": 13,
+   "poolIndex": 2,
+   "row": 251,
+   "name": "MON_RA_GLADIATOR_N_BOW",
+   "x": 10868.15,
+   "z": 2293.42,
+   "height": 794.21,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 37,
+   "pool": 14,
+   "poolIndex": 0,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 12076.17,
+   "z": 1685.59,
+   "height": 728.23,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 38,
+   "pool": 14,
+   "poolIndex": 1,
+   "row": 251,
+   "name": "MON_RA_GLADIATOR_N_BOW",
+   "x": 12076.17,
+   "z": 1685.59,
+   "height": 728.23,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 39,
+   "pool": 14,
+   "poolIndex": 2,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 12076.17,
+   "z": 1685.59,
+   "height": 728.23,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 40,
+   "pool": 15,
+   "poolIndex": 0,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 11617.82,
+   "z": 1346.22,
+   "height": 731.41,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 41,
+   "pool": 15,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 11617.82,
+   "z": 1346.22,
+   "height": 731.41,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 42,
+   "pool": 15,
+   "poolIndex": 2,
+   "row": 251,
+   "name": "MON_RA_GLADIATOR_N_BOW",
+   "x": 11617.82,
+   "z": 1346.22,
+   "height": 731.41,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 43,
+   "pool": 16,
+   "poolIndex": 0,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 3534.29,
+   "z": 8136.44,
+   "height": 1464.27,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 44,
+   "pool": 16,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 3534.29,
+   "z": 8136.44,
+   "height": 1464.27,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 45,
+   "pool": 17,
+   "poolIndex": 0,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 4024.48,
+   "z": 8073.7,
+   "height": 1470.02,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 46,
+   "pool": 17,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 4024.48,
+   "z": 8073.7,
+   "height": 1470.02,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 47,
+   "pool": 18,
+   "poolIndex": 0,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 5275.63,
+   "z": 6450.39,
+   "height": 1482.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 48,
+   "pool": 18,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 5275.63,
+   "z": 6450.39,
+   "height": 1482.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 49,
+   "pool": 18,
+   "poolIndex": 2,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 5275.63,
+   "z": 6450.39,
+   "height": 1482.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 50,
+   "pool": 19,
+   "poolIndex": 0,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 7057.28,
+   "z": 6317.57,
+   "height": 1488.73,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 51,
+   "pool": 19,
+   "poolIndex": 1,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 7057.28,
+   "z": 6317.57,
+   "height": 1488.73,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 52,
+   "pool": 19,
+   "poolIndex": 2,
+   "row": 250,
+   "name": "MON_RA_GLADIATOR_N_SWARD",
+   "x": 7057.28,
+   "z": 6317.57,
+   "height": 1488.73,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 818,
+   "mifRow": 818,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 0.0,
+   "x": 1387.0,
+   "y": 1582.0,
+   "z": 6727.0,
+   "worldId": 101,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  },
+  {
+   "seq": 1,
+   "row": 818,
+   "mifRow": 818,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 0.0,
+   "x": 14914.0,
+   "y": 1082.0,
+   "z": 1374.0,
+   "worldId": 102,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  }
+ ]
+}

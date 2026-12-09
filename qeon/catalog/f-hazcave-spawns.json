@@ -1,0 +1,1833 @@
+{
+ "source": {
+  "mif": "ground/haz/f_hazcave/f_hazcave.mif",
+  "mifSha256": "af4b64777088939ddccabfbe37b635c7cb9a2a8484c4ca57269d87cc1b16f5ae",
+  "zone": "F_HazCave",
+  "zoneRow": 10,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [
+  {
+   "seq": 0,
+   "templateIndex": 210,
+   "name": "MUSHROOM_03_01",
+   "key": "None_Key",
+   "x": 8641.0,
+   "z": 12983.0,
+   "unusedField": 143.0,
+   "height": 5470.94,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 1,
+   "templateIndex": 3297,
+   "name": "NPC_N_WOOD_N_N_PART11",
+   "key": "None_Key",
+   "x": 4939.0,
+   "z": 8159.0,
+   "unusedField": 15.0,
+   "height": 3041.17,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 2,
+   "templateIndex": 3297,
+   "name": "NPC_N_WOOD_N_N_PART11",
+   "key": "None_Key",
+   "x": 11035.0,
+   "z": 4215.0,
+   "unusedField": 29.0,
+   "height": 3153.5,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 3,
+   "templateIndex": 3297,
+   "name": "NPC_N_WOOD_N_N_PART11",
+   "key": "None_Key",
+   "x": 14497.0,
+   "z": 5748.0,
+   "unusedField": 38.0,
+   "height": 3440.99,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 4,
+   "templateIndex": 3297,
+   "name": "NPC_N_WOOD_N_N_PART11",
+   "key": "None_Key",
+   "x": 12970.0,
+   "z": 9342.0,
+   "unusedField": 72.0,
+   "height": 4659.95,
+   "headingDegrees": 165.0
+  },
+  {
+   "seq": 5,
+   "templateIndex": 3296,
+   "name": "NPC_N_MINERAL_N_N_PART11",
+   "key": "None_Key",
+   "x": 15277.0,
+   "z": 7676.0,
+   "unusedField": 68.0,
+   "height": 4608.79,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 6,
+   "templateIndex": 3296,
+   "name": "NPC_N_MINERAL_N_N_PART11",
+   "key": "None_Key",
+   "x": 12940.0,
+   "z": 3812.0,
+   "unusedField": 9.0,
+   "height": 3122.72,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 7,
+   "templateIndex": 3296,
+   "name": "NPC_N_MINERAL_N_N_PART11",
+   "key": "None_Key",
+   "x": 5274.0,
+   "z": 10089.0,
+   "unusedField": 93.0,
+   "height": 4464.04,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 8,
+   "templateIndex": 3296,
+   "name": "NPC_N_MINERAL_N_N_PART11",
+   "key": "None_Key",
+   "x": 9632.0,
+   "z": 13455.0,
+   "unusedField": 120.0,
+   "height": 5485.73,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 9,
+   "templateIndex": 3296,
+   "name": "NPC_N_MINERAL_N_N_PART11",
+   "key": "None_Key",
+   "x": 16634.0,
+   "z": 11376.0,
+   "unusedField": 81.0,
+   "height": 5003.97,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 10,
+   "templateIndex": 3298,
+   "name": "NPC_N_GOLD_N_N_PART11",
+   "key": "None_Key",
+   "x": 9866.0,
+   "z": 9604.0,
+   "unusedField": 70.0,
+   "height": 4666.94,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 11,
+   "templateIndex": 3298,
+   "name": "NPC_N_GOLD_N_N_PART11",
+   "key": "None_Key",
+   "x": 7600.0,
+   "z": 11329.0,
+   "unusedField": 79.0,
+   "height": 4747.34,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 12,
+   "templateIndex": 3296,
+   "name": "NPC_N_MINERAL_N_N_PART11",
+   "key": "None_Key",
+   "x": 7045.0,
+   "z": 6468.0,
+   "unusedField": 2.0,
+   "height": 3193.77,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 13,
+   "templateIndex": 3298,
+   "name": "NPC_N_GOLD_N_N_PART11",
+   "key": "None_Key",
+   "x": 12127.0,
+   "z": 12940.0,
+   "unusedField": 124.0,
+   "height": 5544.76,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 14,
+   "templateIndex": 3343,
+   "name": "MON_WO_MEDIUM_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 8064.0,
+   "z": 12072.0,
+   "unusedField": 76.0,
+   "height": 5260.47,
+   "headingDegrees": 202.0
+  },
+  {
+   "seq": 15,
+   "templateIndex": 3342,
+   "name": "MON_WO_SMALL_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 7921.0,
+   "z": 12128.0,
+   "unusedField": 76.0,
+   "height": 5260.46,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 16,
+   "templateIndex": 3343,
+   "name": "MON_WO_MEDIUM_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 6736.0,
+   "z": 8759.0,
+   "unusedField": 77.0,
+   "height": 4466.36,
+   "headingDegrees": 215.0
+  },
+  {
+   "seq": 17,
+   "templateIndex": 3342,
+   "name": "MON_WO_SMALL_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 6889.0,
+   "z": 8693.0,
+   "unusedField": 86.0,
+   "height": 4472.83,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 18,
+   "templateIndex": 3344,
+   "name": "MON_WO_LARGE_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 14304.0,
+   "z": 8445.0,
+   "unusedField": 74.0,
+   "height": 4539.59,
+   "headingDegrees": 212.0
+  },
+  {
+   "seq": 19,
+   "templateIndex": 3342,
+   "name": "MON_WO_SMALL_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 10748.0,
+   "z": 5067.0,
+   "unusedField": 58.0,
+   "height": 3153.5,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 20,
+   "templateIndex": 3343,
+   "name": "MON_WO_MEDIUM_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 10884.0,
+   "z": 5025.0,
+   "unusedField": 29.0,
+   "height": 3153.5,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 21,
+   "templateIndex": 3344,
+   "name": "MON_WO_LARGE_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 6488.0,
+   "z": 7819.0,
+   "unusedField": 19.0,
+   "height": 3167.7,
+   "headingDegrees": 213.0
+  },
+  {
+   "seq": 22,
+   "templateIndex": 3343,
+   "name": "MON_WO_MEDIUM_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 6720.0,
+   "z": 7789.0,
+   "unusedField": 19.0,
+   "height": 3199.71,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 23,
+   "templateIndex": 3342,
+   "name": "MON_WO_SMALL_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 6601.0,
+   "z": 7660.0,
+   "unusedField": 31.0,
+   "height": 3198.61,
+   "headingDegrees": 203.0
+  },
+  {
+   "seq": 24,
+   "templateIndex": 2745,
+   "name": "NPC_PI_CHAMU_N_N",
+   "key": "None_Key",
+   "x": 3829.0,
+   "z": 10014.0,
+   "unusedField": 18.0,
+   "height": 3135.04,
+   "headingDegrees": 203.0
+  },
+  {
+   "seq": 25,
+   "templateIndex": 2746,
+   "name": "NPC_PI_MILLUE_N_N",
+   "key": "None_Key",
+   "x": 14625.0,
+   "z": 8896.0,
+   "unusedField": 73.0,
+   "height": 4854.39,
+   "headingDegrees": 207.0
+  },
+  {
+   "seq": 26,
+   "templateIndex": 210,
+   "name": "MUSHROOM_03_01",
+   "key": "None_Key",
+   "x": 16805.0,
+   "z": 10981.0,
+   "unusedField": 81.0,
+   "height": 5003.13,
+   "headingDegrees": 180.0
+  }
+ ],
+ "mobs": [
+  {
+   "seq": 0,
+   "pool": 0,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 3783.13,
+   "z": 8207.84,
+   "height": 3075.31,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 1,
+   "pool": 0,
+   "poolIndex": 1,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 3783.13,
+   "z": 8207.84,
+   "height": 3075.31,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 2,
+   "pool": 0,
+   "poolIndex": 2,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 3783.13,
+   "z": 8207.84,
+   "height": 3075.31,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 3,
+   "pool": 1,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 5368.37,
+   "z": 7551.18,
+   "height": 3057.83,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 4,
+   "pool": 1,
+   "poolIndex": 1,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 5368.37,
+   "z": 7551.18,
+   "height": 3057.83,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 5,
+   "pool": 1,
+   "poolIndex": 2,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 5368.37,
+   "z": 7551.18,
+   "height": 3057.83,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 6,
+   "pool": 2,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 4582.55,
+   "z": 7294.09,
+   "height": 3038.57,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 7,
+   "pool": 2,
+   "poolIndex": 1,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 4582.55,
+   "z": 7294.09,
+   "height": 3038.57,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 8,
+   "pool": 3,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 6761.3,
+   "z": 5509.5,
+   "height": 3117.39,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 9,
+   "pool": 3,
+   "poolIndex": 1,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 6761.3,
+   "z": 5509.5,
+   "height": 3117.39,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 10,
+   "pool": 4,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 7178.13,
+   "z": 4775.95,
+   "height": 2974.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 11,
+   "pool": 4,
+   "poolIndex": 1,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 7178.13,
+   "z": 4775.95,
+   "height": 2974.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 12,
+   "pool": 4,
+   "poolIndex": 2,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 7178.13,
+   "z": 4775.95,
+   "height": 2974.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 13,
+   "pool": 4,
+   "poolIndex": 3,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 7178.13,
+   "z": 4775.95,
+   "height": 2974.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 14,
+   "pool": 5,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 8620.15,
+   "z": 4317.68,
+   "height": 2849.2,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 15,
+   "pool": 5,
+   "poolIndex": 1,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 8620.15,
+   "z": 4317.68,
+   "height": 2849.2,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 16,
+   "pool": 5,
+   "poolIndex": 2,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 8620.15,
+   "z": 4317.68,
+   "height": 2849.2,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 17,
+   "pool": 6,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 9301.27,
+   "z": 4365.48,
+   "height": 2967.31,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 18,
+   "pool": 6,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 9301.27,
+   "z": 4365.48,
+   "height": 2967.31,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 19,
+   "pool": 7,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 8113.64,
+   "z": 6320.14,
+   "height": 3147.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 20,
+   "pool": 7,
+   "poolIndex": 1,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 8113.64,
+   "z": 6320.14,
+   "height": 3147.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 21,
+   "pool": 8,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 8685.66,
+   "z": 5898.9,
+   "height": 3068.61,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 22,
+   "pool": 8,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 8685.66,
+   "z": 5898.9,
+   "height": 3068.61,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 23,
+   "pool": 9,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 10196.96,
+   "z": 5752.42,
+   "height": 3163.15,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 24,
+   "pool": 9,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 10196.96,
+   "z": 5752.42,
+   "height": 3163.15,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 25,
+   "pool": 10,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 12026.29,
+   "z": 4440.78,
+   "height": 3114.94,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 26,
+   "pool": 10,
+   "poolIndex": 1,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 12026.29,
+   "z": 4440.78,
+   "height": 3114.94,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 27,
+   "pool": 10,
+   "poolIndex": 2,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 12026.29,
+   "z": 4440.78,
+   "height": 3114.94,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 28,
+   "pool": 11,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 13850.78,
+   "z": 4328.27,
+   "height": 3220.43,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 29,
+   "pool": 11,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 13850.78,
+   "z": 4328.27,
+   "height": 3220.43,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 30,
+   "pool": 12,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 14324.87,
+   "z": 4685.56,
+   "height": 3337.49,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 31,
+   "pool": 12,
+   "poolIndex": 1,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 14324.87,
+   "z": 4685.56,
+   "height": 3337.49,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 32,
+   "pool": 12,
+   "poolIndex": 2,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 14324.87,
+   "z": 4685.56,
+   "height": 3337.49,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 33,
+   "pool": 13,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 12776.58,
+   "z": 8264.5,
+   "height": 4657.75,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 34,
+   "pool": 13,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 12776.58,
+   "z": 8264.5,
+   "height": 4657.75,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 35,
+   "pool": 14,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 8495.71,
+   "z": 8801.1,
+   "height": 4600.11,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 36,
+   "pool": 14,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 8495.71,
+   "z": 8801.1,
+   "height": 4600.11,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 37,
+   "pool": 14,
+   "poolIndex": 2,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 8495.71,
+   "z": 8801.1,
+   "height": 4600.11,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 38,
+   "pool": 15,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 7571.62,
+   "z": 9715.17,
+   "height": 4555.68,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 39,
+   "pool": 15,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 7571.62,
+   "z": 9715.17,
+   "height": 4555.68,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 40,
+   "pool": 15,
+   "poolIndex": 2,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 7571.62,
+   "z": 9715.17,
+   "height": 4555.68,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 41,
+   "pool": 16,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 6415.88,
+   "z": 10398.13,
+   "height": 4495.73,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 42,
+   "pool": 16,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 6415.88,
+   "z": 10398.13,
+   "height": 4495.73,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 43,
+   "pool": 16,
+   "poolIndex": 2,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 6415.88,
+   "z": 10398.13,
+   "height": 4495.73,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 44,
+   "pool": 17,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 6240.64,
+   "z": 9820.21,
+   "height": 4496.64,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 45,
+   "pool": 17,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 6240.64,
+   "z": 9820.21,
+   "height": 4496.64,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 46,
+   "pool": 17,
+   "poolIndex": 2,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 6240.64,
+   "z": 9820.21,
+   "height": 4496.64,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 47,
+   "pool": 18,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 9506.43,
+   "z": 12455.28,
+   "height": 5541.07,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 48,
+   "pool": 18,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 9506.43,
+   "z": 12455.28,
+   "height": 5541.07,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 49,
+   "pool": 18,
+   "poolIndex": 2,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 9506.43,
+   "z": 12455.28,
+   "height": 5541.07,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 50,
+   "pool": 19,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 10880.8,
+   "z": 12576.92,
+   "height": 5605.5,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 51,
+   "pool": 19,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 10880.8,
+   "z": 12576.92,
+   "height": 5605.5,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 52,
+   "pool": 19,
+   "poolIndex": 2,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 10880.8,
+   "z": 12576.92,
+   "height": 5605.5,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 53,
+   "pool": 20,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 10729.93,
+   "z": 12005.03,
+   "height": 5601.34,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 54,
+   "pool": 20,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 10729.93,
+   "z": 12005.03,
+   "height": 5601.34,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 55,
+   "pool": 20,
+   "poolIndex": 2,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 10729.93,
+   "z": 12005.03,
+   "height": 5601.34,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 56,
+   "pool": 20,
+   "poolIndex": 3,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 10729.93,
+   "z": 12005.03,
+   "height": 5601.34,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 57,
+   "pool": 21,
+   "poolIndex": 0,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 12080.8,
+   "z": 11663.95,
+   "height": 5611.38,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 58,
+   "pool": 21,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 12080.8,
+   "z": 11663.95,
+   "height": 5611.38,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 59,
+   "pool": 21,
+   "poolIndex": 2,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 12080.8,
+   "z": 11663.95,
+   "height": 5611.38,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 60,
+   "pool": 22,
+   "poolIndex": 0,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 14463.39,
+   "z": 11408.4,
+   "height": 5380.14,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 61,
+   "pool": 22,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 14463.39,
+   "z": 11408.4,
+   "height": 5380.14,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 62,
+   "pool": 22,
+   "poolIndex": 2,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 14463.39,
+   "z": 11408.4,
+   "height": 5380.14,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 63,
+   "pool": 23,
+   "poolIndex": 0,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 15417.18,
+   "z": 10749.25,
+   "height": 5202.81,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 64,
+   "pool": 23,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 15417.18,
+   "z": 10749.25,
+   "height": 5202.81,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 65,
+   "pool": 23,
+   "poolIndex": 2,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 15417.18,
+   "z": 10749.25,
+   "height": 5202.81,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 66,
+   "pool": 24,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 13265.37,
+   "z": 5649.72,
+   "height": 3442.23,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 67,
+   "pool": 24,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 13265.37,
+   "z": 5649.72,
+   "height": 3442.23,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 68,
+   "pool": 25,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 13484.3,
+   "z": 8442.12,
+   "height": 4671.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 69,
+   "pool": 25,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 13484.3,
+   "z": 8442.12,
+   "height": 4671.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 70,
+   "pool": 26,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 10731.08,
+   "z": 8667.89,
+   "height": 4640.86,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 71,
+   "pool": 26,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 10731.08,
+   "z": 8667.89,
+   "height": 4640.86,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 72,
+   "pool": 26,
+   "poolIndex": 2,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 10731.08,
+   "z": 8667.89,
+   "height": 4640.86,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 73,
+   "pool": 27,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 11576.66,
+   "z": 8553.34,
+   "height": 4659.73,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 74,
+   "pool": 27,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 11576.66,
+   "z": 8553.34,
+   "height": 4659.73,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 75,
+   "pool": 27,
+   "poolIndex": 2,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 11576.66,
+   "z": 8553.34,
+   "height": 4659.73,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 76,
+   "pool": 28,
+   "poolIndex": 0,
+   "row": 208,
+   "name": "MUSHROOM_03",
+   "x": 8204.31,
+   "z": 12970.67,
+   "height": 5454.14,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 77,
+   "pool": 28,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 8204.31,
+   "z": 12970.67,
+   "height": 5454.14,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 78,
+   "pool": 29,
+   "poolIndex": 0,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 13684.23,
+   "z": 10903.06,
+   "height": 5492.81,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 79,
+   "pool": 29,
+   "poolIndex": 1,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 13684.23,
+   "z": 10903.06,
+   "height": 5492.81,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 80,
+   "pool": 29,
+   "poolIndex": 2,
+   "row": 209,
+   "name": "MUSHROOM_02",
+   "x": 13684.23,
+   "z": 10903.06,
+   "height": 5492.81,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 509,
+   "mifRow": 509,
+   "name": "OBJ_trap_plants_01",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 355.0,
+   "x": 12664.0,
+   "y": 3448.96,
+   "z": 6007.0,
+   "worldId": 101,
+   "clientComment": "동굴 식충이",
+   "actionType": 2,
+   "jumpPower": 100,
+   "collisionMesh": "ground/Trip/trap_plants_01/trap_plants_01_BBox01.PBM"
+  },
+  {
+   "seq": 1,
+   "row": 757,
+   "mifRow": 757,
+   "name": "BG_gate_blue_M",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 65.0,
+   "x": 3210.0,
+   "y": 3354.0,
+   "z": 10100.0,
+   "worldId": 102,
+   "clientComment": "회오리_게이트_푸른색_중간",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 2,
+   "row": 776,
+   "mifRow": 776,
+   "name": "BG_jump_wind",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 14340.46,
+   "y": 3501.0,
+   "z": 6366.67,
+   "worldId": 103,
+   "clientComment": "점프 회오리",
+   "actionType": 1,
+   "jumpPower": 400,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 3,
+   "row": 776,
+   "mifRow": 776,
+   "name": "BG_jump_wind",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 14130.63,
+   "y": 4001.0,
+   "z": 6582.73,
+   "worldId": 104,
+   "clientComment": "점프 회오리",
+   "actionType": 1,
+   "jumpPower": 400,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 4,
+   "row": 799,
+   "mifRow": 799,
+   "name": "BG_cannon_F_silver",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 245.0,
+   "x": 5828.0,
+   "y": 3188.0,
+   "z": 5799.0,
+   "worldId": 105,
+   "clientComment": "인간대포(정면)_은색",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 5,
+   "row": 799,
+   "mifRow": 799,
+   "name": "BG_cannon_F_silver",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 40.0,
+   "x": 9606.27,
+   "y": 4589.95,
+   "z": 7633.68,
+   "worldId": 106,
+   "clientComment": "인간대포(정면)_은색",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 6,
+   "row": 799,
+   "mifRow": 799,
+   "name": "BG_cannon_F_silver",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 225.0,
+   "x": 10220.58,
+   "y": 4678.18,
+   "z": 9952.21,
+   "worldId": 107,
+   "clientComment": "인간대포(정면)_은색",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 7,
+   "row": 799,
+   "mifRow": 799,
+   "name": "BG_cannon_F_silver",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 40.0,
+   "x": 13509.0,
+   "y": 5584.0,
+   "z": 12673.0,
+   "worldId": 108,
+   "clientComment": "인간대포(정면)_은색",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 8,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 355.0,
+   "x": 9560.0,
+   "y": 4620.0,
+   "z": 8507.0,
+   "worldId": 109,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 9,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 355.0,
+   "x": 6513.0,
+   "y": 3208.0,
+   "z": 6833.0,
+   "worldId": 110,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 10,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 5.0,
+   "x": 9614.0,
+   "y": 4614.0,
+   "z": 9071.0,
+   "worldId": 111,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 11,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 5.0,
+   "x": 13233.0,
+   "y": 5538.0,
+   "z": 11940.0,
+   "worldId": 112,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 12,
+   "row": 844,
+   "mifRow": 844,
+   "name": "BG_tornado_gate_BLUE_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 155.0,
+   "x": 18203.0,
+   "y": 5159.0,
+   "z": 11315.0,
+   "worldId": 113,
+   "clientComment": "회오리_게이트_푸른색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  }
+ ]
+}

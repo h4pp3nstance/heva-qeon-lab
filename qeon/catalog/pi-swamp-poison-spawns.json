@@ -1,0 +1,3801 @@
+{
+ "source": {
+  "mif": "ground/pirke/pi_swamp_poison/pi_swamp_poison.mif",
+  "mifSha256": "e106ec42af37d0ae3b45d92d03a8348f9f48e06dc18f1ed7a7edaba380596157",
+  "zone": "Pi_Swamp_Poison",
+  "zoneRow": 82,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [
+  {
+   "seq": 0,
+   "templateIndex": 2360,
+   "name": "NPC_PI_HASSAN_N_POISONSWAMP",
+   "key": "None_Key",
+   "x": 15827.0,
+   "z": 20844.0,
+   "unusedField": 19.0,
+   "height": 1480.38,
+   "headingDegrees": 1.0
+  },
+  {
+   "seq": 1,
+   "templateIndex": 2355,
+   "name": "NPC_PI_KAI_N_POISONSWAMP",
+   "key": "None_Key",
+   "x": 16481.0,
+   "z": 21347.0,
+   "unusedField": 19.0,
+   "height": 1480.38,
+   "headingDegrees": 313.0
+  },
+  {
+   "seq": 2,
+   "templateIndex": 2356,
+   "name": "NPC_PI_RETURNSTONE_N_SWAMP",
+   "key": "None_Key",
+   "x": 15085.0,
+   "z": 21765.0,
+   "unusedField": 20.0,
+   "height": 1480.38,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 3,
+   "templateIndex": 2492,
+   "name": "NPC_PI_QUESTBOARD_N_POISON",
+   "key": "None_Key",
+   "x": 16442.0,
+   "z": 20803.0,
+   "unusedField": 259.0,
+   "height": 1480.38,
+   "headingDegrees": 332.0
+  },
+  {
+   "seq": 4,
+   "templateIndex": 190,
+   "name": "MON_PI_CRONE_N_N",
+   "key": "None_Key",
+   "x": 15002.0,
+   "z": 11550.0,
+   "unusedField": 191.0,
+   "height": 5034.54,
+   "headingDegrees": 186.0
+  },
+  {
+   "seq": 5,
+   "templateIndex": 2357,
+   "name": "NPC_PI_KNOWLEDGE_IV_SEEKER02",
+   "key": "None_Key",
+   "x": 22041.0,
+   "z": 13146.0,
+   "unusedField": 28.0,
+   "height": 1024.08,
+   "headingDegrees": 84.0
+  },
+  {
+   "seq": 6,
+   "templateIndex": 2357,
+   "name": "NPC_PI_KNOWLEDGE_IV_SEEKER02",
+   "key": "None_Key",
+   "x": 22120.0,
+   "z": 13722.0,
+   "unusedField": 28.0,
+   "height": 1024.08,
+   "headingDegrees": 96.0
+  },
+  {
+   "seq": 7,
+   "templateIndex": 2740,
+   "name": "NPC_PI_STELLA_N_N",
+   "key": "None_Key",
+   "x": 22266.0,
+   "z": 13405.0,
+   "unusedField": 28.0,
+   "height": 1024.08,
+   "headingDegrees": 87.0
+  },
+  {
+   "seq": 8,
+   "templateIndex": 2361,
+   "name": "NPC_PI_NATURE_GR_GUARDER02",
+   "key": "None_Key",
+   "x": 20987.0,
+   "z": 22073.0,
+   "unusedField": 268.0,
+   "height": 1401.5,
+   "headingDegrees": 49.0
+  },
+  {
+   "seq": 9,
+   "templateIndex": 2361,
+   "name": "NPC_PI_NATURE_GR_GUARDER02",
+   "key": "None_Key",
+   "x": 20655.0,
+   "z": 22502.0,
+   "unusedField": 268.0,
+   "height": 1401.61,
+   "headingDegrees": 47.0
+  },
+  {
+   "seq": 10,
+   "templateIndex": 2362,
+   "name": "NPC_PI_NATURE_GR_GUARDER01",
+   "key": "None_Key",
+   "x": 20963.0,
+   "z": 22426.0,
+   "unusedField": 268.0,
+   "height": 1401.42,
+   "headingDegrees": 47.0
+  },
+  {
+   "seq": 11,
+   "templateIndex": 2364,
+   "name": "NPC_PI_CARMEN_N_N",
+   "key": "None_Key",
+   "x": 11235.0,
+   "z": 6614.0,
+   "unusedField": 232.0,
+   "height": 1406.29,
+   "headingDegrees": 207.0
+  },
+  {
+   "seq": 12,
+   "templateIndex": 3296,
+   "name": "NPC_N_MINERAL_N_N_PART11",
+   "key": "None_Key",
+   "x": 13256.0,
+   "z": 6617.0,
+   "unusedField": 58.0,
+   "height": 834.49,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 13,
+   "templateIndex": 3296,
+   "name": "NPC_N_MINERAL_N_N_PART11",
+   "key": "None_Key",
+   "x": 14047.0,
+   "z": 23023.0,
+   "unusedField": 30.0,
+   "height": 909.93,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 14,
+   "templateIndex": 3297,
+   "name": "NPC_N_WOOD_N_N_PART11",
+   "key": "None_Key",
+   "x": 17935.0,
+   "z": 23103.0,
+   "unusedField": 22.0,
+   "height": 909.91,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 15,
+   "templateIndex": 3297,
+   "name": "NPC_N_WOOD_N_N_PART11",
+   "key": "None_Key",
+   "x": 24075.0,
+   "z": 19690.0,
+   "unusedField": 285.0,
+   "height": 1001.28,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 16,
+   "templateIndex": 3297,
+   "name": "NPC_N_WOOD_N_N_PART11",
+   "key": "None_Key",
+   "x": 22402.0,
+   "z": 11729.0,
+   "unusedField": 295.0,
+   "height": 840.46,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 17,
+   "templateIndex": 3297,
+   "name": "NPC_N_WOOD_N_N_PART11",
+   "key": "None_Key",
+   "x": 8333.0,
+   "z": 9572.0,
+   "unusedField": 125.0,
+   "height": 920.27,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 18,
+   "templateIndex": 3297,
+   "name": "NPC_N_WOOD_N_N_PART11",
+   "key": "None_Key",
+   "x": 5795.0,
+   "z": 19127.0,
+   "unusedField": 102.0,
+   "height": 853.12,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 19,
+   "templateIndex": 3297,
+   "name": "NPC_N_WOOD_N_N_PART11",
+   "key": "None_Key",
+   "x": 9998.0,
+   "z": 23684.0,
+   "unusedField": 254.0,
+   "height": 1099.35,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 20,
+   "templateIndex": 3298,
+   "name": "NPC_N_GOLD_N_N_PART11",
+   "key": "None_Key",
+   "x": 5381.0,
+   "z": 15200.0,
+   "unusedField": 78.0,
+   "height": 724.42,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 21,
+   "templateIndex": 3298,
+   "name": "NPC_N_GOLD_N_N_PART11",
+   "key": "None_Key",
+   "x": 23994.0,
+   "z": 16822.0,
+   "unusedField": 91.0,
+   "height": 721.56,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 22,
+   "templateIndex": 3342,
+   "name": "MON_WO_SMALL_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 23501.0,
+   "z": 13313.0,
+   "unusedField": 0.0,
+   "height": 840.44,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 23,
+   "templateIndex": 3343,
+   "name": "MON_WO_MEDIUM_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 23519.0,
+   "z": 13474.0,
+   "unusedField": 0.0,
+   "height": 840.43,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 24,
+   "templateIndex": 3343,
+   "name": "MON_WO_MEDIUM_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 22797.0,
+   "z": 7468.0,
+   "unusedField": 292.0,
+   "height": 1107.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 25,
+   "templateIndex": 3342,
+   "name": "MON_WO_SMALL_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 22759.0,
+   "z": 7626.0,
+   "unusedField": 292.0,
+   "height": 1102.99,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 26,
+   "templateIndex": 3344,
+   "name": "MON_WO_LARGE_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 17894.0,
+   "z": 5653.0,
+   "unusedField": 223.0,
+   "height": 840.87,
+   "headingDegrees": 199.0
+  },
+  {
+   "seq": 27,
+   "templateIndex": 3342,
+   "name": "MON_WO_SMALL_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 10798.0,
+   "z": 5407.0,
+   "unusedField": 230.0,
+   "height": 1106.14,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 28,
+   "templateIndex": 3342,
+   "name": "MON_WO_SMALL_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 10943.0,
+   "z": 5438.0,
+   "unusedField": 230.0,
+   "height": 1102.15,
+   "headingDegrees": 162.0
+  },
+  {
+   "seq": 29,
+   "templateIndex": 3344,
+   "name": "MON_WO_LARGE_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 7313.0,
+   "z": 8035.0,
+   "unusedField": 245.0,
+   "height": 973.07,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 30,
+   "templateIndex": 3343,
+   "name": "MON_WO_MEDIUM_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 7482.0,
+   "z": 8216.0,
+   "unusedField": 245.0,
+   "height": 973.08,
+   "headingDegrees": 159.0
+  },
+  {
+   "seq": 31,
+   "templateIndex": 3342,
+   "name": "MON_WO_SMALL_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 7120.0,
+   "z": 8038.0,
+   "unusedField": 245.0,
+   "height": 973.09,
+   "headingDegrees": 204.0
+  },
+  {
+   "seq": 32,
+   "templateIndex": 3342,
+   "name": "MON_WO_SMALL_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 7153.0,
+   "z": 12946.0,
+   "unusedField": 11.0,
+   "height": 841.56,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 33,
+   "templateIndex": 3343,
+   "name": "MON_WO_MEDIUM_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 7614.0,
+   "z": 17587.0,
+   "unusedField": 111.0,
+   "height": 837.2,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 34,
+   "templateIndex": 3342,
+   "name": "MON_WO_SMALL_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 7655.0,
+   "z": 17431.0,
+   "unusedField": 111.0,
+   "height": 836.6,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 35,
+   "templateIndex": 3342,
+   "name": "MON_WO_SMALL_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 15637.0,
+   "z": 25343.0,
+   "unusedField": 17.0,
+   "height": 909.91,
+   "headingDegrees": 169.0
+  },
+  {
+   "seq": 36,
+   "templateIndex": 3343,
+   "name": "MON_WO_MEDIUM_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 15510.0,
+   "z": 25267.0,
+   "unusedField": 17.0,
+   "height": 909.91,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 37,
+   "templateIndex": 3342,
+   "name": "MON_WO_SMALL_BOX_N_PART11",
+   "key": "None_Key",
+   "x": 15374.0,
+   "z": 25289.0,
+   "unusedField": 36.0,
+   "height": 903.47,
+   "headingDegrees": 205.0
+  },
+  {
+   "seq": 38,
+   "templateIndex": 2761,
+   "name": "NPC_PI_HOPEN_N_BLUESHEILD",
+   "key": "None_Key",
+   "x": 15200.0,
+   "z": 20849.0,
+   "unusedField": 20.0,
+   "height": 1480.38,
+   "headingDegrees": 355.0
+  },
+  {
+   "seq": 39,
+   "templateIndex": 3296,
+   "name": "NPC_N_MINERAL_N_N_PART11",
+   "key": "None_Key",
+   "x": 24341.0,
+   "z": 8321.0,
+   "unusedField": 53.0,
+   "height": 840.5,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 40,
+   "templateIndex": 3296,
+   "name": "NPC_N_MINERAL_N_N_PART11",
+   "key": "None_Key",
+   "x": 19574.0,
+   "z": 24665.0,
+   "unusedField": 23.0,
+   "height": 909.92,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 41,
+   "templateIndex": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "key": "None_Key",
+   "x": 14662.0,
+   "z": 11727.0,
+   "unusedField": 191.0,
+   "height": 5034.54,
+   "headingDegrees": 204.0
+  },
+  {
+   "seq": 42,
+   "templateIndex": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "key": "None_Key",
+   "x": 15331.0,
+   "z": 11404.0,
+   "unusedField": 191.0,
+   "height": 5034.54,
+   "headingDegrees": 192.0
+  },
+  {
+   "seq": 43,
+   "templateIndex": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "key": "None_Key",
+   "x": 14900.0,
+   "z": 11866.0,
+   "unusedField": 191.0,
+   "height": 5034.46,
+   "headingDegrees": 199.0
+  },
+  {
+   "seq": 44,
+   "templateIndex": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "key": "None_Key",
+   "x": 15296.0,
+   "z": 11668.0,
+   "unusedField": 191.0,
+   "height": 5034.52,
+   "headingDegrees": 201.0
+  },
+  {
+   "seq": 45,
+   "templateIndex": 1572,
+   "name": "MON_PI_FIELDBOSS_CRONE",
+   "key": "NPC_FIELDBOSS_CRONE",
+   "x": 15314.0,
+   "z": 5218.0,
+   "unusedField": 133.0,
+   "height": 843.56,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 46,
+   "templateIndex": 2023,
+   "name": "NPC_HA_KOON03_BR_CAT",
+   "key": "None_Key",
+   "x": 17167.0,
+   "z": 17655.0,
+   "unusedField": 166.0,
+   "height": 5710.89,
+   "headingDegrees": 192.0
+  }
+ ],
+ "mobs": [
+  {
+   "seq": 0,
+   "pool": 0,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 6105.03,
+   "z": 11046.33,
+   "height": 725.12,
+   "radius": 1200.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 1,
+   "pool": 0,
+   "poolIndex": 1,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 6105.03,
+   "z": 11046.33,
+   "height": 725.12,
+   "radius": 1200.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 2,
+   "pool": 0,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 6105.03,
+   "z": 11046.33,
+   "height": 725.12,
+   "radius": 1200.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 3,
+   "pool": 1,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 6746.77,
+   "z": 11119.72,
+   "height": 790.72,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 4,
+   "pool": 1,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 6746.77,
+   "z": 11119.72,
+   "height": 790.72,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 5,
+   "pool": 1,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 6746.77,
+   "z": 11119.72,
+   "height": 790.72,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 6,
+   "pool": 1,
+   "poolIndex": 3,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 6746.77,
+   "z": 11119.72,
+   "height": 790.72,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 7,
+   "pool": 2,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 11608.95,
+   "z": 4950.5,
+   "height": 1101.87,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 8,
+   "pool": 2,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 11608.95,
+   "z": 4950.5,
+   "height": 1101.87,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 9,
+   "pool": 2,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 11608.95,
+   "z": 4950.5,
+   "height": 1101.87,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 10,
+   "pool": 2,
+   "poolIndex": 3,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 11608.95,
+   "z": 4950.5,
+   "height": 1101.87,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 11,
+   "pool": 3,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 11935.19,
+   "z": 5753.76,
+   "height": 1094.46,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 12,
+   "pool": 3,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 11935.19,
+   "z": 5753.76,
+   "height": 1094.46,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 13,
+   "pool": 3,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 11935.19,
+   "z": 5753.76,
+   "height": 1094.46,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 14,
+   "pool": 3,
+   "poolIndex": 3,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 11935.19,
+   "z": 5753.76,
+   "height": 1094.46,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 15,
+   "pool": 4,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 17327.67,
+   "z": 4497.2,
+   "height": 837.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 16,
+   "pool": 4,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 17327.67,
+   "z": 4497.2,
+   "height": 837.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 17,
+   "pool": 4,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 17327.67,
+   "z": 4497.2,
+   "height": 837.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 18,
+   "pool": 4,
+   "poolIndex": 3,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 17327.67,
+   "z": 4497.2,
+   "height": 837.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 19,
+   "pool": 5,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 13960.71,
+   "z": 5968.55,
+   "height": 730.12,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 20,
+   "pool": 5,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 13960.71,
+   "z": 5968.55,
+   "height": 730.12,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 21,
+   "pool": 5,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 13960.71,
+   "z": 5968.55,
+   "height": 730.12,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 22,
+   "pool": 5,
+   "poolIndex": 3,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 13960.71,
+   "z": 5968.55,
+   "height": 730.12,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 23,
+   "pool": 6,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 19118.09,
+   "z": 5198.99,
+   "height": 1100.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 24,
+   "pool": 6,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 19118.09,
+   "z": 5198.99,
+   "height": 1100.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 25,
+   "pool": 6,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 19118.09,
+   "z": 5198.99,
+   "height": 1100.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 26,
+   "pool": 6,
+   "poolIndex": 3,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 19118.09,
+   "z": 5198.99,
+   "height": 1100.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 27,
+   "pool": 7,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 23292.35,
+   "z": 11379.63,
+   "height": 840.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 28,
+   "pool": 7,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 23292.35,
+   "z": 11379.63,
+   "height": 840.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 29,
+   "pool": 7,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 23292.35,
+   "z": 11379.63,
+   "height": 840.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 30,
+   "pool": 8,
+   "poolIndex": 0,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 23288.11,
+   "z": 10505.39,
+   "height": 840.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 31,
+   "pool": 8,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 23288.11,
+   "z": 10505.39,
+   "height": 840.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 32,
+   "pool": 8,
+   "poolIndex": 2,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 23288.11,
+   "z": 10505.39,
+   "height": 840.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 33,
+   "pool": 9,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24395.28,
+   "z": 11842.03,
+   "height": 840.45,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 34,
+   "pool": 9,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24395.28,
+   "z": 11842.03,
+   "height": 840.45,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 35,
+   "pool": 9,
+   "poolIndex": 2,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24395.28,
+   "z": 11842.03,
+   "height": 840.45,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 36,
+   "pool": 10,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24560.22,
+   "z": 16831.13,
+   "height": 800.55,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 37,
+   "pool": 10,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24560.22,
+   "z": 16831.13,
+   "height": 800.55,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 38,
+   "pool": 10,
+   "poolIndex": 2,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24560.22,
+   "z": 16831.13,
+   "height": 800.55,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 39,
+   "pool": 11,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 23625.27,
+   "z": 16920.36,
+   "height": 721.55,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 40,
+   "pool": 11,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 23625.27,
+   "z": 16920.36,
+   "height": 721.55,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 41,
+   "pool": 11,
+   "poolIndex": 2,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 23625.27,
+   "z": 16920.36,
+   "height": 721.55,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 42,
+   "pool": 12,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24327.93,
+   "z": 9868.78,
+   "height": 840.48,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 43,
+   "pool": 12,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24327.93,
+   "z": 9868.78,
+   "height": 840.48,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 44,
+   "pool": 12,
+   "poolIndex": 2,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24327.93,
+   "z": 9868.78,
+   "height": 840.48,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 45,
+   "pool": 12,
+   "poolIndex": 3,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24327.93,
+   "z": 9868.78,
+   "height": 840.48,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 46,
+   "pool": 13,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 23549.02,
+   "z": 18508.27,
+   "height": 923.47,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 47,
+   "pool": 13,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 23549.02,
+   "z": 18508.27,
+   "height": 923.47,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 48,
+   "pool": 13,
+   "poolIndex": 2,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 23549.02,
+   "z": 18508.27,
+   "height": 923.47,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 49,
+   "pool": 14,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 24153.47,
+   "z": 18904.11,
+   "height": 964.66,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 50,
+   "pool": 14,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24153.47,
+   "z": 18904.11,
+   "height": 964.66,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 51,
+   "pool": 14,
+   "poolIndex": 2,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24153.47,
+   "z": 18904.11,
+   "height": 964.66,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 52,
+   "pool": 15,
+   "poolIndex": 0,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 18457.38,
+   "z": 23889.39,
+   "height": 909.92,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 53,
+   "pool": 15,
+   "poolIndex": 1,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 18457.38,
+   "z": 23889.39,
+   "height": 909.92,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 54,
+   "pool": 15,
+   "poolIndex": 2,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 18457.38,
+   "z": 23889.39,
+   "height": 909.92,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 55,
+   "pool": 16,
+   "poolIndex": 0,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 18637.2,
+   "z": 24609.56,
+   "height": 909.92,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 56,
+   "pool": 16,
+   "poolIndex": 1,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 18637.2,
+   "z": 24609.56,
+   "height": 909.92,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 57,
+   "pool": 16,
+   "poolIndex": 2,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 18637.2,
+   "z": 24609.56,
+   "height": 909.92,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 58,
+   "pool": 17,
+   "poolIndex": 0,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 12832.52,
+   "z": 14198.35,
+   "height": 5076.33,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 59,
+   "pool": 17,
+   "poolIndex": 1,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 12832.52,
+   "z": 14198.35,
+   "height": 5076.33,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 60,
+   "pool": 17,
+   "poolIndex": 2,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 12832.52,
+   "z": 14198.35,
+   "height": 5076.33,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 61,
+   "pool": 18,
+   "poolIndex": 0,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 11930.6,
+   "z": 12610.51,
+   "height": 4660.09,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 62,
+   "pool": 18,
+   "poolIndex": 1,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 11930.6,
+   "z": 12610.51,
+   "height": 4660.09,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 63,
+   "pool": 18,
+   "poolIndex": 2,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 11930.6,
+   "z": 12610.51,
+   "height": 4660.09,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 64,
+   "pool": 19,
+   "poolIndex": 0,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 12891.46,
+   "z": 11266.85,
+   "height": 4660.09,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 65,
+   "pool": 19,
+   "poolIndex": 1,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 12891.46,
+   "z": 11266.85,
+   "height": 4660.09,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 66,
+   "pool": 19,
+   "poolIndex": 2,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 12891.46,
+   "z": 11266.85,
+   "height": 4660.09,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 67,
+   "pool": 20,
+   "poolIndex": 0,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 14404.71,
+   "z": 10336.08,
+   "height": 4660.09,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 68,
+   "pool": 20,
+   "poolIndex": 1,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 14404.71,
+   "z": 10336.08,
+   "height": 4660.09,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 69,
+   "pool": 20,
+   "poolIndex": 2,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 14404.71,
+   "z": 10336.08,
+   "height": 4660.09,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 70,
+   "pool": 21,
+   "poolIndex": 0,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 16018.37,
+   "z": 9787.23,
+   "height": 4556.96,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 71,
+   "pool": 21,
+   "poolIndex": 1,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 16018.37,
+   "z": 9787.23,
+   "height": 4556.96,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 72,
+   "pool": 21,
+   "poolIndex": 2,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 16018.37,
+   "z": 9787.23,
+   "height": 4556.96,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 73,
+   "pool": 22,
+   "poolIndex": 0,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 16122.97,
+   "z": 13582.42,
+   "height": 5551.77,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 74,
+   "pool": 22,
+   "poolIndex": 1,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 16122.97,
+   "z": 13582.42,
+   "height": 5551.77,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 75,
+   "pool": 22,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 16122.97,
+   "z": 13582.42,
+   "height": 5551.77,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 76,
+   "pool": 23,
+   "poolIndex": 0,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 15429.83,
+   "z": 13075.92,
+   "height": 5444.12,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 77,
+   "pool": 23,
+   "poolIndex": 1,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 15429.83,
+   "z": 13075.92,
+   "height": 5444.12,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 78,
+   "pool": 24,
+   "poolIndex": 0,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 16156.36,
+   "z": 12700.13,
+   "height": 5307.33,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 79,
+   "pool": 24,
+   "poolIndex": 1,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 16156.36,
+   "z": 12700.13,
+   "height": 5307.33,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 80,
+   "pool": 25,
+   "poolIndex": 0,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 16271.48,
+   "z": 12010.52,
+   "height": 5119.47,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 81,
+   "pool": 25,
+   "poolIndex": 1,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 16271.48,
+   "z": 12010.52,
+   "height": 5119.47,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 82,
+   "pool": 25,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 16271.48,
+   "z": 12010.52,
+   "height": 5119.47,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 83,
+   "pool": 26,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 13450.68,
+   "z": 12428.45,
+   "height": 4849.82,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 84,
+   "pool": 26,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 13450.68,
+   "z": 12428.45,
+   "height": 4849.82,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 85,
+   "pool": 26,
+   "poolIndex": 2,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 13450.68,
+   "z": 12428.45,
+   "height": 4849.82,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 86,
+   "pool": 27,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 16207.92,
+   "z": 10999.32,
+   "height": 4741.06,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 87,
+   "pool": 27,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 16207.92,
+   "z": 10999.32,
+   "height": 4741.06,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 88,
+   "pool": 27,
+   "poolIndex": 2,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 16207.92,
+   "z": 10999.32,
+   "height": 4741.06,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 89,
+   "pool": 28,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 13540.19,
+   "z": 13521.44,
+   "height": 5119.48,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 90,
+   "pool": 28,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 13540.19,
+   "z": 13521.44,
+   "height": 5119.48,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 91,
+   "pool": 28,
+   "poolIndex": 2,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 13540.19,
+   "z": 13521.44,
+   "height": 5119.48,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 92,
+   "pool": 29,
+   "poolIndex": 0,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 12641.97,
+   "z": 13380.46,
+   "height": 4890.86,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 93,
+   "pool": 29,
+   "poolIndex": 1,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 12641.97,
+   "z": 13380.46,
+   "height": 4890.86,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 94,
+   "pool": 30,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 23000.52,
+   "z": 8539.99,
+   "height": 1093.11,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 95,
+   "pool": 30,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 23000.52,
+   "z": 8539.99,
+   "height": 1093.11,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 96,
+   "pool": 30,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 23000.52,
+   "z": 8539.99,
+   "height": 1093.11,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 97,
+   "pool": 31,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 23389.99,
+   "z": 7883.59,
+   "height": 1098.64,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 98,
+   "pool": 31,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 23389.99,
+   "z": 7883.59,
+   "height": 1098.64,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 99,
+   "pool": 31,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 23389.99,
+   "z": 7883.59,
+   "height": 1098.64,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 100,
+   "pool": 32,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 13880.44,
+   "z": 4842.44,
+   "height": 798.63,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 101,
+   "pool": 32,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 13880.44,
+   "z": 4842.44,
+   "height": 798.63,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 102,
+   "pool": 32,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 13880.44,
+   "z": 4842.44,
+   "height": 798.63,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 103,
+   "pool": 32,
+   "poolIndex": 3,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 13880.44,
+   "z": 4842.44,
+   "height": 798.63,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 104,
+   "pool": 33,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 15551.16,
+   "z": 5778.5,
+   "height": 730.14,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 105,
+   "pool": 33,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 15551.16,
+   "z": 5778.5,
+   "height": 730.14,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 106,
+   "pool": 33,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 15551.16,
+   "z": 5778.5,
+   "height": 730.14,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 107,
+   "pool": 33,
+   "poolIndex": 3,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 15551.16,
+   "z": 5778.5,
+   "height": 730.14,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 108,
+   "pool": 34,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 15568.43,
+   "z": 4712.52,
+   "height": 730.13,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 109,
+   "pool": 34,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 15568.43,
+   "z": 4712.52,
+   "height": 730.13,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 110,
+   "pool": 34,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 15568.43,
+   "z": 4712.52,
+   "height": 730.13,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 111,
+   "pool": 34,
+   "poolIndex": 3,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 15568.43,
+   "z": 4712.52,
+   "height": 730.13,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 112,
+   "pool": 35,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 17147.18,
+   "z": 5760.01,
+   "height": 826.67,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 113,
+   "pool": 35,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 17147.18,
+   "z": 5760.01,
+   "height": 826.67,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 114,
+   "pool": 35,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 17147.18,
+   "z": 5760.01,
+   "height": 826.67,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 115,
+   "pool": 35,
+   "poolIndex": 3,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 17147.18,
+   "z": 5760.01,
+   "height": 826.67,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 116,
+   "pool": 36,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 23669.6,
+   "z": 14974.05,
+   "height": 840.43,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 117,
+   "pool": 36,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 23669.6,
+   "z": 14974.05,
+   "height": 840.43,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 118,
+   "pool": 36,
+   "poolIndex": 2,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 23669.6,
+   "z": 14974.05,
+   "height": 840.43,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 119,
+   "pool": 37,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24547.2,
+   "z": 14998.89,
+   "height": 840.43,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 120,
+   "pool": 37,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24547.2,
+   "z": 14998.89,
+   "height": 840.43,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 121,
+   "pool": 37,
+   "poolIndex": 2,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24547.2,
+   "z": 14998.89,
+   "height": 840.43,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 122,
+   "pool": 38,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24419.87,
+   "z": 13245.3,
+   "height": 840.44,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 123,
+   "pool": 38,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24419.87,
+   "z": 13245.3,
+   "height": 840.44,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 124,
+   "pool": 38,
+   "poolIndex": 2,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 24419.87,
+   "z": 13245.3,
+   "height": 840.44,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 125,
+   "pool": 39,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 16439.98,
+   "z": 24795.79,
+   "height": 909.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 126,
+   "pool": 39,
+   "poolIndex": 1,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 16439.98,
+   "z": 24795.79,
+   "height": 909.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 127,
+   "pool": 39,
+   "poolIndex": 2,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 16439.98,
+   "z": 24795.79,
+   "height": 909.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 128,
+   "pool": 40,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 20137.47,
+   "z": 23678.32,
+   "height": 1101.98,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 129,
+   "pool": 40,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 20137.47,
+   "z": 23678.32,
+   "height": 1101.98,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 130,
+   "pool": 40,
+   "poolIndex": 2,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 20137.47,
+   "z": 23678.32,
+   "height": 1101.98,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 131,
+   "pool": 41,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 6669.27,
+   "z": 19617.73,
+   "height": 1103.23,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 132,
+   "pool": 41,
+   "poolIndex": 1,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 6669.27,
+   "z": 19617.73,
+   "height": 1103.23,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 133,
+   "pool": 41,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 6669.27,
+   "z": 19617.73,
+   "height": 1103.23,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 134,
+   "pool": 41,
+   "poolIndex": 3,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 6669.27,
+   "z": 19617.73,
+   "height": 1103.23,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 135,
+   "pool": 42,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 7316.22,
+   "z": 9472.36,
+   "height": 866.86,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 136,
+   "pool": 42,
+   "poolIndex": 1,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 7316.22,
+   "z": 9472.36,
+   "height": 866.86,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 137,
+   "pool": 42,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 7316.22,
+   "z": 9472.36,
+   "height": 866.86,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 138,
+   "pool": 42,
+   "poolIndex": 3,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 7316.22,
+   "z": 9472.36,
+   "height": 866.86,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 139,
+   "pool": 43,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 5744.01,
+   "z": 14610.03,
+   "height": 797.1,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 140,
+   "pool": 43,
+   "poolIndex": 1,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 5744.01,
+   "z": 14610.03,
+   "height": 797.1,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 141,
+   "pool": 43,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 5744.01,
+   "z": 14610.03,
+   "height": 797.1,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 142,
+   "pool": 43,
+   "poolIndex": 3,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 5744.01,
+   "z": 14610.03,
+   "height": 797.1,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 143,
+   "pool": 44,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 6471.69,
+   "z": 14185.51,
+   "height": 836.05,
+   "radius": 1200.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 144,
+   "pool": 44,
+   "poolIndex": 1,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 6471.69,
+   "z": 14185.51,
+   "height": 836.05,
+   "radius": 1200.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 145,
+   "pool": 44,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 6471.69,
+   "z": 14185.51,
+   "height": 836.05,
+   "radius": 1200.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 146,
+   "pool": 44,
+   "poolIndex": 3,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 6471.69,
+   "z": 14185.51,
+   "height": 836.05,
+   "radius": 1200.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 147,
+   "pool": 45,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 5577.66,
+   "z": 12790.18,
+   "height": 841.8,
+   "radius": 1200.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 148,
+   "pool": 45,
+   "poolIndex": 1,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 5577.66,
+   "z": 12790.18,
+   "height": 841.8,
+   "radius": 1200.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 149,
+   "pool": 45,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 5577.66,
+   "z": 12790.18,
+   "height": 841.8,
+   "radius": 1200.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 150,
+   "pool": 46,
+   "poolIndex": 0,
+   "row": 186,
+   "name": "MON_PI_CROTA_N_BODYGARD",
+   "x": 6369.96,
+   "z": 12623.62,
+   "height": 842.18,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 151,
+   "pool": 46,
+   "poolIndex": 1,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 6369.96,
+   "z": 12623.62,
+   "height": 842.18,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 152,
+   "pool": 46,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 6369.96,
+   "z": 12623.62,
+   "height": 842.18,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 153,
+   "pool": 47,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 6925.53,
+   "z": 17563.19,
+   "height": 831.33,
+   "radius": 1200.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 154,
+   "pool": 47,
+   "poolIndex": 1,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 6925.53,
+   "z": 17563.19,
+   "height": 831.33,
+   "radius": 1200.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 155,
+   "pool": 47,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 6925.53,
+   "z": 17563.19,
+   "height": 831.33,
+   "radius": 1200.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 156,
+   "pool": 48,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 6194.45,
+   "z": 18199.38,
+   "height": 846.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 157,
+   "pool": 48,
+   "poolIndex": 1,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 6194.45,
+   "z": 18199.38,
+   "height": 846.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 158,
+   "pool": 48,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 6194.45,
+   "z": 18199.38,
+   "height": 846.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 159,
+   "pool": 48,
+   "poolIndex": 3,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 6194.45,
+   "z": 18199.38,
+   "height": 846.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 160,
+   "pool": 49,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 5586.05,
+   "z": 17020.55,
+   "height": 836.93,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 161,
+   "pool": 49,
+   "poolIndex": 1,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 5586.05,
+   "z": 17020.55,
+   "height": 836.93,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 162,
+   "pool": 49,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 5586.05,
+   "z": 17020.55,
+   "height": 836.93,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 163,
+   "pool": 50,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 5905.63,
+   "z": 16247.6,
+   "height": 724.42,
+   "radius": 1200.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 164,
+   "pool": 50,
+   "poolIndex": 1,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 5905.63,
+   "z": 16247.6,
+   "height": 724.42,
+   "radius": 1200.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 165,
+   "pool": 50,
+   "poolIndex": 2,
+   "row": 189,
+   "name": "MON_PI_CROTA_N_GUARD",
+   "x": 5905.63,
+   "z": 16247.6,
+   "height": 724.42,
+   "radius": 1200.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 166,
+   "pool": 51,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 16913.02,
+   "z": 24002.3,
+   "height": 909.92,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 167,
+   "pool": 51,
+   "poolIndex": 1,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 16913.02,
+   "z": 24002.3,
+   "height": 909.92,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 168,
+   "pool": 51,
+   "poolIndex": 2,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 16913.02,
+   "z": 24002.3,
+   "height": 909.92,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 169,
+   "pool": 52,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 15267.18,
+   "z": 23934.83,
+   "height": 909.91,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 170,
+   "pool": 52,
+   "poolIndex": 1,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 15267.18,
+   "z": 23934.83,
+   "height": 909.91,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 171,
+   "pool": 53,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 15081.94,
+   "z": 24538.99,
+   "height": 909.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 172,
+   "pool": 53,
+   "poolIndex": 1,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 15081.94,
+   "z": 24538.99,
+   "height": 909.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 173,
+   "pool": 53,
+   "poolIndex": 2,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 15081.94,
+   "z": 24538.99,
+   "height": 909.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 174,
+   "pool": 54,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 13668.95,
+   "z": 23850.37,
+   "height": 909.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 175,
+   "pool": 54,
+   "poolIndex": 1,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 13668.95,
+   "z": 23850.37,
+   "height": 909.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 176,
+   "pool": 54,
+   "poolIndex": 2,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 13668.95,
+   "z": 23850.37,
+   "height": 909.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 177,
+   "pool": 55,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 13577.7,
+   "z": 24533.42,
+   "height": 909.9,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 178,
+   "pool": 55,
+   "poolIndex": 1,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 13577.7,
+   "z": 24533.42,
+   "height": 909.9,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 179,
+   "pool": 55,
+   "poolIndex": 2,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 13577.7,
+   "z": 24533.42,
+   "height": 909.9,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 180,
+   "pool": 56,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 12255.8,
+   "z": 23787.56,
+   "height": 909.92,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 181,
+   "pool": 56,
+   "poolIndex": 1,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 12255.8,
+   "z": 23787.56,
+   "height": 909.92,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 182,
+   "pool": 56,
+   "poolIndex": 2,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 12255.8,
+   "z": 23787.56,
+   "height": 909.92,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 183,
+   "pool": 57,
+   "poolIndex": 0,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 12086.06,
+   "z": 24556.11,
+   "height": 924.71,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 184,
+   "pool": 57,
+   "poolIndex": 1,
+   "row": 185,
+   "name": "MON_PI_CROTA_N_SOLDIER",
+   "x": 12086.06,
+   "z": 24556.11,
+   "height": 924.71,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 185,
+   "pool": 57,
+   "poolIndex": 2,
+   "row": 188,
+   "name": "MON_PI_CROTA_N_N",
+   "x": 12086.06,
+   "z": 24556.11,
+   "height": 924.71,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 801,
+   "mifRow": 801,
+   "name": "BG_PLAN",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 10165.58,
+   "y": 1502.33,
+   "z": 21752.19,
+   "worldId": 101,
+   "clientComment": "식물대포",
+   "actionType": 1,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\Device\\BG_PLAN\\BG_PLAN_BBox.PBM"
+  },
+  {
+   "seq": 1,
+   "row": 801,
+   "mifRow": 801,
+   "name": "BG_PLAN",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 105.0,
+   "x": 21328.48,
+   "y": 1502.33,
+   "z": 8390.35,
+   "worldId": 102,
+   "clientComment": "식물대포",
+   "actionType": 1,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\Device\\BG_PLAN\\BG_PLAN_BBox.PBM"
+  },
+  {
+   "seq": 2,
+   "row": 801,
+   "mifRow": 801,
+   "name": "BG_PLAN",
+   "key": "Level_1",
+   "kind": 1,
+   "headingDegrees": 310.0,
+   "x": 17115.86,
+   "y": 4556.95,
+   "z": 10225.88,
+   "worldId": 103,
+   "clientComment": "식물대포",
+   "actionType": 1,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\Device\\BG_PLAN\\BG_PLAN_BBox.PBM"
+  },
+  {
+   "seq": 3,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 5.0,
+   "x": 22065.0,
+   "y": 1398.0,
+   "z": 7724.0,
+   "worldId": 104,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 4,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 17512.13,
+   "y": 4546.95,
+   "z": 11060.56,
+   "worldId": 105,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 5,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 17009.29,
+   "y": 4556.95,
+   "z": 10184.46,
+   "worldId": 106,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 6,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 10037.0,
+   "y": 1408.0,
+   "z": 22738.0,
+   "worldId": 107,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 7,
+   "row": 801,
+   "mifRow": 801,
+   "name": "BG_PLAN",
+   "key": "Level_1",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 11975.21,
+   "y": 4890.79,
+   "z": 15382.7,
+   "worldId": 108,
+   "clientComment": "식물대포",
+   "actionType": 1,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\Device\\BG_PLAN\\BG_PLAN_BBox.PBM"
+  },
+  {
+   "seq": 8,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 11620.08,
+   "y": 4880.82,
+   "z": 14502.47,
+   "worldId": 109,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 9,
+   "row": 754,
+   "mifRow": 754,
+   "name": "BG_gate_ff_GREEN_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 5.0,
+   "x": 17638.0,
+   "y": 5704.0,
+   "z": 17796.0,
+   "worldId": 110,
+   "clientComment": "배경포탈위치_필드바닥_녹색",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 10,
+   "row": 844,
+   "mifRow": 844,
+   "name": "BG_tornado_gate_BLUE_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 340.0,
+   "x": 22440.0,
+   "y": 1641.0,
+   "z": 19782.0,
+   "worldId": 111,
+   "clientComment": "회오리_게이트_푸른색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 11,
+   "row": 844,
+   "mifRow": 844,
+   "name": "BG_tornado_gate_BLUE_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 220.0,
+   "x": 8156.0,
+   "y": 1646.0,
+   "z": 20027.0,
+   "worldId": 112,
+   "clientComment": "회오리_게이트_푸른색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 12,
+   "row": 570,
+   "mifRow": 570,
+   "name": "TR_Poison_Dust_PURPLE",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 75.0,
+   "x": 7782.0,
+   "y": 846.0,
+   "z": 11392.0,
+   "worldId": 113,
+   "clientComment": "폭발하는_독무_(보라)",
+   "actionType": 1,
+   "jumpPower": 100,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_FRONT_500_150.PBM"
+  },
+  {
+   "seq": 13,
+   "row": 570,
+   "mifRow": 570,
+   "name": "TR_Poison_Dust_PURPLE",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 18451.37,
+   "y": 1095.36,
+   "z": 6130.32,
+   "worldId": 114,
+   "clientComment": "폭발하는_독무_(보라)",
+   "actionType": 1,
+   "jumpPower": 100,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_FRONT_500_150.PBM"
+  },
+  {
+   "seq": 14,
+   "row": 570,
+   "mifRow": 570,
+   "name": "TR_Poison_Dust_PURPLE",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 275.0,
+   "x": 22923.0,
+   "y": 999.0,
+   "z": 9576.0,
+   "worldId": 115,
+   "clientComment": "폭발하는_독무_(보라)",
+   "actionType": 1,
+   "jumpPower": 100,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_FRONT_500_150.PBM"
+  },
+  {
+   "seq": 15,
+   "row": 570,
+   "mifRow": 570,
+   "name": "TR_Poison_Dust_PURPLE",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 270.0,
+   "x": 22913.0,
+   "y": 838.0,
+   "z": 16683.0,
+   "worldId": 116,
+   "clientComment": "폭발하는_독무_(보라)",
+   "actionType": 1,
+   "jumpPower": 100,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_FRONT_500_150.PBM"
+  },
+  {
+   "seq": 16,
+   "row": 570,
+   "mifRow": 570,
+   "name": "TR_Poison_Dust_PURPLE",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 90.0,
+   "x": 7406.0,
+   "y": 844.0,
+   "z": 18121.0,
+   "worldId": 117,
+   "clientComment": "폭발하는_독무_(보라)",
+   "actionType": 1,
+   "jumpPower": 100,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_FRONT_500_150.PBM"
+  }
+ ]
+}

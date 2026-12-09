@@ -1,0 +1,2322 @@
+{
+  "source": {
+    "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+    "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+    "zone": "Ah_gaul_north",
+    "zoneRow": 65,
+    "table": "data/heva_NPC.xTB",
+    "objectRows": "qeon/catalog/list-object-rows.json",
+    "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+    "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+    "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+  },
+  "npcs": [
+    {
+      "seq": 0,
+      "templateIndex": 2483,
+      "name": "NPC_AH_HASSAN_N_GAUL",
+      "key": "None_Key",
+      "x": 12051.0,
+      "z": 2817.0,
+      "unusedField": 61.0,
+      "height": 362.69,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 1,
+      "templateIndex": 3259,
+      "name": "FIELD_COW",
+      "key": "None_Key",
+      "x": 11769.0,
+      "z": 2922.0,
+      "unusedField": 61.0,
+      "height": 362.69,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 2,
+      "templateIndex": 2485,
+      "name": "NPC_AH_RETURNSTONE_N_GAUL",
+      "key": "None_Key",
+      "x": 12601.0,
+      "z": 1811.0,
+      "unusedField": 54.0,
+      "height": 362.69,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 3,
+      "templateIndex": 2482,
+      "name": "NPC_AH_KAI_N_GAUL",
+      "key": "None_Key",
+      "x": 12349.0,
+      "z": 3023.0,
+      "unusedField": 61.0,
+      "height": 362.69,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 4,
+      "templateIndex": 2491,
+      "name": "NPC_AH_QUESTBOARD_N_AVARON",
+      "key": "None_Key",
+      "x": 11274.0,
+      "z": 3383.0,
+      "unusedField": 70.0,
+      "height": 362.69,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 5,
+      "templateIndex": 2458,
+      "name": "NPC_AH_SEAL_N_BODY",
+      "key": "None_Key",
+      "x": 6208.0,
+      "z": 15930.0,
+      "unusedField": 115.0,
+      "height": 3323.08,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 6,
+      "templateIndex": 2465,
+      "name": "NPC_AH_SEAL_N_SPELL",
+      "key": "None_Key",
+      "x": 14323.0,
+      "z": 8647.0,
+      "unusedField": 26.0,
+      "height": 1702.34,
+      "headingDegrees": 179.0
+    },
+    {
+      "seq": 7,
+      "templateIndex": 2461,
+      "name": "NPC_AH_SEAL_N_SOUL",
+      "key": "None_Key",
+      "x": 8843.0,
+      "z": 15945.0,
+      "unusedField": 141.0,
+      "height": 3323.08,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 8,
+      "templateIndex": 2462,
+      "name": "NPC_AH_EAAN_N_NORTH",
+      "key": "None_Key",
+      "x": 13700.0,
+      "z": 2663.0,
+      "unusedField": 93.0,
+      "height": 725.7,
+      "headingDegrees": 172.0
+    },
+    {
+      "seq": 9,
+      "templateIndex": 2468,
+      "name": "NPC_AH_TOTE_N_NORTH",
+      "key": "None_Key",
+      "x": 12057.0,
+      "z": 4624.0,
+      "unusedField": 20.0,
+      "height": 712.46,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 10,
+      "templateIndex": 2459,
+      "name": "NPC_HA_LEEDS_N_NORTH",
+      "key": "None_Key",
+      "x": 2333.0,
+      "z": 7828.0,
+      "unusedField": 1.0,
+      "height": 1038.01,
+      "headingDegrees": 169.0
+    },
+    {
+      "seq": 11,
+      "templateIndex": 2467,
+      "name": "MON_AH_ACHERON_N_NORTH",
+      "key": "None_Key",
+      "x": 10331.0,
+      "z": 5316.0,
+      "unusedField": 29.0,
+      "height": 981.29,
+      "headingDegrees": 153.0
+    },
+    {
+      "seq": 12,
+      "templateIndex": 159,
+      "name": "MON_HA_RASPIA_DARK_PRIEST",
+      "key": "None_Key",
+      "x": 7558.0,
+      "z": 17395.0,
+      "unusedField": 118.0,
+      "height": 3343.84,
+      "headingDegrees": 179.0
+    },
+    {
+      "seq": 13,
+      "templateIndex": 3290,
+      "name": "NPC_N_MINERAL_N_N_PART9",
+      "key": "None_Key",
+      "x": 12743.0,
+      "z": 4072.0,
+      "unusedField": 20.0,
+      "height": 717.08,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 14,
+      "templateIndex": 3290,
+      "name": "NPC_N_MINERAL_N_N_PART9",
+      "key": "None_Key",
+      "x": 4317.0,
+      "z": 4184.0,
+      "unusedField": 43.0,
+      "height": 897.9,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 15,
+      "templateIndex": 3290,
+      "name": "NPC_N_MINERAL_N_N_PART9",
+      "key": "None_Key",
+      "x": 3535.0,
+      "z": 13512.0,
+      "unusedField": 178.0,
+      "height": 2011.62,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 16,
+      "templateIndex": 3290,
+      "name": "NPC_N_MINERAL_N_N_PART9",
+      "key": "None_Key",
+      "x": 15060.0,
+      "z": 7089.0,
+      "unusedField": 26.0,
+      "height": 1231.2,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 17,
+      "templateIndex": 3290,
+      "name": "NPC_N_MINERAL_N_N_PART9",
+      "key": "None_Key",
+      "x": 6349.0,
+      "z": 5571.0,
+      "unusedField": 112.0,
+      "height": 823.3,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 18,
+      "templateIndex": 3290,
+      "name": "NPC_N_MINERAL_N_N_PART9",
+      "key": "None_Key",
+      "x": 12667.0,
+      "z": 7919.0,
+      "unusedField": 20.0,
+      "height": 1256.55,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 19,
+      "templateIndex": 3291,
+      "name": "NPC_N_WOOD_N_N_PART9",
+      "key": "None_Key",
+      "x": 13300.0,
+      "z": 6082.0,
+      "unusedField": 20.0,
+      "height": 830.23,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 20,
+      "templateIndex": 3291,
+      "name": "NPC_N_WOOD_N_N_PART9",
+      "key": "None_Key",
+      "x": 6401.0,
+      "z": 2588.0,
+      "unusedField": 6.0,
+      "height": 835.87,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 21,
+      "templateIndex": 3291,
+      "name": "NPC_N_WOOD_N_N_PART9",
+      "key": "None_Key",
+      "x": 9359.0,
+      "z": 11981.0,
+      "unusedField": 151.0,
+      "height": 1788.27,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 22,
+      "templateIndex": 2466,
+      "name": "NPC_AH_RAMSHEEIT_N_PRIEST",
+      "key": "None_Key",
+      "x": 13811.0,
+      "z": 8115.0,
+      "unusedField": 26.0,
+      "height": 1372.06,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 23,
+      "templateIndex": 2460,
+      "name": "NPC_AH_FEAREAD_N_NORTH",
+      "key": "None_Key",
+      "x": 14666.0,
+      "z": 7988.0,
+      "unusedField": 26.0,
+      "height": 1372.05,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 24,
+      "templateIndex": 3292,
+      "name": "NPC_N_GOLD_N_N_PART9",
+      "key": "None_Key",
+      "x": 3614.0,
+      "z": 1902.0,
+      "unusedField": 39.0,
+      "height": 866.24,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 25,
+      "templateIndex": 3292,
+      "name": "NPC_N_GOLD_N_N_PART9",
+      "key": "None_Key",
+      "x": 8869.0,
+      "z": 5971.0,
+      "unusedField": 19.0,
+      "height": 884.7,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 26,
+      "templateIndex": 3336,
+      "name": "MON_PI_SMALL_BOX_N_PART9",
+      "key": "None_Key",
+      "x": 14042.0,
+      "z": 4079.0,
+      "unusedField": 12.0,
+      "height": 884.7,
+      "headingDegrees": 145.0
+    },
+    {
+      "seq": 27,
+      "templateIndex": 3337,
+      "name": "MON_PI_MEDIUM_BOX_N_PART9",
+      "key": "None_Key",
+      "x": 14085.0,
+      "z": 3936.0,
+      "unusedField": 12.0,
+      "height": 884.7,
+      "headingDegrees": 167.0
+    },
+    {
+      "seq": 28,
+      "templateIndex": 3336,
+      "name": "MON_PI_SMALL_BOX_N_PART9",
+      "key": "None_Key",
+      "x": 14115.0,
+      "z": 6084.0,
+      "unusedField": 20.0,
+      "height": 763.44,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 29,
+      "templateIndex": 3336,
+      "name": "MON_PI_SMALL_BOX_N_PART9",
+      "key": "None_Key",
+      "x": 13398.0,
+      "z": 8765.0,
+      "unusedField": 33.0,
+      "height": 1377.05,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 30,
+      "templateIndex": 3337,
+      "name": "MON_PI_MEDIUM_BOX_N_PART9",
+      "key": "None_Key",
+      "x": 13523.0,
+      "z": 8771.0,
+      "unusedField": 26.0,
+      "height": 1376.97,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 31,
+      "templateIndex": 3338,
+      "name": "MON_PI_LARGE_BOX_N_PART9",
+      "key": "None_Key",
+      "x": 7958.0,
+      "z": 6861.0,
+      "unusedField": 19.0,
+      "height": 1115.57,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 32,
+      "templateIndex": 3337,
+      "name": "MON_PI_MEDIUM_BOX_N_PART9",
+      "key": "None_Key",
+      "x": 8130.0,
+      "z": 6892.0,
+      "unusedField": 19.0,
+      "height": 1115.57,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 33,
+      "templateIndex": 3336,
+      "name": "MON_PI_SMALL_BOX_N_PART9",
+      "key": "None_Key",
+      "x": 7914.0,
+      "z": 6661.0,
+      "unusedField": 19.0,
+      "height": 1115.57,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 34,
+      "templateIndex": 3336,
+      "name": "MON_PI_SMALL_BOX_N_PART9",
+      "key": "None_Key",
+      "x": 7562.0,
+      "z": 4588.0,
+      "unusedField": 8.0,
+      "height": 714.32,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 35,
+      "templateIndex": 3336,
+      "name": "MON_PI_SMALL_BOX_N_PART9",
+      "key": "None_Key",
+      "x": 7151.0,
+      "z": 2691.0,
+      "unusedField": 113.0,
+      "height": 809.83,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 36,
+      "templateIndex": 3338,
+      "name": "MON_PI_LARGE_BOX_N_PART9",
+      "key": "None_Key",
+      "x": 4202.0,
+      "z": 4878.0,
+      "unusedField": 43.0,
+      "height": 898.18,
+      "headingDegrees": 177.0
+    },
+    {
+      "seq": 37,
+      "templateIndex": 3336,
+      "name": "MON_PI_SMALL_BOX_N_PART9",
+      "key": "None_Key",
+      "x": 4591.0,
+      "z": 13406.0,
+      "unusedField": 190.0,
+      "height": 2039.27,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 38,
+      "templateIndex": 3337,
+      "name": "MON_PI_MEDIUM_BOX_N_PART9",
+      "key": "None_Key",
+      "x": 4725.0,
+      "z": 13364.0,
+      "unusedField": 190.0,
+      "height": 2039.27,
+      "headingDegrees": 180.0
+    },
+    {
+      "seq": 39,
+      "templateIndex": 3337,
+      "name": "MON_PI_MEDIUM_BOX_N_PART9",
+      "key": "None_Key",
+      "x": 8196.0,
+      "z": 12261.0,
+      "unusedField": 149.0,
+      "height": 1673.91,
+      "headingDegrees": 215.0
+    },
+    {
+      "seq": 40,
+      "templateIndex": 2463,
+      "name": "NPC_AH_PRIEST_N_SOUL",
+      "key": "None_Key",
+      "x": 5796.0,
+      "z": 16323.0,
+      "unusedField": 115.0,
+      "height": 3323.08,
+      "headingDegrees": 136.0
+    },
+    {
+      "seq": 41,
+      "templateIndex": 2463,
+      "name": "NPC_AH_PRIEST_N_SOUL",
+      "key": "None_Key",
+      "x": 5844.0,
+      "z": 15649.0,
+      "unusedField": 115.0,
+      "height": 3323.08,
+      "headingDegrees": 47.0
+    },
+    {
+      "seq": 42,
+      "templateIndex": 2463,
+      "name": "NPC_AH_PRIEST_N_SOUL",
+      "key": "None_Key",
+      "x": 6597.0,
+      "z": 15658.0,
+      "unusedField": 115.0,
+      "height": 3323.08,
+      "headingDegrees": 300.0
+    },
+    {
+      "seq": 43,
+      "templateIndex": 2463,
+      "name": "NPC_AH_PRIEST_N_SOUL",
+      "key": "None_Key",
+      "x": 6681.0,
+      "z": 16303.0,
+      "unusedField": 115.0,
+      "height": 3323.08,
+      "headingDegrees": 242.0
+    },
+    {
+      "seq": 44,
+      "templateIndex": 2463,
+      "name": "NPC_AH_PRIEST_N_SOUL",
+      "key": "None_Key",
+      "x": 8427.0,
+      "z": 16327.0,
+      "unusedField": 141.0,
+      "height": 3323.08,
+      "headingDegrees": 129.0
+    },
+    {
+      "seq": 45,
+      "templateIndex": 2463,
+      "name": "NPC_AH_PRIEST_N_SOUL",
+      "key": "None_Key",
+      "x": 8472.0,
+      "z": 15648.0,
+      "unusedField": 141.0,
+      "height": 3323.08,
+      "headingDegrees": 42.0
+    },
+    {
+      "seq": 46,
+      "templateIndex": 2463,
+      "name": "NPC_AH_PRIEST_N_SOUL",
+      "key": "None_Key",
+      "x": 9292.0,
+      "z": 16333.0,
+      "unusedField": 141.0,
+      "height": 3323.08,
+      "headingDegrees": 231.0
+    },
+    {
+      "seq": 47,
+      "templateIndex": 2463,
+      "name": "NPC_AH_PRIEST_N_SOUL",
+      "key": "None_Key",
+      "x": 9219.0,
+      "z": 15633.0,
+      "unusedField": 141.0,
+      "height": 3323.08,
+      "headingDegrees": 309.0
+    }
+  ],
+  "mobs": [
+    {
+      "seq": 0,
+      "pool": 0,
+      "poolIndex": 0,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 9383.64,
+      "z": 4124.42,
+      "height": 712.33,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 1,
+      "pool": 0,
+      "poolIndex": 1,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 9383.64,
+      "z": 4124.42,
+      "height": 712.33,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 2,
+      "pool": 0,
+      "poolIndex": 2,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 9383.64,
+      "z": 4124.42,
+      "height": 712.33,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 3,
+      "pool": 1,
+      "poolIndex": 0,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 7413.44,
+      "z": 3859.49,
+      "height": 758.99,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 4,
+      "pool": 1,
+      "poolIndex": 1,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 7413.44,
+      "z": 3859.49,
+      "height": 758.99,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 5,
+      "pool": 1,
+      "poolIndex": 2,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 7413.44,
+      "z": 3859.49,
+      "height": 758.99,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 6,
+      "pool": 1,
+      "poolIndex": 3,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 7413.44,
+      "z": 3859.49,
+      "height": 758.99,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 7,
+      "pool": 2,
+      "poolIndex": 0,
+      "row": 155,
+      "name": "MON_AH_DARKGUARDIAN_N_SWORD",
+      "x": 10637.35,
+      "z": 6591.75,
+      "height": 1115.57,
+      "radius": 1000.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 8,
+      "pool": 2,
+      "poolIndex": 1,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 10637.35,
+      "z": 6591.75,
+      "height": 1115.57,
+      "radius": 1000.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 9,
+      "pool": 2,
+      "poolIndex": 2,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 10637.35,
+      "z": 6591.75,
+      "height": 1115.57,
+      "radius": 1000.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 10,
+      "pool": 2,
+      "poolIndex": 3,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 10637.35,
+      "z": 6591.75,
+      "height": 1115.57,
+      "radius": 1000.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 11,
+      "pool": 3,
+      "poolIndex": 0,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 4285.96,
+      "z": 2229.58,
+      "height": 879.8,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 12,
+      "pool": 3,
+      "poolIndex": 1,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 4285.96,
+      "z": 2229.58,
+      "height": 879.8,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 13,
+      "pool": 3,
+      "poolIndex": 2,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 4285.96,
+      "z": 2229.58,
+      "height": 879.8,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 14,
+      "pool": 4,
+      "poolIndex": 0,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 5527.89,
+      "z": 11609.15,
+      "height": 1673.91,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 15,
+      "pool": 4,
+      "poolIndex": 1,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 5527.89,
+      "z": 11609.15,
+      "height": 1673.91,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 16,
+      "pool": 4,
+      "poolIndex": 2,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 5527.89,
+      "z": 11609.15,
+      "height": 1673.91,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 17,
+      "pool": 5,
+      "poolIndex": 0,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 8884.75,
+      "z": 11998.53,
+      "height": 1900.1,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 18,
+      "pool": 5,
+      "poolIndex": 1,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 8884.75,
+      "z": 11998.53,
+      "height": 1900.1,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 19,
+      "pool": 5,
+      "poolIndex": 2,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 8884.75,
+      "z": 11998.53,
+      "height": 1900.1,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 20,
+      "pool": 5,
+      "poolIndex": 3,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 8884.75,
+      "z": 11998.53,
+      "height": 1900.1,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 21,
+      "pool": 6,
+      "poolIndex": 0,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 11311.57,
+      "z": 11277.38,
+      "height": 1788.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 22,
+      "pool": 6,
+      "poolIndex": 1,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 11311.57,
+      "z": 11277.38,
+      "height": 1788.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 23,
+      "pool": 6,
+      "poolIndex": 2,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 11311.57,
+      "z": 11277.38,
+      "height": 1788.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 24,
+      "pool": 6,
+      "poolIndex": 3,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 11311.57,
+      "z": 11277.38,
+      "height": 1788.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 25,
+      "pool": 7,
+      "poolIndex": 0,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 10885.85,
+      "z": 12989.1,
+      "height": 2039.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 26,
+      "pool": 7,
+      "poolIndex": 1,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 10885.85,
+      "z": 12989.1,
+      "height": 2039.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 27,
+      "pool": 7,
+      "poolIndex": 2,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 10885.85,
+      "z": 12989.1,
+      "height": 2039.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 28,
+      "pool": 7,
+      "poolIndex": 3,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 10885.85,
+      "z": 12989.1,
+      "height": 2039.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 29,
+      "pool": 8,
+      "poolIndex": 0,
+      "row": 155,
+      "name": "MON_AH_DARKGUARDIAN_N_SWORD",
+      "x": 14522.6,
+      "z": 4245.27,
+      "height": 884.7,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 30,
+      "pool": 8,
+      "poolIndex": 1,
+      "row": 155,
+      "name": "MON_AH_DARKGUARDIAN_N_SWORD",
+      "x": 14522.6,
+      "z": 4245.27,
+      "height": 884.7,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 31,
+      "pool": 8,
+      "poolIndex": 2,
+      "row": 155,
+      "name": "MON_AH_DARKGUARDIAN_N_SWORD",
+      "x": 14522.6,
+      "z": 4245.27,
+      "height": 884.7,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 32,
+      "pool": 9,
+      "poolIndex": 0,
+      "row": 155,
+      "name": "MON_AH_DARKGUARDIAN_N_SWORD",
+      "x": 9347.01,
+      "z": 6585.42,
+      "height": 1115.57,
+      "radius": 1000.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 33,
+      "pool": 9,
+      "poolIndex": 1,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 9347.01,
+      "z": 6585.42,
+      "height": 1115.57,
+      "radius": 1000.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 34,
+      "pool": 9,
+      "poolIndex": 2,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 9347.01,
+      "z": 6585.42,
+      "height": 1115.57,
+      "radius": 1000.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 35,
+      "pool": 10,
+      "poolIndex": 0,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 5832.32,
+      "z": 5000.27,
+      "height": 847.14,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 36,
+      "pool": 10,
+      "poolIndex": 1,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 5832.32,
+      "z": 5000.27,
+      "height": 847.14,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 37,
+      "pool": 10,
+      "poolIndex": 2,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 5832.32,
+      "z": 5000.27,
+      "height": 847.14,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 38,
+      "pool": 11,
+      "poolIndex": 0,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 11578.06,
+      "z": 12135.02,
+      "height": 2011.62,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 39,
+      "pool": 11,
+      "poolIndex": 1,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 11578.06,
+      "z": 12135.02,
+      "height": 2011.62,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 40,
+      "pool": 11,
+      "poolIndex": 2,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 11578.06,
+      "z": 12135.02,
+      "height": 2011.62,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 41,
+      "pool": 11,
+      "poolIndex": 3,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 11578.06,
+      "z": 12135.02,
+      "height": 2011.62,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 42,
+      "pool": 12,
+      "poolIndex": 0,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 5116.42,
+      "z": 4860.59,
+      "height": 874.08,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 43,
+      "pool": 12,
+      "poolIndex": 1,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 5116.42,
+      "z": 4860.59,
+      "height": 874.08,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 44,
+      "pool": 12,
+      "poolIndex": 2,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 5116.42,
+      "z": 4860.59,
+      "height": 874.08,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 45,
+      "pool": 13,
+      "poolIndex": 0,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 5674.0,
+      "z": 3677.12,
+      "height": 839.7,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 46,
+      "pool": 13,
+      "poolIndex": 1,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 5674.0,
+      "z": 3677.12,
+      "height": 839.7,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 47,
+      "pool": 13,
+      "poolIndex": 2,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 5674.0,
+      "z": 3677.12,
+      "height": 839.7,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 48,
+      "pool": 14,
+      "poolIndex": 0,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 9885.26,
+      "z": 11696.34,
+      "height": 1673.91,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 49,
+      "pool": 14,
+      "poolIndex": 1,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 9885.26,
+      "z": 11696.34,
+      "height": 1673.91,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 50,
+      "pool": 14,
+      "poolIndex": 2,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 9885.26,
+      "z": 11696.34,
+      "height": 1673.91,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 51,
+      "pool": 15,
+      "poolIndex": 0,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 13940.29,
+      "z": 5620.29,
+      "height": 882.88,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 52,
+      "pool": 15,
+      "poolIndex": 1,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 13940.29,
+      "z": 5620.29,
+      "height": 882.88,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 53,
+      "pool": 15,
+      "poolIndex": 2,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 13940.29,
+      "z": 5620.29,
+      "height": 882.88,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 54,
+      "pool": 16,
+      "poolIndex": 0,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 3873.29,
+      "z": 3319.9,
+      "height": 915.08,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 55,
+      "pool": 16,
+      "poolIndex": 1,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 3873.29,
+      "z": 3319.9,
+      "height": 915.08,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 56,
+      "pool": 16,
+      "poolIndex": 2,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 3873.29,
+      "z": 3319.9,
+      "height": 915.08,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 57,
+      "pool": 17,
+      "poolIndex": 0,
+      "row": 155,
+      "name": "MON_AH_DARKGUARDIAN_N_SWORD",
+      "x": 8033.25,
+      "z": 5070.53,
+      "height": 947.34,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 58,
+      "pool": 17,
+      "poolIndex": 1,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 8033.25,
+      "z": 5070.53,
+      "height": 947.34,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 59,
+      "pool": 17,
+      "poolIndex": 2,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 8033.25,
+      "z": 5070.53,
+      "height": 947.34,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 60,
+      "pool": 18,
+      "poolIndex": 0,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 9376.55,
+      "z": 13088.79,
+      "height": 2039.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 61,
+      "pool": 18,
+      "poolIndex": 1,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 9376.55,
+      "z": 13088.79,
+      "height": 2039.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 62,
+      "pool": 18,
+      "poolIndex": 2,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 9376.55,
+      "z": 13088.79,
+      "height": 2039.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 63,
+      "pool": 18,
+      "poolIndex": 3,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 9376.55,
+      "z": 13088.79,
+      "height": 2039.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 64,
+      "pool": 19,
+      "poolIndex": 0,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 5558.36,
+      "z": 2652.43,
+      "height": 855.0,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 65,
+      "pool": 19,
+      "poolIndex": 1,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 5558.36,
+      "z": 2652.43,
+      "height": 855.0,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 66,
+      "pool": 19,
+      "poolIndex": 2,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 5558.36,
+      "z": 2652.43,
+      "height": 855.0,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 67,
+      "pool": 20,
+      "poolIndex": 0,
+      "row": 155,
+      "name": "MON_AH_DARKGUARDIAN_N_SWORD",
+      "x": 12463.33,
+      "z": 5980.15,
+      "height": 884.7,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 68,
+      "pool": 20,
+      "poolIndex": 1,
+      "row": 155,
+      "name": "MON_AH_DARKGUARDIAN_N_SWORD",
+      "x": 12463.33,
+      "z": 5980.15,
+      "height": 884.7,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 69,
+      "pool": 20,
+      "poolIndex": 2,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 12463.33,
+      "z": 5980.15,
+      "height": 884.7,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 70,
+      "pool": 20,
+      "poolIndex": 3,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 12463.33,
+      "z": 5980.15,
+      "height": 884.7,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 71,
+      "pool": 21,
+      "poolIndex": 0,
+      "row": 155,
+      "name": "MON_AH_DARKGUARDIAN_N_SWORD",
+      "x": 11866.64,
+      "z": 5275.42,
+      "height": 884.7,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 72,
+      "pool": 21,
+      "poolIndex": 1,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 11866.64,
+      "z": 5275.42,
+      "height": 884.7,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 73,
+      "pool": 21,
+      "poolIndex": 2,
+      "row": 156,
+      "name": "MON_AH_PRIEST_N_N",
+      "x": 11866.64,
+      "z": 5275.42,
+      "height": 884.7,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 74,
+      "pool": 22,
+      "poolIndex": 0,
+      "row": 155,
+      "name": "MON_AH_DARKGUARDIAN_N_SWORD",
+      "x": 13211.6,
+      "z": 4797.82,
+      "height": 884.7,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 75,
+      "pool": 22,
+      "poolIndex": 1,
+      "row": 155,
+      "name": "MON_AH_DARKGUARDIAN_N_SWORD",
+      "x": 13211.6,
+      "z": 4797.82,
+      "height": 884.7,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 76,
+      "pool": 22,
+      "poolIndex": 2,
+      "row": 155,
+      "name": "MON_AH_DARKGUARDIAN_N_SWORD",
+      "x": 13211.6,
+      "z": 4797.82,
+      "height": 884.7,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 77,
+      "pool": 23,
+      "poolIndex": 0,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 6515.86,
+      "z": 11722.75,
+      "height": 1673.91,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 78,
+      "pool": 23,
+      "poolIndex": 1,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 6515.86,
+      "z": 11722.75,
+      "height": 1673.91,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 79,
+      "pool": 23,
+      "poolIndex": 2,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 6515.86,
+      "z": 11722.75,
+      "height": 1673.91,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 80,
+      "pool": 24,
+      "poolIndex": 0,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 3151.62,
+      "z": 11955.53,
+      "height": 2011.62,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 81,
+      "pool": 24,
+      "poolIndex": 1,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 3151.62,
+      "z": 11955.53,
+      "height": 2011.62,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 82,
+      "pool": 24,
+      "poolIndex": 2,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 3151.62,
+      "z": 11955.53,
+      "height": 2011.62,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 83,
+      "pool": 25,
+      "poolIndex": 0,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 3633.94,
+      "z": 12778.06,
+      "height": 2011.62,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 84,
+      "pool": 25,
+      "poolIndex": 1,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 3633.94,
+      "z": 12778.06,
+      "height": 2011.62,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 85,
+      "pool": 25,
+      "poolIndex": 2,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 3633.94,
+      "z": 12778.06,
+      "height": 2011.62,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 86,
+      "pool": 26,
+      "poolIndex": 0,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 5914.7,
+      "z": 12737.74,
+      "height": 2039.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 87,
+      "pool": 26,
+      "poolIndex": 1,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 5914.7,
+      "z": 12737.74,
+      "height": 2039.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 88,
+      "pool": 26,
+      "poolIndex": 2,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 5914.7,
+      "z": 12737.74,
+      "height": 2039.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        15
+      ]
+    },
+    {
+      "seq": 89,
+      "pool": 27,
+      "poolIndex": 0,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 4852.16,
+      "z": 13065.01,
+      "height": 2039.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 90,
+      "pool": 27,
+      "poolIndex": 1,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 4852.16,
+      "z": 13065.01,
+      "height": 2039.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 91,
+      "pool": 27,
+      "poolIndex": 2,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 4852.16,
+      "z": 13065.01,
+      "height": 2039.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 92,
+      "pool": 28,
+      "poolIndex": 0,
+      "row": 157,
+      "name": "MON_AH_DRACO_N_N",
+      "x": 4432.08,
+      "z": 11962.15,
+      "height": 1788.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 93,
+      "pool": 28,
+      "poolIndex": 1,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 4432.08,
+      "z": 11962.15,
+      "height": 1788.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    },
+    {
+      "seq": 94,
+      "pool": 28,
+      "poolIndex": 2,
+      "row": 158,
+      "name": "MON_AH_DRACO_N_CRAZY",
+      "x": 4432.08,
+      "z": 11962.15,
+      "height": 1788.27,
+      "radius": 800.0,
+      "extra": [
+        1,
+        100,
+        10
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "seq": 0,
+      "row": 818,
+      "mifRow": 813,
+      "name": "BG_gate_ff_01",
+      "key": "None_Key",
+      "kind": 4,
+      "headingDegrees": 0.0,
+      "x": 9584.0,
+      "y": 179.0,
+      "z": 2546.0,
+      "worldId": 101,
+      "clientComment": "BG_\ud3ec\ud0c8\uc774\ud399\ud2b8",
+      "actionType": 4,
+      "jumpPower": null,
+      "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+    },
+    {
+      "seq": 1,
+      "row": 818,
+      "mifRow": 813,
+      "name": "BG_gate_ff_01",
+      "key": "None_Key",
+      "kind": 4,
+      "headingDegrees": 5.0,
+      "x": 13693.0,
+      "y": 2237.0,
+      "z": 12580.0,
+      "worldId": 102,
+      "clientComment": "BG_\ud3ec\ud0c8\uc774\ud399\ud2b8",
+      "actionType": 4,
+      "jumpPower": null,
+      "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+    },
+    {
+      "seq": 2,
+      "row": 799,
+      "mifRow": 799,
+      "name": "BG_cannon_F_silver",
+      "key": "Level_0",
+      "kind": 1,
+      "headingDegrees": 160.0,
+      "x": 7371.61,
+      "y": 1071.54,
+      "z": 6507.92,
+      "worldId": 103,
+      "clientComment": "\uc778\uac04\ub300\ud3ec(\uc815\uba74)_\uc740\uc0c9",
+      "actionType": 1,
+      "jumpPower": 1500,
+      "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+    },
+    {
+      "seq": 3,
+      "row": 799,
+      "mifRow": 799,
+      "name": "BG_cannon_F_silver",
+      "key": "Level_1",
+      "kind": 1,
+      "headingDegrees": 0.0,
+      "x": 2953.32,
+      "y": 1729.17,
+      "z": 10452.03,
+      "worldId": 104,
+      "clientComment": "\uc778\uac04\ub300\ud3ec(\uc815\uba74)_\uc740\uc0c9",
+      "actionType": 1,
+      "jumpPower": 1500,
+      "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+    },
+    {
+      "seq": 4,
+      "row": 799,
+      "mifRow": 799,
+      "name": "BG_cannon_F_silver",
+      "key": "Level_1",
+      "kind": 1,
+      "headingDegrees": 330.0,
+      "x": 5625.72,
+      "y": 3331.03,
+      "z": 18174.24,
+      "worldId": 105,
+      "clientComment": "\uc778\uac04\ub300\ud3ec(\uc815\uba74)_\uc740\uc0c9",
+      "actionType": 1,
+      "jumpPower": 1500,
+      "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+    },
+    {
+      "seq": 5,
+      "row": 833,
+      "mifRow": 828,
+      "name": "TG_hand",
+      "key": "None_Key",
+      "kind": 0,
+      "headingDegrees": 0.0,
+      "x": 10811.5,
+      "y": 1556.38,
+      "z": 7931.28,
+      "worldId": 106,
+      "clientComment": "\ud45c\uc801\uc704\uce58 \uc190\uac00\ub77d(\ud14c\uc2a4\ud2b8)",
+      "actionType": null,
+      "jumpPower": null,
+      "collisionMesh": ""
+    },
+    {
+      "seq": 6,
+      "row": 833,
+      "mifRow": 828,
+      "name": "TG_hand",
+      "key": "None_Key",
+      "kind": 0,
+      "headingDegrees": 0.0,
+      "x": 3917.88,
+      "y": 1673.91,
+      "z": 10893.92,
+      "worldId": 107,
+      "clientComment": "\ud45c\uc801\uc704\uce58 \uc190\uac00\ub77d(\ud14c\uc2a4\ud2b8)",
+      "actionType": null,
+      "jumpPower": null,
+      "collisionMesh": ""
+    },
+    {
+      "seq": 7,
+      "row": 833,
+      "mifRow": 828,
+      "name": "TG_hand",
+      "key": "None_Key",
+      "kind": 0,
+      "headingDegrees": 0.0,
+      "x": 7566.0,
+      "y": 3380.0,
+      "z": 15534.0,
+      "worldId": 108,
+      "clientComment": "\ud45c\uc801\uc704\uce58 \uc190\uac00\ub77d(\ud14c\uc2a4\ud2b8)",
+      "actionType": null,
+      "jumpPower": null,
+      "collisionMesh": ""
+    },
+    {
+      "seq": 8,
+      "row": 799,
+      "mifRow": 799,
+      "name": "BG_cannon_F_silver",
+      "key": "Level_1",
+      "kind": 1,
+      "headingDegrees": 160.0,
+      "x": 10366.5,
+      "y": 1601.12,
+      "z": 8556.88,
+      "worldId": 109,
+      "clientComment": "\uc778\uac04\ub300\ud3ec(\uc815\uba74)_\uc740\uc0c9",
+      "actionType": 1,
+      "jumpPower": 1500,
+      "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+    },
+    {
+      "seq": 9,
+      "row": 833,
+      "mifRow": 828,
+      "name": "TG_hand",
+      "key": "None_Key",
+      "kind": 0,
+      "headingDegrees": 0.0,
+      "x": 7368.07,
+      "y": 1007.95,
+      "z": 5808.06,
+      "worldId": 110,
+      "clientComment": "\ud45c\uc801\uc704\uce58 \uc190\uac00\ub77d(\ud14c\uc2a4\ud2b8)",
+      "actionType": null,
+      "jumpPower": null,
+      "collisionMesh": ""
+    },
+    {
+      "seq": 10,
+      "row": 833,
+      "mifRow": 828,
+      "name": "TG_hand",
+      "key": "None_Key",
+      "kind": 0,
+      "headingDegrees": 0.0,
+      "x": 7252.84,
+      "y": 1007.95,
+      "z": 5846.05,
+      "worldId": 111,
+      "clientComment": "\ud45c\uc801\uc704\uce58 \uc190\uac00\ub77d(\ud14c\uc2a4\ud2b8)",
+      "actionType": null,
+      "jumpPower": null,
+      "collisionMesh": ""
+    },
+    {
+      "seq": 11,
+      "row": 799,
+      "mifRow": 799,
+      "name": "BG_cannon_F_silver",
+      "key": "Level_1",
+      "kind": 1,
+      "headingDegrees": 305.0,
+      "x": 1778.0,
+      "y": 1097.0,
+      "z": 6891.0,
+      "worldId": 112,
+      "clientComment": "\uc778\uac04\ub300\ud3ec(\uc815\uba74)_\uc740\uc0c9",
+      "actionType": 1,
+      "jumpPower": 1500,
+      "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+    },
+    {
+      "seq": 12,
+      "row": 833,
+      "mifRow": 828,
+      "name": "TG_hand",
+      "key": "None_Key",
+      "kind": 0,
+      "headingDegrees": 0.0,
+      "x": 14990.82,
+      "y": 874.7,
+      "z": 3067.5,
+      "worldId": 113,
+      "clientComment": "\ud45c\uc801\uc704\uce58 \uc190\uac00\ub77d(\ud14c\uc2a4\ud2b8)",
+      "actionType": null,
+      "jumpPower": null,
+      "collisionMesh": ""
+    },
+    {
+      "seq": 13,
+      "row": 799,
+      "mifRow": 799,
+      "name": "BG_cannon_F_silver",
+      "key": "Level_0",
+      "kind": 1,
+      "headingDegrees": 120.0,
+      "x": 15794.71,
+      "y": 933.67,
+      "z": 3151.29,
+      "worldId": 114,
+      "clientComment": "\uc778\uac04\ub300\ud3ec(\uc815\uba74)_\uc740\uc0c9",
+      "actionType": 1,
+      "jumpPower": 1500,
+      "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+    },
+    {
+      "seq": 14,
+      "row": 833,
+      "mifRow": 828,
+      "name": "TG_hand",
+      "key": "None_Key",
+      "kind": 0,
+      "headingDegrees": 5.0,
+      "x": 2598.0,
+      "y": 1107.0,
+      "z": 7114.0,
+      "worldId": 115,
+      "clientComment": "\ud45c\uc801\uc704\uce58 \uc190\uac00\ub77d(\ud14c\uc2a4\ud2b8)",
+      "actionType": null,
+      "jumpPower": null,
+      "collisionMesh": ""
+    }
+  ]
+}

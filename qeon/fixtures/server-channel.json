@@ -1,0 +1,22 @@
+[
+  {
+    "request_hex": "8cf66e291663a9bd5a425268c829565c7457cc",
+    "request_logical_hex": "0e000300000007091100e8030000",
+    "response_hex": "c1c3086505e425b95ebbb16352c6ab1eb270e95b",
+    "description": "Version request; observed primary acceptance of server-list response"
+  },
+  {
+    "request_hex": "ac24af32b474476f7c05879bc181e48e42",
+    "request_logical_hex": "0a000400000001000000",
+    "request_packet_index": 1,
+    "request_checksum": 116,
+    "request_undecoded_tail_hex": "879bc181e48e42",
+    "response_hex": "c1c3006109d735b95ebbb42a1790ea1eb333a176535ca5",
+    "response_logical_hex": "170004000000000000000501000000000043482d303100",
+    "description": "Observed server selection id 1; exact existing lab channel response, both random fields zero",
+    "limitations": [
+      "Response body contains 05 at logical offset 10 but only one serialized channel; semantics unverified",
+      "Existing C2S decoder accepts some truncated payloads; fixture requires complete observed wire bytes"
+    ]
+  }
+]

@@ -1,0 +1,998 @@
+{
+ "source": {
+  "mif": "ground/ahkin/ahkin_sandstorm_s14/ahkin_sandstorm_s14.mif",
+  "mifSha256": "704656c8d624cfa883d6a85325a24e4338290caf11747b3f851ff504ec803fdf",
+  "zone": "Ahkin_SandStorm_S14",
+  "zoneRow": 163,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [
+  {
+   "seq": 0,
+   "templateIndex": 129,
+   "name": "MON_AH_ANGERSKELETON_N_FIGHTER",
+   "key": "None_Key",
+   "x": 10312.0,
+   "z": 5756.0,
+   "unusedField": 48.0,
+   "height": 1549.53,
+   "headingDegrees": 181.0
+  },
+  {
+   "seq": 1,
+   "templateIndex": 126,
+   "name": "MON_HA_SKELETON_N_MAGIC",
+   "key": "None_Key",
+   "x": 9826.0,
+   "z": 5913.0,
+   "unusedField": 6.0,
+   "height": 1573.11,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 2,
+   "templateIndex": 126,
+   "name": "MON_HA_SKELETON_N_MAGIC",
+   "key": "None_Key",
+   "x": 10717.0,
+   "z": 5949.0,
+   "unusedField": 48.0,
+   "height": 1559.5,
+   "headingDegrees": 179.0
+  }
+ ],
+ "mobs": [
+  {
+   "seq": 0,
+   "pool": 0,
+   "poolIndex": 0,
+   "row": 124,
+   "name": "RETES",
+   "x": 5944.16,
+   "z": 2712.01,
+   "height": 831.75,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 1,
+   "pool": 0,
+   "poolIndex": 1,
+   "row": 124,
+   "name": "RETES",
+   "x": 5944.16,
+   "z": 2712.01,
+   "height": 831.75,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 2,
+   "pool": 0,
+   "poolIndex": 2,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 5944.16,
+   "z": 2712.01,
+   "height": 831.75,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 3,
+   "pool": 1,
+   "poolIndex": 0,
+   "row": 124,
+   "name": "RETES",
+   "x": 7305.47,
+   "z": 2838.34,
+   "height": 916.77,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 4,
+   "pool": 1,
+   "poolIndex": 1,
+   "row": 124,
+   "name": "RETES",
+   "x": 7305.47,
+   "z": 2838.34,
+   "height": 916.77,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 5,
+   "pool": 1,
+   "poolIndex": 2,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 7305.47,
+   "z": 2838.34,
+   "height": 916.77,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 6,
+   "pool": 1,
+   "poolIndex": 3,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 7305.47,
+   "z": 2838.34,
+   "height": 916.77,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 7,
+   "pool": 2,
+   "poolIndex": 0,
+   "row": 124,
+   "name": "RETES",
+   "x": 7338.84,
+   "z": 2306.64,
+   "height": 917.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 8,
+   "pool": 2,
+   "poolIndex": 1,
+   "row": 124,
+   "name": "RETES",
+   "x": 7338.84,
+   "z": 2306.64,
+   "height": 917.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 9,
+   "pool": 2,
+   "poolIndex": 2,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 7338.84,
+   "z": 2306.64,
+   "height": 917.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 10,
+   "pool": 2,
+   "poolIndex": 3,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 7338.84,
+   "z": 2306.64,
+   "height": 917.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 11,
+   "pool": 3,
+   "poolIndex": 0,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 9598.93,
+   "z": 3721.9,
+   "height": 1253.2,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 12,
+   "pool": 3,
+   "poolIndex": 1,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 9598.93,
+   "z": 3721.9,
+   "height": 1253.2,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 13,
+   "pool": 3,
+   "poolIndex": 2,
+   "row": 127,
+   "name": "MON_HA_SKELETON_N_KILLER",
+   "x": 9598.93,
+   "z": 3721.9,
+   "height": 1253.2,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 14,
+   "pool": 4,
+   "poolIndex": 0,
+   "row": 127,
+   "name": "MON_HA_SKELETON_N_KILLER",
+   "x": 11507.12,
+   "z": 1448.11,
+   "height": 1193.95,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 15,
+   "pool": 4,
+   "poolIndex": 1,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 11507.12,
+   "z": 1448.11,
+   "height": 1193.95,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 16,
+   "pool": 4,
+   "poolIndex": 2,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 11507.12,
+   "z": 1448.11,
+   "height": 1193.95,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 17,
+   "pool": 4,
+   "poolIndex": 3,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 11507.12,
+   "z": 1448.11,
+   "height": 1193.95,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 18,
+   "pool": 5,
+   "poolIndex": 0,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 15264.17,
+   "z": 3091.65,
+   "height": 1077.87,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 19,
+   "pool": 5,
+   "poolIndex": 1,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 15264.17,
+   "z": 3091.65,
+   "height": 1077.87,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 20,
+   "pool": 5,
+   "poolIndex": 2,
+   "row": 127,
+   "name": "MON_HA_SKELETON_N_KILLER",
+   "x": 15264.17,
+   "z": 3091.65,
+   "height": 1077.87,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 21,
+   "pool": 6,
+   "poolIndex": 0,
+   "row": 124,
+   "name": "RETES",
+   "x": 5020.23,
+   "z": 2191.03,
+   "height": 769.55,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 22,
+   "pool": 6,
+   "poolIndex": 1,
+   "row": 124,
+   "name": "RETES",
+   "x": 5020.23,
+   "z": 2191.03,
+   "height": 769.55,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 23,
+   "pool": 6,
+   "poolIndex": 2,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 5020.23,
+   "z": 2191.03,
+   "height": 769.55,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 24,
+   "pool": 6,
+   "poolIndex": 3,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 5020.23,
+   "z": 2191.03,
+   "height": 769.55,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 25,
+   "pool": 7,
+   "poolIndex": 0,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 8851.31,
+   "z": 4035.23,
+   "height": 1137.76,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 26,
+   "pool": 7,
+   "poolIndex": 1,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 8851.31,
+   "z": 4035.23,
+   "height": 1137.76,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 27,
+   "pool": 7,
+   "poolIndex": 2,
+   "row": 127,
+   "name": "MON_HA_SKELETON_N_KILLER",
+   "x": 8851.31,
+   "z": 4035.23,
+   "height": 1137.76,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 28,
+   "pool": 8,
+   "poolIndex": 0,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 11618.0,
+   "z": 3449.69,
+   "height": 1513.25,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 29,
+   "pool": 8,
+   "poolIndex": 1,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 11618.0,
+   "z": 3449.69,
+   "height": 1513.25,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 30,
+   "pool": 8,
+   "poolIndex": 2,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 11618.0,
+   "z": 3449.69,
+   "height": 1513.25,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 31,
+   "pool": 8,
+   "poolIndex": 3,
+   "row": 127,
+   "name": "MON_HA_SKELETON_N_KILLER",
+   "x": 11618.0,
+   "z": 3449.69,
+   "height": 1513.25,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 32,
+   "pool": 9,
+   "poolIndex": 0,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 11817.15,
+   "z": 2874.97,
+   "height": 1500.57,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 33,
+   "pool": 9,
+   "poolIndex": 1,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 11817.15,
+   "z": 2874.97,
+   "height": 1500.57,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 34,
+   "pool": 9,
+   "poolIndex": 2,
+   "row": 127,
+   "name": "MON_HA_SKELETON_N_KILLER",
+   "x": 11817.15,
+   "z": 2874.97,
+   "height": 1500.57,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 35,
+   "pool": 9,
+   "poolIndex": 3,
+   "row": 127,
+   "name": "MON_HA_SKELETON_N_KILLER",
+   "x": 11817.15,
+   "z": 2874.97,
+   "height": 1500.57,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 36,
+   "pool": 10,
+   "poolIndex": 0,
+   "row": 127,
+   "name": "MON_HA_SKELETON_N_KILLER",
+   "x": 9595.3,
+   "z": 2357.38,
+   "height": 1113.7,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 37,
+   "pool": 10,
+   "poolIndex": 1,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 9595.3,
+   "z": 2357.38,
+   "height": 1113.7,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 38,
+   "pool": 10,
+   "poolIndex": 2,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 9595.3,
+   "z": 2357.38,
+   "height": 1113.7,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 39,
+   "pool": 10,
+   "poolIndex": 3,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 9595.3,
+   "z": 2357.38,
+   "height": 1113.7,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 40,
+   "pool": 11,
+   "poolIndex": 0,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 13184.37,
+   "z": 1331.1,
+   "height": 1165.41,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 41,
+   "pool": 11,
+   "poolIndex": 1,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 13184.37,
+   "z": 1331.1,
+   "height": 1165.41,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 42,
+   "pool": 11,
+   "poolIndex": 2,
+   "row": 127,
+   "name": "MON_HA_SKELETON_N_KILLER",
+   "x": 13184.37,
+   "z": 1331.1,
+   "height": 1165.41,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 43,
+   "pool": 12,
+   "poolIndex": 0,
+   "row": 127,
+   "name": "MON_HA_SKELETON_N_KILLER",
+   "x": 10057.3,
+   "z": 1554.79,
+   "height": 1114.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 44,
+   "pool": 12,
+   "poolIndex": 1,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 10057.3,
+   "z": 1554.79,
+   "height": 1114.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 45,
+   "pool": 12,
+   "poolIndex": 2,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 10057.3,
+   "z": 1554.79,
+   "height": 1114.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 46,
+   "pool": 13,
+   "poolIndex": 0,
+   "row": 127,
+   "name": "MON_HA_SKELETON_N_KILLER",
+   "x": 11793.69,
+   "z": 621.56,
+   "height": 1168.71,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 47,
+   "pool": 13,
+   "poolIndex": 1,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 11793.69,
+   "z": 621.56,
+   "height": 1168.71,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 48,
+   "pool": 13,
+   "poolIndex": 2,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 11793.69,
+   "z": 621.56,
+   "height": 1168.71,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 49,
+   "pool": 13,
+   "poolIndex": 3,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 11793.69,
+   "z": 621.56,
+   "height": 1168.71,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 50,
+   "pool": 14,
+   "poolIndex": 0,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 14446.55,
+   "z": 2223.32,
+   "height": 1089.81,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 51,
+   "pool": 14,
+   "poolIndex": 1,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 14446.55,
+   "z": 2223.32,
+   "height": 1089.81,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 52,
+   "pool": 14,
+   "poolIndex": 2,
+   "row": 127,
+   "name": "MON_HA_SKELETON_N_KILLER",
+   "x": 14446.55,
+   "z": 2223.32,
+   "height": 1089.81,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 53,
+   "pool": 15,
+   "poolIndex": 0,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 13296.61,
+   "z": 2931.84,
+   "height": 1311.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 54,
+   "pool": 15,
+   "poolIndex": 1,
+   "row": 125,
+   "name": "MON_AH_SKELETON_N_HUNTER",
+   "x": 13296.61,
+   "z": 2931.84,
+   "height": 1311.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 55,
+   "pool": 15,
+   "poolIndex": 2,
+   "row": 127,
+   "name": "MON_HA_SKELETON_N_KILLER",
+   "x": 13296.61,
+   "z": 2931.84,
+   "height": 1311.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 56,
+   "pool": 15,
+   "poolIndex": 3,
+   "row": 127,
+   "name": "MON_HA_SKELETON_N_KILLER",
+   "x": 13296.61,
+   "z": 2931.84,
+   "height": 1311.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 818,
+   "mifRow": 818,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 0.0,
+   "x": 3526.0,
+   "y": 660.0,
+   "z": 1583.0,
+   "worldId": 101,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  },
+  {
+   "seq": 1,
+   "row": 818,
+   "mifRow": 818,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 339.0,
+   "x": 16347.0,
+   "y": 1045.0,
+   "z": 3180.0,
+   "worldId": 102,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  }
+ ]
+}

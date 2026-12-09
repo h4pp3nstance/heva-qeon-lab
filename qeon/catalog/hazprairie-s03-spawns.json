@@ -1,0 +1,961 @@
+{
+ "source": {
+  "mif": "ground/haz/hazprairie_s03/hazprairie_s03.mif",
+  "mifSha256": "8b46015d24776214f0f65c0ff240853147aa4e528096a3ef4861a3289d8c7b2d",
+  "zone": "HazPrairie_S03",
+  "zoneRow": 152,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [
+  {
+   "seq": 0,
+   "templateIndex": 3023,
+   "name": "BG_BUTTERFLY_01",
+   "key": "None_Key",
+   "x": 6448.0,
+   "z": 2957.0,
+   "unusedField": 18.0,
+   "height": 2025.3,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 1,
+   "templateIndex": 3023,
+   "name": "BG_BUTTERFLY_01",
+   "key": "None_Key",
+   "x": 12773.0,
+   "z": 2155.0,
+   "unusedField": 3.0,
+   "height": 2478.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 2,
+   "templateIndex": 3023,
+   "name": "BG_BUTTERFLY_01",
+   "key": "None_Key",
+   "x": 11280.0,
+   "z": 3282.0,
+   "unusedField": 23.0,
+   "height": 2465.96,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 3,
+   "templateIndex": 3023,
+   "name": "BG_BUTTERFLY_01",
+   "key": "None_Key",
+   "x": 2783.0,
+   "z": 4441.0,
+   "unusedField": 8.0,
+   "height": 2216.55,
+   "headingDegrees": 180.0
+  }
+ ],
+ "mobs": [
+  {
+   "seq": 0,
+   "pool": 0,
+   "poolIndex": 0,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 1674.57,
+   "z": 3943.78,
+   "height": 1934.35,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 1,
+   "pool": 0,
+   "poolIndex": 1,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 1674.57,
+   "z": 3943.78,
+   "height": 1934.35,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 2,
+   "pool": 0,
+   "poolIndex": 2,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 1674.57,
+   "z": 3943.78,
+   "height": 1934.35,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 3,
+   "pool": 1,
+   "poolIndex": 0,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 2349.53,
+   "z": 3564.02,
+   "height": 1961.95,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 4,
+   "pool": 1,
+   "poolIndex": 1,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 2349.53,
+   "z": 3564.02,
+   "height": 1961.95,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 5,
+   "pool": 2,
+   "poolIndex": 0,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 3725.45,
+   "z": 2898.61,
+   "height": 1900.34,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 6,
+   "pool": 2,
+   "poolIndex": 1,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 3725.45,
+   "z": 2898.61,
+   "height": 1900.34,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 7,
+   "pool": 2,
+   "poolIndex": 2,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 3725.45,
+   "z": 2898.61,
+   "height": 1900.34,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 8,
+   "pool": 2,
+   "poolIndex": 3,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 3725.45,
+   "z": 2898.61,
+   "height": 1900.34,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 9,
+   "pool": 3,
+   "poolIndex": 0,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 4227.21,
+   "z": 4125.47,
+   "height": 2622.82,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 10,
+   "pool": 3,
+   "poolIndex": 1,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 4227.21,
+   "z": 4125.47,
+   "height": 2622.82,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 11,
+   "pool": 3,
+   "poolIndex": 2,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 4227.21,
+   "z": 4125.47,
+   "height": 2622.82,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 12,
+   "pool": 4,
+   "poolIndex": 0,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 8159.07,
+   "z": 4885.77,
+   "height": 2761.18,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 13,
+   "pool": 4,
+   "poolIndex": 1,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 8159.07,
+   "z": 4885.77,
+   "height": 2761.18,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 14,
+   "pool": 4,
+   "poolIndex": 2,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 8159.07,
+   "z": 4885.77,
+   "height": 2761.18,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 15,
+   "pool": 5,
+   "poolIndex": 0,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 8994.8,
+   "z": 5918.93,
+   "height": 2856.17,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 16,
+   "pool": 5,
+   "poolIndex": 1,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 8994.8,
+   "z": 5918.93,
+   "height": 2856.17,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 17,
+   "pool": 5,
+   "poolIndex": 2,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 8994.8,
+   "z": 5918.93,
+   "height": 2856.17,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 18,
+   "pool": 6,
+   "poolIndex": 0,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 5453.15,
+   "z": 4693.61,
+   "height": 2879.51,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 19,
+   "pool": 6,
+   "poolIndex": 1,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 5453.15,
+   "z": 4693.61,
+   "height": 2879.51,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 20,
+   "pool": 6,
+   "poolIndex": 2,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 5453.15,
+   "z": 4693.61,
+   "height": 2879.51,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 21,
+   "pool": 7,
+   "poolIndex": 0,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 7196.06,
+   "z": 5336.45,
+   "height": 2828.35,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 22,
+   "pool": 7,
+   "poolIndex": 1,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 7196.06,
+   "z": 5336.45,
+   "height": 2828.35,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 23,
+   "pool": 7,
+   "poolIndex": 2,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 7196.06,
+   "z": 5336.45,
+   "height": 2828.35,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 24,
+   "pool": 8,
+   "poolIndex": 0,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 10173.27,
+   "z": 3240.13,
+   "height": 2462.47,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 25,
+   "pool": 8,
+   "poolIndex": 1,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 10173.27,
+   "z": 3240.13,
+   "height": 2462.47,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 26,
+   "pool": 8,
+   "poolIndex": 2,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 10173.27,
+   "z": 3240.13,
+   "height": 2462.47,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 27,
+   "pool": 9,
+   "poolIndex": 0,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 9406.69,
+   "z": 5414.28,
+   "height": 2857.83,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 28,
+   "pool": 9,
+   "poolIndex": 1,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 9406.69,
+   "z": 5414.28,
+   "height": 2857.83,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 29,
+   "pool": 9,
+   "poolIndex": 2,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 9406.69,
+   "z": 5414.28,
+   "height": 2857.83,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 30,
+   "pool": 10,
+   "poolIndex": 0,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 4558.77,
+   "z": 3025.42,
+   "height": 1929.42,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 31,
+   "pool": 10,
+   "poolIndex": 1,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 4558.77,
+   "z": 3025.42,
+   "height": 1929.42,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 32,
+   "pool": 10,
+   "poolIndex": 2,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 4558.77,
+   "z": 3025.42,
+   "height": 1929.42,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 33,
+   "pool": 11,
+   "poolIndex": 0,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 11844.84,
+   "z": 2466.99,
+   "height": 2465.96,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 34,
+   "pool": 11,
+   "poolIndex": 1,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 11844.84,
+   "z": 2466.99,
+   "height": 2465.96,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 35,
+   "pool": 11,
+   "poolIndex": 2,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 11844.84,
+   "z": 2466.99,
+   "height": 2465.96,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 36,
+   "pool": 12,
+   "poolIndex": 0,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 9583.59,
+   "z": 3923.05,
+   "height": 2499.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 37,
+   "pool": 12,
+   "poolIndex": 1,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 9583.59,
+   "z": 3923.05,
+   "height": 2499.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 38,
+   "pool": 12,
+   "poolIndex": 2,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 9583.59,
+   "z": 3923.05,
+   "height": 2499.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 39,
+   "pool": 13,
+   "poolIndex": 0,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 6083.24,
+   "z": 3411.33,
+   "height": 1914.36,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 40,
+   "pool": 13,
+   "poolIndex": 1,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 6083.24,
+   "z": 3411.33,
+   "height": 1914.36,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 41,
+   "pool": 13,
+   "poolIndex": 2,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 6083.24,
+   "z": 3411.33,
+   "height": 1914.36,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 42,
+   "pool": 14,
+   "poolIndex": 0,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 6703.31,
+   "z": 2856.09,
+   "height": 1869.57,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 43,
+   "pool": 14,
+   "poolIndex": 1,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 6703.31,
+   "z": 2856.09,
+   "height": 1869.57,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 44,
+   "pool": 14,
+   "poolIndex": 2,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 6703.31,
+   "z": 2856.09,
+   "height": 1869.57,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 45,
+   "pool": 15,
+   "poolIndex": 0,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 8815.59,
+   "z": 2533.64,
+   "height": 2066.05,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 46,
+   "pool": 15,
+   "poolIndex": 1,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 8815.59,
+   "z": 2533.64,
+   "height": 2066.05,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 47,
+   "pool": 15,
+   "poolIndex": 2,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 8815.59,
+   "z": 2533.64,
+   "height": 2066.05,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 48,
+   "pool": 16,
+   "poolIndex": 0,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 9821.99,
+   "z": 1982.39,
+   "height": 2378.39,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 49,
+   "pool": 16,
+   "poolIndex": 1,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 9821.99,
+   "z": 1982.39,
+   "height": 2378.39,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 50,
+   "pool": 16,
+   "poolIndex": 2,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 9821.99,
+   "z": 1982.39,
+   "height": 2378.39,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 51,
+   "pool": 17,
+   "poolIndex": 0,
+   "row": 85,
+   "name": "RELIC_SWORD",
+   "x": 11177.76,
+   "z": 2174.35,
+   "height": 2465.96,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 52,
+   "pool": 17,
+   "poolIndex": 1,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 11177.76,
+   "z": 2174.35,
+   "height": 2465.96,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 53,
+   "pool": 17,
+   "poolIndex": 2,
+   "row": 86,
+   "name": "RELIC_BOW",
+   "x": 11177.76,
+   "z": 2174.35,
+   "height": 2465.96,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 818,
+   "mifRow": 813,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 0.0,
+   "x": 2316.32,
+   "y": 1838.11,
+   "z": 1542.48,
+   "worldId": 101,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  },
+  {
+   "seq": 1,
+   "row": 818,
+   "mifRow": 813,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 0.0,
+   "x": 13312.09,
+   "y": 2518.6,
+   "z": 2758.09,
+   "worldId": 102,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  }
+ ]
+}

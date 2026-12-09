@@ -1,0 +1,3083 @@
+{
+ "source": {
+  "mif": "ground/ramos/ra_fury_heart/ra_fury_heart.mif",
+  "mifSha256": "1520272497b8dbcf742e82f2aaeec504dc12fdfd86ccbb84dbb91eea7a464a11",
+  "zone": "Ra_Fury_Heart",
+  "zoneRow": 111,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [
+  {
+   "seq": 0,
+   "templateIndex": 2621,
+   "name": "NPC_RA_QUESTBOARD_N_HEART",
+   "key": "None_Key",
+   "x": 11288.0,
+   "z": 5583.0,
+   "unusedField": 109.0,
+   "height": 2007.0,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 1,
+   "templateIndex": 2587,
+   "name": "NPC_RA_RETURNSTONE_N_HEART",
+   "key": "None_Key",
+   "x": 10884.0,
+   "z": 4413.0,
+   "unusedField": 108.0,
+   "height": 2000.73,
+   "headingDegrees": 181.0
+  },
+  {
+   "seq": 2,
+   "templateIndex": 2615,
+   "name": "NPC_RA_KAI_N_HEART",
+   "key": "None_Key",
+   "x": 11874.0,
+   "z": 5196.0,
+   "unusedField": 106.0,
+   "height": 2007.0,
+   "headingDegrees": 212.0
+  },
+  {
+   "seq": 3,
+   "templateIndex": 2377,
+   "name": "NPC_RA_HARRA_N_SHOP",
+   "key": "None_Key",
+   "x": 10793.0,
+   "z": 5202.0,
+   "unusedField": 104.0,
+   "height": 2007.0,
+   "headingDegrees": 135.0
+  },
+  {
+   "seq": 4,
+   "templateIndex": 2588,
+   "name": "NPC_RA_SEAL_RE_CRYSTAL",
+   "key": "None_Key",
+   "x": 3958.0,
+   "z": 24778.0,
+   "unusedField": 26.0,
+   "height": 9041.23,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 5,
+   "templateIndex": 2589,
+   "name": "NPC_RA_SEAL_BK_CRYSTAL",
+   "key": "None_Key",
+   "x": 18762.0,
+   "z": 24613.0,
+   "unusedField": 8.0,
+   "height": 9041.23,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 6,
+   "templateIndex": 2584,
+   "name": "NPC_RA_SEAL_BL_CRYSTAL",
+   "key": "None_Key",
+   "x": 11365.0,
+   "z": 25578.0,
+   "unusedField": 17.0,
+   "height": 9041.23,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 7,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 3920.0,
+   "z": 8389.0,
+   "unusedField": 89.0,
+   "height": 1817.01,
+   "headingDegrees": 238.0
+  },
+  {
+   "seq": 8,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 5435.0,
+   "z": 3763.0,
+   "unusedField": 79.0,
+   "height": 1659.33,
+   "headingDegrees": 43.0
+  },
+  {
+   "seq": 9,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 7902.0,
+   "z": 3884.0,
+   "unusedField": 91.0,
+   "height": 1826.12,
+   "headingDegrees": 207.0
+  },
+  {
+   "seq": 10,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 10824.0,
+   "z": 888.0,
+   "unusedField": 92.0,
+   "height": 1572.99,
+   "headingDegrees": 4.0
+  },
+  {
+   "seq": 11,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 13224.0,
+   "z": 3681.0,
+   "unusedField": 97.0,
+   "height": 1827.19,
+   "headingDegrees": 178.0
+  },
+  {
+   "seq": 12,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 15333.0,
+   "z": 1867.0,
+   "unusedField": 90.0,
+   "height": 1714.46,
+   "headingDegrees": 330.0
+  },
+  {
+   "seq": 13,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 16341.0,
+   "z": 5386.0,
+   "unusedField": 66.0,
+   "height": 1783.65,
+   "headingDegrees": 141.0
+  },
+  {
+   "seq": 14,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 18615.0,
+   "z": 4932.0,
+   "unusedField": 66.0,
+   "height": 1645.26,
+   "headingDegrees": 309.0
+  },
+  {
+   "seq": 15,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 17486.0,
+   "z": 7710.0,
+   "unusedField": 64.0,
+   "height": 1766.89,
+   "headingDegrees": 96.0
+  },
+  {
+   "seq": 16,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 19578.0,
+   "z": 5975.0,
+   "unusedField": 65.0,
+   "height": 1560.61,
+   "headingDegrees": 296.0
+  },
+  {
+   "seq": 17,
+   "templateIndex": 245,
+   "name": "MON_RA_GIRIAD_RE_GENERAL",
+   "key": "None_Key",
+   "x": 11427.0,
+   "z": 20317.0,
+   "unusedField": 1.0,
+   "height": 7287.57,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 18,
+   "templateIndex": 3302,
+   "name": "NPC_N_MINERAL_N_N_PART13",
+   "key": "None_Key",
+   "x": 2900.0,
+   "z": 8084.0,
+   "unusedField": 80.0,
+   "height": 1667.0,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 19,
+   "templateIndex": 3302,
+   "name": "NPC_N_MINERAL_N_N_PART13",
+   "key": "None_Key",
+   "x": 6597.0,
+   "z": 4480.0,
+   "unusedField": 140.0,
+   "height": 1749.36,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 20,
+   "templateIndex": 3302,
+   "name": "NPC_N_MINERAL_N_N_PART13",
+   "key": "None_Key",
+   "x": 17215.0,
+   "z": 6632.0,
+   "unusedField": 67.0,
+   "height": 1860.38,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 21,
+   "templateIndex": 3302,
+   "name": "NPC_N_MINERAL_N_N_PART13",
+   "key": "None_Key",
+   "x": 19900.0,
+   "z": 11113.0,
+   "unusedField": 75.0,
+   "height": 1662.24,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 22,
+   "templateIndex": 3303,
+   "name": "NPC_N_WOOD_N_N_PART13",
+   "key": "None_Key",
+   "x": 10786.0,
+   "z": 16870.0,
+   "unusedField": 39.0,
+   "height": 3523.05,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 23,
+   "templateIndex": 3303,
+   "name": "NPC_N_WOOD_N_N_PART13",
+   "key": "None_Key",
+   "x": 7699.0,
+   "z": 7391.0,
+   "unusedField": 45.0,
+   "height": 3875.48,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 24,
+   "templateIndex": 3304,
+   "name": "NPC_N_GOLD_N_N_PART13",
+   "key": "None_Key",
+   "x": 7024.0,
+   "z": 13810.0,
+   "unusedField": 48.0,
+   "height": 3532.38,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 25,
+   "templateIndex": 3304,
+   "name": "NPC_N_GOLD_N_N_PART13",
+   "key": "None_Key",
+   "x": 16074.0,
+   "z": 10491.0,
+   "unusedField": 119.0,
+   "height": 3667.89,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 26,
+   "templateIndex": 3348,
+   "name": "MON_WO_SMALL_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 19112.0,
+   "z": 7399.0,
+   "unusedField": 65.0,
+   "height": 1546.72,
+   "headingDegrees": 204.0
+  },
+  {
+   "seq": 27,
+   "templateIndex": 3348,
+   "name": "MON_WO_SMALL_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 19073.0,
+   "z": 7080.0,
+   "unusedField": 65.0,
+   "height": 1546.72,
+   "headingDegrees": 165.0
+  },
+  {
+   "seq": 28,
+   "templateIndex": 3348,
+   "name": "MON_WO_SMALL_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 14686.0,
+   "z": 21121.0,
+   "unusedField": 3.0,
+   "height": 7347.78,
+   "headingDegrees": 201.0
+  },
+  {
+   "seq": 29,
+   "templateIndex": 3349,
+   "name": "MON_WO_MEDIUM_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 14536.0,
+   "z": 21055.0,
+   "unusedField": 3.0,
+   "height": 7357.25,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 30,
+   "templateIndex": 3348,
+   "name": "MON_WO_SMALL_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 14380.0,
+   "z": 21145.0,
+   "unusedField": 3.0,
+   "height": 7360.56,
+   "headingDegrees": 169.0
+  },
+  {
+   "seq": 31,
+   "templateIndex": 3350,
+   "name": "MON_WO_LARGE_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 16377.0,
+   "z": 11872.0,
+   "unusedField": 42.0,
+   "height": 3718.69,
+   "headingDegrees": 198.0
+  },
+  {
+   "seq": 32,
+   "templateIndex": 3349,
+   "name": "MON_WO_MEDIUM_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 16319.0,
+   "z": 11742.0,
+   "unusedField": 128.0,
+   "height": 3704.8,
+   "headingDegrees": 212.0
+  },
+  {
+   "seq": 33,
+   "templateIndex": 3348,
+   "name": "MON_WO_SMALL_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 16302.0,
+   "z": 12012.0,
+   "unusedField": 42.0,
+   "height": 3739.76,
+   "headingDegrees": 167.0
+  },
+  {
+   "seq": 34,
+   "templateIndex": 3349,
+   "name": "MON_WO_MEDIUM_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 8643.0,
+   "z": 16152.0,
+   "unusedField": 46.0,
+   "height": 3672.65,
+   "headingDegrees": 166.0
+  },
+  {
+   "seq": 35,
+   "templateIndex": 3348,
+   "name": "MON_WO_SMALL_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 8494.0,
+   "z": 16013.0,
+   "unusedField": 46.0,
+   "height": 3688.22,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 36,
+   "templateIndex": 3348,
+   "name": "MON_WO_SMALL_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 8590.0,
+   "z": 16049.0,
+   "unusedField": 46.0,
+   "height": 3685.7,
+   "headingDegrees": 130.0
+  },
+  {
+   "seq": 37,
+   "templateIndex": 3350,
+   "name": "MON_WO_LARGE_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 9644.0,
+   "z": 7485.0,
+   "unusedField": 56.0,
+   "height": 4058.38,
+   "headingDegrees": 202.0
+  },
+  {
+   "seq": 38,
+   "templateIndex": 3349,
+   "name": "MON_WO_MEDIUM_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 9659.0,
+   "z": 7360.0,
+   "unusedField": 56.0,
+   "height": 4046.86,
+   "headingDegrees": 169.0
+  },
+  {
+   "seq": 39,
+   "templateIndex": 3348,
+   "name": "MON_WO_SMALL_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 9522.0,
+   "z": 7523.0,
+   "unusedField": 56.0,
+   "height": 4041.84,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 40,
+   "templateIndex": 3350,
+   "name": "MON_WO_LARGE_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 4642.0,
+   "z": 6984.0,
+   "unusedField": 78.0,
+   "height": 1874.66,
+   "headingDegrees": 159.0
+  },
+  {
+   "seq": 41,
+   "templateIndex": 3349,
+   "name": "MON_WO_MEDIUM_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 4765.0,
+   "z": 6923.0,
+   "unusedField": 78.0,
+   "height": 1835.48,
+   "headingDegrees": 181.0
+  },
+  {
+   "seq": 42,
+   "templateIndex": 3348,
+   "name": "MON_WO_SMALL_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 4602.0,
+   "z": 7096.0,
+   "unusedField": 78.0,
+   "height": 1873.28,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 43,
+   "templateIndex": 3349,
+   "name": "MON_WO_MEDIUM_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 8945.0,
+   "z": 2466.0,
+   "unusedField": 96.0,
+   "height": 1707.81,
+   "headingDegrees": 193.0
+  },
+  {
+   "seq": 44,
+   "templateIndex": 3348,
+   "name": "MON_WO_SMALL_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 9053.0,
+   "z": 2492.0,
+   "unusedField": 96.0,
+   "height": 1708.35,
+   "headingDegrees": 205.0
+  },
+  {
+   "seq": 45,
+   "templateIndex": 3348,
+   "name": "MON_WO_SMALL_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 8839.0,
+   "z": 2490.0,
+   "unusedField": 96.0,
+   "height": 1709.12,
+   "headingDegrees": 178.0
+  },
+  {
+   "seq": 46,
+   "templateIndex": 3349,
+   "name": "MON_WO_MEDIUM_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 14653.0,
+   "z": 1404.0,
+   "unusedField": 94.0,
+   "height": 1652.46,
+   "headingDegrees": 137.0
+  },
+  {
+   "seq": 47,
+   "templateIndex": 3348,
+   "name": "MON_WO_SMALL_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 14543.0,
+   "z": 1396.0,
+   "unusedField": 94.0,
+   "height": 1630.19,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 48,
+   "templateIndex": 3348,
+   "name": "MON_WO_SMALL_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 14742.0,
+   "z": 1463.0,
+   "unusedField": 94.0,
+   "height": 1644.79,
+   "headingDegrees": 168.0
+  },
+  {
+   "seq": 49,
+   "templateIndex": 3349,
+   "name": "MON_WO_MEDIUM_BOX_N_PART13",
+   "key": "None_Key",
+   "x": 19108.0,
+   "z": 7243.0,
+   "unusedField": 65.0,
+   "height": 1546.72,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 50,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 9350.0,
+   "z": 3688.0,
+   "unusedField": 92.0,
+   "height": 1830.19,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 51,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 12011.0,
+   "z": 956.0,
+   "unusedField": 92.0,
+   "height": 1609.92,
+   "headingDegrees": 353.0
+  },
+  {
+   "seq": 52,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 2752.0,
+   "z": 6394.0,
+   "unusedField": 78.0,
+   "height": 1623.9,
+   "headingDegrees": 53.0
+  },
+  {
+   "seq": 53,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 6546.0,
+   "z": 2917.0,
+   "unusedField": 91.0,
+   "height": 1703.82,
+   "headingDegrees": 22.0
+  },
+  {
+   "seq": 54,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 15143.0,
+   "z": 4585.0,
+   "unusedField": 118.0,
+   "height": 1778.35,
+   "headingDegrees": 151.0
+  },
+  {
+   "seq": 55,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 18022.0,
+   "z": 8627.0,
+   "unusedField": 70.0,
+   "height": 1880.18,
+   "headingDegrees": 99.0
+  },
+  {
+   "seq": 56,
+   "templateIndex": 242,
+   "name": "MON_RA_FLAMECANNON_RE_N",
+   "key": "None_Key",
+   "x": 20236.0,
+   "z": 9729.0,
+   "unusedField": 63.0,
+   "height": 1565.14,
+   "headingDegrees": 249.0
+  },
+  {
+   "seq": 57,
+   "templateIndex": 2586,
+   "name": "NPC_RA_SAFIENE_N_PRIEST",
+   "key": "None_Key",
+   "x": 11892.0,
+   "z": 4451.0,
+   "unusedField": 106.0,
+   "height": 2007.0,
+   "headingDegrees": 248.0
+  },
+  {
+   "seq": 58,
+   "templateIndex": 2585,
+   "name": "NPC_RA_PRIAN_N_HOLY_KNIGHT",
+   "key": "None_Key",
+   "x": 5626.0,
+   "z": 5742.0,
+   "unusedField": 78.0,
+   "height": 1784.34,
+   "headingDegrees": 232.0
+  },
+  {
+   "seq": 59,
+   "templateIndex": 1578,
+   "name": "MON_RA_FIELDBOSS_GIRIAD",
+   "key": "NPC_FIELDBOSS_GIRIAD",
+   "x": 11275.0,
+   "z": 16387.0,
+   "unusedField": 39.0,
+   "height": 4016.01,
+   "headingDegrees": 358.0
+  }
+ ],
+ "mobs": [
+  {
+   "seq": 0,
+   "pool": 0,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 5881.61,
+   "z": 4138.36,
+   "height": 1667.0,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 1,
+   "pool": 0,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 5881.61,
+   "z": 4138.36,
+   "height": 1667.0,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 2,
+   "pool": 1,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 9681.37,
+   "z": 2994.9,
+   "height": 1809.64,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 3,
+   "pool": 1,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 9681.37,
+   "z": 2994.9,
+   "height": 1809.64,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 4,
+   "pool": 1,
+   "poolIndex": 2,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 9681.37,
+   "z": 2994.9,
+   "height": 1809.64,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 5,
+   "pool": 2,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 11272.15,
+   "z": 1515.03,
+   "height": 1602.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 6,
+   "pool": 2,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 11272.15,
+   "z": 1515.03,
+   "height": 1602.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 7,
+   "pool": 2,
+   "poolIndex": 2,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 11272.15,
+   "z": 1515.03,
+   "height": 1602.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 8,
+   "pool": 3,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 13167.39,
+   "z": 2875.72,
+   "height": 1841.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 9,
+   "pool": 3,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 13167.39,
+   "z": 2875.72,
+   "height": 1841.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 10,
+   "pool": 4,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 14368.71,
+   "z": 3193.46,
+   "height": 1797.47,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 11,
+   "pool": 4,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 14368.71,
+   "z": 3193.46,
+   "height": 1797.47,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 12,
+   "pool": 4,
+   "poolIndex": 2,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 14368.71,
+   "z": 3193.46,
+   "height": 1797.47,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 13,
+   "pool": 5,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 15998.03,
+   "z": 3275.48,
+   "height": 1660.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 14,
+   "pool": 5,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 15998.03,
+   "z": 3275.48,
+   "height": 1660.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 15,
+   "pool": 5,
+   "poolIndex": 2,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 15998.03,
+   "z": 3275.48,
+   "height": 1660.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 16,
+   "pool": 6,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 16713.86,
+   "z": 4708.38,
+   "height": 1750.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 17,
+   "pool": 6,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 16713.86,
+   "z": 4708.38,
+   "height": 1750.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 18,
+   "pool": 7,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 17130.02,
+   "z": 5106.54,
+   "height": 1763.46,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 19,
+   "pool": 7,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 17130.02,
+   "z": 5106.54,
+   "height": 1763.46,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 20,
+   "pool": 8,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 18185.32,
+   "z": 7292.89,
+   "height": 1827.9,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 21,
+   "pool": 8,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 18185.32,
+   "z": 7292.89,
+   "height": 1827.9,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 22,
+   "pool": 9,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 18934.03,
+   "z": 5939.8,
+   "height": 1660.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 23,
+   "pool": 9,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 18934.03,
+   "z": 5939.8,
+   "height": 1660.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 24,
+   "pool": 9,
+   "poolIndex": 2,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 18934.03,
+   "z": 5939.8,
+   "height": 1660.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 25,
+   "pool": 10,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 18419.77,
+   "z": 5457.88,
+   "height": 1659.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 26,
+   "pool": 10,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 18419.77,
+   "z": 5457.88,
+   "height": 1659.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 27,
+   "pool": 10,
+   "poolIndex": 2,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 18419.77,
+   "z": 5457.88,
+   "height": 1659.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 28,
+   "pool": 10,
+   "poolIndex": 3,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 18419.77,
+   "z": 5457.88,
+   "height": 1659.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 29,
+   "pool": 11,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 18766.25,
+   "z": 10079.56,
+   "height": 1822.0,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 30,
+   "pool": 11,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 18766.25,
+   "z": 10079.56,
+   "height": 1822.0,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 31,
+   "pool": 12,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 19398.17,
+   "z": 10093.73,
+   "height": 1667.0,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 32,
+   "pool": 12,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 19398.17,
+   "z": 10093.73,
+   "height": 1667.0,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 33,
+   "pool": 13,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 14702.15,
+   "z": 8556.18,
+   "height": 4015.22,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 34,
+   "pool": 13,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 14702.15,
+   "z": 8556.18,
+   "height": 4015.22,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 35,
+   "pool": 13,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 14702.15,
+   "z": 8556.18,
+   "height": 4015.22,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 36,
+   "pool": 14,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 15041.92,
+   "z": 9098.53,
+   "height": 4018.29,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 37,
+   "pool": 14,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 15041.92,
+   "z": 9098.53,
+   "height": 4018.29,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 38,
+   "pool": 14,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 15041.92,
+   "z": 9098.53,
+   "height": 4018.29,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 39,
+   "pool": 15,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 16248.07,
+   "z": 9641.17,
+   "height": 3725.63,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 40,
+   "pool": 15,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 16248.07,
+   "z": 9641.17,
+   "height": 3725.63,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 41,
+   "pool": 15,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 16248.07,
+   "z": 9641.17,
+   "height": 3725.63,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 42,
+   "pool": 16,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 15628.64,
+   "z": 12170.27,
+   "height": 4077.98,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 43,
+   "pool": 16,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 15628.64,
+   "z": 12170.27,
+   "height": 4077.98,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 44,
+   "pool": 16,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 15628.64,
+   "z": 12170.27,
+   "height": 4077.98,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 45,
+   "pool": 17,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 15628.16,
+   "z": 11531.39,
+   "height": 4094.36,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 46,
+   "pool": 17,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 15628.16,
+   "z": 11531.39,
+   "height": 4094.36,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 47,
+   "pool": 17,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 15628.16,
+   "z": 11531.39,
+   "height": 4094.36,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 48,
+   "pool": 18,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 13102.32,
+   "z": 15769.98,
+   "height": 4016.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 49,
+   "pool": 18,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 13102.32,
+   "z": 15769.98,
+   "height": 4016.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 50,
+   "pool": 18,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 13102.32,
+   "z": 15769.98,
+   "height": 4016.28,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 51,
+   "pool": 19,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 9202.71,
+   "z": 15646.74,
+   "height": 3962.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 52,
+   "pool": 19,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 9202.71,
+   "z": 15646.74,
+   "height": 3962.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 53,
+   "pool": 19,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 9202.71,
+   "z": 15646.74,
+   "height": 3962.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 54,
+   "pool": 20,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 7391.45,
+   "z": 9004.34,
+   "height": 3963.49,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 55,
+   "pool": 20,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 7391.45,
+   "z": 9004.34,
+   "height": 3963.49,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 56,
+   "pool": 21,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 7717.22,
+   "z": 8519.08,
+   "height": 3923.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 57,
+   "pool": 21,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 7717.22,
+   "z": 8519.08,
+   "height": 3923.91,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 58,
+   "pool": 22,
+   "poolIndex": 0,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 7553.9,
+   "z": 20913.46,
+   "height": 7330.5,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 59,
+   "pool": 22,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 7553.9,
+   "z": 20913.46,
+   "height": 7330.5,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 60,
+   "pool": 22,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 7553.9,
+   "z": 20913.46,
+   "height": 7330.5,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 61,
+   "pool": 23,
+   "poolIndex": 0,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 9454.55,
+   "z": 19771.56,
+   "height": 7110.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 62,
+   "pool": 23,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 9454.55,
+   "z": 19771.56,
+   "height": 7110.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 63,
+   "pool": 23,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 9454.55,
+   "z": 19771.56,
+   "height": 7110.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 64,
+   "pool": 24,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 14361.3,
+   "z": 6985.01,
+   "height": 3797.8,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 65,
+   "pool": 24,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 14361.3,
+   "z": 6985.01,
+   "height": 3797.8,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 66,
+   "pool": 25,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 2957.38,
+   "z": 6881.1,
+   "height": 1653.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 67,
+   "pool": 25,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 2957.38,
+   "z": 6881.1,
+   "height": 1653.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 68,
+   "pool": 26,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 2719.69,
+   "z": 10077.52,
+   "height": 1732.71,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 69,
+   "pool": 27,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 11279.79,
+   "z": 2478.42,
+   "height": 1812.33,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 70,
+   "pool": 28,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 14675.41,
+   "z": 14653.16,
+   "height": 3874.04,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 71,
+   "pool": 28,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 14675.41,
+   "z": 14653.16,
+   "height": 3874.04,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 72,
+   "pool": 28,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 14675.41,
+   "z": 14653.16,
+   "height": 3874.04,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 73,
+   "pool": 29,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 16352.49,
+   "z": 13175.82,
+   "height": 3784.75,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 74,
+   "pool": 29,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 16352.49,
+   "z": 13175.82,
+   "height": 3784.75,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 75,
+   "pool": 29,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 16352.49,
+   "z": 13175.82,
+   "height": 3784.75,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 76,
+   "pool": 30,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 13483.04,
+   "z": 16442.38,
+   "height": 3884.59,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 77,
+   "pool": 30,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 13483.04,
+   "z": 16442.38,
+   "height": 3884.59,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 78,
+   "pool": 30,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 13483.04,
+   "z": 16442.38,
+   "height": 3884.59,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 79,
+   "pool": 31,
+   "poolIndex": 0,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 16439.04,
+   "z": 20120.09,
+   "height": 7205.68,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 80,
+   "pool": 31,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 16439.04,
+   "z": 20120.09,
+   "height": 7205.68,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 81,
+   "pool": 31,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 16439.04,
+   "z": 20120.09,
+   "height": 7205.68,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 82,
+   "pool": 32,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 18625.81,
+   "z": 8098.27,
+   "height": 1851.21,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 83,
+   "pool": 32,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 18625.81,
+   "z": 8098.27,
+   "height": 1851.21,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 84,
+   "pool": 32,
+   "poolIndex": 2,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 18625.81,
+   "z": 8098.27,
+   "height": 1851.21,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 85,
+   "pool": 33,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 7147.53,
+   "z": 14912.53,
+   "height": 3562.53,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 86,
+   "pool": 33,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 7147.53,
+   "z": 14912.53,
+   "height": 3562.53,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 87,
+   "pool": 34,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 6804.86,
+   "z": 12193.29,
+   "height": 4007.37,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 88,
+   "pool": 34,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 6804.86,
+   "z": 12193.29,
+   "height": 4007.37,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 89,
+   "pool": 34,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 6804.86,
+   "z": 12193.29,
+   "height": 4007.37,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 90,
+   "pool": 35,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 6681.43,
+   "z": 11352.09,
+   "height": 4135.12,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 91,
+   "pool": 35,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 6681.43,
+   "z": 11352.09,
+   "height": 4135.12,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 92,
+   "pool": 35,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 6681.43,
+   "z": 11352.09,
+   "height": 4135.12,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 93,
+   "pool": 36,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 5668.54,
+   "z": 10225.76,
+   "height": 3741.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 94,
+   "pool": 36,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 5668.54,
+   "z": 10225.76,
+   "height": 3741.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 95,
+   "pool": 36,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 5668.54,
+   "z": 10225.76,
+   "height": 3741.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 96,
+   "pool": 37,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 10938.96,
+   "z": 16393.85,
+   "height": 4008.73,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 97,
+   "pool": 37,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 10938.96,
+   "z": 16393.85,
+   "height": 4008.73,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 98,
+   "pool": 37,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 10938.96,
+   "z": 16393.85,
+   "height": 4008.73,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 99,
+   "pool": 38,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 8713.58,
+   "z": 16683.37,
+   "height": 3648.74,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 100,
+   "pool": 38,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 8713.58,
+   "z": 16683.37,
+   "height": 3648.74,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 101,
+   "pool": 39,
+   "poolIndex": 0,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 15333.72,
+   "z": 20164.17,
+   "height": 7196.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 102,
+   "pool": 39,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 15333.72,
+   "z": 20164.17,
+   "height": 7196.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 103,
+   "pool": 39,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 15333.72,
+   "z": 20164.17,
+   "height": 7196.08,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 104,
+   "pool": 40,
+   "poolIndex": 0,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 7033.72,
+   "z": 20025.99,
+   "height": 7187.54,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 105,
+   "pool": 40,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 7033.72,
+   "z": 20025.99,
+   "height": 7187.54,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 106,
+   "pool": 40,
+   "poolIndex": 2,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 7033.72,
+   "z": 20025.99,
+   "height": 7187.54,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 107,
+   "pool": 41,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 16883.87,
+   "z": 3477.98,
+   "height": 1637.25,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 108,
+   "pool": 41,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 16883.87,
+   "z": 3477.98,
+   "height": 1637.25,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 109,
+   "pool": 41,
+   "poolIndex": 2,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 16883.87,
+   "z": 3477.98,
+   "height": 1637.25,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 110,
+   "pool": 42,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 1981.74,
+   "z": 8774.03,
+   "height": 1665.59,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 111,
+   "pool": 42,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 1981.74,
+   "z": 8774.03,
+   "height": 1665.59,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 112,
+   "pool": 43,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 4157.24,
+   "z": 6597.66,
+   "height": 1839.33,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 113,
+   "pool": 43,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 4157.24,
+   "z": 6597.66,
+   "height": 1839.33,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 114,
+   "pool": 44,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 4335.9,
+   "z": 4986.8,
+   "height": 1664.65,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 115,
+   "pool": 44,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 4335.9,
+   "z": 4986.8,
+   "height": 1664.65,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 116,
+   "pool": 45,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 7735.59,
+   "z": 2244.07,
+   "height": 1706.67,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    0
+   ]
+  },
+  {
+   "seq": 117,
+   "pool": 45,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 7735.59,
+   "z": 2244.07,
+   "height": 1706.67,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    0
+   ]
+  },
+  {
+   "seq": 118,
+   "pool": 46,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 13559.04,
+   "z": 1828.06,
+   "height": 1712.06,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 119,
+   "pool": 47,
+   "poolIndex": 0,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 12849.24,
+   "z": 19683.23,
+   "height": 7110.09,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 120,
+   "pool": 47,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 12849.24,
+   "z": 19683.23,
+   "height": 7110.09,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 121,
+   "pool": 48,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 19576.47,
+   "z": 7510.93,
+   "height": 1548.65,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 122,
+   "pool": 48,
+   "poolIndex": 1,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 19576.47,
+   "z": 7510.93,
+   "height": 1548.65,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 123,
+   "pool": 49,
+   "poolIndex": 0,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 9387.86,
+   "z": 21127.41,
+   "height": 7315.92,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    20
+   ]
+  },
+  {
+   "seq": 124,
+   "pool": 49,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 9387.86,
+   "z": 21127.41,
+   "height": 7315.92,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    20
+   ]
+  },
+  {
+   "seq": 125,
+   "pool": 50,
+   "poolIndex": 0,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 12788.91,
+   "z": 21030.95,
+   "height": 7337.92,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    20
+   ]
+  },
+  {
+   "seq": 126,
+   "pool": 50,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 12788.91,
+   "z": 21030.95,
+   "height": 7337.92,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    20
+   ]
+  },
+  {
+   "seq": 127,
+   "pool": 51,
+   "poolIndex": 0,
+   "row": 243,
+   "name": "MON_RA_GRANT_BK_SOLDIER",
+   "x": 14841.49,
+   "z": 7211.66,
+   "height": 3835.08,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 128,
+   "pool": 51,
+   "poolIndex": 1,
+   "row": 244,
+   "name": "MON_RA_GRATES_BK_WARRIOR",
+   "x": 14841.49,
+   "z": 7211.66,
+   "height": 3835.08,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 844,
+   "mifRow": 844,
+   "name": "BG_tornado_gate_BLUE_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 75.0,
+   "x": 19076.0,
+   "y": 2303.0,
+   "z": 11872.0,
+   "worldId": 101,
+   "clientComment": "회오리_게이트_푸른색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 1,
+   "row": 844,
+   "mifRow": 844,
+   "name": "BG_tornado_gate_BLUE_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 105.0,
+   "x": 2857.0,
+   "y": 2182.0,
+   "z": 11965.0,
+   "worldId": 102,
+   "clientComment": "회오리_게이트_푸른색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 2,
+   "row": 796,
+   "mifRow": 796,
+   "name": "BG_cannon_F_red",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 330.0,
+   "x": 1167.26,
+   "y": 1535.24,
+   "z": 9235.05,
+   "worldId": 103,
+   "clientComment": "인간대포(정면)_빨강",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 3,
+   "row": 796,
+   "mifRow": 796,
+   "name": "BG_cannon_F_red",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 190.0,
+   "x": 8438.95,
+   "y": 1651.51,
+   "z": 995.72,
+   "worldId": 104,
+   "clientComment": "인간대포(정면)_빨강",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 4,
+   "row": 796,
+   "mifRow": 796,
+   "name": "BG_cannon_F_red",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 45.0,
+   "x": 20677.67,
+   "y": 1441.18,
+   "z": 8606.34,
+   "worldId": 105,
+   "clientComment": "인간대포(정면)_빨강",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 5,
+   "row": 796,
+   "mifRow": 796,
+   "name": "BG_cannon_F_red",
+   "key": "Level_1",
+   "kind": 1,
+   "headingDegrees": 210.0,
+   "x": 12982.95,
+   "y": 4205.89,
+   "z": 8097.05,
+   "worldId": 106,
+   "clientComment": "인간대포(정면)_빨강",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 6,
+   "row": 796,
+   "mifRow": 796,
+   "name": "BG_cannon_F_red",
+   "key": "Level_1",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 9155.97,
+   "y": 4215.22,
+   "z": 8040.65,
+   "worldId": 107,
+   "clientComment": "인간대포(정면)_빨강",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 7,
+   "row": 796,
+   "mifRow": 796,
+   "name": "BG_cannon_F_red",
+   "key": "Level_1",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 14535.74,
+   "y": 7568.33,
+   "z": 21678.69,
+   "worldId": 108,
+   "clientComment": "인간대포(정면)_빨강",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 8,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 355.0,
+   "x": 14014.0,
+   "y": 7355.0,
+   "z": 20840.0,
+   "worldId": 109,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 9,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 13361.41,
+   "y": 3962.73,
+   "z": 7450.55,
+   "worldId": 110,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 10,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 8766.53,
+   "y": 3987.88,
+   "z": 7358.83,
+   "worldId": 111,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 11,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 350.0,
+   "x": 19906.0,
+   "y": 1559.0,
+   "z": 9418.0,
+   "worldId": 112,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 12,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 8806.0,
+   "y": 1688.0,
+   "z": 1732.0,
+   "worldId": 113,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 13,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 1918.0,
+   "y": 1643.0,
+   "z": 9705.0,
+   "worldId": 114,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 14,
+   "row": 640,
+   "mifRow": 640,
+   "name": "Tr_Ra_Jump_Flame",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 330.0,
+   "x": 4385.0,
+   "y": 8046.0,
+   "z": 24037.0,
+   "worldId": 115,
+   "clientComment": "홍염의성채_점프대",
+   "actionType": 1,
+   "jumpPower": 700,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 15,
+   "row": 640,
+   "mifRow": 640,
+   "name": "Tr_Ra_Jump_Flame",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 11342.87,
+   "y": 8040.13,
+   "z": 24662.03,
+   "worldId": 116,
+   "clientComment": "홍염의성채_점프대",
+   "actionType": 1,
+   "jumpPower": 700,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 16,
+   "row": 640,
+   "mifRow": 640,
+   "name": "Tr_Ra_Jump_Flame",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 35.0,
+   "x": 18265.38,
+   "y": 8040.13,
+   "z": 23858.84,
+   "worldId": 117,
+   "clientComment": "홍염의성채_점프대",
+   "actionType": 1,
+   "jumpPower": 700,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 17,
+   "row": 640,
+   "mifRow": 640,
+   "name": "Tr_Ra_Jump_Flame",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 5946.33,
+   "y": 7303.36,
+   "z": 21136.32,
+   "worldId": 118,
+   "clientComment": "홍염의성채_점프대",
+   "actionType": 1,
+   "jumpPower": 700,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 18,
+   "row": 640,
+   "mifRow": 640,
+   "name": "Tr_Ra_Jump_Flame",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 11395.05,
+   "y": 7303.76,
+   "z": 21269.58,
+   "worldId": 119,
+   "clientComment": "홍염의성채_점프대",
+   "actionType": 1,
+   "jumpPower": 700,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 19,
+   "row": 640,
+   "mifRow": 640,
+   "name": "Tr_Ra_Jump_Flame",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 50.0,
+   "x": 16481.53,
+   "y": 7302.79,
+   "z": 21107.73,
+   "worldId": 120,
+   "clientComment": "홍염의성채_점프대",
+   "actionType": 1,
+   "jumpPower": 700,
+   "collisionMesh": ""
+  }
+ ]
+}

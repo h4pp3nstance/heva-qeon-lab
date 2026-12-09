@@ -1,0 +1,771 @@
+{
+  "tutorial": {
+    "mapId": 36,
+    "zone": "tutorial_map",
+    "position": {
+      "x": 8062,
+      "y": 4789,
+      "z": 1289,
+      "heading": 0
+    },
+    "music": "sound/music/Tutori.ogg",
+    "spawnCatalog": "tutorial-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 36,
+      "mif": "ground/pirke/tutorial_map/tutorial_map.mif",
+      "mifSha256": "c29736533dfd5fb72d0a6a3117881324027365314195d0f226027b0cda20a42d",
+      "marker": "Tutorial_s",
+      "markerOffset": "0x809b",
+      "markerPosition": [
+        8062.04,
+        4788.55,
+        1288.9
+      ],
+      "interpretation": "Rounded marker coordinates; native packed-position scale is 0.01. Marker height 4788.55 matches the map mesh floor (4787.6..4790.4) at that x/z, so this is the new-character nest plaza, not a floating point."
+    }
+  },
+  "pirke": {
+    "mapId": 97,
+    "zone": "Pi_Pirk_Town",
+    "position": {
+      "x": 16338,
+      "y": 5522,
+      "z": 9129,
+      "heading": 0
+    },
+    "music": "sound/music/Pirke_village.ogg",
+    "spawnCatalog": "pirke-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 97,
+      "mif": "ground/pirke/pi_pirk_town/pi_pirk_town.mif",
+      "mifSha256": "7558516ce05a6c2c6a20e4d23dbb0683f147f86027e2e71c8cbfb77668f3f060",
+      "marker": "PirkeTown_S",
+      "markerOffset": "0x26e2",
+      "markerPosition": [
+        16337.97,
+        5522.35,
+        9129.04
+      ],
+      "interpretation": "Rounded marker coordinates; candidate entry point, not proof of the original server spawn rule."
+    }
+  },
+  "pirke-portal": {
+    "mapId": 97,
+    "zone": "Pi_Pirk_Town",
+    "position": {
+      "x": 22512,
+      "y": 6094,
+      "z": 9576,
+      "heading": 0
+    },
+    "music": "sound/music/Pirke_village.ogg",
+    "spawnCatalog": "pirke-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 97,
+      "mif": "ground/pirke/pi_pirk_town/pi_pirk_town.mif",
+      "mifSha256": "7558516ce05a6c2c6a20e4d23dbb0683f147f86027e2e71c8cbfb77668f3f060",
+      "marker": "PirkeTown_G_to_Sarronea [Potal] row",
+      "markerOffset": "Potal entry, not [REGEN Point]",
+      "markerPosition": [
+        22512,
+        6094,
+        9576
+      ],
+      "interpretation": "MIF [Potal] G-portal coordinates verbatim (device-table row 818 position); lab probe scene, not a native spawn rule."
+    }
+  },
+  "pirke-east": {
+    "mapId": 97,
+    "zone": "Pi_Pirk_Town",
+    "position": {
+      "x": 16338,
+      "y": 5522,
+      "z": 9129,
+      "heading": 90
+    },
+    "music": "sound/music/Pirke_village.ogg",
+    "spawnCatalog": "pirke-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 97,
+      "mif": "ground/pirke/pi_pirk_town/pi_pirk_town.mif",
+      "mifSha256": "7558516ce05a6c2c6a20e4d23dbb0683f147f86027e2e71c8cbfb77668f3f060",
+      "marker": "PirkeTown_S",
+      "markerOffset": "0x26e2",
+      "markerPosition": [
+        16337.97,
+        5522.35,
+        9129.04
+      ],
+      "interpretation": "Spawn-marker coordinates with lab heading 90raw (+x) for the portal walk; heading convention derived from run portal-device-01 (raw 270 moved -x). Not a native spawn rule."
+    }
+  },
+  "pirke-portal-outer": {
+    "mapId": 97,
+    "zone": "Pi_Pirk_Town",
+    "position": {
+      "x": 22382,
+      "y": 6094,
+      "z": 9576,
+      "heading": 90
+    },
+    "music": "sound/music/Pirke_village.ogg",
+    "spawnCatalog": "pirke-spawns.json",
+    "source": "por: spawn 130u barat pusat BBox row 818 (22512,6094,9576) agar start DI LUAR box 200x200 lalu jalan kanan menyeberang 'enter' trigger"
+  },
+  "sarron-east": {
+    "mapId": 75,
+    "zone": "Pi_Sarron_east",
+    "position": {
+      "x": 1460,
+      "y": 3642,
+      "z": 4498,
+      "heading": 0
+    },
+    "music": "sound/music/M_rococo.ogg",
+    "spawnCatalog": "sarron-east-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 75,
+      "mif": "ground/pirke/sarron_east/sarron_east.mif",
+      "mifSha256": "7e4f59af61c376f6bec474e4bf0c9fa12b2f7988b0901a1d13d2409eb769d151",
+      "marker": "Sarron_east_D_01",
+      "markerOffset": "[Potal] type 3",
+      "markerPosition": [
+        1459.81,
+        3642.38,
+        4497.61
+      ],
+      "interpretation": "Row 97 [Potal] PirkeTown_G_to_Sarronea destination (row 75 marker Sarron_east_D_01, marimo/Sharron-east zone). Rounded marker coordinates; candidate arrival point for the lab warp, not proof of the original server spawn rule."
+    }
+  },
+  "gaul-north": {
+    "mapId": 65,
+    "zone": "Ah_gaul_north",
+    "position": {
+      "x": 13226,
+      "y": 2113,
+      "z": 12286,
+      "heading": 0
+    },
+    "music": "sound/music/GAUL_CANYON.ogg",
+    "spawnCatalog": "gaul-north-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 65,
+      "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+      "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+      "marker": "gaul_north_D_02",
+      "markerOffset": "[Potal] type 3",
+      "markerPosition": [
+        13225.79,
+        2112.5,
+        12286.29
+      ],
+      "interpretation": "Row 97 [Potal] PirkeTown_G_to_gaul_nor destination (row 65 marker gaul_north_D_02, Avalon-temple zone). Rounded marker coordinates; candidate arrival point for the lab warp, not proof of the original server spawn rule."
+    }
+  },
+  "pirke-d02": {
+    "mapId": 97,
+    "zone": "Pi_Pirk_Town",
+    "position": {
+      "x": 21873,
+      "y": 5372,
+      "z": 8230,
+      "heading": 0
+    },
+    "music": "sound/music/Pirke_village.ogg",
+    "spawnCatalog": "pirke-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 97,
+      "mif": "ground/pirke/pi_pirk_town/pi_pirk_town.mif",
+      "mifSha256": "7558516ce05a6c2c6a20e4d23dbb0683f147f86027e2e71c8cbfb77668f3f060",
+      "marker": "PirkeTown_D_02",
+      "markerOffset": "[Potal] type 3",
+      "markerPosition": [
+        21873.4,
+        5372.44,
+        8229.72
+      ],
+      "interpretation": "Arrival marker of the Sarron_east_P_01 return portal (row 75 [Potal]). Rounded; lab warp spawn, not a native spawn rule."
+    }
+  },
+  "pirke-d1": {
+    "mapId": 97,
+    "zone": "Pi_Pirk_Town",
+    "position": {
+      "x": 6907,
+      "y": 4560,
+      "z": 10851,
+      "heading": 0
+    },
+    "music": "sound/music/Pirke_village.ogg",
+    "spawnCatalog": "pirke-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 97,
+      "mif": "ground/pirke/pi_pirk_town/pi_pirk_town.mif",
+      "mifSha256": "7558516ce05a6c2c6a20e4d23dbb0683f147f86027e2e71c8cbfb77668f3f060",
+      "marker": "PirkeTown_D1",
+      "markerOffset": "[Potal] type 3",
+      "markerPosition": [
+        6906.98,
+        4559.7,
+        10851.1
+      ],
+      "interpretation": "Arrival marker of the gaul_north_P_02 return portal (row 65 [Potal]). Rounded; lab warp spawn, not a native spawn rule."
+    }
+  },
+  "pirke-portal-west": {
+    "mapId": 97,
+    "zone": "Pi_Pirk_Town",
+    "position": {
+      "x": 6843,
+      "y": 5285,
+      "z": 12353,
+      "heading": 0
+    },
+    "music": "sound/music/Pirke_village.ogg",
+    "spawnCatalog": "pirke-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 97,
+      "mif": "ground/pirke/pi_pirk_town/pi_pirk_town.mif",
+      "mifSha256": "7558516ce05a6c2c6a20e4d23dbb0683f147f86027e2e71c8cbfb77668f3f060",
+      "marker": "PirkeTown_G_to_gaul_nor [Potal] row",
+      "markerOffset": "Potal entry, not [REGEN Point]",
+      "markerPosition": [
+        6843,
+        5285,
+        12353
+      ],
+      "interpretation": "MIF [Potal] G-portal coordinates verbatim (device-table row 818 position, west Avalon gate); lab probe scene, not a native spawn rule."
+    }
+  },
+  "sarron-lake-north": {
+    "mapId": 75,
+    "zone": "Pi_Sarron_east",
+    "position": {
+      "x": 5102,
+      "y": 2178,
+      "z": 23941,
+      "heading": 0
+    },
+    "music": "sound/music/M_rococo.ogg",
+    "spawnCatalog": "sarron-east-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 75,
+      "mif": "ground/pirke/sarron_east/sarron_east.mif",
+      "mifSha256": "7e4f59af61c376f6bec474e4bf0c9fa12b2f7988b0901a1d13d2409eb769d151",
+      "marker": "Sarron_east_D_11",
+      "markerOffset": "[Potal] type 3",
+      "markerPosition": [
+        5102.24,
+        2178.44,
+        23941.5
+      ],
+      "interpretation": "Landing point of the Marimo tornado gate Sarron_east_W_D01@ (intra-zone [Potal] row 75): the BG_tornado_gate_BLUE_S device launches the character to the north lake."
+    }
+  },
+  "sarron-west": {
+    "mapId": 75,
+    "zone": "Pi_Sarron_east",
+    "position": {
+      "x": 4746,
+      "y": 3373,
+      "z": 8099,
+      "heading": 0
+    },
+    "music": "sound/music/M_rococo.ogg",
+    "spawnCatalog": "sarron-east-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 75,
+      "mif": "ground/pirke/sarron_east/sarron_east.mif",
+      "mifSha256": "7e4f59af61c376f6bec474e4bf0c9fa12b2f7988b0901a1d13d2409eb769d151",
+      "marker": "Sarron_east_D_10",
+      "markerOffset": "[Potal] type 3",
+      "markerPosition": [
+        4746.09,
+        3373.35,
+        8099.36
+      ],
+      "interpretation": "Landing point of the Marimo tornado gate Sarron_east_W_D02@ (intra-zone [Potal] row 75): the return tornado from the north lake."
+    }
+  },
+  "sarron-dodo": {
+    "mapId": 75,
+    "zone": "Pi_Sarron_east",
+    "position": {
+      "x": 3598,
+      "y": 3483,
+      "z": 5594,
+      "heading": 0
+    },
+    "music": "sound/music/M_rococo.ogg",
+    "spawnCatalog": "sarron-east-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 75,
+      "mif": "ground/pirke/sarron_east/sarron_east.mif",
+      "mifSha256": "7e4f59af61c376f6bec474e4bf0c9fa12b2f7988b0901a1d13d2409eb769d151",
+      "marker": "[REGEN Point] pool 0",
+      "markerOffset": "regen pool header (x, height, z)",
+      "markerPosition": [
+        3598.05,
+        3482.52,
+        5594.27
+      ],
+      "interpretation": "Lab probe scene on the Marimo Dodo/Marimi enemy pool (radius 800): spawn next to the monsters to check [REGEN Point] spawning."
+    }
+  },
+  "gaul-priest": {
+    "mapId": 65,
+    "zone": "Ah_gaul_north",
+    "position": {
+      "x": 9384,
+      "y": 712,
+      "z": 4124,
+      "heading": 0
+    },
+    "music": "sound/music/GAUL_CANYON.ogg",
+    "spawnCatalog": "gaul-north-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 65,
+      "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+      "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+      "marker": "[REGEN Point] pool 0",
+      "markerOffset": "regen pool header (x, height, z)",
+      "markerPosition": [
+        9383.64,
+        712.33,
+        4124.42
+      ],
+      "interpretation": "Lab probe scene on the Avalon priest/draco enemy pool (radius 800): spawn next to the monsters to check [REGEN Point] spawning."
+    }
+  },
+  "gaul-cannon": {
+    "mapId": 65,
+    "zone": "Ah_gaul_north",
+    "position": {
+      "x": 7372,
+      "y": 1072,
+      "z": 6508,
+      "heading": 160
+    },
+    "music": "sound/music/GAUL_CANYON.ogg",
+    "spawnCatalog": "gaul-north-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 65,
+      "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+      "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+      "marker": "[DEVICE Info] BG_cannon_F_silver (row 799)",
+      "markerOffset": "device position (x, height, z)",
+      "markerPosition": [
+        7371.61,
+        1071.54,
+        6507.92
+      ],
+      "interpretation": "Lab probe scene on the first Avalon human cannon (client object row 799, action type 1, jump power 1500): check whether the spawned device launches the character."
+    }
+  },
+  "gaul-cannon-approach": {
+    "mapId": 65,
+    "zone": "Ah_gaul_north",
+    "position": {
+      "x": 8071,
+      "y": 1072,
+      "z": 6508,
+      "heading": 180
+    },
+    "music": "sound/music/GAUL_CANYON.ogg",
+    "spawnCatalog": "gaul-north-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 65,
+      "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+      "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+      "marker": "approach to [DEVICE Info] BG_cannon_F_silver (row 799) at 7371.61,1071.54,6507.92",
+      "markerOffset": "700 units west of the cannon",
+      "markerPosition": [
+        7371.61,
+        1071.54,
+        6507.92
+      ],
+      "interpretation": "Lab probe scene 700 units from the first Avalon cannon so the driver can walk into its collision box and observe a launch."
+    }
+  },
+  "gaul-cannon-1": {
+    "mapId": 65,
+    "zone": "Ah_gaul_north",
+    "position": {
+      "x": 7885,
+      "y": 1072,
+      "z": 5098,
+      "heading": 0
+    },
+    "music": "sound/music/GAUL_CANYON.ogg",
+    "spawnCatalog": "gaul-north-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 65,
+      "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+      "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+      "marker": "[DEVICE Info] BG_cannon_F_silver #1 (row 799, jump power 1500)",
+      "markerOffset": "cannon position + facing heading x jump power",
+      "markerPosition": [
+        7371.61,
+        1071.54,
+        6507.92
+      ],
+      "interpretation": "Lab cannon landing: cannon position plus its MIF heading times the client object row's jump power (1500). The native launch is client physics; the lab emulates it as a same-zone entry warp, so the landing is an approximation."
+    }
+  },
+  "gaul-cannon-2": {
+    "mapId": 65,
+    "zone": "Ah_gaul_north",
+    "position": {
+      "x": 2953,
+      "y": 1729,
+      "z": 11952,
+      "heading": 0
+    },
+    "music": "sound/music/GAUL_CANYON.ogg",
+    "spawnCatalog": "gaul-north-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 65,
+      "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+      "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+      "marker": "[DEVICE Info] BG_cannon_F_silver #2 (row 799, jump power 1500)",
+      "markerOffset": "cannon position + facing heading x jump power",
+      "markerPosition": [
+        2953.32,
+        1729.17,
+        10452.03
+      ],
+      "interpretation": "Lab cannon landing: cannon position plus its MIF heading times the client object row's jump power (1500). The native launch is client physics; the lab emulates it as a same-zone entry warp, so the landing is an approximation."
+    }
+  },
+  "gaul-cannon-3": {
+    "mapId": 65,
+    "zone": "Ah_gaul_north",
+    "position": {
+      "x": 4876,
+      "y": 3331,
+      "z": 19473,
+      "heading": 0
+    },
+    "music": "sound/music/GAUL_CANYON.ogg",
+    "spawnCatalog": "gaul-north-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 65,
+      "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+      "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+      "marker": "[DEVICE Info] BG_cannon_F_silver #3 (row 799, jump power 1500)",
+      "markerOffset": "cannon position + facing heading x jump power",
+      "markerPosition": [
+        5625.72,
+        3331.03,
+        18174.24
+      ],
+      "interpretation": "Lab cannon landing: cannon position plus its MIF heading times the client object row's jump power (1500). The native launch is client physics; the lab emulates it as a same-zone entry warp, so the landing is an approximation."
+    }
+  },
+  "gaul-cannon-4": {
+    "mapId": 65,
+    "zone": "Ah_gaul_north",
+    "position": {
+      "x": 10880,
+      "y": 1601,
+      "z": 7147,
+      "heading": 0
+    },
+    "music": "sound/music/GAUL_CANYON.ogg",
+    "spawnCatalog": "gaul-north-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 65,
+      "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+      "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+      "marker": "[DEVICE Info] BG_cannon_F_silver #4 (row 799, jump power 1500)",
+      "markerOffset": "cannon position + facing heading x jump power",
+      "markerPosition": [
+        10366.5,
+        1601.12,
+        8556.88
+      ],
+      "interpretation": "Lab cannon landing: cannon position plus its MIF heading times the client object row's jump power (1500). The native launch is client physics; the lab emulates it as a same-zone entry warp, so the landing is an approximation."
+    }
+  },
+  "gaul-cannon-5": {
+    "mapId": 65,
+    "zone": "Ah_gaul_north",
+    "position": {
+      "x": 549,
+      "y": 1097,
+      "z": 7751,
+      "heading": 0
+    },
+    "music": "sound/music/GAUL_CANYON.ogg",
+    "spawnCatalog": "gaul-north-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 65,
+      "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+      "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+      "marker": "[DEVICE Info] BG_cannon_F_silver #5 (row 799, jump power 1500)",
+      "markerOffset": "cannon position + facing heading x jump power",
+      "markerPosition": [
+        1778.0,
+        1097.0,
+        6891.0
+      ],
+      "interpretation": "Lab cannon landing: cannon position plus its MIF heading times the client object row's jump power (1500). The native launch is client physics; the lab emulates it as a same-zone entry warp, so the landing is an approximation."
+    }
+  },
+  "gaul-cannon-6": {
+    "mapId": 65,
+    "zone": "Ah_gaul_north",
+    "position": {
+      "x": 17094,
+      "y": 934,
+      "z": 2401,
+      "heading": 0
+    },
+    "music": "sound/music/GAUL_CANYON.ogg",
+    "spawnCatalog": "gaul-north-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 65,
+      "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+      "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+      "marker": "[DEVICE Info] BG_cannon_F_silver #6 (row 799, jump power 1500)",
+      "markerOffset": "cannon position + facing heading x jump power",
+      "markerPosition": [
+        15794.71,
+        933.67,
+        3151.29
+      ],
+      "interpretation": "Lab cannon landing: cannon position plus its MIF heading times the client object row's jump power (1500). The native launch is client physics; the lab emulates it as a same-zone entry warp, so the landing is an approximation."
+    }
+  },
+  "gaul-cannon-src-1": {
+    "mapId": 65,
+    "zone": "Ah_gaul_north",
+    "position": {
+      "x": 7372,
+      "y": 1072,
+      "z": 6508,
+      "heading": 0
+    },
+    "music": "sound/music/GAUL_CANYON.ogg",
+    "spawnCatalog": "gaul-north-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 65,
+      "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+      "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+      "marker": "[DEVICE Info] BG_cannon_F_silver #1 (row 799)",
+      "markerOffset": "device position (x, height, z)",
+      "markerPosition": [
+        7371.61,
+        1071.54,
+        6507.92
+      ],
+      "interpretation": "Lab scene on top of an Avalon cannon so the client draws its own dotted launch preview on the minimap (run the server with --no-portals); the preview direction and end point give the authentic landing."
+    }
+  },
+  "gaul-cannon-src-2": {
+    "mapId": 65,
+    "zone": "Ah_gaul_north",
+    "position": {
+      "x": 2953,
+      "y": 1729,
+      "z": 10452,
+      "heading": 0
+    },
+    "music": "sound/music/GAUL_CANYON.ogg",
+    "spawnCatalog": "gaul-north-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 65,
+      "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+      "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+      "marker": "[DEVICE Info] BG_cannon_F_silver #2 (row 799)",
+      "markerOffset": "device position (x, height, z)",
+      "markerPosition": [
+        2953.32,
+        1729.17,
+        10452.03
+      ],
+      "interpretation": "Lab scene on top of an Avalon cannon so the client draws its own dotted launch preview on the minimap (run the server with --no-portals); the preview direction and end point give the authentic landing."
+    }
+  },
+  "gaul-cannon-src-3": {
+    "mapId": 65,
+    "zone": "Ah_gaul_north",
+    "position": {
+      "x": 5626,
+      "y": 3331,
+      "z": 18174,
+      "heading": 0
+    },
+    "music": "sound/music/GAUL_CANYON.ogg",
+    "spawnCatalog": "gaul-north-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 65,
+      "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+      "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+      "marker": "[DEVICE Info] BG_cannon_F_silver #3 (row 799)",
+      "markerOffset": "device position (x, height, z)",
+      "markerPosition": [
+        5625.72,
+        3331.03,
+        18174.24
+      ],
+      "interpretation": "Lab scene on top of an Avalon cannon so the client draws its own dotted launch preview on the minimap (run the server with --no-portals); the preview direction and end point give the authentic landing."
+    }
+  },
+  "gaul-cannon-src-4": {
+    "mapId": 65,
+    "zone": "Ah_gaul_north",
+    "position": {
+      "x": 10366,
+      "y": 1601,
+      "z": 8557,
+      "heading": 0
+    },
+    "music": "sound/music/GAUL_CANYON.ogg",
+    "spawnCatalog": "gaul-north-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 65,
+      "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+      "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+      "marker": "[DEVICE Info] BG_cannon_F_silver #4 (row 799)",
+      "markerOffset": "device position (x, height, z)",
+      "markerPosition": [
+        10366.5,
+        1601.12,
+        8556.88
+      ],
+      "interpretation": "Lab scene on top of an Avalon cannon so the client draws its own dotted launch preview on the minimap (run the server with --no-portals); the preview direction and end point give the authentic landing."
+    }
+  },
+  "gaul-cannon-src-5": {
+    "mapId": 65,
+    "zone": "Ah_gaul_north",
+    "position": {
+      "x": 1778,
+      "y": 1097,
+      "z": 6891,
+      "heading": 0
+    },
+    "music": "sound/music/GAUL_CANYON.ogg",
+    "spawnCatalog": "gaul-north-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 65,
+      "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+      "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+      "marker": "[DEVICE Info] BG_cannon_F_silver #5 (row 799)",
+      "markerOffset": "device position (x, height, z)",
+      "markerPosition": [
+        1778.0,
+        1097.0,
+        6891.0
+      ],
+      "interpretation": "Lab scene on top of an Avalon cannon so the client draws its own dotted launch preview on the minimap (run the server with --no-portals); the preview direction and end point give the authentic landing."
+    }
+  },
+  "gaul-cannon-src-6": {
+    "mapId": 65,
+    "zone": "Ah_gaul_north",
+    "position": {
+      "x": 15795,
+      "y": 934,
+      "z": 3151,
+      "heading": 0
+    },
+    "music": "sound/music/GAUL_CANYON.ogg",
+    "spawnCatalog": "gaul-north-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 65,
+      "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+      "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+      "marker": "[DEVICE Info] BG_cannon_F_silver #6 (row 799)",
+      "markerOffset": "device position (x, height, z)",
+      "markerPosition": [
+        15794.71,
+        933.67,
+        3151.29
+      ],
+      "interpretation": "Lab scene on top of an Avalon cannon so the client draws its own dotted launch preview on the minimap (run the server with --no-portals); the preview direction and end point give the authentic landing."
+    }
+  },
+  "chico-beach03": {
+    "mapId": 4,
+    "zone": "Chico_Beach03",
+    "position": {
+      "x": 7467,
+      "y": 1740,
+      "z": 25944,
+      "heading": 0
+    },
+    "music": "sound/music/M_BEACH2.ogg",
+    "spawnCatalog": "chico-beach03-spawns.json",
+    "source": {
+      "table": "data/heva_zone_new.xtb",
+      "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+      "row": 4,
+      "mif": "ground/haz/chico_beach03/chico_beach03.mif",
+      "mifSha256": "1ea6aec5ae2142c9b9746a2009b3851a24a51835f266ece768c4a99171a2f6a1",
+      "marker": "Chico_Beach03_S",
+      "markerOffset": "[Potal] type 2",
+      "markerPosition": [
+        7467.4,
+        1740.31,
+        25944.38
+      ],
+      "interpretation": "Qeon (Indonesia) tutorial skip landing. The recorded live session captures/sesi-referensi shows the SKIP button's C2S 0x50 (container 3 slot 2 = heva_itemetc row 92 tp_Chico_Beach03 at t=10.037) answered by the S2C 0x50 effect (t=10.038) and the S2C 0x15 zone entry for mapId 4 (t=10.052) whose packed position (body+40) decodes to (7467, 1740, 25944), exactly this marker. The KR skip scroll tp_T_Chico (row 90 -> zone T_Chico) is never used by this client."
+    }
+  }
+}

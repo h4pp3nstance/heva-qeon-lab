@@ -1,0 +1,601 @@
+{
+  "bindings": {
+    "Key_Dev_M1_ColBox11": "EF_TIP_JUMP",
+    "Key_Dev_M1_ColBox2": "EF_ARROW7",
+    "Key_Dev_M1_ColBox6": "EF_SceneInfo02",
+    "Key_Dev_M1_ColBox8": "EF_Scene07",
+    "Key_Dev_M1_HUGEBox1": "EF_M1_HUGEBOX1",
+    "Key_Dev_M1_Portal": "EF_WARP",
+    "Key_Dev_M1_SCEBox1": "EF_Scene02",
+    "Key_Dev_M1_TipBox1": "EF_TIP_CONTROL",
+    "Key_Dev_M1_TipBox2": "EF_TIP_CONVERSATION",
+    "Key_Dev_M1_TipBox3": "EF_TIP_BLOOD",
+    "Key_Dev_M1_TipBox4": "EF_TIP_JUMP2",
+    "Key_Dev_M1_TipBox5": "EF_TIP_ATTACK",
+    "Key_Dev_M1_TipBoxSKIP": "EF_TIP_SKIP",
+    "Key_Dev_M2_ColBox2": "EF_Scene06",
+    "Key_Dev_M2_ColBox3": "EF_SceneInfo03",
+    "Key_Dev_M2_ColBox4": "EF_TIP_WIVERN",
+    "Key_Dev_M2_HUGEBox1": "EF_M2_HUGEBOX1",
+    "Key_Dev_M3_ColBox2": "EF_SceneInfo04",
+    "Key_Dev_M3_ColBox3": "EF_SceneInfo05",
+    "Key_Dev_M3_HUGEBox1": "EF_M3_HUGEBOX1",
+    "Key_Dev_M3_TipBox1": "EF_TIP_SWAP",
+    "Key_Dev_M3_TipBox2": "EF_TIP_LEVER",
+    "Key_Dev_M3_TipBox3": "EF_TIP_CONTROL3",
+    "Key_Dev_M4_ColBox3": "EF_SceneInfo06",
+    "Key_Dev_M4_HUGEBox1": "EF_M4_HUGEBOX1",
+    "Key_Dev_M4_TipBox1": "EF_TIP_CANNON"
+  },
+  "handlers": {
+    "EF_ARROW7": [
+      {
+        "key": "Key_Dev_M1_ColBox2",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "key": "Key_Eff_M1_Arrow7",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "key": "Key_Eff_M1_Arrow3",
+        "on": true,
+        "type": "object"
+      }
+    ],
+    "EF_M1_HUGEBOX1": [
+      {
+        "key": "Key_Dev_M1_HUGEBox1",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "trigger": "TIP_CONRTOL",
+        "type": "event"
+      }
+    ],
+    "EF_M2_HUGEBOX1": [
+      {
+        "key": "Key_Dev_M2_HUGEBox1",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "trigger": "TIP_CONRTOL",
+        "type": "event"
+      }
+    ],
+    "EF_M3_HUGEBOX1": [
+      {
+        "key": "Key_Dev_M3_HUGEBox1",
+        "on": false,
+        "type": "object"
+      }
+    ],
+    "EF_M4_HUGEBOX1": [
+      {
+        "key": "Key_Dev_M4_HUGEBox1",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "trigger": "TIP_CONRTOL",
+        "type": "event"
+      }
+    ],
+    "EF_Scene02": [
+      {
+        "key": "Key_Dev_M1_SCEBox1",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "key": "Key_Eff_M1_Arrow3",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "key": "Key_Eff_M1_Arrow1",
+        "on": true,
+        "type": "object"
+      },
+      {
+        "name": "Z36_Event002",
+        "object": "Key_Eff_M1_DemonGate",
+        "type": "script"
+      },
+      {
+        "level": 1,
+        "type": "pause"
+      }
+    ],
+    "EF_Scene06": [
+      {
+        "key": "Key_Dev_M2_ColBox2",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "key": "Key_Dev_M2_ColBox5",
+        "on": true,
+        "type": "object"
+      },
+      {
+        "name": "Z36_Event006",
+        "object": "Key_Eff_M1_DemonGate",
+        "type": "script"
+      },
+      {
+        "level": 1,
+        "type": "pause"
+      }
+    ],
+    "EF_Scene07": [
+      {
+        "key": "Key_Dev_M1_ColBox8",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "key": "Key_Dev_M1_ColBox7",
+        "on": true,
+        "type": "object"
+      },
+      {
+        "key": "Key_Dev_M1_TipBox3",
+        "on": true,
+        "type": "object"
+      },
+      {
+        "name": "Z36_Event007",
+        "object": "Key_Eff_M1_DemonGate",
+        "type": "script"
+      },
+      {
+        "level": 1,
+        "type": "pause"
+      },
+      {
+        "key": "BOSS",
+        "on": true,
+        "type": "object"
+      }
+    ],
+    "EF_SceneInfo02": [
+      {
+        "key": "Key_Dev_M1_ColBox6",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "key": "Key_Eff_M1_Arrow10",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "key": "Key_Eff_M1_Arrow11",
+        "on": true,
+        "type": "object"
+      }
+    ],
+    "EF_SceneInfo03": [
+      {
+        "key": "Key_Dev_M2_ColBox3",
+        "on": false,
+        "type": "object"
+      }
+    ],
+    "EF_SceneInfo04": [
+      {
+        "key": "Key_Dev_M3_ColBox2",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "trigger": "TIP_CRYSTAL",
+        "type": "event"
+      },
+      {
+        "key": "DVC_ENDGATE_ELE_01",
+        "on": true,
+        "type": "object"
+      },
+      {
+        "key": "DVC_ENDGATE_ELE_02",
+        "on": true,
+        "type": "object"
+      }
+    ],
+    "EF_SceneInfo05": [
+      {
+        "key": "Key_Dev_M3_ColBox3",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "trigger": "TIP_LEVER",
+        "type": "event"
+      },
+      {
+        "name": "Z36_Inform005",
+        "object": "Key_Eff_M1_DemonGate",
+        "type": "script"
+      },
+      {
+        "level": 1,
+        "type": "pause"
+      }
+    ],
+    "EF_SceneInfo06": [
+      {
+        "key": "Key_Dev_M4_ColBox3",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "key": "Key_Dev_M4_ColBox2",
+        "on": true,
+        "type": "object"
+      },
+      {
+        "name": "Z36_Inform006",
+        "object": "Key_Eff_M1_DemonGate",
+        "type": "script"
+      },
+      {
+        "level": 1,
+        "type": "pause"
+      },
+      {
+        "trigger": "ON_GOLEM",
+        "type": "event"
+      }
+    ],
+    "EF_TIP_ATTACK": [
+      {
+        "key": "Key_Dev_M1_TipBox5",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "trigger": "TIP_ATTACK2",
+        "type": "event"
+      }
+    ],
+    "EF_TIP_BLOOD": [
+      {
+        "key": "Key_Dev_M1_TipBox3",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "trigger": "ON_BLOOD",
+        "type": "event"
+      }
+    ],
+    "EF_TIP_CANNON": [
+      {
+        "key": "Key_Dev_M4_TipBox1",
+        "on": false,
+        "type": "object"
+      }
+    ],
+    "EF_TIP_CONTROL": [
+      {
+        "key": "Key_Dev_M1_TipBox1",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "key": "Key_Eff_M1_Arrow2",
+        "on": true,
+        "type": "object"
+      },
+      {
+        "seconds": 1,
+        "timer": "TF_DELAY_TIP_CONTROL",
+        "type": "timer"
+      }
+    ],
+    "EF_TIP_CONTROL3": [
+      {
+        "key": "Key_Dev_M3_TipBox3",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "trigger": "TIP_CONRTOL",
+        "type": "event"
+      }
+    ],
+    "EF_TIP_CONVERSATION": [
+      {
+        "key": "Key_Dev_M1_TipBox2",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "trigger": "TIP_CONVERSATION",
+        "type": "event"
+      }
+    ],
+    "EF_TIP_JUMP": [
+      {
+        "key": "Key_Dev_M1_ColBox11",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "key": "Key_Eff_M1_Arrow2",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "key": "Key_Eff_M1_Arrow7",
+        "on": true,
+        "type": "object"
+      },
+      {
+        "trigger": "TIP_JUMP",
+        "type": "event"
+      }
+    ],
+    "EF_TIP_JUMP2": [
+      {
+        "key": "Key_Dev_M1_TipBox4",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "trigger": "TIP_JUMP2",
+        "type": "event"
+      }
+    ],
+    "EF_TIP_LEVER": [
+      {
+        "key": "Key_Dev_M3_TipBox2",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "trigger": "TIP_LEVER",
+        "type": "event"
+      }
+    ],
+    "EF_TIP_SKIP": [
+      {
+        "key": "Key_Dev_M1_TipBoxSKIP",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "trigger": "TIP_SKIP",
+        "type": "event"
+      }
+    ],
+    "EF_TIP_SWAP": [
+      {
+        "key": "Key_Dev_M3_TipBox1",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "trigger": "TIP_CANNON",
+        "type": "event"
+      }
+    ],
+    "EF_TIP_WIVERN": [
+      {
+        "key": "Key_Dev_M2_ColBox4",
+        "on": false,
+        "type": "object"
+      },
+      {
+        "trigger": "MSG_M2_3",
+        "type": "event"
+      }
+    ],
+    "EF_WARP": [
+      {
+        "trigger": "WarpTown",
+        "type": "event"
+      }
+    ],
+    "ON_SCENE03": [
+      {
+        "name": "Z36_Event003",
+        "object": "Key_Eff_M1_DemonGate",
+        "type": "script"
+      },
+      {
+        "level": 1,
+        "type": "pause"
+      },
+      {
+        "key": "Key_Mon_M1_Kasias1",
+        "on": true,
+        "type": "object"
+      },
+      {
+        "key": "Key_Mon_M1_Kasias2",
+        "on": true,
+        "type": "object"
+      },
+      {
+        "key": "Key_Mon_M1_Kasias3",
+        "on": true,
+        "type": "object"
+      },
+      {
+        "key": "Key_Dev_M1_TipBox5",
+        "on": true,
+        "type": "object"
+      }
+    ],
+    "ON_SCENE04": [
+      {
+        "name": "Z36_Event004",
+        "object": "Key_Eff_M1_DemonGate",
+        "type": "script"
+      },
+      {
+        "level": 1,
+        "type": "pause"
+      }
+    ],
+    "ON_SCENE05": [
+      {
+        "name": "Z36_Event005",
+        "object": "Key_Eff_M1_DemonGate",
+        "type": "script"
+      },
+      {
+        "level": 1,
+        "type": "pause"
+      }
+    ],
+    "ON_SCENE05_2": [
+      {
+        "name": "Z36_Event005_2",
+        "object": "Key_Eff_M1_DemonGate",
+        "type": "script"
+      },
+      {
+        "level": 1,
+        "type": "pause"
+      }
+    ],
+    "ON_SCENE05_3": [
+      {
+        "name": "Z36_Event005_3",
+        "object": "Key_Eff_M1_DemonGate",
+        "type": "script"
+      },
+      {
+        "level": 1,
+        "type": "pause"
+      }
+    ],
+    "ON_SCENE05_4": [
+      {
+        "name": "Z36_Event005_4",
+        "object": "Key_Eff_M1_DemonGate",
+        "type": "script"
+      },
+      {
+        "level": 1,
+        "type": "pause"
+      }
+    ],
+    "ON_SCENE08": [
+      {
+        "name": "Z36_Event008",
+        "object": "Key_Eff_M1_DemonGate",
+        "type": "script"
+      },
+      {
+        "level": 1,
+        "type": "pause"
+      },
+      {
+        "seconds": 103,
+        "timer": "TF_WARP",
+        "type": "timer"
+      }
+    ],
+    "On_EventEnd": [
+      {
+        "level": 0,
+        "type": "pause"
+      }
+    ],
+    "TF_DELAY_TIP_CONTROL": [
+      {
+        "trigger": "TIP_CONRTOL2",
+        "type": "event"
+      }
+    ],
+    "TF_WARP": [
+      {
+        "trigger": "WarpTown",
+        "type": "event"
+      }
+    ]
+  },
+  "initOff": [
+    "@Tutorial_W_D2@",
+    "Boss",
+    "DVC_ENDGATE_ELE_01",
+    "DVC_ENDGATE_ELE_02",
+    "Key_Dev_M1_ColBox1",
+    "Key_Dev_M1_ColBox4",
+    "Key_Dev_M1_ColBox7",
+    "Key_Dev_M1_Gate",
+    "Key_Dev_M1_HUGEBox1",
+    "Key_Dev_M1_TipBox3",
+    "Key_Dev_M1_TipBox5",
+    "Key_Dev_M2_ColBox1",
+    "Key_Dev_M2_ColBox5",
+    "Key_Dev_M2_Gate",
+    "Key_Dev_M2_HUGEBox1",
+    "Key_Dev_M2_Window",
+    "Key_Dev_M2_WindowBox",
+    "Key_Dev_M3_Bridge",
+    "Key_Dev_M3_ColBox4",
+    "Key_Dev_M3_HUGEBox1",
+    "Key_Dev_M4_ColBox1",
+    "Key_Dev_M4_ColBox2",
+    "Key_Dev_M4_Gate",
+    "Key_Dev_M4_HUGEBox1",
+    "Key_Eff_M1_Arrow1",
+    "Key_Eff_M1_Arrow10",
+    "Key_Eff_M1_Arrow15",
+    "Key_Eff_M1_Arrow16",
+    "Key_Eff_M1_Arrow2",
+    "Key_Eff_M1_Arrow3",
+    "Key_Eff_M1_Arrow4",
+    "Key_Eff_M1_Arrow5",
+    "Key_Eff_M1_Arrow6",
+    "Key_Eff_M1_Arrow7",
+    "Key_Eff_M1_Arrow8",
+    "Key_Eff_M1_Arrow9",
+    "Key_Eff_M1_Portal",
+    "Key_Eff_M2_Arrow1",
+    "Key_Eff_M2_Arrow2",
+    "Key_Eff_M2_Arrow3",
+    "Key_Eff_M2_Arrow4",
+    "Key_Eff_M3_Arrow4",
+    "Key_Eff_M3_Arrow6",
+    "Key_Eff_M3_Warp",
+    "Key_Eff_M4_Arrow1",
+    "Key_Mon_M1_Kasias1",
+    "Key_Mon_M1_Kasias2",
+    "Key_Mon_M1_Kasias3",
+    "Key_Mon_M1_PotDesperate1",
+    "Key_Mon_M1_PotDesperate2",
+    "Key_Mon_M1_PotDesperate3",
+    "Key_Mon_M1_PotPalor"
+  ],
+  "initOn": [],
+  "links": [
+    {
+      "device": "Key_Dev_M3_Bridge",
+      "target": "Key_Dev_M3_Lever"
+    },
+    {
+      "device": "Key_Dev_M3_ColBox4",
+      "target": "Key_Dev_M3_Lever"
+    }
+  ],
+  "source": {
+    "mapId": 36,
+    "script": "script/zone/tutorial_map.gm",
+    "sha256": "a560a949037edfb33e89fdbda5d62a5679cd6d329aa4b9d5614d4b60bfcac6cd"
+  },
+  "timers": [
+    "TF_DELAY_TIP_CONTROL",
+    "TF_WARP"
+  ]
+}

@@ -1,0 +1,3853 @@
+{
+ "source": {
+  "mif": "ground/haz/chico_beach04/chico_beach04.mif",
+  "mifSha256": "9c5712fe55872ab4d0a840ad32528da4fb4ab6a41488b2c3c1b71390d1d3bd85",
+  "zone": "Chico_Beach04",
+  "zoneRow": 5,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [
+  {
+   "seq": 0,
+   "templateIndex": 2067,
+   "name": "NPC_HA_CARTHIGO_N_N",
+   "key": "None_Key",
+   "x": 3718.0,
+   "z": 13697.0,
+   "unusedField": 101.0,
+   "height": 1077.53,
+   "headingDegrees": 36.0
+  },
+  {
+   "seq": 1,
+   "templateIndex": 3145,
+   "name": "SHELLFISH_01",
+   "key": "None_Key",
+   "x": 9003.0,
+   "z": 1512.0,
+   "unusedField": 3.0,
+   "height": 982.76,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 2,
+   "templateIndex": 3145,
+   "name": "SHELLFISH_01",
+   "key": "None_Key",
+   "x": 8851.0,
+   "z": 1388.0,
+   "unusedField": 3.0,
+   "height": 970.61,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 3,
+   "templateIndex": 3145,
+   "name": "SHELLFISH_01",
+   "key": "None_Key",
+   "x": 9956.0,
+   "z": 1461.0,
+   "unusedField": 17.0,
+   "height": 949.72,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 4,
+   "templateIndex": 3145,
+   "name": "SHELLFISH_01",
+   "key": "None_Key",
+   "x": 9868.0,
+   "z": 1330.0,
+   "unusedField": 3.0,
+   "height": 935.88,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 5,
+   "templateIndex": 3145,
+   "name": "SHELLFISH_01",
+   "key": "None_Key",
+   "x": 10116.0,
+   "z": 1424.0,
+   "unusedField": 17.0,
+   "height": 939.26,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 6,
+   "templateIndex": 3145,
+   "name": "SHELLFISH_01",
+   "key": "None_Key",
+   "x": 11528.0,
+   "z": 1835.0,
+   "unusedField": 5.0,
+   "height": 948.71,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 7,
+   "templateIndex": 3145,
+   "name": "SHELLFISH_01",
+   "key": "None_Key",
+   "x": 11357.0,
+   "z": 1826.0,
+   "unusedField": 5.0,
+   "height": 952.88,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 8,
+   "templateIndex": 3145,
+   "name": "SHELLFISH_01",
+   "key": "None_Key",
+   "x": 12320.0,
+   "z": 1979.0,
+   "unusedField": 5.0,
+   "height": 941.43,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 9,
+   "templateIndex": 3145,
+   "name": "SHELLFISH_01",
+   "key": "None_Key",
+   "x": 12497.0,
+   "z": 2080.0,
+   "unusedField": 5.0,
+   "height": 947.54,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 10,
+   "templateIndex": 3145,
+   "name": "SHELLFISH_01",
+   "key": "None_Key",
+   "x": 6841.0,
+   "z": 1065.0,
+   "unusedField": 3.0,
+   "height": 939.35,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 11,
+   "templateIndex": 3145,
+   "name": "SHELLFISH_01",
+   "key": "None_Key",
+   "x": 6689.0,
+   "z": 977.0,
+   "unusedField": 3.0,
+   "height": 925.62,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 12,
+   "templateIndex": 3145,
+   "name": "SHELLFISH_01",
+   "key": "None_Key",
+   "x": 2722.0,
+   "z": 2676.0,
+   "unusedField": 59.0,
+   "height": 973.73,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 13,
+   "templateIndex": 3145,
+   "name": "SHELLFISH_01",
+   "key": "None_Key",
+   "x": 2640.0,
+   "z": 2515.0,
+   "unusedField": 56.0,
+   "height": 953.66,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 14,
+   "templateIndex": 3145,
+   "name": "SHELLFISH_01",
+   "key": "None_Key",
+   "x": 2835.0,
+   "z": 2483.0,
+   "unusedField": 59.0,
+   "height": 965.33,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 15,
+   "templateIndex": 3145,
+   "name": "SHELLFISH_01",
+   "key": "None_Key",
+   "x": 14733.0,
+   "z": 2826.0,
+   "unusedField": 1.0,
+   "height": 955.04,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 16,
+   "templateIndex": 3145,
+   "name": "SHELLFISH_01",
+   "key": "None_Key",
+   "x": 14876.0,
+   "z": 2853.0,
+   "unusedField": 1.0,
+   "height": 953.21,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 17,
+   "templateIndex": 3267,
+   "name": "NPC_N_WOOD_N_PART1",
+   "key": "None_Key",
+   "x": 8656.0,
+   "z": 3463.0,
+   "unusedField": 3.0,
+   "height": 1017.01,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 18,
+   "templateIndex": 3267,
+   "name": "NPC_N_WOOD_N_PART1",
+   "key": "None_Key",
+   "x": 12921.0,
+   "z": 4144.0,
+   "unusedField": 63.0,
+   "height": 1055.94,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 19,
+   "templateIndex": 3267,
+   "name": "NPC_N_WOOD_N_PART1",
+   "key": "None_Key",
+   "x": 15450.0,
+   "z": 5118.0,
+   "unusedField": 2.0,
+   "height": 1039.64,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 20,
+   "templateIndex": 3267,
+   "name": "NPC_N_WOOD_N_PART1",
+   "key": "None_Key",
+   "x": 13708.0,
+   "z": 7917.0,
+   "unusedField": 88.0,
+   "height": 2303.94,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 21,
+   "templateIndex": 3267,
+   "name": "NPC_N_WOOD_N_PART1",
+   "key": "None_Key",
+   "x": 12878.0,
+   "z": 9514.0,
+   "unusedField": 85.0,
+   "height": 2290.95,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 22,
+   "templateIndex": 3267,
+   "name": "NPC_N_WOOD_N_PART1",
+   "key": "None_Key",
+   "x": 13823.0,
+   "z": 12602.0,
+   "unusedField": 86.0,
+   "height": 1719.08,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 23,
+   "templateIndex": 3267,
+   "name": "NPC_N_WOOD_N_PART1",
+   "key": "None_Key",
+   "x": 14952.0,
+   "z": 13937.0,
+   "unusedField": 10.0,
+   "height": 1392.01,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 24,
+   "templateIndex": 3267,
+   "name": "NPC_N_WOOD_N_PART1",
+   "key": "None_Key",
+   "x": 9343.0,
+   "z": 15435.0,
+   "unusedField": 108.0,
+   "height": 1682.15,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 25,
+   "templateIndex": 3267,
+   "name": "NPC_N_WOOD_N_PART1",
+   "key": "None_Key",
+   "x": 6625.0,
+   "z": 15207.0,
+   "unusedField": 101.0,
+   "height": 1016.34,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 26,
+   "templateIndex": 3267,
+   "name": "NPC_N_WOOD_N_PART1",
+   "key": "None_Key",
+   "x": 2184.0,
+   "z": 14256.0,
+   "unusedField": 105.0,
+   "height": 1021.71,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 27,
+   "templateIndex": 3267,
+   "name": "NPC_N_WOOD_N_PART1",
+   "key": "None_Key",
+   "x": 5612.0,
+   "z": 12338.0,
+   "unusedField": 111.0,
+   "height": 1386.52,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 28,
+   "templateIndex": 3267,
+   "name": "NPC_N_WOOD_N_PART1",
+   "key": "None_Key",
+   "x": 9811.0,
+   "z": 10616.0,
+   "unusedField": 74.0,
+   "height": 2253.03,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 29,
+   "templateIndex": 3267,
+   "name": "NPC_N_WOOD_N_PART1",
+   "key": "None_Key",
+   "x": 8641.0,
+   "z": 8143.0,
+   "unusedField": 24.0,
+   "height": 2242.81,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 30,
+   "templateIndex": 3267,
+   "name": "NPC_N_WOOD_N_PART1",
+   "key": "None_Key",
+   "x": 4478.0,
+   "z": 4293.0,
+   "unusedField": 16.0,
+   "height": 1019.56,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 31,
+   "templateIndex": 3267,
+   "name": "NPC_N_WOOD_N_PART1",
+   "key": "None_Key",
+   "x": 7997.0,
+   "z": 3478.0,
+   "unusedField": 3.0,
+   "height": 1017.51,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 32,
+   "templateIndex": 3266,
+   "name": "NPC_N_MINERAL_N_PART1",
+   "key": "None_Key",
+   "x": 3245.0,
+   "z": 2953.0,
+   "unusedField": 16.0,
+   "height": 1035.6,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 33,
+   "templateIndex": 3266,
+   "name": "NPC_N_MINERAL_N_PART1",
+   "key": "None_Key",
+   "x": 13845.0,
+   "z": 4734.0,
+   "unusedField": 63.0,
+   "height": 1019.79,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 34,
+   "templateIndex": 3266,
+   "name": "NPC_N_MINERAL_N_PART1",
+   "key": "None_Key",
+   "x": 14394.0,
+   "z": 6583.0,
+   "unusedField": 30.0,
+   "height": 1663.87,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 35,
+   "templateIndex": 3266,
+   "name": "NPC_N_MINERAL_N_PART1",
+   "key": "None_Key",
+   "x": 14767.0,
+   "z": 11472.0,
+   "unusedField": 32.0,
+   "height": 1635.09,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 36,
+   "templateIndex": 3266,
+   "name": "NPC_N_MINERAL_N_PART1",
+   "key": "None_Key",
+   "x": 16695.0,
+   "z": 10311.0,
+   "unusedField": 29.0,
+   "height": 1060.5,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 37,
+   "templateIndex": 3266,
+   "name": "NPC_N_MINERAL_N_PART1",
+   "key": "None_Key",
+   "x": 15407.0,
+   "z": 13517.0,
+   "unusedField": 9.0,
+   "height": 1088.13,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 38,
+   "templateIndex": 3266,
+   "name": "NPC_N_MINERAL_N_PART1",
+   "key": "None_Key",
+   "x": 13232.0,
+   "z": 15473.0,
+   "unusedField": 11.0,
+   "height": 1023.16,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 39,
+   "templateIndex": 3266,
+   "name": "NPC_N_MINERAL_N_PART1",
+   "key": "None_Key",
+   "x": 3846.0,
+   "z": 13345.0,
+   "unusedField": 105.0,
+   "height": 1053.0,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 40,
+   "templateIndex": 3306,
+   "name": "MON_HA_SMALL_BOX_N_PART1",
+   "key": "None_Key",
+   "x": 6073.0,
+   "z": 3731.0,
+   "unusedField": 58.0,
+   "height": 1023.88,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 41,
+   "templateIndex": 3307,
+   "name": "MON_HA_MEDIUM_BOX_N_PART1",
+   "key": "None_Key",
+   "x": 6240.0,
+   "z": 3764.0,
+   "unusedField": 58.0,
+   "height": 1016.1,
+   "headingDegrees": 207.0
+  },
+  {
+   "seq": 42,
+   "templateIndex": 3307,
+   "name": "MON_HA_MEDIUM_BOX_N_PART1",
+   "key": "None_Key",
+   "x": 11907.0,
+   "z": 4088.0,
+   "unusedField": 5.0,
+   "height": 1022.68,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 43,
+   "templateIndex": 3307,
+   "name": "MON_HA_MEDIUM_BOX_N_PART1",
+   "key": "None_Key",
+   "x": 12164.0,
+   "z": 4161.0,
+   "unusedField": 5.0,
+   "height": 1031.56,
+   "headingDegrees": 155.0
+  },
+  {
+   "seq": 44,
+   "templateIndex": 3306,
+   "name": "MON_HA_SMALL_BOX_N_PART1",
+   "key": "None_Key",
+   "x": 12045.0,
+   "z": 4102.0,
+   "unusedField": 5.0,
+   "height": 1026.75,
+   "headingDegrees": 210.0
+  },
+  {
+   "seq": 45,
+   "templateIndex": 3306,
+   "name": "MON_HA_SMALL_BOX_N_PART1",
+   "key": "None_Key",
+   "x": 17343.0,
+   "z": 7910.0,
+   "unusedField": 8.0,
+   "height": 1051.4,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 46,
+   "templateIndex": 3306,
+   "name": "MON_HA_SMALL_BOX_N_PART1",
+   "key": "None_Key",
+   "x": 17313.0,
+   "z": 8050.0,
+   "unusedField": 8.0,
+   "height": 1047.93,
+   "headingDegrees": 219.0
+  },
+  {
+   "seq": 47,
+   "templateIndex": 3306,
+   "name": "MON_HA_SMALL_BOX_N_PART1",
+   "key": "None_Key",
+   "x": 13299.0,
+   "z": 11326.0,
+   "unusedField": 31.0,
+   "height": 2288.47,
+   "headingDegrees": 220.0
+  },
+  {
+   "seq": 48,
+   "templateIndex": 3307,
+   "name": "MON_HA_MEDIUM_BOX_N_PART1",
+   "key": "None_Key",
+   "x": 13185.0,
+   "z": 11206.0,
+   "unusedField": 91.0,
+   "height": 2289.45,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 49,
+   "templateIndex": 2668,
+   "name": "NPC_HA_KAI_N_BEACH04",
+   "key": "None_Key",
+   "x": 28991.0,
+   "z": 30138.0,
+   "unusedField": 83.0,
+   "height": 728.84,
+   "headingDegrees": 230.0
+  },
+  {
+   "seq": 50,
+   "templateIndex": 2669,
+   "name": "NPC_HA_QUESTBOARD_N_BEACH04",
+   "key": "None_Key",
+   "x": 28472.0,
+   "z": 30571.0,
+   "unusedField": 83.0,
+   "height": 731.96,
+   "headingDegrees": 191.0
+  },
+  {
+   "seq": 51,
+   "templateIndex": 2159,
+   "name": "NPC_HA_TWINSPAN_N_N",
+   "key": "None_Key",
+   "x": 27527.0,
+   "z": 30306.0,
+   "unusedField": 83.0,
+   "height": 711.09,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 52,
+   "templateIndex": 2049,
+   "name": "N_HA_TREASUREBOX_GOLD_CARTIGO",
+   "key": "None_Key",
+   "x": 17407.0,
+   "z": 8858.0,
+   "unusedField": 14.0,
+   "height": 1062.65,
+   "headingDegrees": 87.0
+  },
+  {
+   "seq": 53,
+   "templateIndex": 2656,
+   "name": "NPC_HA_ICOON_N_SUPPLY",
+   "key": "None_Key",
+   "x": 6939.0,
+   "z": 3386.0,
+   "unusedField": 58.0,
+   "height": 1044.11,
+   "headingDegrees": 187.0
+  },
+  {
+   "seq": 54,
+   "templateIndex": 2657,
+   "name": "NPC_HA_DANIEL_N_GUARD",
+   "key": "None_Key",
+   "x": 12018.0,
+   "z": 3891.0,
+   "unusedField": 5.0,
+   "height": 1050.85,
+   "headingDegrees": 173.0
+  },
+  {
+   "seq": 55,
+   "templateIndex": 2056,
+   "name": "NPC_HA_NATUREGUDIAN_N_BEACH",
+   "key": "None_Key",
+   "x": 15667.0,
+   "z": 7328.0,
+   "unusedField": 47.0,
+   "height": 1566.2,
+   "headingDegrees": 98.0
+  },
+  {
+   "seq": 56,
+   "templateIndex": 314,
+   "name": "MON_HA_ELEMENTWATER_N",
+   "key": "None_Key",
+   "x": 9738.0,
+   "z": 8342.0,
+   "unusedField": 24.0,
+   "height": 1871.11,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 57,
+   "templateIndex": 315,
+   "name": "MON_HA_ELEMENTFIRE_N",
+   "key": "None_Key",
+   "x": 13975.0,
+   "z": 11649.0,
+   "unusedField": 32.0,
+   "height": 2105.79,
+   "headingDegrees": 75.0
+  },
+  {
+   "seq": 58,
+   "templateIndex": 316,
+   "name": "MON_HA_ELEMENTLAND_N",
+   "key": "None_Key",
+   "x": 14797.0,
+   "z": 5805.0,
+   "unusedField": 30.0,
+   "height": 1652.29,
+   "headingDegrees": 93.0
+  },
+  {
+   "seq": 59,
+   "templateIndex": 2846,
+   "name": "NPC_HA_N_SHINNINGSPIRT",
+   "key": "None_Key",
+   "x": 13700.0,
+   "z": 8886.0,
+   "unusedField": 85.0,
+   "height": 2303.19,
+   "headingDegrees": 80.0
+  },
+  {
+   "seq": 60,
+   "templateIndex": 2847,
+   "name": "NPC_HA_N_DEMOLITIONPHANTOM",
+   "key": "None_Key",
+   "x": 13627.0,
+   "z": 10778.0,
+   "unusedField": 31.0,
+   "height": 2296.8,
+   "headingDegrees": 109.0
+  }
+ ],
+ "mobs": [
+  {
+   "seq": 0,
+   "pool": 0,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 13102.17,
+   "z": 3321.9,
+   "height": 1060.9,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 1,
+   "pool": 0,
+   "poolIndex": 1,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 13102.17,
+   "z": 3321.9,
+   "height": 1060.9,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 2,
+   "pool": 0,
+   "poolIndex": 2,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 13102.17,
+   "z": 3321.9,
+   "height": 1060.9,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 3,
+   "pool": 0,
+   "poolIndex": 3,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 13102.17,
+   "z": 3321.9,
+   "height": 1060.9,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 4,
+   "pool": 1,
+   "poolIndex": 0,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 17333.74,
+   "z": 12180.19,
+   "height": 1031.78,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 5,
+   "pool": 1,
+   "poolIndex": 1,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 17333.74,
+   "z": 12180.19,
+   "height": 1031.78,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 6,
+   "pool": 1,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 17333.74,
+   "z": 12180.19,
+   "height": 1031.78,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 7,
+   "pool": 2,
+   "poolIndex": 0,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 7176.03,
+   "z": 2589.08,
+   "height": 1094.89,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 8,
+   "pool": 2,
+   "poolIndex": 1,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 7176.03,
+   "z": 2589.08,
+   "height": 1094.89,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 9,
+   "pool": 2,
+   "poolIndex": 2,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 7176.03,
+   "z": 2589.08,
+   "height": 1094.89,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 10,
+   "pool": 3,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 6458.9,
+   "z": 2034.32,
+   "height": 1054.43,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 11,
+   "pool": 3,
+   "poolIndex": 1,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 6458.9,
+   "z": 2034.32,
+   "height": 1054.43,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 12,
+   "pool": 3,
+   "poolIndex": 2,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 6458.9,
+   "z": 2034.32,
+   "height": 1054.43,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 13,
+   "pool": 4,
+   "poolIndex": 0,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 7914.05,
+   "z": 1683.22,
+   "height": 1024.73,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 14,
+   "pool": 4,
+   "poolIndex": 1,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 7914.05,
+   "z": 1683.22,
+   "height": 1024.73,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 15,
+   "pool": 4,
+   "poolIndex": 2,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 7914.05,
+   "z": 1683.22,
+   "height": 1024.73,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 16,
+   "pool": 4,
+   "poolIndex": 3,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 7914.05,
+   "z": 1683.22,
+   "height": 1024.73,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 17,
+   "pool": 5,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 8586.17,
+   "z": 2585.55,
+   "height": 1095.48,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 18,
+   "pool": 5,
+   "poolIndex": 1,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 8586.17,
+   "z": 2585.55,
+   "height": 1095.48,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 19,
+   "pool": 5,
+   "poolIndex": 2,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 8586.17,
+   "z": 2585.55,
+   "height": 1095.48,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 20,
+   "pool": 6,
+   "poolIndex": 0,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 9623.69,
+   "z": 1964.29,
+   "height": 1024.67,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 21,
+   "pool": 6,
+   "poolIndex": 1,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 9623.69,
+   "z": 1964.29,
+   "height": 1024.67,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 22,
+   "pool": 6,
+   "poolIndex": 2,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 9623.69,
+   "z": 1964.29,
+   "height": 1024.67,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 23,
+   "pool": 7,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 9751.01,
+   "z": 3065.91,
+   "height": 1079.82,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 24,
+   "pool": 7,
+   "poolIndex": 1,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 9751.01,
+   "z": 3065.91,
+   "height": 1079.82,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 25,
+   "pool": 7,
+   "poolIndex": 2,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 9751.01,
+   "z": 3065.91,
+   "height": 1079.82,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 26,
+   "pool": 7,
+   "poolIndex": 3,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 9751.01,
+   "z": 3065.91,
+   "height": 1079.82,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 27,
+   "pool": 8,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 10824.2,
+   "z": 2314.34,
+   "height": 1026.75,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 28,
+   "pool": 8,
+   "poolIndex": 1,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 10824.2,
+   "z": 2314.34,
+   "height": 1026.75,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 29,
+   "pool": 8,
+   "poolIndex": 2,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 10824.2,
+   "z": 2314.34,
+   "height": 1026.75,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 30,
+   "pool": 9,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 11995.49,
+   "z": 2615.73,
+   "height": 1025.26,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 31,
+   "pool": 9,
+   "poolIndex": 1,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 11995.49,
+   "z": 2615.73,
+   "height": 1025.26,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 32,
+   "pool": 9,
+   "poolIndex": 2,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 11995.49,
+   "z": 2615.73,
+   "height": 1025.26,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 33,
+   "pool": 10,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 13821.11,
+   "z": 4281.25,
+   "height": 1069.29,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 34,
+   "pool": 10,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 13821.11,
+   "z": 4281.25,
+   "height": 1069.29,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 35,
+   "pool": 10,
+   "poolIndex": 2,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 13821.11,
+   "z": 4281.25,
+   "height": 1069.29,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 36,
+   "pool": 11,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 15062.42,
+   "z": 4659.04,
+   "height": 1067.62,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 37,
+   "pool": 11,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 15062.42,
+   "z": 4659.04,
+   "height": 1067.62,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 38,
+   "pool": 11,
+   "poolIndex": 2,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 15062.42,
+   "z": 4659.04,
+   "height": 1067.62,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 39,
+   "pool": 12,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 15767.27,
+   "z": 4057.8,
+   "height": 1038.97,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 40,
+   "pool": 12,
+   "poolIndex": 1,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 15767.27,
+   "z": 4057.8,
+   "height": 1038.97,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 41,
+   "pool": 12,
+   "poolIndex": 2,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 15767.27,
+   "z": 4057.8,
+   "height": 1038.97,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 42,
+   "pool": 13,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 14722.21,
+   "z": 3547.76,
+   "height": 1029.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 43,
+   "pool": 13,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 14722.21,
+   "z": 3547.76,
+   "height": 1029.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 44,
+   "pool": 13,
+   "poolIndex": 2,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 14722.21,
+   "z": 3547.76,
+   "height": 1029.19,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 45,
+   "pool": 14,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 16839.58,
+   "z": 4976.93,
+   "height": 1044.81,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 46,
+   "pool": 14,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 16839.58,
+   "z": 4976.93,
+   "height": 1044.81,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 47,
+   "pool": 14,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 16839.58,
+   "z": 4976.93,
+   "height": 1044.81,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 48,
+   "pool": 15,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 17671.11,
+   "z": 5602.67,
+   "height": 1021.24,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 49,
+   "pool": 15,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 17671.11,
+   "z": 5602.67,
+   "height": 1021.24,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 50,
+   "pool": 15,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 17671.11,
+   "z": 5602.67,
+   "height": 1021.24,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 51,
+   "pool": 16,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 17444.63,
+   "z": 6739.25,
+   "height": 1059.46,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 52,
+   "pool": 16,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 17444.63,
+   "z": 6739.25,
+   "height": 1059.46,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 53,
+   "pool": 16,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 17444.63,
+   "z": 6739.25,
+   "height": 1059.46,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 54,
+   "pool": 17,
+   "poolIndex": 0,
+   "row": 45,
+   "name": "PUDDING_02",
+   "x": 18275.21,
+   "z": 7605.99,
+   "height": 1032.24,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 55,
+   "pool": 17,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 18275.21,
+   "z": 7605.99,
+   "height": 1032.24,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 56,
+   "pool": 17,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 18275.21,
+   "z": 7605.99,
+   "height": 1032.24,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 57,
+   "pool": 18,
+   "poolIndex": 0,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 17772.81,
+   "z": 8342.61,
+   "height": 1063.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 58,
+   "pool": 18,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 17772.81,
+   "z": 8342.61,
+   "height": 1063.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 59,
+   "pool": 18,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 17772.81,
+   "z": 8342.61,
+   "height": 1063.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 60,
+   "pool": 19,
+   "poolIndex": 0,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 17605.32,
+   "z": 9906.96,
+   "height": 1072.41,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 61,
+   "pool": 19,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 17605.32,
+   "z": 9906.96,
+   "height": 1072.41,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 62,
+   "pool": 19,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 17605.32,
+   "z": 9906.96,
+   "height": 1072.41,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 63,
+   "pool": 20,
+   "poolIndex": 0,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 18347.22,
+   "z": 9232.18,
+   "height": 1026.3,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 64,
+   "pool": 20,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 18347.22,
+   "z": 9232.18,
+   "height": 1026.3,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 65,
+   "pool": 20,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 18347.22,
+   "z": 9232.18,
+   "height": 1026.3,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 66,
+   "pool": 21,
+   "poolIndex": 0,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 17859.9,
+   "z": 11004.18,
+   "height": 1030.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 67,
+   "pool": 21,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 17859.9,
+   "z": 11004.18,
+   "height": 1030.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 68,
+   "pool": 21,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 17859.9,
+   "z": 11004.18,
+   "height": 1030.6,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 69,
+   "pool": 22,
+   "poolIndex": 0,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 16851.47,
+   "z": 11084.65,
+   "height": 1084.23,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 70,
+   "pool": 22,
+   "poolIndex": 1,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 16851.47,
+   "z": 11084.65,
+   "height": 1084.23,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 71,
+   "pool": 22,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 16851.47,
+   "z": 11084.65,
+   "height": 1084.23,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 72,
+   "pool": 23,
+   "poolIndex": 0,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 16293.65,
+   "z": 12245.29,
+   "height": 1087.83,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 73,
+   "pool": 23,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 16293.65,
+   "z": 12245.29,
+   "height": 1087.83,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 74,
+   "pool": 23,
+   "poolIndex": 2,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 16293.65,
+   "z": 12245.29,
+   "height": 1087.83,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 75,
+   "pool": 24,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 16514.67,
+   "z": 13324.8,
+   "height": 1070.33,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 76,
+   "pool": 24,
+   "poolIndex": 1,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 16514.67,
+   "z": 13324.8,
+   "height": 1070.33,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 77,
+   "pool": 24,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 16514.67,
+   "z": 13324.8,
+   "height": 1070.33,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 78,
+   "pool": 25,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 15679.07,
+   "z": 14007.05,
+   "height": 1092.49,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 79,
+   "pool": 25,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 15679.07,
+   "z": 14007.05,
+   "height": 1092.49,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 80,
+   "pool": 26,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 16411.76,
+   "z": 14425.83,
+   "height": 1046.59,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 81,
+   "pool": 26,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 16411.76,
+   "z": 14425.83,
+   "height": 1046.59,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 82,
+   "pool": 27,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 13994.1,
+   "z": 16807.46,
+   "height": 1048.99,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 83,
+   "pool": 27,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 13994.1,
+   "z": 16807.46,
+   "height": 1048.99,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 84,
+   "pool": 27,
+   "poolIndex": 2,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 13994.1,
+   "z": 16807.46,
+   "height": 1048.99,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 85,
+   "pool": 27,
+   "poolIndex": 3,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 13994.1,
+   "z": 16807.46,
+   "height": 1048.99,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 86,
+   "pool": 28,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 14175.84,
+   "z": 15548.2,
+   "height": 1067.2,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 87,
+   "pool": 28,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 14175.84,
+   "z": 15548.2,
+   "height": 1067.2,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 88,
+   "pool": 28,
+   "poolIndex": 2,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 14175.84,
+   "z": 15548.2,
+   "height": 1067.2,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 89,
+   "pool": 28,
+   "poolIndex": 3,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 14175.84,
+   "z": 15548.2,
+   "height": 1067.2,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 90,
+   "pool": 29,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 12119.74,
+   "z": 17774.4,
+   "height": 1042.01,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 91,
+   "pool": 29,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 12119.74,
+   "z": 17774.4,
+   "height": 1042.01,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 92,
+   "pool": 29,
+   "poolIndex": 2,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 12119.74,
+   "z": 17774.4,
+   "height": 1042.01,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 93,
+   "pool": 29,
+   "poolIndex": 3,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 12119.74,
+   "z": 17774.4,
+   "height": 1042.01,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 94,
+   "pool": 30,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 12735.38,
+   "z": 16611.71,
+   "height": 1055.72,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 95,
+   "pool": 30,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 12735.38,
+   "z": 16611.71,
+   "height": 1055.72,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 96,
+   "pool": 30,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 12735.38,
+   "z": 16611.71,
+   "height": 1055.72,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 97,
+   "pool": 30,
+   "poolIndex": 3,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 12735.38,
+   "z": 16611.71,
+   "height": 1055.72,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 98,
+   "pool": 31,
+   "poolIndex": 0,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 15541.07,
+   "z": 15468.36,
+   "height": 1063.78,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 99,
+   "pool": 31,
+   "poolIndex": 1,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 15541.07,
+   "z": 15468.36,
+   "height": 1063.78,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 100,
+   "pool": 31,
+   "poolIndex": 2,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 15541.07,
+   "z": 15468.36,
+   "height": 1063.78,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 101,
+   "pool": 31,
+   "poolIndex": 3,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 15541.07,
+   "z": 15468.36,
+   "height": 1063.78,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 102,
+   "pool": 32,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 10918.34,
+   "z": 17268.12,
+   "height": 1059.5,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 103,
+   "pool": 32,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 10918.34,
+   "z": 17268.12,
+   "height": 1059.5,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 104,
+   "pool": 32,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 10918.34,
+   "z": 17268.12,
+   "height": 1059.5,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 105,
+   "pool": 32,
+   "poolIndex": 3,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 10918.34,
+   "z": 17268.12,
+   "height": 1059.5,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 106,
+   "pool": 33,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 10232.63,
+   "z": 18171.17,
+   "height": 1047.3,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 107,
+   "pool": 33,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 10232.63,
+   "z": 18171.17,
+   "height": 1047.3,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 108,
+   "pool": 33,
+   "poolIndex": 2,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 10232.63,
+   "z": 18171.17,
+   "height": 1047.3,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 109,
+   "pool": 33,
+   "poolIndex": 3,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 10232.63,
+   "z": 18171.17,
+   "height": 1047.3,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 110,
+   "pool": 34,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 9221.26,
+   "z": 17318.45,
+   "height": 1064.83,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 111,
+   "pool": 34,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 9221.26,
+   "z": 17318.45,
+   "height": 1064.83,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 112,
+   "pool": 34,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 9221.26,
+   "z": 17318.45,
+   "height": 1064.83,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 113,
+   "pool": 34,
+   "poolIndex": 3,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 9221.26,
+   "z": 17318.45,
+   "height": 1064.83,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 114,
+   "pool": 35,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 8246.54,
+   "z": 17981.29,
+   "height": 1053.33,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 115,
+   "pool": 35,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 8246.54,
+   "z": 17981.29,
+   "height": 1053.33,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 116,
+   "pool": 35,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 8246.54,
+   "z": 17981.29,
+   "height": 1053.33,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 117,
+   "pool": 35,
+   "poolIndex": 3,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 8246.54,
+   "z": 17981.29,
+   "height": 1053.33,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 118,
+   "pool": 36,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 7593.56,
+   "z": 16669.94,
+   "height": 1067.1,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 119,
+   "pool": 36,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 7593.56,
+   "z": 16669.94,
+   "height": 1067.1,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 120,
+   "pool": 36,
+   "poolIndex": 2,
+   "row": 45,
+   "name": "PUDDING_02",
+   "x": 7593.56,
+   "z": 16669.94,
+   "height": 1067.1,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 121,
+   "pool": 36,
+   "poolIndex": 3,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 7593.56,
+   "z": 16669.94,
+   "height": 1067.1,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 122,
+   "pool": 37,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 6573.47,
+   "z": 17514.22,
+   "height": 1056.69,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 123,
+   "pool": 37,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 6573.47,
+   "z": 17514.22,
+   "height": 1056.69,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 124,
+   "pool": 37,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 6573.47,
+   "z": 17514.22,
+   "height": 1056.69,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 125,
+   "pool": 37,
+   "poolIndex": 3,
+   "row": 45,
+   "name": "PUDDING_02",
+   "x": 6573.47,
+   "z": 17514.22,
+   "height": 1056.69,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 126,
+   "pool": 38,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 6212.04,
+   "z": 16160.75,
+   "height": 1078.31,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 127,
+   "pool": 38,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 6212.04,
+   "z": 16160.75,
+   "height": 1078.31,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 128,
+   "pool": 38,
+   "poolIndex": 2,
+   "row": 45,
+   "name": "PUDDING_02",
+   "x": 6212.04,
+   "z": 16160.75,
+   "height": 1078.31,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 129,
+   "pool": 38,
+   "poolIndex": 3,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 6212.04,
+   "z": 16160.75,
+   "height": 1078.31,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 130,
+   "pool": 39,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 5126.6,
+   "z": 15032.54,
+   "height": 1076.32,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 131,
+   "pool": 39,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 5126.6,
+   "z": 15032.54,
+   "height": 1076.32,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 132,
+   "pool": 39,
+   "poolIndex": 2,
+   "row": 45,
+   "name": "PUDDING_02",
+   "x": 5126.6,
+   "z": 15032.54,
+   "height": 1076.32,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 133,
+   "pool": 39,
+   "poolIndex": 3,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 5126.6,
+   "z": 15032.54,
+   "height": 1076.32,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 134,
+   "pool": 40,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 4836.21,
+   "z": 16299.85,
+   "height": 1078.1,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 135,
+   "pool": 40,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 4836.21,
+   "z": 16299.85,
+   "height": 1078.1,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 136,
+   "pool": 40,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 4836.21,
+   "z": 16299.85,
+   "height": 1078.1,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 137,
+   "pool": 40,
+   "poolIndex": 3,
+   "row": 45,
+   "name": "PUDDING_02",
+   "x": 4836.21,
+   "z": 16299.85,
+   "height": 1078.1,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 138,
+   "pool": 41,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 3610.72,
+   "z": 15170.47,
+   "height": 1081.3,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 139,
+   "pool": 41,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 3610.72,
+   "z": 15170.47,
+   "height": 1081.3,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 140,
+   "pool": 41,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 3610.72,
+   "z": 15170.47,
+   "height": 1081.3,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 141,
+   "pool": 41,
+   "poolIndex": 3,
+   "row": 45,
+   "name": "PUDDING_02",
+   "x": 3610.72,
+   "z": 15170.47,
+   "height": 1081.3,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 142,
+   "pool": 42,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 3432.35,
+   "z": 16452.47,
+   "height": 1006.64,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 143,
+   "pool": 42,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 3432.35,
+   "z": 16452.47,
+   "height": 1006.64,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 144,
+   "pool": 42,
+   "poolIndex": 2,
+   "row": 45,
+   "name": "PUDDING_02",
+   "x": 3432.35,
+   "z": 16452.47,
+   "height": 1006.64,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 145,
+   "pool": 42,
+   "poolIndex": 3,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 3432.35,
+   "z": 16452.47,
+   "height": 1006.64,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 146,
+   "pool": 43,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 15420.92,
+   "z": 6090.68,
+   "height": 1643.42,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 147,
+   "pool": 43,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 15420.92,
+   "z": 6090.68,
+   "height": 1643.42,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 148,
+   "pool": 44,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 16340.08,
+   "z": 6542.99,
+   "height": 1611.81,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 149,
+   "pool": 44,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 16340.08,
+   "z": 6542.99,
+   "height": 1611.81,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 150,
+   "pool": 45,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 14251.66,
+   "z": 13480.76,
+   "height": 1746.49,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 151,
+   "pool": 45,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 14251.66,
+   "z": 13480.76,
+   "height": 1746.49,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 152,
+   "pool": 45,
+   "poolIndex": 2,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 14251.66,
+   "z": 13480.76,
+   "height": 1746.49,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 153,
+   "pool": 45,
+   "poolIndex": 3,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 14251.66,
+   "z": 13480.76,
+   "height": 1746.49,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 154,
+   "pool": 46,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 13406.64,
+   "z": 14519.11,
+   "height": 1870.53,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 155,
+   "pool": 46,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 13406.64,
+   "z": 14519.11,
+   "height": 1870.53,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 156,
+   "pool": 46,
+   "poolIndex": 2,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 13406.64,
+   "z": 14519.11,
+   "height": 1870.53,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 157,
+   "pool": 47,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 12138.9,
+   "z": 15226.48,
+   "height": 1769.76,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 158,
+   "pool": 47,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 12138.9,
+   "z": 15226.48,
+   "height": 1769.76,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 159,
+   "pool": 47,
+   "poolIndex": 2,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 12138.9,
+   "z": 15226.48,
+   "height": 1769.76,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 160,
+   "pool": 48,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 10784.13,
+   "z": 15740.48,
+   "height": 1767.01,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 161,
+   "pool": 48,
+   "poolIndex": 1,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 10784.13,
+   "z": 15740.48,
+   "height": 1767.01,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 162,
+   "pool": 48,
+   "poolIndex": 2,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 10784.13,
+   "z": 15740.48,
+   "height": 1767.01,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 163,
+   "pool": 49,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 9465.75,
+   "z": 15876.05,
+   "height": 1690.59,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 164,
+   "pool": 49,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 9465.75,
+   "z": 15876.05,
+   "height": 1690.59,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 165,
+   "pool": 49,
+   "poolIndex": 2,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 9465.75,
+   "z": 15876.05,
+   "height": 1690.59,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 166,
+   "pool": 50,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 8355.92,
+   "z": 15386.06,
+   "height": 1591.02,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 167,
+   "pool": 50,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 8355.92,
+   "z": 15386.06,
+   "height": 1591.02,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 168,
+   "pool": 50,
+   "poolIndex": 2,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 8355.92,
+   "z": 15386.06,
+   "height": 1591.02,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 169,
+   "pool": 51,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 7289.93,
+   "z": 14759.15,
+   "height": 1538.39,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 170,
+   "pool": 51,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 7289.93,
+   "z": 14759.15,
+   "height": 1538.39,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 171,
+   "pool": 51,
+   "poolIndex": 2,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 7289.93,
+   "z": 14759.15,
+   "height": 1538.39,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 172,
+   "pool": 52,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 5035.5,
+   "z": 12640.49,
+   "height": 1369.63,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 173,
+   "pool": 52,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 5035.5,
+   "z": 12640.49,
+   "height": 1369.63,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 174,
+   "pool": 52,
+   "poolIndex": 2,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 5035.5,
+   "z": 12640.49,
+   "height": 1369.63,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 175,
+   "pool": 53,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 6298.38,
+   "z": 13537.53,
+   "height": 1482.7,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 176,
+   "pool": 53,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 6298.38,
+   "z": 13537.53,
+   "height": 1482.7,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 177,
+   "pool": 53,
+   "poolIndex": 2,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 6298.38,
+   "z": 13537.53,
+   "height": 1482.7,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 178,
+   "pool": 54,
+   "poolIndex": 0,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 3388.37,
+   "z": 12598.86,
+   "height": 1410.25,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 179,
+   "pool": 54,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 3388.37,
+   "z": 12598.86,
+   "height": 1410.25,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 180,
+   "pool": 54,
+   "poolIndex": 2,
+   "row": 44,
+   "name": "PUDDING_01",
+   "x": 3388.37,
+   "z": 12598.86,
+   "height": 1410.25,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 181,
+   "pool": 55,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 15550.77,
+   "z": 11493.79,
+   "height": 1633.66,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 182,
+   "pool": 55,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 15550.77,
+   "z": 11493.79,
+   "height": 1633.66,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 183,
+   "pool": 56,
+   "poolIndex": 0,
+   "row": 42,
+   "name": "M_HA_BLING04_Y_N",
+   "x": 14995.98,
+   "z": 12585.99,
+   "height": 1684.32,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 184,
+   "pool": 56,
+   "poolIndex": 1,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 14995.98,
+   "z": 12585.99,
+   "height": 1684.32,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 185,
+   "pool": 56,
+   "poolIndex": 2,
+   "row": 43,
+   "name": "PUDDING_00_01",
+   "x": 14995.98,
+   "z": 12585.99,
+   "height": 1684.32,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 787,
+   "mifRow": 787,
+   "name": "OBJ_Wind_Up1500_1000_4000",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 75.0,
+   "x": 22714.0,
+   "y": -944.24,
+   "z": 7113.0,
+   "worldId": 101,
+   "clientComment": "올라가는 바람_2000_2000",
+   "actionType": 1,
+   "jumpPower": 500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_1500_1000_4000.PBM"
+  },
+  {
+   "seq": 1,
+   "row": 787,
+   "mifRow": 787,
+   "name": "OBJ_Wind_Up1500_1000_4000",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 255.0,
+   "x": 22763.0,
+   "y": 303.83,
+   "z": 6541.0,
+   "worldId": 102,
+   "clientComment": "올라가는 바람_2000_2000",
+   "actionType": 1,
+   "jumpPower": 500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_1500_1000_4000.PBM"
+  },
+  {
+   "seq": 2,
+   "row": 787,
+   "mifRow": 787,
+   "name": "OBJ_Wind_Up1500_1000_4000",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 45.0,
+   "x": 19619.0,
+   "y": -1007.77,
+   "z": 10202.0,
+   "worldId": 103,
+   "clientComment": "올라가는 바람_2000_2000",
+   "actionType": 1,
+   "jumpPower": 500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_1500_1000_4000.PBM"
+  },
+  {
+   "seq": 3,
+   "row": 818,
+   "mifRow": 818,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 350.0,
+   "x": 4699.0,
+   "y": 1155.0,
+   "z": 3027.0,
+   "worldId": 104,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  },
+  {
+   "seq": 4,
+   "row": 844,
+   "mifRow": 844,
+   "name": "BG_tornado_gate_BLUE_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 5.0,
+   "x": 15470.0,
+   "y": 1672.0,
+   "z": 8075.0,
+   "worldId": 105,
+   "clientComment": "회오리_게이트_푸른색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 5,
+   "row": 844,
+   "mifRow": 844,
+   "name": "BG_tornado_gate_BLUE_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 65.0,
+   "x": 26176.0,
+   "y": 1077.0,
+   "z": 30857.0,
+   "worldId": 106,
+   "clientComment": "회오리_게이트_푸른색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 6,
+   "row": 844,
+   "mifRow": 844,
+   "name": "BG_tornado_gate_BLUE_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 355.5,
+   "x": 1013.0,
+   "y": 1835.0,
+   "z": 13886.0,
+   "worldId": 107,
+   "clientComment": "회오리_게이트_푸른색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 7,
+   "row": 790,
+   "mifRow": 790,
+   "name": "BG_cannon_F",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 97.5,
+   "x": 13846.97,
+   "y": 1830.1,
+   "z": 12179.35,
+   "worldId": 108,
+   "clientComment": "인간대포(정면)",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 8,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 14649.64,
+   "y": 1669.06,
+   "z": 12042.66,
+   "worldId": 109,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 9,
+   "row": 790,
+   "mifRow": 790,
+   "name": "BG_cannon_F",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 279.0,
+   "x": 4954.72,
+   "y": 1160.17,
+   "z": 13721.56,
+   "worldId": 110,
+   "clientComment": "인간대포(정면)",
+   "actionType": 1,
+   "jumpPower": 1500,
+   "collisionMesh": "ground\\Trip\\Device\\BBox\\BBox_200_200.PBM"
+  },
+  {
+   "seq": 10,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 4239.6,
+   "y": 1076.35,
+   "z": 14087.52,
+   "worldId": 111,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  }
+ ]
+}

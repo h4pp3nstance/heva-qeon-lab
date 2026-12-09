@@ -1,0 +1,268 @@
+[
+    {
+        "type": "wait_packet",
+        "connection": 1,
+        "opcode": 3,
+        "timeout": 60
+    },
+    {
+        "at_seconds": 3,
+        "type": "click",
+        "x": 640,
+        "y": 283
+    },
+    {
+        "at_seconds": 5,
+        "type": "click",
+        "x": 710,
+        "y": 603
+    },
+    {
+        "type": "wait_packet",
+        "connection": 1,
+        "opcode": 4,
+        "timeout": 60
+    },
+    {
+        "at_seconds": 3,
+        "type": "click",
+        "x": 570,
+        "y": 283
+    },
+    {
+        "at_seconds": 5,
+        "type": "click",
+        "x": 710,
+        "y": 603
+    },
+    {
+        "type": "wait_packet",
+        "connection": 1,
+        "opcode": 10,
+        "timeout": 60
+    },
+    {
+        "at_seconds": 4,
+        "type": "click",
+        "x": 930,
+        "y": 204
+    },
+    {
+        "at_seconds": 6,
+        "type": "click",
+        "x": 845,
+        "y": 585
+    },
+    {
+        "at_seconds": 9,
+        "type": "click",
+        "x": 940,
+        "y": 195
+    },
+    {
+        "at_seconds": 10,
+        "type": "text",
+        "text": "teste"
+    },
+    {
+        "at_seconds": 11,
+        "type": "click",
+        "x": 1030,
+        "y": 195
+    },
+    {
+        "type": "wait_packet",
+        "connection": 1,
+        "opcode": 17,
+        "timeout": 60
+    },
+    {
+        "at_seconds": 3,
+        "type": "click",
+        "x": 640,
+        "y": 444
+    },
+    {
+        "at_seconds": 5,
+        "type": "click",
+        "x": 1000,
+        "y": 587
+    },
+    {
+        "type": "wait_packet",
+        "connection": 1,
+        "opcode": 19,
+        "timeout": 60
+    },
+    {
+        "at_seconds": 4,
+        "type": "click",
+        "x": 930,
+        "y": 204
+    },
+    {
+        "at_seconds": 5,
+        "type": "click",
+        "x": 1005,
+        "y": 695
+    },
+    {
+        "type": "wait_packet",
+        "connection": 2,
+        "opcode": 11,
+        "timeout": 90
+    },
+    {
+        "at_seconds": 10,
+        "type": "key_down",
+        "key": "Right"
+    },
+    {
+        "at_seconds": 11,
+        "type": "key",
+        "key": "c"
+    },
+    {
+        "at_seconds": 12,
+        "type": "key",
+        "key": "c"
+    },
+    {
+        "at_seconds": 13,
+        "type": "key_up",
+        "key": "Right"
+    },
+    {
+        "at_seconds": 14,
+        "type": "key_down",
+        "key": "Right"
+    },
+    {
+        "at_seconds": 15,
+        "type": "key",
+        "key": "c"
+    },
+    {
+        "at_seconds": 16,
+        "type": "key",
+        "key": "c"
+    },
+    {
+        "at_seconds": 17,
+        "type": "key_up",
+        "key": "Right"
+    },
+    {
+        "at_seconds": 18,
+        "type": "key_down",
+        "key": "Right"
+    },
+    {
+        "at_seconds": 19,
+        "type": "key",
+        "key": "c"
+    },
+    {
+        "at_seconds": 20,
+        "type": "key",
+        "key": "c"
+    },
+    {
+        "at_seconds": 21,
+        "type": "key_up",
+        "key": "Right"
+    },
+    {
+        "at_seconds": 22,
+        "type": "key",
+        "key": "Escape"
+    },
+    {
+        "at_seconds": 26,
+        "type": "click",
+        "x": 640,
+        "y": 400
+    },
+    {
+        "at_seconds": 30,
+        "type": "click",
+        "x": 1160,
+        "y": 610,
+        "repeat": 2,
+        "delay_ms": 80
+    },
+    {
+        "at_seconds": 34,
+        "type": "key",
+        "key": "space"
+    },
+    {
+        "at_seconds": 38,
+        "type": "key",
+        "key": "x"
+    },
+    {
+        "at_seconds": 42,
+        "type": "click",
+        "x": 640,
+        "y": 400,
+        "repeat": 2,
+        "delay_ms": 80
+    },
+    {
+        "at_seconds": 46,
+        "type": "key",
+        "key": "z"
+    },
+    {
+        "at_seconds": 50,
+        "type": "click",
+        "x": 1160,
+        "y": 610
+    },
+    {
+        "at_seconds": 54,
+        "type": "key",
+        "key": "space"
+    },
+    {
+        "at_seconds": 58,
+        "type": "key",
+        "key": "Escape"
+    },
+    {
+        "at_seconds": 64,
+        "type": "key_down",
+        "key": "Right"
+    },
+    {
+        "at_seconds": 66,
+        "type": "key_up",
+        "key": "Right"
+    },
+    {
+        "at_seconds": 68,
+        "type": "key_down",
+        "key": "Right"
+    },
+    {
+        "at_seconds": 70,
+        "type": "key_up",
+        "key": "Right"
+    },
+    {
+        "at_seconds": 72,
+        "type": "key_down",
+        "key": "Right"
+    },
+    {
+        "at_seconds": 74,
+        "type": "key_up",
+        "key": "Right"
+    },
+    {
+        "at_seconds": 76,
+        "type": "key",
+        "key": "c"
+    }
+]

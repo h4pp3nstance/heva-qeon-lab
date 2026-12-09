@@ -1,0 +1,802 @@
+{
+  "schema": "qeon-world-runtime-manifest-v1",
+  "date": "2026-10-16",
+  "scope": "Instrumented primary, private loopback/Xvfb, bounded startup/world observation; no gameplay authority proof.",
+  "cases": [
+    {
+      "run": "qeon/artifacts/boot-primary-native-layout-02",
+      "evidence_id": "ev_e44dcb2b57b5e325c21a8140dc89f84b3b0c585680e6168f544a119366328e11",
+      "summary_sha256": "06466a06b51c190e798fc8d22390f84064aa0048ab548db89379e275490e307c",
+      "elapsed_seconds": 82.556,
+      "error": null,
+      "source_sha256": "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f",
+      "source_sha256_after": "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f",
+      "tool_sha256": {
+        "assets.py": "fca4fdc144e65e8540314199702cfd5f19eb88f208b6f525163c697d5d5eec47",
+        "boot_probe.py": "583dad6d42ff8c1673644a648c92c10cd2cc40b460247b1b48c91ede01ff054a",
+        "process_image.py": "57ca56ede68bd57507de8ae8df4c0c02adc0d97676fcd9c686301d0b10e4a3b2",
+        "lab_startup.py": "1039019069718f2841bb6a249a8bb1f9930fd88fe061ad2b0eef2e82d6fcbc17",
+        "boot-primary.sh": "3efd7bd0f4f145ffafeb0b8ad69f4a519814d2022acc3c3332846158347e782a",
+        "fixture_peer.py": "f915b5d0e81fb5985659b7a78d6749673c31355e9b8c631d16d513a4534778ec",
+        "codec_peer.py": "3c092a9deabe42abcaa519ecd482322de61c4c5a74f6dd0642a32b9fe4065148",
+        "wire_codec.cjs": "7a028118ecc111e238e6f0b215702adb5d1c0e1921ac376227de2eb34dfc3dac",
+        "interactive_server.py": "40c69660da8d7d474a8db63fbc4d01cbf531324f6d4bd95dfce82a672d6b6210"
+      },
+      "client_requests": [
+        {
+          "seconds": 8.46,
+          "connection": 1,
+          "opcode": 3,
+          "index": 0,
+          "logical_hex": "0e000300000007091100e8030000",
+          "body_hex": "07091100e8030000"
+        },
+        {
+          "seconds": 14.129,
+          "connection": 1,
+          "opcode": 4,
+          "index": 1,
+          "logical_hex": "0a000400000001000000",
+          "body_hex": "01000000"
+        },
+        {
+          "seconds": 19.9,
+          "connection": 1,
+          "opcode": 10,
+          "index": 2,
+          "logical_hex": "0b000a0000000100000001",
+          "body_hex": "0100000001"
+        },
+        {
+          "seconds": 19.907,
+          "connection": 1,
+          "opcode": 18,
+          "index": 1,
+          "logical_hex": "060012000000",
+          "body_hex": ""
+        },
+        {
+          "seconds": 31.65,
+          "connection": 1,
+          "opcode": 17,
+          "index": 2,
+          "logical_hex": "0c0011000000746573746500",
+          "body_hex": "746573746500"
+        },
+        {
+          "seconds": 37.313,
+          "connection": 1,
+          "opcode": 19,
+          "index": 3,
+          "logical_hex": "150013000000000000000000000000746573746500",
+          "body_hex": "000000000000000000746573746500"
+        },
+        {
+          "seconds": 42.971,
+          "connection": 1,
+          "opcode": 21,
+          "index": 4,
+          "logical_hex": "0b00150000000100000000",
+          "body_hex": "0100000000"
+        },
+        {
+          "seconds": 43.972,
+          "connection": 2,
+          "opcode": 11,
+          "index": 0,
+          "logical_hex": "2a000b000000010000000000000000000000000000000000000000000000000000000000000000000000",
+          "body_hex": "010000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "seconds": 44.004,
+          "connection": 2,
+          "opcode": 70,
+          "index": 1,
+          "logical_hex": "0e00460000000008212096002800",
+          "body_hex": "0008212096002800"
+        }
+      ]
+    },
+    {
+      "run": "qeon/artifacts/boot-primary-world-state-01",
+      "evidence_id": "ev_d092b8f2d7458171d87f871e6bcc3bbc63cdaaf4c3195851b106af2eacb2266a",
+      "summary_sha256": "6c6279a2b3c8fd231a596e0c4275db3b79f053282092614d485bf8d143e25cc2",
+      "elapsed_seconds": 72.455,
+      "error": null,
+      "source_sha256": "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f",
+      "source_sha256_after": "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f",
+      "tool_sha256": {
+        "assets.py": "fca4fdc144e65e8540314199702cfd5f19eb88f208b6f525163c697d5d5eec47",
+        "boot_probe.py": "1c637552bba06504c65bb9d107f1e17010f37b92f309184533ea213bb1b78338",
+        "process_image.py": "0efbbc9c78d39e57eb582920bcde3c4cdf45932c36f9845bbab6f20305d14585",
+        "lab_startup.py": "1039019069718f2841bb6a249a8bb1f9930fd88fe061ad2b0eef2e82d6fcbc17",
+        "boot-primary.sh": "3efd7bd0f4f145ffafeb0b8ad69f4a519814d2022acc3c3332846158347e782a",
+        "fixture_peer.py": "f915b5d0e81fb5985659b7a78d6749673c31355e9b8c631d16d513a4534778ec",
+        "codec_peer.py": "3c092a9deabe42abcaa519ecd482322de61c4c5a74f6dd0642a32b9fe4065148",
+        "wire_codec.cjs": "7a028118ecc111e238e6f0b215702adb5d1c0e1921ac376227de2eb34dfc3dac",
+        "interactive_server.py": "40c69660da8d7d474a8db63fbc4d01cbf531324f6d4bd95dfce82a672d6b6210",
+        "world_state.py": "30692e06f9f19df35d514ddbcafd8c437f17864c8f1c49e1c7ec586208b37208"
+      },
+      "client_requests": [
+        {
+          "seconds": 8.433,
+          "connection": 1,
+          "opcode": 3,
+          "index": 0,
+          "logical_hex": "0e000300000007091100e8030000",
+          "body_hex": "07091100e8030000"
+        },
+        {
+          "seconds": 14.174,
+          "connection": 1,
+          "opcode": 4,
+          "index": 1,
+          "logical_hex": "0a000400000001000000",
+          "body_hex": "01000000"
+        },
+        {
+          "seconds": 19.963,
+          "connection": 1,
+          "opcode": 10,
+          "index": 2,
+          "logical_hex": "0b000a0000000100000001",
+          "body_hex": "0100000001"
+        },
+        {
+          "seconds": 19.976,
+          "connection": 1,
+          "opcode": 18,
+          "index": 1,
+          "logical_hex": "060012000000",
+          "body_hex": ""
+        },
+        {
+          "seconds": 31.677,
+          "connection": 1,
+          "opcode": 17,
+          "index": 2,
+          "logical_hex": "0c0011000000746573746500",
+          "body_hex": "746573746500"
+        },
+        {
+          "seconds": 37.383,
+          "connection": 1,
+          "opcode": 19,
+          "index": 3,
+          "logical_hex": "150013000000000000000000000000746573746500",
+          "body_hex": "000000000000000000746573746500"
+        },
+        {
+          "seconds": 43.053,
+          "connection": 1,
+          "opcode": 21,
+          "index": 4,
+          "logical_hex": "0b00150000000100000000",
+          "body_hex": "0100000000"
+        },
+        {
+          "seconds": 44.075,
+          "connection": 2,
+          "opcode": 11,
+          "index": 0,
+          "logical_hex": "2a000b000000010000000000000000000000000000000000000000000000000000000000000000000000",
+          "body_hex": "010000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "seconds": 44.107,
+          "connection": 2,
+          "opcode": 70,
+          "index": 1,
+          "logical_hex": "0e00460000000008212096002800",
+          "body_hex": "0008212096002800"
+        }
+      ],
+      "world_state_sha256": "99a9b44de72828f54800fe86db88f9f9eaa46cad458c92cf5f00131229238daf",
+      "application_state": 7,
+      "current_zone": 39,
+      "state_errors": {}
+    },
+    {
+      "run": "qeon/artifacts/boot-primary-world-id-01",
+      "evidence_id": "ev_4fe04a5e5a80f5135333981ef88c04df7f044c777b40a139c6eebf75447b9044",
+      "summary_sha256": "024e9d419df87c11486cf928df8360949d9ac0386b4df8d87f15374c793a5e13",
+      "elapsed_seconds": 72.36,
+      "error": null,
+      "source_sha256": "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f",
+      "source_sha256_after": "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f",
+      "tool_sha256": {
+        "assets.py": "fca4fdc144e65e8540314199702cfd5f19eb88f208b6f525163c697d5d5eec47",
+        "boot_probe.py": "1c637552bba06504c65bb9d107f1e17010f37b92f309184533ea213bb1b78338",
+        "process_image.py": "0efbbc9c78d39e57eb582920bcde3c4cdf45932c36f9845bbab6f20305d14585",
+        "lab_startup.py": "1039019069718f2841bb6a249a8bb1f9930fd88fe061ad2b0eef2e82d6fcbc17",
+        "boot-primary.sh": "3efd7bd0f4f145ffafeb0b8ad69f4a519814d2022acc3c3332846158347e782a",
+        "fixture_peer.py": "f915b5d0e81fb5985659b7a78d6749673c31355e9b8c631d16d513a4534778ec",
+        "codec_peer.py": "3c092a9deabe42abcaa519ecd482322de61c4c5a74f6dd0642a32b9fe4065148",
+        "wire_codec.cjs": "7a028118ecc111e238e6f0b215702adb5d1c0e1921ac376227de2eb34dfc3dac",
+        "interactive_server.py": "40c69660da8d7d474a8db63fbc4d01cbf531324f6d4bd95dfce82a672d6b6210",
+        "world_state.py": "30692e06f9f19df35d514ddbcafd8c437f17864c8f1c49e1c7ec586208b37208"
+      },
+      "client_requests": [
+        {
+          "seconds": 8.476,
+          "connection": 1,
+          "opcode": 3,
+          "index": 0,
+          "logical_hex": "0e000300000007091100e8030000",
+          "body_hex": "07091100e8030000"
+        },
+        {
+          "seconds": 14.285,
+          "connection": 1,
+          "opcode": 4,
+          "index": 1,
+          "logical_hex": "0a000400000001000000",
+          "body_hex": "01000000"
+        },
+        {
+          "seconds": 20.068,
+          "connection": 1,
+          "opcode": 10,
+          "index": 2,
+          "logical_hex": "0b000a0000000100000001",
+          "body_hex": "0100000001"
+        },
+        {
+          "seconds": 20.072,
+          "connection": 1,
+          "opcode": 18,
+          "index": 1,
+          "logical_hex": "060012000000",
+          "body_hex": ""
+        },
+        {
+          "seconds": 31.756,
+          "connection": 1,
+          "opcode": 17,
+          "index": 2,
+          "logical_hex": "0c0011000000746573746500",
+          "body_hex": "746573746500"
+        },
+        {
+          "seconds": 37.405,
+          "connection": 1,
+          "opcode": 19,
+          "index": 3,
+          "logical_hex": "150013000000000000000000000000746573746500",
+          "body_hex": "000000000000000000746573746500"
+        },
+        {
+          "seconds": 43.046,
+          "connection": 1,
+          "opcode": 21,
+          "index": 4,
+          "logical_hex": "0b00150000000100000000",
+          "body_hex": "0100000000"
+        },
+        {
+          "seconds": 44.067,
+          "connection": 2,
+          "opcode": 11,
+          "index": 0,
+          "logical_hex": "2a000b000000010000000000000000000000000000000000000000000000000000000000000000000000",
+          "body_hex": "010000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "seconds": 44.115,
+          "connection": 1,
+          "opcode": 227,
+          "index": 5,
+          "logical_hex": "1b00e3000000070000000000000000000000000000000000000000",
+          "body_hex": "070000000000000000000000000000000000000000"
+        },
+        {
+          "seconds": 45.313,
+          "connection": 2,
+          "opcode": 78,
+          "index": 1,
+          "logical_hex": "0e004e00000000fa3e9050005a09",
+          "body_hex": "00fa3e9050005a09"
+        },
+        {
+          "seconds": 45.314,
+          "connection": 2,
+          "opcode": 35,
+          "index": 2,
+          "logical_hex": "060023000000",
+          "body_hex": ""
+        },
+        {
+          "seconds": 45.321,
+          "connection": 2,
+          "opcode": 70,
+          "index": 3,
+          "logical_hex": "0e004600000000fa3e9050005a09",
+          "body_hex": "00fa3e9050005a09"
+        }
+      ],
+      "world_state_sha256": "1041d3511ca38c1d8de690bea1e285246089f9cc1a9d9e5f7fbc711ebf5d7bb9",
+      "application_state": 2,
+      "current_zone": 36,
+      "state_errors": {}
+    },
+    {
+      "run": "qeon/artifacts/boot-primary-native-play-01",
+      "evidence_id": "ev_cd653a1b98d6ce13951fd563c620651899b64aa69d4c4fcb0ba184c013e3ee79",
+      "summary_sha256": "0724e71449c9881942a8999fa4bf417eef1b1cd3cf54f9c7d4d3a9069768b2a1",
+      "elapsed_seconds": 77.312,
+      "error": null,
+      "source_sha256": "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f",
+      "source_sha256_after": "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f",
+      "tool_sha256": {
+        "assets.py": "fca4fdc144e65e8540314199702cfd5f19eb88f208b6f525163c697d5d5eec47",
+        "boot_probe.py": "545613d3aaca054d12661eac082e71fc9adced28a81b54cf79fd9203ae3cf254",
+        "process_image.py": "0efbbc9c78d39e57eb582920bcde3c4cdf45932c36f9845bbab6f20305d14585",
+        "lab_startup.py": "1039019069718f2841bb6a249a8bb1f9930fd88fe061ad2b0eef2e82d6fcbc17",
+        "boot-primary.sh": "3efd7bd0f4f145ffafeb0b8ad69f4a519814d2022acc3c3332846158347e782a",
+        "fixture_peer.py": "f915b5d0e81fb5985659b7a78d6749673c31355e9b8c631d16d513a4534778ec",
+        "codec_peer.py": "3c092a9deabe42abcaa519ecd482322de61c4c5a74f6dd0642a32b9fe4065148",
+        "wire_codec.cjs": "7a028118ecc111e238e6f0b215702adb5d1c0e1921ac376227de2eb34dfc3dac",
+        "interactive_server.py": "40c69660da8d7d474a8db63fbc4d01cbf531324f6d4bd95dfce82a672d6b6210",
+        "world_state.py": "30692e06f9f19df35d514ddbcafd8c437f17864c8f1c49e1c7ec586208b37208",
+        "world_packets.cjs": "80677e9f9aab5fee85a044a325f0dbf41f05dc2374dae6088f35d74db8d7af1c"
+      },
+      "client_requests": [
+        {
+          "seconds": 8.523,
+          "connection": 1,
+          "opcode": 3,
+          "index": 0,
+          "logical_hex": "0e000300000007091100e8030000",
+          "body_hex": "07091100e8030000"
+        },
+        {
+          "seconds": 14.261,
+          "connection": 1,
+          "opcode": 4,
+          "index": 1,
+          "logical_hex": "0a000400000001000000",
+          "body_hex": "01000000"
+        },
+        {
+          "seconds": 19.941,
+          "connection": 1,
+          "opcode": 10,
+          "index": 2,
+          "logical_hex": "0b000a0000000100000001",
+          "body_hex": "0100000001"
+        },
+        {
+          "seconds": 19.945,
+          "connection": 1,
+          "opcode": 18,
+          "index": 1,
+          "logical_hex": "060012000000",
+          "body_hex": ""
+        },
+        {
+          "seconds": 31.645,
+          "connection": 1,
+          "opcode": 17,
+          "index": 2,
+          "logical_hex": "0c0011000000746573746500",
+          "body_hex": "746573746500"
+        },
+        {
+          "seconds": 37.334,
+          "connection": 1,
+          "opcode": 19,
+          "index": 3,
+          "logical_hex": "150013000000000000000000000000746573746500",
+          "body_hex": "000000000000000000746573746500"
+        },
+        {
+          "seconds": 42.972,
+          "connection": 1,
+          "opcode": 21,
+          "index": 4,
+          "logical_hex": "0b00150000000100000000",
+          "body_hex": "0100000000"
+        },
+        {
+          "seconds": 43.978,
+          "connection": 2,
+          "opcode": 11,
+          "index": 0,
+          "logical_hex": "2a000b000000010000000000000000000000000000000000000000000000000000000000000000000000",
+          "body_hex": "010000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "seconds": 43.993,
+          "connection": 1,
+          "opcode": 227,
+          "index": 5,
+          "logical_hex": "1b00e3000000070000000000000000000000000000000000000000",
+          "body_hex": "070000000000000000000000000000000000000000"
+        },
+        {
+          "seconds": 44.895,
+          "connection": 2,
+          "opcode": 78,
+          "index": 1,
+          "logical_hex": "0e004e00000000fa3e9050005a09",
+          "body_hex": "00fa3e9050005a09"
+        },
+        {
+          "seconds": 44.897,
+          "connection": 2,
+          "opcode": 35,
+          "index": 2,
+          "logical_hex": "060023000000",
+          "body_hex": ""
+        }
+      ],
+      "world_state_sha256": "1c586113ef0f06cf01741f77e1f9d73e42d9451c4da70d68b08af02a79df876b",
+      "application_state": 2,
+      "current_zone": 36,
+      "state_errors": {},
+      "screenshot": {
+        "file": "screenshots/primary-qeon-tutorial-native.png",
+        "sha256": "b48a3d797c77ce570128184e7dd69013e0ec2a94ae3c6f481c81cb3368cfdfbe"
+      }
+    },
+    {
+      "run": "qeon/artifacts/boot-primary-pirke-01",
+      "evidence_id": "ev_4531ef26064c770dee04b46cc3dd9418507332ad9596304710a7c9912b7cb3c5",
+      "summary_sha256": "2e6118a12c3a4ead201c46f5291c3b528a8eef379415d616dd8f8b25a6618b94",
+      "elapsed_seconds": 77.638,
+      "error": null,
+      "source_sha256": "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f",
+      "source_sha256_after": "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f",
+      "tool_sha256": {
+        "assets.py": "fca4fdc144e65e8540314199702cfd5f19eb88f208b6f525163c697d5d5eec47",
+        "boot_probe.py": "545613d3aaca054d12661eac082e71fc9adced28a81b54cf79fd9203ae3cf254",
+        "process_image.py": "0efbbc9c78d39e57eb582920bcde3c4cdf45932c36f9845bbab6f20305d14585",
+        "lab_startup.py": "1039019069718f2841bb6a249a8bb1f9930fd88fe061ad2b0eef2e82d6fcbc17",
+        "boot-primary.sh": "3efd7bd0f4f145ffafeb0b8ad69f4a519814d2022acc3c3332846158347e782a",
+        "fixture_peer.py": "f915b5d0e81fb5985659b7a78d6749673c31355e9b8c631d16d513a4534778ec",
+        "codec_peer.py": "3c092a9deabe42abcaa519ecd482322de61c4c5a74f6dd0642a32b9fe4065148",
+        "wire_codec.cjs": "7a028118ecc111e238e6f0b215702adb5d1c0e1921ac376227de2eb34dfc3dac",
+        "interactive_server.py": "40c69660da8d7d474a8db63fbc4d01cbf531324f6d4bd95dfce82a672d6b6210",
+        "world_state.py": "30692e06f9f19df35d514ddbcafd8c437f17864c8f1c49e1c7ec586208b37208",
+        "world_packets.cjs": "80677e9f9aab5fee85a044a325f0dbf41f05dc2374dae6088f35d74db8d7af1c"
+      },
+      "client_requests": [
+        {
+          "seconds": 8.727,
+          "connection": 1,
+          "opcode": 3,
+          "index": 0,
+          "logical_hex": "0e000300000007091100e8030000",
+          "body_hex": "07091100e8030000"
+        },
+        {
+          "seconds": 14.506,
+          "connection": 1,
+          "opcode": 4,
+          "index": 1,
+          "logical_hex": "0a000400000001000000",
+          "body_hex": "01000000"
+        },
+        {
+          "seconds": 20.317,
+          "connection": 1,
+          "opcode": 10,
+          "index": 2,
+          "logical_hex": "0b000a0000000100000001",
+          "body_hex": "0100000001"
+        },
+        {
+          "seconds": 20.325,
+          "connection": 1,
+          "opcode": 18,
+          "index": 1,
+          "logical_hex": "060012000000",
+          "body_hex": ""
+        },
+        {
+          "seconds": 32.046,
+          "connection": 1,
+          "opcode": 17,
+          "index": 2,
+          "logical_hex": "0c0011000000746573746500",
+          "body_hex": "746573746500"
+        },
+        {
+          "seconds": 37.702,
+          "connection": 1,
+          "opcode": 19,
+          "index": 3,
+          "logical_hex": "150013000000000000000000000000746573746500",
+          "body_hex": "000000000000000000746573746500"
+        },
+        {
+          "seconds": 43.323,
+          "connection": 1,
+          "opcode": 21,
+          "index": 4,
+          "logical_hex": "0b00150000000100000000",
+          "body_hex": "0100000000"
+        },
+        {
+          "seconds": 44.319,
+          "connection": 2,
+          "opcode": 11,
+          "index": 0,
+          "logical_hex": "2a000b000000010000000000000000000000000000000000000000000000000000000000000000000000",
+          "body_hex": "010000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "seconds": 44.347,
+          "connection": 1,
+          "opcode": 227,
+          "index": 5,
+          "logical_hex": "1b00e3000000070000000000000000000000000000000000000000",
+          "body_hex": "070000000000000000000000000000000000000000"
+        },
+        {
+          "seconds": 44.81,
+          "connection": 2,
+          "opcode": 78,
+          "index": 1,
+          "logical_hex": "0e004e00000000a27f903a02c90a",
+          "body_hex": "00a27f903a02c90a"
+        },
+        {
+          "seconds": 44.811,
+          "connection": 2,
+          "opcode": 35,
+          "index": 2,
+          "logical_hex": "060023000000",
+          "body_hex": ""
+        }
+      ],
+      "world_state_sha256": "e71489cdb3d5e52dc3e3fdc5368774c95d57174e03c252212cd15d3b3481272b",
+      "application_state": 2,
+      "current_zone": 97,
+      "state_errors": {}
+    },
+    {
+      "run": "qeon/artifacts/boot-primary-pirke-input-01",
+      "evidence_id": "ev_8d46838261e2dc451e95ec28e03755678e2e7825bf10cabf670bb895ae44125d",
+      "summary_sha256": "5689cffbc03452ec53baca353d1f4cdde7eee897562aa9fb481955561d634eb7",
+      "elapsed_seconds": 82.726,
+      "error": null,
+      "source_sha256": "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f",
+      "source_sha256_after": "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f",
+      "tool_sha256": {
+        "assets.py": "fca4fdc144e65e8540314199702cfd5f19eb88f208b6f525163c697d5d5eec47",
+        "boot_probe.py": "545613d3aaca054d12661eac082e71fc9adced28a81b54cf79fd9203ae3cf254",
+        "process_image.py": "0efbbc9c78d39e57eb582920bcde3c4cdf45932c36f9845bbab6f20305d14585",
+        "lab_startup.py": "1039019069718f2841bb6a249a8bb1f9930fd88fe061ad2b0eef2e82d6fcbc17",
+        "boot-primary.sh": "3efd7bd0f4f145ffafeb0b8ad69f4a519814d2022acc3c3332846158347e782a",
+        "fixture_peer.py": "f915b5d0e81fb5985659b7a78d6749673c31355e9b8c631d16d513a4534778ec",
+        "codec_peer.py": "3c092a9deabe42abcaa519ecd482322de61c4c5a74f6dd0642a32b9fe4065148",
+        "wire_codec.cjs": "7a028118ecc111e238e6f0b215702adb5d1c0e1921ac376227de2eb34dfc3dac",
+        "interactive_server.py": "40c69660da8d7d474a8db63fbc4d01cbf531324f6d4bd95dfce82a672d6b6210",
+        "world_state.py": "30692e06f9f19df35d514ddbcafd8c437f17864c8f1c49e1c7ec586208b37208",
+        "world_packets.cjs": "80677e9f9aab5fee85a044a325f0dbf41f05dc2374dae6088f35d74db8d7af1c"
+      },
+      "client_requests": [
+        {
+          "seconds": 8.516,
+          "connection": 1,
+          "opcode": 3,
+          "index": 0,
+          "logical_hex": "0e000300000007091100e8030000",
+          "body_hex": "07091100e8030000"
+        },
+        {
+          "seconds": 14.25,
+          "connection": 1,
+          "opcode": 4,
+          "index": 1,
+          "logical_hex": "0a000400000001000000",
+          "body_hex": "01000000"
+        },
+        {
+          "seconds": 20.04,
+          "connection": 1,
+          "opcode": 10,
+          "index": 2,
+          "logical_hex": "0b000a0000000100000001",
+          "body_hex": "0100000001"
+        },
+        {
+          "seconds": 20.051,
+          "connection": 1,
+          "opcode": 18,
+          "index": 1,
+          "logical_hex": "060012000000",
+          "body_hex": ""
+        },
+        {
+          "seconds": 31.766,
+          "connection": 1,
+          "opcode": 17,
+          "index": 2,
+          "logical_hex": "0c0011000000746573746500",
+          "body_hex": "746573746500"
+        },
+        {
+          "seconds": 37.419,
+          "connection": 1,
+          "opcode": 19,
+          "index": 3,
+          "logical_hex": "150013000000000000000000000000746573746500",
+          "body_hex": "000000000000000000746573746500"
+        },
+        {
+          "seconds": 43.06,
+          "connection": 1,
+          "opcode": 21,
+          "index": 4,
+          "logical_hex": "0b00150000000100000000",
+          "body_hex": "0100000000"
+        },
+        {
+          "seconds": 44.059,
+          "connection": 2,
+          "opcode": 11,
+          "index": 0,
+          "logical_hex": "2a000b000000010000000000000000000000000000000000000000000000000000000000000000000000",
+          "body_hex": "010000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "seconds": 44.076,
+          "connection": 1,
+          "opcode": 227,
+          "index": 5,
+          "logical_hex": "1b00e3000000070000000000000000000000000000000000000000",
+          "body_hex": "070000000000000000000000000000000000000000"
+        },
+        {
+          "seconds": 44.562,
+          "connection": 2,
+          "opcode": 78,
+          "index": 1,
+          "logical_hex": "0e004e00000000a27f903a02c90a",
+          "body_hex": "00a27f903a02c90a"
+        },
+        {
+          "seconds": 44.563,
+          "connection": 2,
+          "opcode": 35,
+          "index": 2,
+          "logical_hex": "060023000000",
+          "body_hex": ""
+        },
+        {
+          "seconds": 55.712,
+          "connection": 2,
+          "opcode": 72,
+          "index": 3,
+          "logical_hex": "1000480000000ea37f903a02c90ac201",
+          "body_hex": "0ea37f903a02c90ac201"
+        },
+        {
+          "seconds": 58.782,
+          "connection": 2,
+          "opcode": 70,
+          "index": 4,
+          "logical_hex": "0e00460000000edb74903a82c40a",
+          "body_hex": "0edb74903a82c40a"
+        }
+      ],
+      "world_state_sha256": "1c567ab39f18c307cd023fdcf4a71fb2046f5ed74b8bb3aed6a4b7e5343f8530",
+      "application_state": 2,
+      "current_zone": 97,
+      "state_errors": {},
+      "screenshot": {
+        "file": "screenshots/primary-qeon-pirke-walk.png",
+        "sha256": "e8f7c758d16072f16137191246914622f08a32aa9b7aa8172c6346d9103df807"
+      }
+    },
+    {
+      "run": "qeon/artifacts/boot-primary-pirke-cash-02",
+      "evidence_id": "ev_9097c2b806c1e699ad6e7981f9868abdbee9bc9bbc18982645dba4e8f6cbc2ed",
+      "summary_sha256": "834341b5f4fd12561f4e164aee2a42de1e0dbaafd02dc049dabbd68f3e37c81d",
+      "elapsed_seconds": 82.58,
+      "error": null,
+      "source_sha256": "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f",
+      "source_sha256_after": "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f",
+      "tool_sha256": {
+        "assets.py": "fca4fdc144e65e8540314199702cfd5f19eb88f208b6f525163c697d5d5eec47",
+        "boot_probe.py": "545613d3aaca054d12661eac082e71fc9adced28a81b54cf79fd9203ae3cf254",
+        "process_image.py": "0efbbc9c78d39e57eb582920bcde3c4cdf45932c36f9845bbab6f20305d14585",
+        "lab_startup.py": "1039019069718f2841bb6a249a8bb1f9930fd88fe061ad2b0eef2e82d6fcbc17",
+        "boot-primary.sh": "3efd7bd0f4f145ffafeb0b8ad69f4a519814d2022acc3c3332846158347e782a",
+        "fixture_peer.py": "f915b5d0e81fb5985659b7a78d6749673c31355e9b8c631d16d513a4534778ec",
+        "codec_peer.py": "3c092a9deabe42abcaa519ecd482322de61c4c5a74f6dd0642a32b9fe4065148",
+        "wire_codec.cjs": "7a028118ecc111e238e6f0b215702adb5d1c0e1921ac376227de2eb34dfc3dac",
+        "interactive_server.py": "2efd45510af1b64cb0f9547cae9e276e3b902b2a840601612e17b4289ad2b92c",
+        "world_state.py": "8c78175239d7f1ad2f0868636918e23464737721730a689f72dd8a413fdfb62f",
+        "world_packets.cjs": "e970ad5ae7c281d30a613172f62c7bf19fba1804903e2f555caf71ab291b9bf7"
+      },
+      "client_requests": [
+        {
+          "seconds": 43.528,
+          "connection": 2,
+          "opcode": 11,
+          "index": 0,
+          "logical_hex": "2a000b000000010000000000000000000000000000000000000000000000000000000000000000000000",
+          "body_hex": "010000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "world_state_sha256": "2f91ad71bcf066d41e17ee1c19ed95123e54345383a448d856f682d4edc3808d",
+      "application_state": 2,
+      "current_zone": 97,
+      "wallet_gold": 300000000,
+      "cash": {
+        "cash": 300000000,
+        "point": 0,
+        "total": 300000000,
+        "connected": 1
+      },
+      "state_errors": [],
+      "screenshot": "qeon/artifacts/boot-primary-pirke-cash-02/screen-final.png"
+    },
+    {
+      "run": "qeon/artifacts/boot-primary-pirke-items-01",
+      "evidence_id": "ev_5052b118e339ecde134970ac25daccf9ba8ba3de0dff5b277ed55739073673cc",
+      "summary_sha256": "881e017e01fa2cba0f2dce3b63b01b1c569f99986d2276f3899e141e15e650cb",
+      "elapsed_seconds": 83.037,
+      "error": null,
+      "source_sha256": "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f",
+      "source_sha256_after": "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f",
+      "tool_sha256": {
+        "assets.py": "fca4fdc144e65e8540314199702cfd5f19eb88f208b6f525163c697d5d5eec47",
+        "boot_probe.py": "545613d3aaca054d12661eac082e71fc9adced28a81b54cf79fd9203ae3cf254",
+        "process_image.py": "0efbbc9c78d39e57eb582920bcde3c4cdf45932c36f9845bbab6f20305d14585",
+        "lab_startup.py": "1039019069718f2841bb6a249a8bb1f9930fd88fe061ad2b0eef2e82d6fcbc17",
+        "boot-primary.sh": "3efd7bd0f4f145ffafeb0b8ad69f4a519814d2022acc3c3332846158347e782a",
+        "fixture_peer.py": "f915b5d0e81fb5985659b7a78d6749673c31355e9b8c631d16d513a4534778ec",
+        "codec_peer.py": "3c092a9deabe42abcaa519ecd482322de61c4c5a74f6dd0642a32b9fe4065148",
+        "wire_codec.cjs": "7a028118ecc111e238e6f0b215702adb5d1c0e1921ac376227de2eb34dfc3dac",
+        "interactive_server.py": "2efd45510af1b64cb0f9547cae9e276e3b902b2a840601612e17b4289ad2b92c",
+        "world_state.py": "891a74b783b7593b209562c1dd2b3781aefc73556238a82eb7edca1d0926cd5d",
+        "world_packets.cjs": "8adde9a889c1637610dbd97f944a6bca3a7dcc355740a369ad6fd1b1d93e1885"
+      },
+      "client_requests": [
+        {
+          "seconds": 45.076,
+          "connection": 2,
+          "opcode": 11,
+          "index": 0,
+          "logical_hex": "2a000b000000010000000000000000000000000000000000000000000000000000000000000000000000",
+          "body_hex": "010000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "world_state_sha256": "db777bf197b47b22bf4a4994d5276f1602e097298822bd788d7c557eb14b4fa2",
+      "application_state": 2,
+      "current_zone": 97,
+      "wallet_gold": 300000000,
+      "cash": {
+        "cash": 300000000,
+        "point": 0,
+        "total": 300000000,
+        "connected": 1
+      },
+      "bag_items": [
+        {
+          "slot": 0,
+          "type": 4,
+          "content": 1,
+          "count": 40
+        },
+        {
+          "slot": 1,
+          "type": 4,
+          "content": 21,
+          "count": 40
+        }
+      ],
+      "state_errors": [],
+      "screenshot": "qeon/artifacts/boot-primary-pirke-items-01/screen-final.png"
+    }
+  ],
+  "current_fixture_sha256": {
+    "world-native.json": "b3827572680f22b4569225f40817e5d5634d066dcacda2359c66f25dbb8f1ee1",
+    "world-pirke.json": "f148bd2e14d6baac4ac2fb1f4632b3ea1fed316614ba619a51492836fd133124",
+    "world-pirke-npc.json": "21a0aa3e5c25a8f2cacb6ce2a23af91a1a76dd816b0746b798bf67faeeda3244"
+  }
+}

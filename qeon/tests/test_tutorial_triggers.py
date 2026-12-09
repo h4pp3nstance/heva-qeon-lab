@@ -1,0 +1,858 @@
+"""Tutorial collision boxes: geometry, edge-triggering and the EF_* handlers.
+
+The recorded server zone script binds 26 MIF collision boxes to EF_* handlers
+(qeon/catalog/tutorial-driver.json). The lab responder tests the client's own
+position reports against those boxes and answers a rising edge with the
+handler's RunClientScript as S2C 0x6c -- the packet verified end to end in
+qeon/artifacts/tutorial-scene-01. These tests pin that logic without a socket or
+the game client.
+"""
+
+from pathlib import Path
+import contextlib
+import io
+import json
+import sys
+import tempfile
+import threading
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import interactive_server as lab  # noqa: E402
+
+CATALOG = lab.TUTORIAL_CATALOG
+SPEC = lab.TUTORIAL_DRIVER
+EVENTS = lab.TUTORIAL_EVENTS
+
+
+def logical_frame(proto: int, body_hex: str) -> str:
+    body = bytes.fromhex(body_hex)
+    header = (6 + len(body)).to_bytes(2, "little") + proto.to_bytes(2, "little") + b"\x00\x00"
+    return (header + body).hex()
+
+
+def pack_position(x: int, z: int, y: int, heading: int = 0) -> str:
+    value = ((heading & 0x1FF) | ((x & 0x7FFFF) << 9) | ((z & 0x7FFFF) << 28)
+             | ((y & 0x1FFFF) << 47))
+    return value.to_bytes(8, "little").hex()
+
+
+def position_frame(proto: int, packed_hex: str) -> str:
+    # 0x48 carries a trailing u16 (10-byte body); the other carriers are 8-byte.
+    body = packed_hex + ("0000" if proto == 0x48 else "")
+    return logical_frame(proto, body)
+
+
+def spawn_frame(map_id: int, packed_hex: str) -> str:
+    body = bytearray(48)
+    body[0:4] = (1).to_bytes(4, "little")
+    body[38:40] = map_id.to_bytes(2, "little")
+    body[40:48] = bytes.fromhex(packed_hex)
+    return logical_frame(0x15, body.hex())
+
+
+# Catalog placements (MIF x, height y, z) used below.
+SPAWN = pack_position(8062, 1289, 4789)        # inside Key_Dev_M1_TipBox1
+SCENE_BOX = pack_position(8017, 3383, 5491)    # inside Key_Dev_M1_SCEBox1
+TIPBOX5 = pack_position(8539, 4191, 5498)      # Key_Dev_M1_TipBox5, off at init
+COLBOX8 = pack_position(5956, 4550, 5486)      # Key_Dev_M1_ColBox8 -> EF_Scene07
+PORTAL_SOUTH = pack_position(8010, 5371, 5470)  # south of the 500-unit Portal box
+PORTAL_NORTH = pack_position(8010, 6644, 5470)  # north of it, one report later
+
+
+class StubWorker:
+    """Records client-script requests and answers with a marker wire."""
+
+    def __init__(self, ok=True):
+        self.requests = []
+        self.ok = ok
+
+    def build(self, request):
+        self.requests.append(request)
+        if not self.ok:
+            raise RuntimeError("stub rejected")
+        kind = request["kind"]
+        wire = {"zone-pause": b"pause-wire",
+                "object-activate": b"activate-wire" if request.get("state", 1)
+                else b"deactivate-wire",
+                "entry": b"entry-wire", "message": b"message-wire",
+                "damage": b"damage-wire", "entity-spawn": b"entity-spawn"}.get(kind, b"script-wire")
+        return {"ok": True, "kind": kind, "proto": 0x6C, "frames": 1, "wire": wire,
+                "scene": request.get("scene") or request.get("zone"),
+                "mapId": 4 if kind == "entry" else None}
+
+
+class BoxGeometryTest(unittest.TestCase):
+    def test_axis_aligned_extents_and_the_vertical_band(self):
+        box = {"x": 0, "z": 0, "y": 1000, "heading": 0,
+               "dx": 2500, "dy": 150, "dz": 900, "radius": None}
+        self.assertTrue(lab.inside_tutorial_box(box, 1200, 400, 1010))
+        self.assertFalse(lab.inside_tutorial_box(box, 1300, 0, 1000))  # past dx/2
+        self.assertFalse(lab.inside_tutorial_box(box, 0, 500, 1000))   # past dz/2
+        # The MIF y may be the box base or its centre; the band accepts the
+        # adjacent unit of the same corridor floor but not the next storey.
+        edge = 1000 + 75 + lab.TUTORIAL_VERTICAL_SLACK_UNITS
+        self.assertTrue(lab.inside_tutorial_box(box, 0, 0, edge))
+        self.assertFalse(lab.inside_tutorial_box(box, 0, 0, edge + 1))
+        self.assertFalse(lab.inside_tutorial_box(box, 0, 0, 1300))
+
+    def test_rotated_box_uses_its_own_axes(self):
+        box = {"x": 0, "z": 0, "y": 1000, "heading": 90,
+               "dx": 2500, "dy": 150, "dz": 900, "radius": None}
+        # A 90-degree yaw puts the long axis on z; the short axis on x.
+        self.assertTrue(lab.inside_tutorial_box(box, 0, 1200, 1000))
+        self.assertFalse(lab.inside_tutorial_box(box, 1200, 0, 1000))
+
+    def test_huge_rows_fall_back_to_a_radius(self):
+        box = {"x": 0, "z": 0, "y": 1000, "heading": 0, "dx": 0, "dy": 0, "dz": 0,
+               "radius": lab.TUTORIAL_HUGE_RADIUS_UNITS}
+        self.assertTrue(lab.inside_tutorial_box(box, 400, 0, 1000))
+        self.assertFalse(lab.inside_tutorial_box(box, 600, 0, 1000))
+
+    def test_catalog_geometry_matches_the_mif_rows(self):
+        spec = json.loads(SPEC.read_text())
+        objects = lab.load_tutorial_objects(CATALOG)
+        boxes = lab.load_tutorial_boxes(spec, objects)
+        self.assertEqual(len(boxes), len(spec["bindings"]))
+        sce = boxes["Key_Dev_M1_SCEBox1"]
+        self.assertEqual((sce["x"], sce["y"], sce["z"], sce["dx"], sce["dy"], sce["dz"],
+                          sce["radius"]),
+                         (8017, 5494, 3383, 2500, 150, 900, None))
+        huge = boxes["Key_Dev_M1_HUGEBox1"]
+        self.assertEqual((huge["dx"], huge["radius"]), (0, lab.TUTORIAL_HUGE_RADIUS_UNITS))
+        # The player spawns inside the first tip box -- that is what starts the
+        # recorded tip chain in the original tutorial.
+        self.assertTrue(lab.inside_tutorial_box(boxes["Key_Dev_M1_TipBox1"],
+                                               8062, 1289, 4788))
+
+
+class TutorialTriggersTest(unittest.TestCase):
+    def make_triggers(self, worker=None, clock=None, events=None):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.events = []
+        self.worker = worker or StubWorker()
+        spec = json.loads(SPEC.read_text())
+        objects = lab.load_tutorial_objects(CATALOG)
+        boxes = lab.load_tutorial_boxes(spec, objects)
+        # A fixed clock keeps the entry-scene timer (TUTORIAL_ENTRY_SCENE_DELAY
+        # after arming) in the future unless a test advances it on purpose.
+        triggers = lab.TutorialTriggers(self.worker, 2, boxes, objects, spec,
+                                        Path(directory.name) / "tutorial.jsonl",
+                                        self.events.append,
+                                        clock=clock or (lambda: 100.0),
+                                        events=events if events is not None else
+                                        json.loads(EVENTS.read_text()),
+                                        stats=json.loads(lab.TUTORIAL_NPC_STATS.read_text()),
+                                        state=lambda: {"gold": 7, "cash": 9, "items": [],
+                                                       "headers": []})
+        self.addCleanup(triggers.trigger_log.close)
+        return triggers
+
+    def fires(self):
+        return [event for event in self.events if event["kind"] == "tutorial_trigger"]
+
+    def test_platform_status_syncs_periodically_via_the_scheduler(self):
+        # The TU_Step platform (id 3502) only moves while the server keeps
+        # sending its S2C 0x3d status (3, 0): the live capture repeats it
+        # every ~4.7 s. set_scheduler arms the chain on the deferred slot,
+        # each tick re-arms the next one, and a newer scheduler or a warp
+        # out of the tutorial map ends/skips the send without killing it.
+        triggers = self.make_triggers()
+        scheduled = []
+        triggers.set_scheduler(
+            lambda delay, step, reply: scheduled.append((delay, step, reply)))
+        # The platform sync is armed first; the fountain tick and the
+        # floor-fire cycle ride the same scheduler after it (see
+        # set_scheduler).
+        self.assertEqual(len(scheduled), 3)
+        delay, step, reply = scheduled[0]
+        self.assertEqual(delay, lab.TUTORIAL_PLATFORM_SYNC_FIRST_DELAY)
+        self.assertEqual(step, "tutorial:object-status:3502")
+        self.assertEqual(scheduled[1][1], "tutorial:water-tick:3503")
+        self.assertEqual(scheduled[1][0], lab.TUTORIAL_WATER_TICK_SECONDS)
+        self.assertEqual(scheduled[2][1], "tutorial:fire-columns")
+        self.assertEqual(scheduled[2][0],
+                         lab.TUTORIAL_FIRE_FIRST_DELAY_SECONDS)
+        self.assertEqual(reply(), b"script-wire")
+        self.assertEqual(self.worker.requests,
+                         [{"kind": "object-status", "objectId": 3502,
+                           "state": 3, "flags": 0}])
+        self.assertEqual(len(scheduled), 4)
+        self.assertEqual(scheduled[3][0], lab.TUTORIAL_PLATFORM_SYNC_INTERVAL)
+        # Outside the tutorial map the tick sends nothing but stays armed.
+        triggers.map_state = {"map_id": 97}
+        skipped = []
+        triggers.set_scheduler(
+            lambda delay, step, reply: skipped.append((delay, step, reply)))
+        self.assertIsNone(skipped[0][2]())
+        self.assertEqual(len(skipped), 4)
+        self.assertEqual(len(self.worker.requests), 1)
+        # The superseded chain from the first scheduler is dead.
+        self.assertIsNone(scheduled[3][2]())
+
+    def test_water_up_fountain_bounces_from_the_pit_on_a_cooldown(self):
+        # TU_water_up (device 3503): the recorded server answers a grounded
+        # report in the pit with 0x5e LINK_TO_DEVICE (start == end == the
+        # reported position) then 0x3d status (0, 0x4000) -- live t=139.751
+        # for the report at (14179, 14848, 5161) heading 276, repeated at
+        # t=141.809 and t=144.442. The lab fires the same pair, throttled by
+        # the 2 s cooldown, and stays silent on the floor above the pit.
+        now = [100.0]
+        triggers = self.make_triggers(clock=lambda: now[0])
+        pit = pack_position(14179, 14848, 5161, 276)
+        upper = pack_position(14115, 14838, 5788)
+
+        def water_steps(out):
+            return [step for step, _wire in out
+                    if step.startswith(("tutorial:water-link:",
+                                         "tutorial:object-status:3503"))]
+
+        out = triggers.answer({"opcode": 0x48,
+                               "logicalHex": position_frame(0x48, pit)})
+        self.assertEqual(water_steps(out),
+                         ["tutorial:water-link:3503",
+                          "tutorial:object-status:3503"])
+        position = {"x": 14179, "y": 5161, "z": 14848, "heading": 276}
+        self.assertEqual([request for request in self.worker.requests
+                          if request["kind"] in ("device-link", "object-status")],
+                         [{"kind": "device-link", "characterId": 1,
+                           "deviceId": 3503, "start": position, "end": position,
+                           "followMove": False},
+                          {"kind": "object-status", "objectId": 3503,
+                           "state": 0, "flags": 0x4000}])
+        self.assertIn({"kind": "tutorial_water_up", "object_id": 3503,
+                       "position": [14179, 14848, 5161]}, self.events)
+        # A second report inside the cooldown does not bounce again.
+        out = triggers.answer({"opcode": 0x48,
+                               "logicalHex": position_frame(0x48, pit)})
+        self.assertEqual(water_steps(out), [])
+        # Past the cooldown the fountain fires again.
+        now[0] += lab.TUTORIAL_WATER_COOLDOWN_SECONDS + 0.1
+        out = triggers.answer({"opcode": 0x48,
+                               "logicalHex": position_frame(0x48, pit)})
+        self.assertEqual(len(water_steps(out)), 2)
+        # The floor above the pit (same x/z, y=5788) never fires it.
+        now[0] += lab.TUTORIAL_WATER_COOLDOWN_SECONDS + 0.1
+        out = triggers.answer({"opcode": 0x46,
+                               "logicalHex": position_frame(0x46, upper)})
+        self.assertEqual(water_steps(out), [])
+        # Falling through the band between pit floor and rim steps
+        # (y=5200) does not fire either: firing mid-fall cancels the
+        # downward momentum and the bounce comes up short.
+        now[0] += lab.TUTORIAL_WATER_COOLDOWN_SECONDS + 0.1
+        falling = pack_position(14119, 14854, 5200, 276)
+        out = triggers.answer({"opcode": 0x46,
+                               "logicalHex": position_frame(0x46, falling)})
+        self.assertEqual(water_steps(out), [])
+
+    def test_water_tick_rebounces_a_player_standing_in_the_pit(self):
+        # The client only reports position at move start/stop, so a player
+        # who lands in the pit and stands still never generates the report
+        # the report-driven path fires on (user report 9 Des: landed in
+        # the pit, no second bounce). The scheduler tick re-tests the last
+        # reported position: inside the grounded pit volume and past the
+        # cooldown it returns the same link+status pair concatenated.
+        now = [100.0]
+        triggers = self.make_triggers(clock=lambda: now[0])
+        pit = pack_position(14179, 14848, 5161, 276)
+        triggers.answer({"opcode": 0x48,
+                         "logicalHex": position_frame(0x48, pit)})
+        self.assertEqual(len(self.worker.requests), 2)
+        scheduled = []
+        triggers.set_scheduler(
+            lambda delay, step, reply: scheduled.append((delay, step, reply)))
+        tick = next(reply for _delay, step, reply in scheduled
+                    if step == "tutorial:water-tick:3503")
+        # Still inside the cooldown: the tick re-arms but sends nothing.
+        self.assertIsNone(tick())
+        now[0] += lab.TUTORIAL_WATER_COOLDOWN_SECONDS + 0.1
+        self.assertEqual(tick(), b"script-wirescript-wire")
+        self.assertEqual([request["kind"] for request in self.worker.requests],
+                         ["device-link", "object-status",
+                          "device-link", "object-status"])
+        # The tick re-armed itself with the water tick interval.
+        rearmed = [entry for entry in scheduled
+                   if entry[1] == "tutorial:water-tick:3503"]
+        self.assertEqual(rearmed[-1][0], lab.TUTORIAL_WATER_TICK_SECONDS)
+        # A superseded scheduler's tick chain is dead.
+        triggers.set_scheduler(lambda delay, step, reply: None)
+        self.assertIsNone(tick())
+
+    def test_cannon_r_launches_on_entry_and_rearms_on_exit(self):
+        # BG_cannon_R_silver (id 2201): live t=150.942 answers the report
+        # at (12401, 16835, 5930) heading 335 with 0x3d status (1, 0) then
+        # 0x5e LINK_TO_DEVICE to the TG_hand marker (8943, 6434, 18115).
+        # The lab mirrors that pair (its device-link reply carries the
+        # unlocking 0x46), edge-triggered: staying inside does not
+        # relaunch, walking out re-arms.
+        triggers = self.make_triggers(clock=lambda: 100.0)
+        at_cannon = pack_position(12401, 16835, 5930, 335)
+        away = pack_position(13030, 16547, 5787, 305)
+
+        def cannon_steps(out):
+            return [step for step, _wire in out
+                    if step.startswith(("tutorial:cannon-link:",
+                                         "tutorial:object-status:2201"))]
+
+        out = triggers.answer({"opcode": 0x46,
+                               "logicalHex": position_frame(0x46, at_cannon)})
+        self.assertEqual(cannon_steps(out),
+                         ["tutorial:object-status:2201",
+                          "tutorial:cannon-link:2201"])
+        start = {"x": 12401, "y": 5930, "z": 16835, "heading": 335}
+        self.assertEqual([request for request in self.worker.requests
+                          if request["kind"] in ("device-link", "object-status")],
+                         [{"kind": "object-status", "objectId": 2201,
+                           "state": 1, "flags": 0},
+                          {"kind": "device-link", "characterId": 1,
+                           "deviceId": 2201, "start": start,
+                           "end": {"x": 8943, "y": 6434, "z": 18115,
+                                   "heading": 335}}])
+        self.assertIn({"kind": "tutorial_cannon", "object_id": 2201,
+                       "position": [12401, 16835, 5930],
+                       "dest": [8943, 18115, 6434]}, self.events)
+        # Still inside: no relaunch.
+        out = triggers.answer({"opcode": 0x46,
+                               "logicalHex": position_frame(0x46, at_cannon)})
+        self.assertEqual(cannon_steps(out), [])
+        # Out on the platforms, then back in: fires again.
+        triggers.answer({"opcode": 0x46,
+                         "logicalHex": position_frame(0x46, away)})
+        out = triggers.answer({"opcode": 0x46,
+                               "logicalHex": position_frame(0x46, at_cannon)})
+        self.assertEqual(len(cannon_steps(out)), 2)
+
+    def test_gate_warp_reenters_map36_at_the_m4_spawn(self):
+        # BG_gate_ff_01 (7207,6440,18058): live t=159.645 report
+        # (7238,18117,6452) draws the map-36 re-entry 8 ms later (0x15
+        # spawn (3221,16291,6271) + spawn burst); the report ~204 units
+        # out at t=159.375 drew none. The lab answers with the generated
+        # entry bundle: live device subset + walkable entities, one-way.
+        triggers = self.make_triggers(clock=lambda: 100.0)
+        near = pack_position(7377, 18171, 6424, 248)
+        at_gate = pack_position(7238, 18117, 6452, 294)
+        out = triggers.answer({"opcode": 0x46,
+                               "logicalHex": position_frame(0x46, near)})
+        self.assertEqual([step for step, _wire in out
+                          if step == "tutorial:gate-warp"], [])
+        out = triggers.answer({"opcode": 0x46,
+                               "logicalHex": position_frame(0x46, at_gate)})
+        self.assertEqual([step for step, _wire in out
+                          if step == "tutorial:gate-warp"],
+                         ["tutorial:gate-warp"])
+        requests = [request for request in self.worker.requests
+                    if request["kind"] == "entry"]
+        self.assertEqual(len(requests), 1)
+        request = requests[0]
+        self.assertEqual(request["scene"], "tutorial")
+        self.assertEqual(request["position"],
+                         {"x": 3221, "y": 6271, "z": 16291, "heading": 0})
+        self.assertEqual(request["mobs"], [])
+        devices = {device["id"]: device for device in request["devices"]}
+        self.assertEqual(devices[2200],
+                         {"row": 799, "id": 2200, "fieldC": 0, "tail": 0,
+                          "x": 1900, "y": 6320, "z": 7840, "heading": 335})
+        self.assertEqual(devices[3502]["fieldC"], 3)
+        self.assertEqual(devices[3503]["tail"], 0x40)
+        # The floor-fire columns ride the re-entry burst too (live spawns
+        # ids 5602-5613 at both entries; no status frame ever names them).
+        self.assertEqual(devices[5602]["row"], 527)
+        self.assertEqual(devices[5613]["row"], 527)
+        npc_ids = {npc["id"] for npc in request["npcs"]}
+        self.assertTrue(npc_ids)
+        self.assertNotIn(2000, npc_ids)  # Kasias1 is scene-lazy, not entry set
+        # BG wyvern pair seq8/9: live never spawns it (entry or re-entry),
+        # so the arena keeps no second fire-breathing wyvern.
+        self.assertNotIn(2008, npc_ids)
+        self.assertNotIn(2009, npc_ids)
+        # BG LINK templates (3004) render as second wyverns in the lab
+        # client; the visible 3005 partners stay, the LINK rows go.
+        self.assertTrue(all(npc["templateIndex"] != 3004
+                            for npc in request["npcs"]))
+        # Headings ride along verbatim (live raw == MIF degrees number),
+        # not the old heading-0 default.
+        bg2010 = next(npc for npc in request["npcs"] if npc["id"] == 2010)
+        self.assertEqual(bg2010["position"]["heading"], 110)
+        warp = [event for event in self.events
+                if event["kind"] == "tutorial_gate_warp"]
+        self.assertEqual(len(warp), 1)
+        self.assertEqual(warp[0]["position"], [7238, 18117, 6452])
+        self.assertEqual(warp[0]["spawn"], [3221, 16291, 6271])
+        # One-way: standing on the pad again does not re-enter.
+        out = triggers.answer({"opcode": 0x46,
+                               "logicalHex": position_frame(0x46, at_gate)})
+        self.assertEqual([step for step, _wire in out
+                          if step == "tutorial:gate-warp"], [])
+
+    def test_fire_columns_cycle_periodically_from_the_scheduler(self):
+        # TR_FIRE_UP_2 columns (ids 5602-5613) spawn in both entries, but
+        # the lab client then shows only their smoke base (run 111139).
+        # The trap cycle is ambient -- erupt, short pause, erupt again --
+        # not a one-shot on approach (user correction 9 Des: stepped on
+        # once, never again). So no position report fires a column; the
+        # scheduler tick re-sends status (3, 0) for all twelve columns
+        # every cycle, like the TU_Step platform sync.
+        triggers = self.make_triggers(clock=lambda: 100.0)
+        near_fire = pack_position(12779, 6500, 6200, 315)
+        triggers.answer({"opcode": 0x46,
+                         "logicalHex": position_frame(0x46, near_fire)})
+        self.assertEqual([request for request in self.worker.requests
+                          if request["kind"] == "object-status"], [])
+        scheduled = []
+        triggers.set_scheduler(
+            lambda delay, step, reply: scheduled.append((delay, step, reply)))
+        fire = next(reply for delay, step, reply in scheduled
+                    if step == "tutorial:fire-columns")
+        first_delay = next(delay for delay, step, _reply in scheduled
+                           if step == "tutorial:fire-columns")
+        self.assertEqual(first_delay, lab.TUTORIAL_FIRE_FIRST_DELAY_SECONDS)
+        expected = [{"kind": "object-status", "objectId": object_id,
+                     "state": lab.TUTORIAL_FIRE_STATUS_STATE, "flags": 0}
+                    for object_id in range(5602, 5614)]
+        self.assertEqual(fire(), b"script-wire" * 12)
+        self.assertEqual(self.worker.requests, expected)
+        self.assertIn({"kind": "tutorial_fire_status",
+                       "object_ids": list(range(5602, 5614))}, self.events)
+        # Each tick re-arms itself with the cycle interval, and the next
+        # tick erupts again (appear > pause > appear).
+        rearmed = [entry for entry in scheduled
+                   if entry[1] == "tutorial:fire-columns"]
+        self.assertEqual(rearmed[-1][0], lab.TUTORIAL_FIRE_CYCLE_SECONDS)
+        self.assertEqual(fire(), b"script-wire" * 12)
+        self.assertEqual(self.worker.requests, expected * 2)
+        # Outside map 36 the tick sends nothing but stays armed, and a
+        # superseded scheduler's chain is dead.
+        triggers.map_state = {"map_id": 97}
+        self.assertIsNone(fire())
+        triggers.set_scheduler(lambda delay, step, reply: None)
+        self.assertIsNone(fire())
+
+    def test_spawn_fires_the_first_tip_box_and_its_timer(self):
+        now = [100.0]
+        triggers = self.make_triggers(clock=lambda: now[0])
+        self.assertEqual(triggers.answer(
+            {"opcode": 0x4E, "logicalHex": position_frame(0x4E, SPAWN)}),
+            [("tutorial:object:Key_Dev_M1_TipBox1", b"deactivate-wire"),
+             ("tutorial:object:Key_Eff_M1_Arrow2", b"activate-wire")])
+        fire = self.fires()[0]
+        self.assertEqual((fire["origin"], fire["handler"]),
+                         ("Key_Dev_M1_TipBox1", "EF_TIP_CONTROL"))
+        self.assertEqual(fire["delivered"], ["object off:Key_Dev_M1_TipBox1",
+                                              "object on:Key_Eff_M1_Arrow2",
+                                              "timer:TF_DELAY_TIP_CONTROL+1s"])
+        self.assertEqual(fire["pending"], [])
+        self.assertNotIn("Key_Dev_M1_TipBox1", triggers.armed)
+        # Standing inside does not re-fire the box (edge triggered, and the
+        # handler disabled its own box anyway).
+        self.assertEqual(triggers.answer(
+            {"opcode": 0x46, "logicalHex": position_frame(0x46, SPAWN)}), [])
+        self.assertEqual(len(self.fires()), 1)
+        # One second later the handler's own timer asks for TIP_CONRTOL2, which
+        # the zone event table resolves to the tip TIP_Tutorial001.
+        now[0] = 101.5
+        self.assertEqual(triggers.answer(
+            {"opcode": 0x46, "logicalHex": position_frame(0x46, SPAWN)}),
+            [("tutorial:tip:TIP_Tutorial001", b"message-wire")])
+        timer = [fire for fire in self.fires()
+                 if fire["origin"] == "timer:TF_DELAY_TIP_CONTROL"][0]
+        # The zone event table resolves TIP_CONRTOL2 to the tip TIP_Tutorial001,
+        # which the client shows from S2C 0x33 subtype 0x08.
+        self.assertEqual(timer["pending"], [])
+        self.assertEqual(timer["delivered"], ["event:TIP_CONRTOL2"])
+
+    def test_entry_scene_plays_after_the_recorded_delay(self):
+        # The recorded zone script never starts scene 1; the recorded server's
+        # quest layer did (captures/sesi-referensi: 0x15 at t=1.105,
+        # 0x6c "Z36_Event001" at t=2.938), so the driver carries it as its own
+        # synthetic handler and plays it once.
+        now = [100.0]
+        triggers = self.make_triggers(clock=lambda: now[0])
+        frame = {"opcode": 0x4E, "logicalHex": position_frame(0x4E, SPAWN)}
+        self.assertEqual(triggers.answer(frame),
+                         [("tutorial:object:Key_Dev_M1_TipBox1", b"deactivate-wire"),
+                          ("tutorial:object:Key_Eff_M1_Arrow2", b"activate-wire")])
+        now[0] = 100.0 + lab.TUTORIAL_ENTRY_SCENE_DELAY
+        self.assertEqual(triggers.answer(frame),
+                         [("tutorial:tip:TIP_Tutorial001", b"message-wire"),
+                          ("tutorial:Z36_Event001", b"script-wire"),
+                          ("tutorial:pause:on", b"pause-wire")])
+        self.assertTrue(triggers.paused)
+        self.assertEqual(self.worker.requests[3],
+                         {"kind": "client-script", "name": "Z36_Event001",
+                          "position": {"x": 8032, "y": 5453, "z": 5383, "heading": 0}})
+        fire = [fire for fire in self.fires()
+                if fire["origin"] == f"timer:{lab.TUTORIAL_ENTRY_SCENE_HANDLER}"][0]
+        self.assertEqual(fire["delivered"], ["script:Z36_Event001", "pause:on"])
+        # One shot: no timer left behind, nothing queued on later frames.
+        now[0] += 10.0
+        self.assertEqual(triggers.answer(frame), [])
+        self.assertEqual(len([fire for fire in self.fires()
+                              if fire["origin"] == f"timer:{lab.TUTORIAL_ENTRY_SCENE_HANDLER}"]), 1)
+
+    def test_walking_into_the_cutscene_box_calls_the_recorded_scene(self):
+        triggers = self.make_triggers()
+        triggers.answer({"opcode": 0x4E, "logicalHex": position_frame(0x4E, SPAWN)})
+        reply = triggers.answer(
+            {"opcode": 0x48, "logicalHex": position_frame(0x48, SCENE_BOX)})
+        # Walking from the spawn to the scene box crosses the conversation tip
+        # box. Its tip waits, because the scene that starts here holds the zone
+        # and the client's tip window would be hidden behind the cutscene.
+        self.assertEqual(reply, [("tutorial:object:Key_Dev_M1_SCEBox1", b"deactivate-wire"),
+                                 ("tutorial:object:Key_Eff_M1_Arrow3", b"deactivate-wire"),
+                                 ("tutorial:object:Key_Eff_M1_Arrow1", b"activate-wire"),
+                                 ("tutorial:Z36_Event002", b"script-wire"),
+                                 ("tutorial:pause:on", b"pause-wire"),
+                                 ("tutorial:object:Key_Dev_M1_TipBox2", b"deactivate-wire")])
+        self.assertTrue(triggers.paused)
+        # The scene runs at the object the script named, exactly like the
+        # hand-crafted frame that played the cutscene in tutorial-scene-01.
+        self.assertEqual(self.worker.requests,
+                         [{"kind": "object-activate", "objectId": 150, "state": 0},
+                          {"kind": "object-activate", "objectId": 155, "state": 1},
+                          {"kind": "object-activate", "objectId": 152, "state": 0},
+                          {"kind": "object-activate", "objectId": 156, "state": 0},
+                          {"kind": "object-activate", "objectId": 153, "state": 1},
+                          {"kind": "client-script", "name": "Z36_Event002",
+                           "position": {"x": 8032, "y": 5453, "z": 5383, "heading": 0}},
+                          {"kind": "zone-pause", "mode": lab.TUTORIAL_PAUSE_MODE,
+                           "flag": lab.TUTORIAL_PAUSE_FLAG},
+                          {"kind": "object-activate", "objectId": 192, "state": 0}])
+        fire = [fire for fire in self.fires()
+                if fire["origin"] == "Key_Dev_M1_SCEBox1"][-1]
+        self.assertEqual((fire["origin"], fire["handler"]),
+                         ("Key_Dev_M1_SCEBox1", "EF_Scene02"))
+        self.assertEqual(fire["delivered"], ["object off:Key_Dev_M1_SCEBox1",
+                                              "object off:Key_Eff_M1_Arrow3",
+                                              "object on:Key_Eff_M1_Arrow1",
+                                              "script:Z36_Event002", "pause:on"])
+        self.assertEqual(fire["pending"], [])
+        self.assertNotIn("Key_Dev_M1_SCEBox1", triggers.armed)
+
+    def test_a_walk_between_reports_sweeps_the_boxes_it_crossed(self):
+        # The client reports a position only when a move starts or stops, so a
+        # straight walk can cross a whole box between two reports: run
+        # tutorial-warp-01 walked through the 500-unit Key_Dev_M1_Portal box
+        # unseen (reports at z=5371 then z=6644). The driver sweeps the segment.
+        triggers = self.make_triggers()
+        triggers.answer({"opcode": 0x4E, "logicalHex": position_frame(0x4E, PORTAL_SOUTH)})
+        triggers.answer({"opcode": 0x46, "logicalHex": position_frame(0x46, PORTAL_NORTH)})
+        fire = [f for f in self.fires() if f["origin"] == "Key_Dev_M1_Portal"]
+        self.assertEqual(len(fire), 1)
+        self.assertEqual(fire[0]["handler"], "EF_WARP")
+        self.assertEqual(fire[0]["pending"], [])
+        self.assertEqual(fire[0]["delivered"], ["event:WarpTown"])
+
+    def test_a_teleport_does_not_sweep_the_map(self):
+        # Same z span, but starting far south: no walk covers 8000 units, so the
+        # segment is used as a point and the Portal box stays silent.
+        triggers = self.make_triggers()
+        triggers.answer({"opcode": 0x4E, "logicalHex": position_frame(0x4E, pack_position(8010, 1000, 4790))})
+        triggers.answer({"opcode": 0x46, "logicalHex": position_frame(0x46, pack_position(8010, 9000, 4790))})
+        self.assertEqual([f for f in self.fires() if f["origin"] == "Key_Dev_M1_Portal"], [])
+
+    def test_event_end_notification_releases_the_scene_pause(self):
+        # The client's own C2S 0x01 end-of-scene frame is what the recorded
+        # zone script's On_EventEnd reacts to: SetPause(hZone, 0) travels back
+        # as S2C 0x22 mode 0 (live capture: both share t=6.708).
+        triggers = self.make_triggers()
+        triggers.answer({"opcode": 0x4E, "logicalHex": position_frame(0x4E, SCENE_BOX)})
+        self.assertTrue(triggers.paused)
+        end = {"opcode": 0x01, "logicalHex": "07000100000074"}
+        # Releasing the pause also releases the tip that waited behind the
+        # cutscene (the conversation tip from the walk to the scene box), and
+        # hands the next phase over: the statue combat page (live t=12.789
+        # pause off -> t=15.117 PotDesperate x3 spawn + TIP_Tutorial004).
+        self.assertEqual(triggers.answer(end),
+                         [("tutorial:pause:off", b"pause-wire"),
+                          ("tutorial:tip:TIP_Tutorial003", b"message-wire"),
+                          ("tutorial:object:Key_Eff_M1_Arrow1", b"activate-wire"),
+                          ("tutorial:entity:2096", b"entity-spawn"),
+                          ("tutorial:entity:2097", b"entity-spawn"),
+                          ("tutorial:entity:2098", b"entity-spawn"),
+                          ("tutorial:object:Key_Eff_M1_Arrow4", b"activate-wire"),
+                          ("tutorial:object:Key_Eff_M1_Arrow5", b"activate-wire"),
+                          ("tutorial:object:Key_Eff_M1_Arrow6", b"activate-wire"),
+                          ("tutorial:tip:TIP_Tutorial004", b"message-wire")])
+        self.assertIn("CL_Tu_M1_Irise-2", triggers.conversation_used)
+        released = [event for event in self.events
+                    if event["kind"] == "tutorial_pause"]
+        self.assertEqual(released[0]["trigger"], "On_EventEnd")
+        self.assertEqual(released[0]["delivered"], ["pause:off"])
+        # A second notification has nothing left to release.
+        self.assertEqual(triggers.answer(end), [])
+
+    def test_boxes_disabled_by_init_zone_stay_silent_until_rearmed(self):
+        triggers = self.make_triggers()
+        self.assertEqual(len(triggers.armed), 20)
+        self.assertNotIn("Key_Dev_M1_TipBox5", triggers.armed)
+        self.assertEqual(triggers.answer(
+            {"opcode": 0x4E, "logicalHex": position_frame(0x4E, TIPBOX5)}), [])
+        self.assertEqual(self.fires(), [])
+        self.assertEqual(self.worker.requests, [])
+
+    def test_scene_seven_re_arms_the_boxes_it_owns(self):
+        triggers = self.make_triggers()
+        reply = triggers.answer(
+            {"opcode": 0x4E, "logicalHex": position_frame(0x4E, COLBOX8)})
+        self.assertEqual(reply, [("tutorial:object:Key_Dev_M1_ColBox8", b"deactivate-wire"),
+                                 ("tutorial:object:Key_Dev_M1_ColBox7", b"activate-wire"),
+                                 ("tutorial:object:Key_Dev_M1_TipBox3", b"activate-wire"),
+                                 ("tutorial:Z36_Event007", b"script-wire"),
+                                 ("tutorial:pause:on", b"pause-wire"),
+                                 # BOSS is an InitZone-off creature: the live run
+                                 # answers the scene with a full 0x42 entity spawn
+                                 # (id 4048 at t=241.074), not a plain activation.
+                                 ("tutorial:entity:2096", b"entity-spawn")])
+        spawn = [request for request in self.worker.requests
+                 if request["kind"] == "entity-spawn"]
+        self.assertEqual([request["entityId"] for request in spawn], [2096])
+        self.assertEqual([request["templateIndex"] for request in spawn], [456])
+        fire = self.fires()[-1]
+        self.assertEqual(fire["origin"], "Key_Dev_M1_ColBox8")
+        self.assertIn("object on:Key_Dev_M1_TipBox3", fire["delivered"])
+        self.assertIn("object on:Key_Dev_M1_ColBox7", fire["delivered"])
+        self.assertIn("object on:BOSS", fire["delivered"])
+        # The handler disables its own box; the client hears about it, because
+        # the recorded script's SetObjectActivate(hZone, key, 0) is S2C 0x68.
+        self.assertIn("object off:Key_Dev_M1_ColBox8", fire["delivered"])
+        self.assertEqual(fire["pending"], [])
+        self.assertIn("Key_Dev_M1_TipBox3", triggers.armed)
+        self.assertNotIn("Key_Dev_M1_ColBox8", triggers.armed)
+
+    def test_object_activation_names_the_objects_world_id(self):
+        # SetObjectActivate(hZone, "Key_Eff_M1_Arrow2", 1) is S2C 0x6a with the
+        # object's world id (the client looks it up and activates it), while the
+        # box the handler disables in the same breath is S2C 0x68.
+        triggers = self.make_triggers()
+        triggers.answer({"opcode": 0x4E, "logicalHex": position_frame(0x4E, SPAWN)})
+        activate = [request for request in self.worker.requests
+                    if request["kind"] == "object-activate"]
+        self.assertEqual(activate, [{"kind": "object-activate", "objectId": 150,
+                                     "state": 0},
+                                    {"kind": "object-activate", "objectId": 155,
+                                     "state": 1}])
+        objects = lab.load_tutorial_objects(CATALOG)
+        self.assertEqual(objects["Key_Eff_M1_Arrow2"]["id"], 155)
+        self.assertEqual(objects["Key_Dev_M1_TipBox1"]["id"], 150)
+        # A monster row of the MIF is an entity, so its id is 2000 + seq.
+        self.assertEqual(objects["Key_Mon_M1_Kasias1"]["id"], 2000)
+        self.assertEqual(objects["Key_Mon_M1_Kasias1"]["name"], "MON_TU_KASIAS_N_N")
+
+    def test_warp_town_delivers_the_destination_zone_entry(self):
+        # DoUserEventTrigger(hZone, "WarpTown") resolves in the zone event
+        # table to event_GameStartPoint_Change with the zone Chico_Beach03, so
+        # the lab answers with that zone's entry.
+        triggers = self.make_triggers()
+        triggers.answer({"opcode": 0x4E, "logicalHex": position_frame(0x4E, SPAWN)})
+        triggers._fire("Key_Dev_M1_Portal", "EF_WARP")
+        entries = [request for request in self.worker.requests
+                   if request["kind"] == "entry"]
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["zone"], "Chico_Beach03")
+        self.assertEqual(entries[0]["gold"], 7)
+        self.assertEqual(entries[0]["cash"], 9)
+        warps = [event for event in self.events if event["kind"] == "tutorial_warp"]
+        self.assertEqual(len(warps), 1)
+        self.assertEqual((warps[0]["trigger"], warps[0]["zone"], warps[0]["map_id"]),
+                         ("WarpTown", "Chico_Beach03", 4))
+        self.assertIn(("tutorial:warp:Chico_Beach03", b"entry-wire"), triggers.outbox)
+
+    def test_a_walk_through_every_box_reaches_the_end_warp(self):
+        # End-to-end guard for the whole zone script: visit every bound
+        # collision box in catalog order and require that the chain resolves
+        # without a single unhandled action and ends in the warp. The client
+        # proof of the same path is qeon/artifacts/tutorial-warp-01.
+        spec = json.loads(SPEC.read_text())
+        objects = lab.load_tutorial_objects(CATALOG)
+        boxes = lab.load_tutorial_boxes(spec, objects)
+        triggers = self.make_triggers()
+        for key in [key for key in boxes if key in spec["bindings"]]:
+            box = boxes[key]
+            triggers.answer({"opcode": 0x46, "logicalHex": position_frame(
+                0x46, pack_position(int(box["x"]), int(box["z"]), int(box["y"])))})
+        fires = self.fires()
+        self.assertGreaterEqual(len(fires), 15)
+        self.assertEqual([fire["origin"] for fire in fires
+                          if fire["origin"] not in spec["bindings"]
+                          and not fire["origin"].startswith("timer:")], [])
+        self.assertEqual([fire["pending"] for fire in fires if fire["pending"]], [])
+        delivered = [action for fire in fires for action in fire["delivered"]]
+        self.assertTrue(any(action.startswith("script:Z36_") for action in delivered))
+        self.assertTrue(any(action.startswith("object on:") for action in delivered))
+        # DoUserEventTrigger actions stay in the log as "event:<name>" and are
+        # resolved by the event table when their own conditions allow (the
+        # synthetic walk visits every box instantly, so kill-fed events like
+        # ON_BLOOD simply wait). Two tips already resolve on the spot.
+        self.assertTrue([request for request in self.worker.requests
+                         if request["kind"] == "message" and request["subtype"] == 0x08])
+        warps = [event for event in self.events if event["kind"] == "tutorial_warp"]
+        self.assertEqual([(warp["origin"], warp["trigger"], warp["zone"], warp["map_id"])
+                          for warp in warps],
+                         [("Key_Dev_M1_Portal", "WarpTown", "Chico_Beach03", 4)])
+        self.assertEqual([request["zone"] for request in self.worker.requests
+                          if request["kind"] == "entry"], ["Chico_Beach03"])
+
+    def test_tip_trigger_sends_the_message_frame(self):
+        # DoUserEventTrigger(hZone, "TIP_CONRTOL2") resolves in the zone event
+        # table to the tip TIP_Tutorial001, which the client shows from S2C
+        # 0x33 subtype 0x08 (the handler looks the tip id up in the tip table's
+        # name map).
+        triggers = self.make_triggers()
+        triggers._fire("timer:TF_DELAY_TIP_CONTROL", "TF_DELAY_TIP_CONTROL")
+        tips = [request for request in self.worker.requests
+                if request["kind"] == "message"]
+        self.assertEqual(tips, [{"kind": "message", "subtype": 0x08,
+                                 "name": "TIP_Tutorial001"}])
+        self.assertIn(("tutorial:tip:TIP_Tutorial001", b"message-wire"),
+                      triggers.outbox)
+
+    def test_worker_failure_is_recorded_and_keeps_the_watcher_alive(self):
+        triggers = self.make_triggers(worker=StubWorker(ok=False))
+        self.assertEqual(triggers.answer(
+            {"opcode": 0x4E, "logicalHex": position_frame(0x4E, SCENE_BOX)}), [])
+        failed = [event for event in self.events
+                  if event["kind"] == "tutorial_trigger_failed"]
+        # The first request of that handler is the object it disables, so the
+        # failure is recorded for it and the watcher stays alive.
+        self.assertEqual(failed[0]["object"], "Key_Dev_M1_SCEBox1")
+        self.assertIn("stub rejected", failed[0]["error"])
+
+    def swing_frame(self, target_id, x=8030, z=4956, y=5498):
+        # C2S 0x4d: [u8 combo][8-byte packed position][u16 attack id][u16 target]
+        body = "00" + pack_position(x, z, y) + "8300" + target_id.to_bytes(2, "little").hex()
+        return {"opcode": 0x4D, "bodyHex": body,
+                "logicalHex": logical_frame(0x4D, body)}
+
+    def damages(self):
+        return [request for request in self.worker.requests
+                if request["kind"] == "damage"]
+
+    def make_live(self, triggers, key="Key_Mon_M1_Kasias1"):
+        """Deliver the creature's 0x42 for a combat test (its scene's lazy
+        spawn in the real flow); the swing mechanics are what these pin."""
+        triggers.spawned.add(triggers.monsters[key]["id"])
+
+    def test_swing_delivers_the_hit_as_s2c_0x4e(self):
+        # 50 C2S 0x4d in a live capture produced exactly 50 player-on-monster
+        # 0x4e hits, each answered ~6 ms later. The frame is what moves the
+        # target's bar; the client keeps its own copy of the hit points.
+        triggers = self.make_triggers()
+        # The scene put the creature on screen (the 0x42) before any swing.
+        self.make_live(triggers)
+        self.assertEqual(triggers.answer(self.swing_frame(2000)),
+                         [("tutorial:damage:1->2000", b"damage-wire"),
+                          ("tutorial:damage:2000->1", b"damage-wire")])
+        self.assertEqual(self.damages(), [{"kind": "damage", "attackerId": 1,
+                                           "targetId": 2000, "flags": 0,
+                                           "damage": lab.attack_damage(8834)},
+                                          {"kind": "damage", "attackerId": 2000,
+                                           "targetId": lab.LAB_PLAYER_WORLD_ID,
+                                           "flags": 0,
+                                           "damage": lab.TUTORIAL_COUNTER_DAMAGE}])
+        self.assertEqual(triggers.outbox, [])
+        kasias = triggers.monsters["Key_Mon_M1_Kasias1"]
+        self.assertEqual((kasias["max_hp"], kasias["hp"]),
+                         (8834, 8834 - lab.attack_damage(8834)))
+        attack = [event for event in self.events if event["kind"] == "tutorial_attack"]
+        self.assertEqual((attack[0]["target"], attack[0]["killing"]), ("Key_Mon_M1_Kasias1", False))
+
+    def test_the_creature_answers_only_its_first_hit(self):
+        # The live statues hit back for 32..59; the lab sends one 8-point
+        # counter per creature so the player's own 80 HP bar moves visibly
+        # without ever reaching a death state.
+        triggers = self.make_triggers()
+        # The scene put the creature on screen (the 0x42) before any swing.
+        self.make_live(triggers)
+        triggers.answer(self.swing_frame(2000))
+        triggers.answer(self.swing_frame(2000))
+        counters = [damage for damage in self.damages()
+                    if damage["targetId"] == lab.LAB_PLAYER_WORLD_ID]
+        self.assertEqual(counters, [{"kind": "damage", "attackerId": 2000,
+                                     "targetId": lab.LAB_PLAYER_WORLD_ID,
+                                     "flags": 0,
+                                     "damage": lab.TUTORIAL_COUNTER_DAMAGE}])
+
+    def test_the_counter_stops_before_the_player_can_die(self):
+        # Every tutorial creature answers once, so a full run would send ~8
+        # counters; the driver keeps a conservative estimate of the player's HP
+        # (the 80 the spawn frame carries) and stops well above zero.
+        triggers = self.make_triggers()
+        # The scene put the creature on screen (the 0x42) before any swing.
+        self.make_live(triggers)
+        self.assertEqual(triggers.player_hp, lab.TUTORIAL_LAB_PLAYER_HP)
+        triggers.player_hp = lab.TUTORIAL_COUNTER_FLOOR + lab.TUTORIAL_COUNTER_DAMAGE - 1
+        triggers.answer(self.swing_frame(2000))
+        self.assertEqual([damage for damage in self.damages()
+                          if damage["targetId"] == lab.LAB_PLAYER_WORLD_ID], [])
+        skipped = [event for event in self.events
+                   if event["kind"] == "tutorial_counter_skipped"]
+        self.assertEqual(len(skipped), 1)
+        self.assertEqual(skipped[0]["player_hp"],
+                         lab.TUTORIAL_COUNTER_FLOOR + lab.TUTORIAL_COUNTER_DAMAGE - 1)
+
+    def test_the_killing_hit_is_clamped_and_flagged(self):
+        # The last hit of a live kill carried exactly the remaining HP and flag
+        # bit 0: 879+870+79 = 1828 for a Statue of Despair. The lab clamps the
+        # same way so the bar lands on empty instead of overshooting.
+        triggers = self.make_triggers()
+        # The scene put the creature on screen (the 0x42) before any swing.
+        self.make_live(triggers)
+        kasias = triggers.monsters["Key_Mon_M1_Kasias1"]
+        kasias["hp"] = 40
+        triggers.answer(self.swing_frame(2000))
+        hit = self.damages()[-1]
+        self.assertEqual((hit["damage"], hit["flags"]), (40, 1))
+        self.assertEqual(kasias["hp"], 0)
+        self.assertTrue(kasias["dead"])
+        # A dead creature is not hit again.
+        before = len(self.damages())
+        triggers.answer(self.swing_frame(2000))
+        self.assertEqual(len(self.damages()), before)
+
+    def test_a_swing_at_a_non_monster_reports_it(self):
+        triggers = self.make_triggers()
+        triggers.answer(self.swing_frame(150))
+        self.assertEqual(self.damages(), [])
+        attack = [event for event in self.events if event["kind"] == "tutorial_attack"]
+        self.assertEqual(attack[0]["target"], 150)
+        self.assertEqual(attack[0]["reason"], "not a monster of this zone")
+
+    def test_non_position_frames_do_not_move_the_watcher(self):
+        triggers = self.make_triggers()
+        self.assertEqual(triggers.answer({"opcode": 0x87, "logicalHex": "87000100" * 4}), [])
+        self.assertIsNone(triggers.position)
+        self.assertEqual(self.fires(), [])
+
+
+class OpenTutorialTest(unittest.TestCase):
+    def test_open_tutorial_arms_only_for_map_36_with_a_worker(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        out = Path(directory.name)
+        events = []
+        lock = threading.Lock()
+        fixture = [{"connection": 2, "response_logical_frames": [spawn_frame(36, SPAWN)]}]
+        worker = StubWorker()
+        with contextlib.redirect_stdout(io.StringIO()):
+            triggers = lab.open_tutorial(fixture, worker, out, events, lock)
+        self.assertIsNotNone(triggers)
+        self.addCleanup(triggers.trigger_log.close)
+        self.assertEqual(triggers.connection, 2)
+        ready = [event for event in events if event["kind"] == "tutorial_ready"][0]
+        self.assertEqual((ready["map_id"], ready["connection"], ready["boxes"]),
+                         (36, 2, 26))
+        self.assertEqual(ready["missing"], [])
+        self.assertEqual(ready["armed"], sorted(triggers.armed))
+        self.assertIn("Z36_Event002", ready["scripts"])
+        self.assertIn("Z36_Event008", ready["scripts"])
+        # Other zones and a missing worker (shop warmup failed) stay idle.
+        other = [{"connection": 2, "response_logical_frames": [spawn_frame(97, SPAWN)]}]
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertIsNone(lab.open_tutorial(other, worker, out, events, lock))
+            self.assertIsNone(lab.open_tutorial(fixture, None, out, events, lock))
+        self.assertIn("tutorial_idle", [event["kind"] for event in events])
+
+
+if __name__ == "__main__":
+    unittest.main()

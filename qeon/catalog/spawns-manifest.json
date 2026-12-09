@@ -1,0 +1,1337 @@
+{
+ "generated": "2026-12-09",
+ "generator": "qeon/tools/portal_catalog.py --write-zone-catalogs (per zona via qeon/tools/mif_spawns.py)",
+ "note": "Index of tracked per-zone spawn catalogs. Data files stay tracked per zone; regenerate from MIF + tables, do not hand-edit spawns.",
+ "count": 166,
+ "totalBytes": 5438162,
+ "entries": [
+  {
+   "file": "ah-gaul-center-spawns.json",
+   "bytes": 63545,
+   "sha256": "60cb7df2a791d9d8b866ece7afd0cb96c11632ab92c6723e7c915083530b14b5",
+   "mif": "ground/ahkin/ah_gaul_center/ah_gaul_center.mif",
+   "mifSha256": "816b4ac72c48f8ba348793fe34ae57da71308211c2b00001754f1c9a906646cd",
+   "zone": "Ah_gaul_center"
+  },
+  {
+   "file": "ah-gaul-s08-spawns.json",
+   "bytes": 14815,
+   "sha256": "0d40c3003e8caf59aebdfc87d3b856e5fec8f17b507d2f9be004e9df05687241",
+   "mif": "ground/ahkin/ah_gaul_s08/ah_gaul_s08_new.mif",
+   "mifSha256": "5430bf4209079f2353932886320b648a66796244379d0b7e874260470121790c",
+   "zone": "Ah_gaul_S08"
+  },
+  {
+   "file": "ah-gaul-s24-spawns.json",
+   "bytes": 24639,
+   "sha256": "c74c08985153db9454bc34747cbc3a581890c927a53af0977c661d680ef9161a",
+   "mif": "ground/ahkin/ah_gaul_s24/ah_gaul_s24.mif",
+   "mifSha256": "193b694d9e97c7c824d8f98a44b165d20a6582679bbaa914c81ff5fd4b38d9ac",
+   "zone": "Ah_gaul_S24"
+  },
+  {
+   "file": "ah-gaul-south-spawns.json",
+   "bytes": 37642,
+   "sha256": "1640f4556a21b75a692d5456e4a5626485c7397385738e21b713dab0699ca570",
+   "mif": "ground/ahkin/ah_gaul_south/ah_gaul_south.mif",
+   "mifSha256": "daab5a578de1de778bb6ffcb6611f4b8b89f2df0e849d59b1d426d3d2188c58d",
+   "zone": "Ah_gaul_south"
+  },
+  {
+   "file": "ah-gold-selleste01-spawns.json",
+   "bytes": 23001,
+   "sha256": "50b5923c01fa40610c72418815ca4ce51f39c10404b04aab0ac9f191ec933575",
+   "mif": "ground/ahkin/ah_gold_selleste01/ah_gold_selleste01.mif",
+   "mifSha256": "d8e677a2eba6d8543beb169de63142fb823d65d51a43132880a60b1879cca4f9",
+   "zone": "Ah_Gold_selleste01"
+  },
+  {
+   "file": "ah-gold-selleste02-spawns.json",
+   "bytes": 22160,
+   "sha256": "eb50a84bcf490cb9ac1d965ce7a74d9b70582a2dbb11e814ced54ee58ca80f55",
+   "mif": "ground/ahkin/ah_gold_selleste02/ah_gold_selleste02.mif",
+   "mifSha256": "8ff9b7ebd1539eb37cf76c17b43466cf5c60963b1065697f2a2881d11946b236",
+   "zone": "Ah_Gold_selleste02"
+  },
+  {
+   "file": "ah-pr-nightmare-spawns.json",
+   "bytes": 36948,
+   "sha256": "154778a2fda6c6c2fc17f465aa001a08c1e1a25aef3145c23a63b2273e9ec533",
+   "mif": "ground/ahkin/ah_pr_nightmare/ah_pr_nightmare.mif",
+   "mifSha256": "94867f423e53524513c2189e4a66e723e029ac932134e6f0ba520552284be789",
+   "zone": "Ah_Pr_Nightmare"
+  },
+  {
+   "file": "ah-re-selleste01-spawns.json",
+   "bytes": 101098,
+   "sha256": "38c3aaa32dce10311d32d1785759b34827581e54ccb923ee8bb55340c454b838",
+   "mif": "ground/ahkin/ah_re_selleste01/ah_re_selleste01.mif",
+   "mifSha256": "b6b34d7521852b8cce99d3e191d550eb2a0a5c0c9200fb05d9186eb5074c3824",
+   "zone": "Ah_Re_selleste01"
+  },
+  {
+   "file": "ah-re-selleste02-spawns.json",
+   "bytes": 30055,
+   "sha256": "bf52b4112d48c2b93ca4ab89901d8bf3b4e79254732e3ee52fd1c0679a60953f",
+   "mif": "ground/ahkin/ah_re_selleste02/ah_re_selleste02.mif",
+   "mifSha256": "1a97ca24e6c3f8fd75722ddf60c32354d1ad6292c43f8ff21ad665c5519f7eed",
+   "zone": "Ah_Re_selleste02"
+  },
+  {
+   "file": "ah-yullai-center-spawns.json",
+   "bytes": 20205,
+   "sha256": "f51ed5a4e7ab30dc4737c05e78964fca88948e0fc193afa8fd93e4a7de247a61",
+   "mif": "ground/ahkin/ah_yullai_center/ah_yullai_center.mif",
+   "mifSha256": "6ffc9b2b8fd5a6f934b10fecae4ea6a0e1011902488a9b18920314bcce1b6053",
+   "zone": "Ah_Yullai_center"
+  },
+  {
+   "file": "ah-yullai-north-spawns.json",
+   "bytes": 48481,
+   "sha256": "5156336ab51f69790181fc0c5423d5b9d6abb66f453f17e65d24254b7212b0ba",
+   "mif": "ground/ahkin/ah_yullai_north/ah_yullai_north_new.mif",
+   "mifSha256": "fce2f64ff248d3534c831d1e920e1f392fcc434dff1116cfb3f7d1768ea0d95b",
+   "zone": "Ah_Yullai_north"
+  },
+  {
+   "file": "ah-yullai-s07-spawns.json",
+   "bytes": 9904,
+   "sha256": "99e789f6e64048e42b09dc15a9ccfa3ea727123a8b302cf31750fe672e8215a2",
+   "mif": "ground/ahkin/ah_yullai_s07/ah_yullai_s07.mif",
+   "mifSha256": "ecfe8c1fe5e3b37a70c4eb1b2d0b2fdf2de45f44f0721494461fc9da7abfc656",
+   "zone": "Ah_Yullai_S07"
+  },
+  {
+   "file": "ah-yullai-s16-spawns.json",
+   "bytes": 13745,
+   "sha256": "85bd3bb913544ee57510ec4f353420f489bcb15f0ddb6677200a4c8041509e69",
+   "mif": "ground/ahkin/ah_yullai_s16/ah_yullai_s16.mif",
+   "mifSha256": "83dc58d62686b7502c712bf7eef83110427f71571e559c7d35db65cfbc8c30ed",
+   "zone": "Ah_Yullai_S16"
+  },
+  {
+   "file": "ah-yullai-south-spawns.json",
+   "bytes": 37330,
+   "sha256": "e0343ddfe6b6fe7d92eeed7929c961964c56bc48a1945cb69ea11b91fbfe460f",
+   "mif": "ground/ahkin/ah_yullai_south/ah_yullai_south.mif",
+   "mifSha256": "5df8dd0f9b30da406c60e4af14a94106d7bcd3322d42985fd041e500b012727a",
+   "zone": "Ah_Yullai_south"
+  },
+  {
+   "file": "ahkin-sandstorm-east-spawns.json",
+   "bytes": 56395,
+   "sha256": "65abd05d8de9354bb509608cc96908bebed96170445dbc2de0ff9286c69610d8",
+   "mif": "ground/ahkin/ahkin_sandstorm_east/ahkin_sandstorm_east.mif",
+   "mifSha256": "8af9c4e472496d9c21a5426639514f19a8fe14ebc0c70120b5ff7b941e830a2e",
+   "zone": "Ahkin_SandStorm_east"
+  },
+  {
+   "file": "ahkin-sandstorm-north-spawns.json",
+   "bytes": 28580,
+   "sha256": "7bedbbbf8466228ab9b16bb4af22a731059b1f32240f888e534ddac2085551cc",
+   "mif": "ground/ahkin/ahkin_sandstorm_north/ahkin_sandstorm_north.mif",
+   "mifSha256": "91946c7e490c1968a02de49af1ceb5d676b375c187498090be335258530e8146",
+   "zone": "Ahkin_SandStorm_north"
+  },
+  {
+   "file": "ahkin-sandstorm-s05-spawns.json",
+   "bytes": 13875,
+   "sha256": "0bf49600466a3c5c94eb05d12fb52c0995d4072f268ec4e62154da42f1e90235",
+   "mif": "ground/ahkin/ahkin_sandstorm_s05/ahkin_sandstorm_s05.mif",
+   "mifSha256": "afac46fd2fffa500e9b69a48a57888887ade9c7e75a005c1169b5bea168980ef",
+   "zone": "Ahkin_SandStorm_S05"
+  },
+  {
+   "file": "ahkin-sandstorm-s06-spawns.json",
+   "bytes": 15200,
+   "sha256": "0b88ef634c72d13d19aad5624365654ac01ea3c5b66fc8fa14aa2548068ecba0",
+   "mif": "ground/ahkin/ahkin_sandstorm_s06/ahkin_sandstorm_s06_new.mif",
+   "mifSha256": "968e3ae8d014b24d55da6f57228c06b3084849ce542d79148025200e149f3221",
+   "zone": "Ahkin_SandStorm_S06"
+  },
+  {
+   "file": "ahkin-sandstorm-s14-spawns.json",
+   "bytes": 15240,
+   "sha256": "f4dc1fc5b2e4ab6fa4bdff8e875870ea9b1afb73de3024e83a9e3d661c10f78a",
+   "mif": "ground/ahkin/ahkin_sandstorm_s14/ahkin_sandstorm_s14.mif",
+   "mifSha256": "704656c8d624cfa883d6a85325a24e4338290caf11747b3f851ff504ec803fdf",
+   "zone": "Ahkin_SandStorm_S14"
+  },
+  {
+   "file": "ahkin-sandstorm-s15-spawns.json",
+   "bytes": 11227,
+   "sha256": "05386f19530fe343f81b29103546d59887a50e153f7d8ab3d8e280eee716ff1c",
+   "mif": "ground/ahkin/ahkin_sandstorm_s15/ahkin_sandstorm_s15.mif",
+   "mifSha256": "f134ae6b32dbd619f646869715f27bee2183ac2fcf8a7d6c017d098b69551a6f",
+   "zone": "Ahkin_SandStorm_S15"
+  },
+  {
+   "file": "ahkin-sandstorm-south-spawns.json",
+   "bytes": 43941,
+   "sha256": "1555ec1b63b52d7462350c1f64340e76036b0330dfab59aa9621fc2953ab6200",
+   "mif": "ground/ahkin/ahkin_sandstorm_south/ahkin_sandstorm_south.mif",
+   "mifSha256": "e3218e93ac321f9dae7123b49cfaf87ab9249c266e5ac17af188146a6f12f21f",
+   "zone": "Ahkin_SandStorm_south"
+  },
+  {
+   "file": "ahkin-sandstorm-west-spawns.json",
+   "bytes": 59312,
+   "sha256": "0b735b9a9b7052f60e65d3f9271fd3597f38aab38e0fb2ecd99b7b1d81aa05be",
+   "mif": "ground/ahkin/ahkin_sandstorm_west/ahkin_sandstorm_west.mif",
+   "mifSha256": "0ff2b4ebbb10b7898e9251f7e2baccc09fdea9b6d1c1358854f28c7e5f4a9cb3",
+   "zone": "Ahkin_SandStorm_west"
+  },
+  {
+   "file": "battle-abaron-spawns.json",
+   "bytes": 6432,
+   "sha256": "a9531fc5412a95992a513124ab835a1e52b81630c2316f3f69a90effa0ab8ba1",
+   "mif": "ground/ahkin/ah_gaul_north/battle_abaron.mif",
+   "mifSha256": "4deec5affc5681c84e7dfa548f53c7564672a8a080d6840c668b84f442059e47",
+   "zone": "Battle_Abaron"
+  },
+  {
+   "file": "battle-aska-spawns.json",
+   "bytes": 18501,
+   "sha256": "63a885120c325b4689bc527877f88891f49d6b283fa5e1667034f7773f558735",
+   "mif": "ground/haz/hazprairie02/battle_aska.mif",
+   "mifSha256": "04556f239d68ebbfdb277126e56ec28fb03760867e1ae5bf12c91386710cc7c0",
+   "zone": "Battle_Aska"
+  },
+  {
+   "file": "battle-haman-spawns.json",
+   "bytes": 6713,
+   "sha256": "99fc5ea6777aff3c5ec489ceb968e4afd79d6c2bf3629c21d38dbbefe775dea7",
+   "mif": "ground/ahkin/ahkin_sandstorm_east/battle_haman.mif",
+   "mifSha256": "a8006293f4216544fa8b55b7ec00ade5628a75bde105d3e9478ff53c92e0261d",
+   "zone": "Battle_Haman"
+  },
+  {
+   "file": "battle-silentgarden-spawns.json",
+   "bytes": 9631,
+   "sha256": "9e23c6ee2ef24a9dc8b80cee06a9149192197d98d917737e83b5a4c887db1bc2",
+   "mif": "ground/pirke/pi_swamp_argant/battle_argant.mif",
+   "mifSha256": "b6155b13297e98820b61e932ab91db421d9e25ec400a683fd7c10543b4212f24",
+   "zone": "Battle_Silentgarden"
+  },
+  {
+   "file": "challenge-goblinmine-spawns.json",
+   "bytes": 45720,
+   "sha256": "1ea1d9a6a1ddff440b96cfb16d206998c2554f747a106ae7728acf6d20e77c54",
+   "mif": "ground/haz/ha_re_goblinmine02/challenge_goblinmine.mif",
+   "mifSha256": "a48d1fabaca6e0c823158a5b76b596f48762d9862bfe0442cd5e947672564e23",
+   "zone": "challenge_goblinmine"
+  },
+  {
+   "file": "challenge-level01-spawns.json",
+   "bytes": 2130,
+   "sha256": "823ca0d64356b55e71c27879065db264acfa2775b7ff4376fca3f94d398b7f72",
+   "mif": "ground/pirke/pi_laboratory_god_03/challenge_level01.mif",
+   "mifSha256": "bb836c84b5a892d74f085a41fb215f2cbcd000b0c906c01b0140bd01263f5f4b",
+   "zone": "challenge_Level01"
+  },
+  {
+   "file": "chico-beach01-spawns.json",
+   "bytes": 52932,
+   "sha256": "f3325761a5d3b0beec6d4692e9cce53d660fa0103e7b98f862f08707d5ef51cd",
+   "mif": "ground/haz/chico_beach01/chico_beach01.mif",
+   "mifSha256": "78901dd8f9ebc0376e922d059809d934037a3b5e500b7f87908a73d2a887bbd5",
+   "zone": "Chico_Beach01"
+  },
+  {
+   "file": "chico-beach02-spawns.json",
+   "bytes": 61226,
+   "sha256": "563981c92551230b90236a061979a9bd359995b37b62c132c26bf539f3b01136",
+   "mif": "ground/haz/chico_beach02/chico_beach02.mif",
+   "mifSha256": "53b77286b0e0ed6c0be41d2923180e9b9312eeca3dbaa54aecd0729f786f44f5",
+   "zone": "Chico_Beach02"
+  },
+  {
+   "file": "chico-beach03-spawns.json",
+   "bytes": 84489,
+   "sha256": "d704a470209d87c7625322efd46c57310756855977de9376c6636971092d068e",
+   "mif": "ground/haz/chico_beach03/chico_beach03.mif",
+   "mifSha256": "1ea6aec5ae2142c9b9746a2009b3851a24a51835f266ece768c4a99171a2f6a1",
+   "zone": "Chico_Beach03"
+  },
+  {
+   "file": "chico-beach04-spawns.json",
+   "bytes": 58362,
+   "sha256": "12502e31f558ed2c5883b348e02c5de33efb094d1153d9a20c5cd58f53763b23",
+   "mif": "ground/haz/chico_beach04/chico_beach04.mif",
+   "mifSha256": "9c5712fe55872ab4d0a840ad32528da4fb4ab6a41488b2c3c1b71390d1d3bd85",
+   "zone": "Chico_Beach04"
+  },
+  {
+   "file": "cvc-chicoarena-spawns.json",
+   "bytes": 1031,
+   "sha256": "87684294ba340e6cc115722c2be3c6674c12efbebaa1cda7f4e39fdd4c5566ee",
+   "mif": "ground/haz/cvc_chicoarena/cvc_chicoarena.mif",
+   "mifSha256": "a2184e39b42f4be735ddd89238a5bf3baf7e881f15f786d0fcfe0bf352e5cc71",
+   "zone": "CvC_Chicoarena"
+  },
+  {
+   "file": "cvc-dimensiongap-spawns.json",
+   "bytes": 1037,
+   "sha256": "5c133f630474d3a7a8c61eda4b6d51f1eadb8774b6d1624493d5193edddc30b8",
+   "mif": "ground/haz/cvc_dimensiongap/cvc_dimensiongap.mif",
+   "mifSha256": "b37741ba9d4dd0ca43a676213c2bdda5b39395548f23fee705d173948ec33f3e",
+   "zone": "CvC_Dimensiongap"
+  },
+  {
+   "file": "cvc-lizardtemple-spawns.json",
+   "bytes": 1039,
+   "sha256": "b4e1486a5c4e53c6b08d6b1357f7ad143e80d01e7399c148fbacb5f983beefdd",
+   "mif": "ground/pirke/cvc_lizardtemple/cvc_lizardtemple.mif",
+   "mifSha256": "9a9a02fdcf40d5084d3c6d53fb82c16113e8a5c32ee3c28555c0a21020a11ab8",
+   "zone": "CvC_Lizardtemple"
+  },
+  {
+   "file": "cvc-snow-valley-spawns.json",
+   "bytes": 1036,
+   "sha256": "9aad61f6b422496832662a315a26b13f37b46c0710dffbeff6ebf2119124e3e1",
+   "mif": "ground/frein/cvc_snow_valley/cvc_snow_valley.mif",
+   "mifSha256": "bc6b49ca594fffef6827794f578359ccf54289715c19afbd6855848d2f63bc42",
+   "zone": "CvC_Snow_Valley"
+  },
+  {
+   "file": "f-haza-s11-spawns.json",
+   "bytes": 9168,
+   "sha256": "4104e2a13ec5168eb2f3586798372ce5adfb07ee0f75e572ee5beb6c93376df2",
+   "mif": "ground/haz/f_haza_s11/f_haza_s11.mif",
+   "mifSha256": "150ee6d7ed15f26b79ec0b07b69a52c6f75bb378fb711fe38e8a7d14480cfce9",
+   "zone": "F_HazA_S11"
+  },
+  {
+   "file": "f-haza-spawns.json",
+   "bytes": 55267,
+   "sha256": "87b5747ace3db37adb13939d6c992aaa55a16809aabe9644602f32fb8ddfc9c6",
+   "mif": "ground/haz/f_haza/f_haza.mif",
+   "mifSha256": "3111a47c12f94721dd1e9a2100ddca8bf92bac84455dcc2b597cf00085e4e953",
+   "zone": "F_HazA"
+  },
+  {
+   "file": "f-haza01-spawns.json",
+   "bytes": 43865,
+   "sha256": "52698ca4e76ace2302275cb1e6b6b1d8147a3df0f65397d28771f7fd26d77240",
+   "mif": "ground/haz/f_haza01/f_haza01.mif",
+   "mifSha256": "9a60271ddadf22e72a83bd1bc130a1656fdff6fb2b7b49d30508bb3e7e568e31",
+   "zone": "F_HazA01"
+  },
+  {
+   "file": "f-haza02-spawns.json",
+   "bytes": 37683,
+   "sha256": "2a22ac046106a18f5f65a8233f559a97f7457fbe3b7ab434e01fe5ea4ff753e4",
+   "mif": "ground/haz/f_haza02/f_haza02.mif",
+   "mifSha256": "ce049d2ecc90cf7c1528efb62649cc223e73f4f7d3336b2a30d79381b7e58d6d",
+   "zone": "F_HazA02"
+  },
+  {
+   "file": "f-hazcave-spawns.json",
+   "bytes": 28850,
+   "sha256": "b52ce8801d8ccd45af9b5fe50c168b4f6599765c21c678c3c66fc0afb74c3404",
+   "mif": "ground/haz/f_hazcave/f_hazcave.mif",
+   "mifSha256": "af4b64777088939ddccabfbe37b635c7cb9a2a8484c4ca57269d87cc1b16f5ae",
+   "zone": "F_HazCave"
+  },
+  {
+   "file": "f-hazcave01-spawns.json",
+   "bytes": 25208,
+   "sha256": "02f9ee29e2e86d44046e247e63dbc61179401d9f26f7a48f654b45c0125ecb24",
+   "mif": "ground/haz/f_hazcave01/f_hazcave01.mif",
+   "mifSha256": "418e6ac33fe43e4ef8943d72785ff700134465e72b3856ab245e0314ed01d33a",
+   "zone": "F_HazCave01"
+  },
+  {
+   "file": "fr-avril-s25-spawns.json",
+   "bytes": 20385,
+   "sha256": "58bd4f13eff8655730443324a5dec70007b9ace64f0173bc0279e81794cad5e4",
+   "mif": "ground/frein/fr_avril_s25/fr_avril_s25_new.mif",
+   "mifSha256": "71993a9196577c8b2c2b889c1838aca13fffcd326ddff6e58ab570cfd09d8a33",
+   "zone": "Fr_Avril_S25"
+  },
+  {
+   "file": "fr-avril-valley-spawns.json",
+   "bytes": 62661,
+   "sha256": "8ec168f55363b6dc98d81364e569ce1ff92239bfedfebbf0a35c3561e8930f95",
+   "mif": "ground/frein/fr_avril_valley/fr_avril_valley.mif",
+   "mifSha256": "787882128c6b53cc3f7679e3b1ded6f8a9b3f75d78488fa617ce27a6e46ec175",
+   "zone": "Fr_Avril_Valley"
+  },
+  {
+   "file": "fr-hoicewoods-spawns.json",
+   "bytes": 84734,
+   "sha256": "0813876abb969f03b2a2bdd0cefed4f194ce3156820f6314ad0dc086de6460b3",
+   "mif": "ground/frein/fr_hoicewoods/fr_hoicewoods.mif",
+   "mifSha256": "31680e34cd2df3d934dab8e46b06343a838f08688d5a9232463363aeca3c0932",
+   "zone": "Fr_Hoicewoods"
+  },
+  {
+   "file": "fr-nemesis-city-spawns.json",
+   "bytes": 69795,
+   "sha256": "f942ff89997dc44e73ed36d1c2225d6e23e1dc49dc7d8e0e2f4f409613bed6fe",
+   "mif": "ground/frein/fr_nemesis_city/fr_nemesis_city.mif",
+   "mifSha256": "6968ec30dfad533c2fa41b4bf79da1e7597c5f725e5a47a770d86084f91c49e2",
+   "zone": "Fr_Nemesis_city"
+  },
+  {
+   "file": "fr-permanent-snow-spawns.json",
+   "bytes": 90771,
+   "sha256": "cd4c35362c00606b3f9c5c4e4a4dac2e9c18ad598c55e427a761d7795741f3fb",
+   "mif": "ground/frein/fr_permanent_snow/fr_permanent_snow.mif",
+   "mifSha256": "857896a362de908ca1d56cd31dd1e2f7a847f042564c783d0f9bf6bfef1aea49",
+   "zone": "Fr_Permanent_snow"
+  },
+  {
+   "file": "fr-snow-s26-spawns.json",
+   "bytes": 21469,
+   "sha256": "60288e91b4863721f966040c4ad2fb8d341ec7079a6d56afc4eb146927c03eb4",
+   "mif": "ground/frein/fr_snow_s26/fr_snow_s26.mif",
+   "mifSha256": "9e5f216a286e2bdbca8ee0f4fa5f99377aa888a780cef1e3057980df5884d910",
+   "zone": "Fr_Snow_S26"
+  },
+  {
+   "file": "fr-thunderhammer-ship-gold-spawns.json",
+   "bytes": 23364,
+   "sha256": "672a8e205a5568514533c2a7e12d89b87570f7e2423b38c291d32175153481da",
+   "mif": "ground/frein/fr_thunderhammer_ship_gold/fr_thunderhammer_ship_gold.mif",
+   "mifSha256": "67608689c2be41eb8ae7439837e666e627a58c57527372a58c99d3f02a9f55dd",
+   "zone": "Fr_Thunderhammer_ship_Gold"
+  },
+  {
+   "file": "fr-thunderhammer-ship-spawns.json",
+   "bytes": 59393,
+   "sha256": "c59c2a64de183a5d7ed25aea21b49c4a3f471e3fdf21f8934568042307bd1e2a",
+   "mif": "ground/frein/fr_thunderhammer_ship/fr_thunderhammer_ship.mif",
+   "mifSha256": "d37a3ed5ded00298c378935aed77f826114b71d8b4ef551bc6561b209a6854b3",
+   "zone": "Fr_Thunderhammer_ship"
+  },
+  {
+   "file": "fr-yeriel-city-spawns.json",
+   "bytes": 61582,
+   "sha256": "ce3cfc6c9ae1a4d2c631c4492d72131d7fd23dc04cad78f46328deb5e8dde93b",
+   "mif": "ground/frein/fr_yeriel_city/fr_yeriel_city.mif",
+   "mifSha256": "1d56fe03e96e7f47d849667b866bc1c3f54c38194519687015577910f1bbeaba",
+   "zone": "Fr_Yeriel_city"
+  },
+  {
+   "file": "gaul-north-spawns.json",
+   "bytes": 45095,
+   "sha256": "5f0114a849b76859595e95e6d05dbca418a5716994928eb561e11dd7165b8e02",
+   "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+   "mifSha256": "6e1249112cd7e00a10dab51ceaaabc375891c56f014e38310d35b5fc445bc509",
+   "zone": "Ah_gaul_north"
+  },
+  {
+   "file": "gi-battlefield01-spawns.json",
+   "bytes": 6707,
+   "sha256": "fc7bc03955022d5f0d8d487e4468ada03ef4e702a661f7d6632bc67f1310c391",
+   "mif": "ground/ahkin/gi_battlefield01/gi_battlefield01.mif",
+   "mifSha256": "bfb4158bbdad2e6013713234fedb161e9fa631bcb3b472c069ae26e6ddca8a61",
+   "zone": "Gi_Battlefield01"
+  },
+  {
+   "file": "gi-battlefield02-spawns.json",
+   "bytes": 4817,
+   "sha256": "72b28b2d58ccaedb056c81eaa4cb85d805dd35c614d2b72ff74ef0ce0bc5b4e5",
+   "mif": "ground/pirke/gi_battlefield02/gi_battlefield02.mif",
+   "mifSha256": "7c0503dde9151c52776a55977b812795e6568aa5fd5ea4d09be1be17b21b7002",
+   "zone": "Gi_Battlefield02"
+  },
+  {
+   "file": "gi-battlefield03-spawns.json",
+   "bytes": 2655,
+   "sha256": "d9f6cc849d85591f228a0cb9606edb3820fcd3b60e6afaea94981733a822612f",
+   "mif": "ground/pirke/gi_battlefield03/gi_battlefield03.mif",
+   "mifSha256": "06e67da6c6508df3940fc58d926f3e1aa347608d73212fb70934dfe7f4201283",
+   "zone": "Gi_Battlefield03"
+  },
+  {
+   "file": "gi-dragon-island-spawns.json",
+   "bytes": 32456,
+   "sha256": "16b9d808e7e3ec222e30e99e51de3818c4b0a8bda0090e4e7867392b7557ac29",
+   "mif": "ground/haz/gi_dragon_island/gi_dragon_island.mif",
+   "mifSha256": "64daa3c7b7b155f3f7cc9f88f813c1e742e02ff3df646b6eade22e7773fc4ed8",
+   "zone": "Gi_Dragon_Island"
+  },
+  {
+   "file": "ha-byron-01-spawns.json",
+   "bytes": 62659,
+   "sha256": "11418ca49e70b21e087b4a5c2ca2401c4769706541a32a52578f0ee0e7d7e880",
+   "mif": "ground/haz/ha_byron_01/ha_byron_01.mif",
+   "mifSha256": "c646270a8ef07e73cb7665b970ea8d55c7aacc9176d8a59be6162d47b83de53d",
+   "zone": "Ha_BYRON_01"
+  },
+  {
+   "file": "ha-byron-02-spawns.json",
+   "bytes": 31029,
+   "sha256": "d641d806a30682b0ccd2e97d4ecdee4a5268b95f0ba0047752d9ebfb2b66a4bf",
+   "mif": "ground/haz/ha_byron_02/ha_byron_02.mif",
+   "mifSha256": "80e23448c6a0c999447fa30ec075acc5b1e2e67e4299a5164b60f37bfe31f5f7",
+   "zone": "Ha_BYRON_02"
+  },
+  {
+   "file": "ha-byron-03-spawns.json",
+   "bytes": 45301,
+   "sha256": "d2373443b42e5b90235706ae9c869a2e020af2611bf9492395403434c739c0ca",
+   "mif": "ground/haz/ha_byron_03/ha_byron_03.mif",
+   "mifSha256": "55f3ee0d23a95e0e686f20efd4b867c8da58a70cafea64b4808494dfe4983a42",
+   "zone": "Ha_BYRON_03"
+  },
+  {
+   "file": "ha-byron-gold-spawns.json",
+   "bytes": 24288,
+   "sha256": "e88bf558fb0676b6b4857ab9dcc2ffccbdb3a89424817ae0a203213110f66b46",
+   "mif": "ground/haz/ha_byron_gold/ha_byron_gold.mif",
+   "mifSha256": "a009818e4f670073019ee911748fcdd616d5938efa101cba677901ff4525e6d8",
+   "zone": "Ha_BYRON_Gold"
+  },
+  {
+   "file": "ha-cp-factory01-spawns.json",
+   "bytes": 44416,
+   "sha256": "c7a3df76c72e545826192f0fd466967f9e9e975c5ccb6b79392101f37855b511",
+   "mif": "ground/haz/ha_cp_factory01/ha_cp_factory01.mif",
+   "mifSha256": "8b22ff8cb875412a8088c0a6958ed5638342a37c78fe4b25cf0e8a8589ca5108",
+   "zone": "Ha_Cp_Factory01"
+  },
+  {
+   "file": "ha-cp-factory02-spawns.json",
+   "bytes": 40387,
+   "sha256": "3692c7c5be88a50cbfa8dd038caed435dc5790e94fea7a915d68591c2fbf9658",
+   "mif": "ground/haz/ha_cp_factory02/ha_cp_factory02.mif",
+   "mifSha256": "f1675b9eb6e05a7047bd805b10d746a27c3e53d30488c4b3c09c8c37a0c257f3",
+   "zone": "Ha_Cp_Factory02"
+  },
+  {
+   "file": "ha-cp-factory03-spawns.json",
+   "bytes": 54586,
+   "sha256": "9bb455ee34a4b8158d161cc2b8951d69a716e80238fbcb17707aaf8f8ad9fe1b",
+   "mif": "ground/haz/ha_cp_factory03/ha_cp_factory03.mif",
+   "mifSha256": "5cfc2e9c229e8c1f7aeecd1a70ea8bb9c5d0d052dd454f9007fd4e006fec126e",
+   "zone": "Ha_Cp_Factory03"
+  },
+  {
+   "file": "ha-cp-factory04-spawns.json",
+   "bytes": 28321,
+   "sha256": "fb2ee6cc36c8dfd0ce2d3804099c4995b734794e27a92ee838fe86a3980a6d4e",
+   "mif": "ground/haz/ha_cp_factory04/ha_cp_factory04.mif",
+   "mifSha256": "115b798ad3dcbe8899c9c5d2ecf75de8bbad4673f91ba172c41b8a057b068a53",
+   "zone": "Ha_Cp_Factory04"
+  },
+  {
+   "file": "ha-cp-seashorecave-gold-spawns.json",
+   "bytes": 24953,
+   "sha256": "ec2206f5d4061fcbb02eb40b50248b95a888c529d9663d0f150fbd5bf2b51052",
+   "mif": "ground/haz/ha_cp_seashorecave_gold/ha_cp_seashorecave_gold.mif",
+   "mifSha256": "9080a621335b2c8a1f0656f8e1cfacd963e533c4639b5e9e85e011bdaa1f3a42",
+   "zone": "Ha_Cp_SeashoreCave_Gold"
+  },
+  {
+   "file": "ha-cp-seashorecave-spawns.json",
+   "bytes": 39376,
+   "sha256": "8cd02717339a861be57604a262f0eba9565e5584cae3361ba8d94711eac41601",
+   "mif": "ground/haz/ha_cp_seashorecave/ha_cp_seashorecave.mif",
+   "mifSha256": "4917df57c6d40b49a83564e644c1239f761be8c936b321114636c28fba1f3977",
+   "zone": "Ha_Cp_SeashoreCave"
+  },
+  {
+   "file": "ha-crab-n-gold-spawns.json",
+   "bytes": 22259,
+   "sha256": "59ec613ba8bf711dec184f63b5ac46400531efc8584e2e60c0be7b88da75121e",
+   "mif": "ground/haz/ha_crab_n_gold/ha_crab_n_gold.mif",
+   "mifSha256": "6591dd096c841bb0d7ed38e7235a7d4b3ce81fef215cdead6b3ffab5ac358d31",
+   "zone": "Ha_Crab_N_Gold"
+  },
+  {
+   "file": "ha-crab-n-n-spawns.json",
+   "bytes": 44905,
+   "sha256": "0c764bc3c0687fcd390571e36f38c34d4a02b02ee8c7c465fd65f286f2de3c1d",
+   "mif": "ground/haz/ha_crab_n_n/ha_crab_n_n.mif",
+   "mifSha256": "497d9b86b3795a57eae9dac7eed3d0cd0bcbfb029174f66d4caa612611eca1fc",
+   "zone": "Ha_Crab_N_N"
+  },
+  {
+   "file": "ha-gold-goblinmine-spawns.json",
+   "bytes": 22289,
+   "sha256": "c52a222f116a18aaaf608b7360a67ae5f8dd0ae051ca77c39afa35d5a22b0cb7",
+   "mif": "ground/haz/ha_gold_goblinmine/ha_gold_goblinmine.mif",
+   "mifSha256": "f25a5fb095b0b7f0ae6de38997232758ceeeb7f877f28d33976e2f3bf1287082",
+   "zone": "Ha_Gold_goblinmine"
+  },
+  {
+   "file": "ha-pr-stormscarp40-spawns.json",
+   "bytes": 64350,
+   "sha256": "5f3845d8a5d7a5d1f9bbbf25e4fd30b017746a1a16bc138e97be0f6434fc6548",
+   "mif": "ground/haz/ha_pr_stormscarp40/ha_pr_stormscarp40.mif",
+   "mifSha256": "51ca6ef2d600dc5aaaa24255a18feea03328edafbae57c0a9325148297fca206",
+   "zone": "Ha_Pr_StormScarp40"
+  },
+  {
+   "file": "ha-re-goblinmine01-spawns.json",
+   "bytes": 36508,
+   "sha256": "d82a74177a27349a25634689958a83368833c1112ae892c8f115a0242ea873d7",
+   "mif": "ground/haz/ha_re_goblinmine01/ha_re_goblinmine01.mif",
+   "mifSha256": "e69fb3772ac6a7e018af29a0f3608b935b58aa6bab9f7760cf61dc389e03e294",
+   "zone": "Ha_Re_goblinmine01"
+  },
+  {
+   "file": "ha-re-goblinmine02-spawns.json",
+   "bytes": 46482,
+   "sha256": "dd1a0b3e49c37da6046264f64f8a861420792c742a3d0325a1ef7e5a430efe40",
+   "mif": "ground/haz/ha_re_goblinmine02/ha_re_goblinmine02.mif",
+   "mifSha256": "6e3cf7f4a7c783ce2c387dbe725a7b4262d4dd878c94ac372491b75325b66d02",
+   "zone": "Ha_Re_goblinmine02"
+  },
+  {
+   "file": "ha-re-goblinmine03-spawns.json",
+   "bytes": 14658,
+   "sha256": "1bfe4feb350922209bccbd0cd3b382a52f6f2c2900ce97358f29c14d6ca80443",
+   "mif": "ground/haz/ha_re_goblinmine03/ha_re_goblinmine03.mif",
+   "mifSha256": "9fd766e94765bbae7eaa5c7161c3e32b7b5d122e10181b88adcf2d001fba8a51",
+   "zone": "Ha_Re_goblinmine03"
+  },
+  {
+   "file": "ha-re-goblinmine99-spawns.json",
+   "bytes": 36508,
+   "sha256": "a12d76fc25bb45040596d036a962f25577eeadbcba7585aec5fd39e87655bba2",
+   "mif": "ground/haz/ha_re_goblinmine01/ha_re_goblinmine01.mif",
+   "mifSha256": "e69fb3772ac6a7e018af29a0f3608b935b58aa6bab9f7760cf61dc389e03e294",
+   "zone": "Ha_Re_goblinmine99"
+  },
+  {
+   "file": "ha-si-crab-spawns.json",
+   "bytes": 42053,
+   "sha256": "bf06bc4afc18f0d32fa0f3849e12035dd5264a6bb03a0a64f25d22f1dbbd2737",
+   "mif": "ground/haz/ha_crab_n_n/ha_crab_n_s.mif",
+   "mifSha256": "0059114471c0600537858d343d5da2b4920b4b51c2ea4bb0dcee9314866ea7f0",
+   "zone": "Ha_Si_Crab"
+  },
+  {
+   "file": "ha-si-goblinmine01-spawns.json",
+   "bytes": 32930,
+   "sha256": "a3de21cd762ab60bb2d400288d45b023bf7b546c8405a0b89cca334ded5b74c2",
+   "mif": "ground/haz/ha_re_goblinmine01/ha_si_goblinmine01.mif",
+   "mifSha256": "5cb10692628886f3d903f1227bd49febe26fda0765105c03406fb4e84ad4f2b7",
+   "zone": "Ha_Si_goblinmine01"
+  },
+  {
+   "file": "ha-si-goblinmine02-spawns.json",
+   "bytes": 45373,
+   "sha256": "2c17a8154c4f1ca014c268776a08cbb6e94fd16292f73e7c335752f6553adb1a",
+   "mif": "ground/haz/ha_re_goblinmine02/ha_si_goblinmine02.mif",
+   "mifSha256": "f208797439c500ccbf83af558787e3880c41ad2a097e9bc28c0f36fc943fcdcf",
+   "zone": "Ha_Si_goblinmine02"
+  },
+  {
+   "file": "hazplain-s01-spawns.json",
+   "bytes": 12118,
+   "sha256": "6d338205f2b163fe7e6b1abbf9d11916628d377938fc64f9d0d2efdade275f31",
+   "mif": "ground/haz/hazplain_s01/hazplain_s01.mif",
+   "mifSha256": "bbee878c918440b1b4e2a87ac50094de70c029e56ffaacc9f2cf05f19594d7c3",
+   "zone": "HazPlain_S01"
+  },
+  {
+   "file": "hazplain-s02-spawns.json",
+   "bytes": 14549,
+   "sha256": "13f93533481469c7d638b4cc10434abbb42f527a64571b530695dc023cfa642b",
+   "mif": "ground/haz/hazplain_s02/hazplain_s02.mif",
+   "mifSha256": "99282a376b4b16eab210d7ec4319b1bb53cd2db22460bbb0721491bfaa283f0d",
+   "zone": "HazPlain_S02"
+  },
+  {
+   "file": "hazplain01-spawns.json",
+   "bytes": 67939,
+   "sha256": "14b6ccea0b1ccac0b1f839fe60e38c61fe11bca432387d1ebfe10640035efcf9",
+   "mif": "ground/haz/hazplain01/hazplain01.mif",
+   "mifSha256": "2cac39580eb76d0ee878e7d1e76da928e981bde2d4264957aac42e1579617318",
+   "zone": "HazPlain01"
+  },
+  {
+   "file": "hazplain02-spawns.json",
+   "bytes": 51338,
+   "sha256": "07065b607b3ebc1bbdb6f63403b3dc4781cf19c471726883d575c5e9cca1b93d",
+   "mif": "ground/haz/hazplain02/hazplain02.mif",
+   "mifSha256": "b6dfdf3e57d9a97c23b06af2018f7cfee7f48de7b416ebda75431dd31ea73054",
+   "zone": "HazPlain02"
+  },
+  {
+   "file": "hazplain03-spawns.json",
+   "bytes": 49049,
+   "sha256": "7343e3d857b1cb5ff66ae2c636934c1d2394e0e343156327a7e58e55c5531287",
+   "mif": "ground/haz/hazplain03/hazplain03.mif",
+   "mifSha256": "d1a2ed2a5ab4fdbd69301f807b305e6f6cfe3373d4d0f5c614ca33ab8a77a8fb",
+   "zone": "HazPlain03"
+  },
+  {
+   "file": "hazplain04-spawns.json",
+   "bytes": 63767,
+   "sha256": "d9cd2c47515d22c9d4c86322136560ad17df52a5e326800b3106826c7b73b102",
+   "mif": "ground/haz/hazplain04/hazplain04.mif",
+   "mifSha256": "08b34a989fd018688354f9f4508beeff727162c8546cf8a9efeaf1411e9d3778",
+   "zone": "HazPlain04"
+  },
+  {
+   "file": "hazprairie-s03-spawns.json",
+   "bytes": 14101,
+   "sha256": "ca2e05eeb60d7195a2a46a15fdedab82b2cc404b9c6d880a8359c81245de27a5",
+   "mif": "ground/haz/hazprairie_s03/hazprairie_s03.mif",
+   "mifSha256": "8b46015d24776214f0f65c0ff240853147aa4e528096a3ef4861a3289d8c7b2d",
+   "zone": "HazPrairie_S03"
+  },
+  {
+   "file": "hazprairie-s04-spawns.json",
+   "bytes": 17633,
+   "sha256": "b4c5b476f1523de9738d015cde2dd1af27411c41478039aa182e412cf57df929",
+   "mif": "ground/haz/hazprairie_s04/hazprairie_s04.mif",
+   "mifSha256": "5b80003b9e3e3cc05c09b4dc243ab97bbd49fe74717bd31fb44d67fc43a752f5",
+   "zone": "HazPrairie_S04"
+  },
+  {
+   "file": "hazprairie01-spawns.json",
+   "bytes": 51018,
+   "sha256": "3fc0773715c915534f249fb6b2795688185e75cf2acb355efdff689244d0a283",
+   "mif": "ground/haz/hazprairie01/hazprairie01.mif",
+   "mifSha256": "290466d493deceb25bd97fb53e21c8ba8b445d7995fd509bf7928ab4ad7650a8",
+   "zone": "HazPrairie01"
+  },
+  {
+   "file": "hazprairie02-spawns.json",
+   "bytes": 70501,
+   "sha256": "1e6bc31b4820b632ba787c7d79b01078c40e81624af3f00ea10c832f8b901a88",
+   "mif": "ground/haz/hazprairie02/hazprairie02.mif",
+   "mifSha256": "ce7ce8a15138412518846adc86d5c5ee97329bbf7f614ed7df9c253d9abddf3e",
+   "zone": "HazPrairie02"
+  },
+  {
+   "file": "hazprairie03-spawns.json",
+   "bytes": 53759,
+   "sha256": "08f4aa16820d871b61ae3fe9aaab3f808faa0563b2fa1ff97626536e5e6c65e2",
+   "mif": "ground/haz/hazprairie03/hazprairie03.mif",
+   "mifSha256": "51cf20acb11943723a985758f3bcb93b69b3e430ad72161debe279c710577708",
+   "zone": "HazPrairie03"
+  },
+  {
+   "file": "hazprairie04-spawns.json",
+   "bytes": 42700,
+   "sha256": "baf208d66b66aab6d160c12bb33ba84d49b0c63b1ad7560fd1e1d697211f78aa",
+   "mif": "ground/haz/hazprairie04/hazprairie04.mif",
+   "mifSha256": "b5c0a7075b8711b055ff488b08eccd4415b3f5c0db9cf479f4726be23562777d",
+   "zone": "HazPrairie04"
+  },
+  {
+   "file": "pa-battlefield01-spawns.json",
+   "bytes": 3148,
+   "sha256": "bf41e4820789f84a8823d88cc8ae1b329cee98217800b9cab5a7715cd2a7bc84",
+   "mif": "ground/haz/pa_battlefield01/pa_battlefield01.mif",
+   "mifSha256": "c55bd4cab96a38604ce91bf4447f84668680d55a89137bf124c0e60abf72713b",
+   "zone": "Pa_Battlefield01"
+  },
+  {
+   "file": "pa-battlefield02-spawns.json",
+   "bytes": 2035,
+   "sha256": "0dbc12208604710152a78fbcfba170f9e42d3a77a731d5e3feb20c0fba7a840b",
+   "mif": "ground/pirke/pa_battlefield02/pa_battlefield02.mif",
+   "mifSha256": "d151c471564c340658274fa984d925f605d9d082c8010af702049a2cbf3a24ee",
+   "zone": "Pa_Battlefield02"
+  },
+  {
+   "file": "pa-battlefield03-spawns.json",
+   "bytes": 34565,
+   "sha256": "4ca4a16dcd731fc6c6769dbb72dcf395b97187113114889ba8954a22acef57c9",
+   "mif": "ground/haz/pa_battlefield03/pa_battlefield03.mif",
+   "mifSha256": "1e25af14ffe75b8cd7cdd5851af265dd05adacb87a9033d5a4ef2cbcc24de834",
+   "zone": "Pa_Battlefield03"
+  },
+  {
+   "file": "pi-amuk-cave-free-spawns.json",
+   "bytes": 13634,
+   "sha256": "a52e09b74d70b67037a7d24cc3af9ee1b77d9064ba6c7d4b03b744b051534ebd",
+   "mif": "ground/haz/pi_amuk_cave/pi_amuk_cave_free.mif",
+   "mifSha256": "927d2248ffbcfac69873f1ec650d9742b856543617162e3c30baaeb523d94656",
+   "zone": "Pi_Amuk_Cave_Free"
+  },
+  {
+   "file": "pi-amuk-cave-spawns.json",
+   "bytes": 13624,
+   "sha256": "04ac6db5a8008213d0f83930955c73baaf74c144a3f2f516c286f8b582ccb49a",
+   "mif": "ground/haz/pi_amuk_cave/pi_amuk_cave.mif",
+   "mifSha256": "4eae5658e8b99df44f1d32928c431545ce45ce8fda374d380213d1438b68ef9b",
+   "zone": "Pi_Amuk_Cave"
+  },
+  {
+   "file": "pi-jungle-east-spawns.json",
+   "bytes": 37388,
+   "sha256": "4d533c9496b14ea5659a2c863399aefefa50301158a429544e85788ebca59b9e",
+   "mif": "ground/pirke/pi_jungle_east/pi_jungle_east.mif",
+   "mifSha256": "c18fd0c071352e6cbcb06bc04b2c73c0f1192c733e0bf79dbace61ca516a075d",
+   "zone": "Pi_jungle_east"
+  },
+  {
+   "file": "pi-jungle-north-spawns.json",
+   "bytes": 57306,
+   "sha256": "b0f8c09a906062440b6e9471c1797c1c9ed37c2d2c1925ecae6af142dc10bad3",
+   "mif": "ground/pirke/pi_jungle_north/pi_jungle_north.mif",
+   "mifSha256": "5c5f96b3e502d5e2f128524bd5d7dd5363d471dcda794507f181bbe2ae421cb0",
+   "zone": "Pi_jungle_north"
+  },
+  {
+   "file": "pi-jungle-s10-spawns.json",
+   "bytes": 12716,
+   "sha256": "44862e9853a25cc9be33b2ea7e21a511fb8423bed2c9770a4084d0d53f4b54dd",
+   "mif": "ground/pirke/pi_jungle_s10/pi_jungle_s10.mif",
+   "mifSha256": "8b87d14d536165a4262921b09227870e26368399994ee8b37db6b4855dcb016a",
+   "zone": "Pi_jungle_S10"
+  },
+  {
+   "file": "pi-jungle-s17-spawns.json",
+   "bytes": 15182,
+   "sha256": "99a0e6e7271e35e590b1c155d3a7111c9b1ece040c4d20c9a040af61b703d6f6",
+   "mif": "ground/pirke/pi_jungle_s17/pi_jungle_s17.mif",
+   "mifSha256": "5972988fafaee09427da057949627f33994145b31f0f37cc8ed710596c8a88f7",
+   "zone": "Pi_jungle_S17"
+  },
+  {
+   "file": "pi-jungle-west-spawns.json",
+   "bytes": 49516,
+   "sha256": "2dc493ad3097d57a8f035d135879075170464de84e6f2addf67c24e67d7a02d5",
+   "mif": "ground/pirke/pi_jungle_west/pi_jungle_west.mif",
+   "mifSha256": "f09a64b2d565be14cddd702819c6aca80d566b91693d4325371abf5c4b0c3a4f",
+   "zone": "Pi_jungle_west"
+  },
+  {
+   "file": "pi-laboratory-god-01-spawns.json",
+   "bytes": 53570,
+   "sha256": "c0a61f28da9b24eb915a585ec5bff1e7a9d38337755a611cb0660ffb7fbf371e",
+   "mif": "ground/pirke/pi_laboratory_god_01/pi_laboratory_god_01.mif",
+   "mifSha256": "fb69b843d6154308b8482eaf4529f71b88a8287dc3ba023bc2a0e84215f52a36",
+   "zone": "Pi_Laboratory_God_01"
+  },
+  {
+   "file": "pi-laboratory-god-02-gold-spawns.json",
+   "bytes": 26934,
+   "sha256": "8db5a9802e44558bb8c94cf2216bd2adf5e36ce0769d1a1fd767cee5859e7c9d",
+   "mif": "ground/pirke/pi_laboratory_god_02_gold/pi_laboratory_god_02_gold.mif",
+   "mifSha256": "6787847f4e58c25c31c6802576b7ff4e2252ceea378aacf71c1329b3b5f8a7a0",
+   "zone": "Pi_Laboratory_God_02_Gold"
+  },
+  {
+   "file": "pi-laboratory-god-02-spawns.json",
+   "bytes": 32965,
+   "sha256": "99c06847e8ff976319aebff93936b9a8dd2b15453e1929a69a9911edddba82f3",
+   "mif": "ground/pirke/pi_laboratory_god_02/pi_laboratory_god_02.mif",
+   "mifSha256": "909ba8f21ab2506b1a5d3be541cd9a3b15eb5b60485ad329755e749de3d4bb03",
+   "zone": "Pi_Laboratory_God_02"
+  },
+  {
+   "file": "pi-laboratory-god-03-gold-spawns.json",
+   "bytes": 35643,
+   "sha256": "6300014fa74ad839986210a16ce3abd6c30f1c929c788e65d8372f883b9e809b",
+   "mif": "ground/pirke/pi_laboratory_god_03_gold/pi_laboratory_god_03_gold.mif",
+   "mifSha256": "7bdf2a7ae376e93d97461cfbcde2682754f2224f313b4c10108cb8ef1914e7bc",
+   "zone": "Pi_Laboratory_God_03_Gold"
+  },
+  {
+   "file": "pi-laboratory-god-03-spawns.json",
+   "bytes": 38477,
+   "sha256": "e72e05729db671beef40477b1a88be66bd3f85abac121b010dc5a93ecf894fac",
+   "mif": "ground/pirke/pi_laboratory_god_03/pi_laboratory_god_03.mif",
+   "mifSha256": "cd7ababf83834bf7cf9e9c3caaaf6aaf68f236d45f3d923bd3a461104d4cf6f1",
+   "zone": "Pi_Laboratory_God_03"
+  },
+  {
+   "file": "pi-re-jakaid-free-spawns.json",
+   "bytes": 21363,
+   "sha256": "51bfa82e912cb16bb2862cc3587aeae56c710bdd523c9fdb3dfd157dfcbcef57",
+   "mif": "ground/pirke/pi_re_jakaid/pi_re_jakaid_free.mif",
+   "mifSha256": "61b82c0d05036fe0115031e95ed1037bc04274df582837ada632f9400f0b7f2e",
+   "zone": "Pi_Re_Jakaid_Free"
+  },
+  {
+   "file": "pi-re-jakaid-spawns.json",
+   "bytes": 21343,
+   "sha256": "0d84e2eeaac1f27f1002d0f189991423023d9b321686910b97ae813c29e1dc37",
+   "mif": "ground/pirke/pi_re_jakaid/pi_re_jakaid.mif",
+   "mifSha256": "2a221788a4ecbfb62489a6ed764c55dc5f83eb9a4f79cf95ef048b8efab8ae5a",
+   "zone": "Pi_Re_Jakaid"
+  },
+  {
+   "file": "pi-re-prison-gold-spawns.json",
+   "bytes": 31077,
+   "sha256": "92be05d31f63094fdb77c6257d4d755555570342ed76127921624ad9ccb70961",
+   "mif": "ground/pirke/pi_re_prison_gold/pi_re_prison_gold.mif",
+   "mifSha256": "6d01d50cbea0259ddd656d6330e2e731cdd67ab5268e3acdee01df5e5eb633dc",
+   "zone": "Pi_Re_prison_Gold"
+  },
+  {
+   "file": "pi-re-prison-spawns.json",
+   "bytes": 39598,
+   "sha256": "bba8170c5c5314eabf529d820cf38684098c090f73c1cffeb6fe16ff30052785",
+   "mif": "ground/pirke/pi_re_prison/pi_re_prison.mif",
+   "mifSha256": "75594616740aa3a686cea0e4b061d19e15a2f5cd54cad992dd9bbcbd1a04d47f",
+   "zone": "Pi_Re_prison"
+  },
+  {
+   "file": "pi-sarron-north-spawns.json",
+   "bytes": 46841,
+   "sha256": "c07584e2a62675b384526eff0601b8c4dc490cc16553dfbc973ab1972a7c1d86",
+   "mif": "ground/pirke/sarron_north/sarron_north.mif",
+   "mifSha256": "3ddf432473b953708ef3d9bf42084245258ccd5986b5d230e01309a12029b6c9",
+   "zone": "Pi_Sarron_north"
+  },
+  {
+   "file": "pi-shadow-evilspirit-spawns.json",
+   "bytes": 40477,
+   "sha256": "98276543798707794adc8f59bab1682d968d18db66237d40bcef6392c18d9d43",
+   "mif": "ground/pirke/pi_shadow_evilspirit/pi_shadow_evilspirit.mif",
+   "mifSha256": "9b9bdc41a0f8fe8b64582101bc8c70fbbbe6fa4d7b0ca0001770f17dfc397170",
+   "zone": "Pi_Shadow_EvilSpirit"
+  },
+  {
+   "file": "pi-si-ancientdragon-spawns.json",
+   "bytes": 2485,
+   "sha256": "9cc92c186179a73ce5189dc82c03e6479ffe6bc262c5b4112155e4d383b62be7",
+   "mif": "ground/pirke/pi_laboratory_god_03/pi_si_ancientdragon.mif",
+   "mifSha256": "f9533ffecc0f64ac144b568425564a16afc3e227759ee52ada0f66d6f352bd97",
+   "zone": "Pi_Si_ancientdragon"
+  },
+  {
+   "file": "pi-si-battlefield-spawns.json",
+   "bytes": 17855,
+   "sha256": "1b16c9cb83e188dccda5e5347365a40374e7c0920268d8c0c5b2e0d557d060bb",
+   "mif": "ground/pirke/pi_si_battlefield/pi_si_battlefield.mif",
+   "mifSha256": "4324283d241116d032e11bdeb40da43595bc130debd602e2a386c0c93f55d89e",
+   "zone": "Pi_Si_Battlefield"
+  },
+  {
+   "file": "pi-si-evilspirit-spawns.json",
+   "bytes": 24144,
+   "sha256": "0efc513037548487ad6955edcd92a203b086cafcddef3aebe17ef0fdebf2a592",
+   "mif": "ground/pirke/pi_shadow_evilspirit/pi_si_evilspirit.mif",
+   "mifSha256": "b23a32774b6e3325ac227b399c95a18843aa1383f3076728512bb6bfe501894b",
+   "zone": "Pi_Si_EvilSpirit"
+  },
+  {
+   "file": "pi-si-pirktown-spawns.json",
+   "bytes": 25548,
+   "sha256": "0c2df88a71736f6a45c840e073631f5f266b594e6e276ff52c88519218cb342c",
+   "mif": "ground/pirke/pi_pirk_town/pi_si_pirktown.mif",
+   "mifSha256": "bdd2a935b0f014d4c0903f57418dd4b78502dea9248425fa8d33240c967d1faf",
+   "zone": "Pi_Si_PirkTown"
+  },
+  {
+   "file": "pi-si-psyche-spawns.json",
+   "bytes": 14364,
+   "sha256": "039eb5a190c8000d5118ece3ea2b7c973fc679203051a551bd83826d46b675e2",
+   "mif": "ground/pirke/pi_jungle_north/pi_si_psyche.mif",
+   "mifSha256": "1a85ba6c4c04477ee5b14628c59a8689add808cf781038aa7fa635cce64fc79c",
+   "zone": "Pi_Si_psyche"
+  },
+  {
+   "file": "pi-swamp-argant-spawns.json",
+   "bytes": 48315,
+   "sha256": "30532f080d36ec2e637f88bbdf93c1ad625e0155e92553f88a3901e8da0a658a",
+   "mif": "ground/pirke/pi_swamp_argant/pi_swamp_argant.mif",
+   "mifSha256": "669c40847fe32491c292c1600c82b40d190782edf97036b45f7a8c27b2464280",
+   "zone": "Pi_Swamp_Argant"
+  },
+  {
+   "file": "pi-swamp-fallen-spawns.json",
+   "bytes": 1035,
+   "sha256": "27e6ddf62d48efef3df1b30f6313e70464d9c89f1f23202b9d3a78c7f99e9520",
+   "mif": "ground/pirke/pi_swamp_fallen/pi_swamp_fallen.mif",
+   "mifSha256": "94deaedd2ab71f285a0229e3d47a87dfd485e34d92da9cd33eb31dbc34d799e4",
+   "zone": "Pi_Swamp_Fallen"
+  },
+  {
+   "file": "pi-swamp-poison-spawns.json",
+   "bytes": 59451,
+   "sha256": "f0fe18404027944f8aec7a4f9a9901ec23da69e023c5e83cbc13bcfbac2c3f8f",
+   "mif": "ground/pirke/pi_swamp_poison/pi_swamp_poison.mif",
+   "mifSha256": "e106ec42af37d0ae3b45d92d03a8348f9f48e06dc18f1ed7a7edaba380596157",
+   "zone": "Pi_Swamp_Poison"
+  },
+  {
+   "file": "pi-swamp-s18-spawns.json",
+   "bytes": 17214,
+   "sha256": "0afce4d5e192b46891ce58199bc5d896b65b6e01884cf2f3be3f488bc867e8a4",
+   "mif": "ground/pirke/pi_swamp_s18/pi_swamp_s18_new.mif",
+   "mifSha256": "bf6734cdfa6de7320164afaf55ca8c8502bc2f421fbc615e5938cc84afd8ffa3",
+   "zone": "Pi_Swamp_S18"
+  },
+  {
+   "file": "pi-swamp-s19-spawns.json",
+   "bytes": 9954,
+   "sha256": "2f30eb53141c54a78fe5c2989d0846549c31b59932b80f6c90e0b6be99f64a43",
+   "mif": "ground/pirke/pi_swamp_s19/pi_swamp_s19.mif",
+   "mifSha256": "bae79482ad4568a3741b9a76a5e7abf2726e40348e741b2622a0b2a6955659f6",
+   "zone": "Pi_Swamp_S19"
+  },
+  {
+   "file": "pi-swamp-silentgarden-spawns.json",
+   "bytes": 37166,
+   "sha256": "90fe8640884b617cc145bb2cd0c3e0adc5aabb5314a2edaf67cb5f599f5cbfe2",
+   "mif": "ground/pirke/pi_swamp_silentgarden/pi_swamp_silentgarden.mif",
+   "mifSha256": "47612411d6c66b8773f13dec289e9aa1f01c8064af6c680a7b0d7fc31ea9b702",
+   "zone": "Pi_swamp_Silentgarden"
+  },
+  {
+   "file": "pirke-spawns.json",
+   "bytes": 17435,
+   "sha256": "7bd560dbe5edc263f978cbc212ab3de9439afc904a2f252636a2854decd9f5d3",
+   "mif": "ground/pirke/pi_pirk_town/pi_pirk_town.mif",
+   "mifSha256": "7558516ce05a6c2c6a20e4d23dbb0683f147f86027e2e71c8cbfb77668f3f060",
+   "zone": "Pi_Pirk_Town"
+  },
+  {
+   "file": "pvp-lobby-n-spawns.json",
+   "bytes": 10451,
+   "sha256": "8fe74510eeb814d1ded5e2f3c9b0bc5666366736b72455f5a569f8eda6630d8f",
+   "mif": "ground/ramos/pvp_lobby_n/pvp_lobby_n.mif",
+   "mifSha256": "eb574dbc080266b9eeb1cb81b1acea9af04bef4f3d130c57c3c0ec5c7e9f29a0",
+   "zone": "PvP_Lobby_N"
+  },
+  {
+   "file": "ra-flameroad-fellon-spawns.json",
+   "bytes": 67880,
+   "sha256": "6f98ee2ea69f5c4fef4e78994012092010989639777649b8dcbc1aa13ae495eb",
+   "mif": "ground/ramos/ra_flameroad_fellon/ra_flameroad_fellon.mif",
+   "mifSha256": "1fa67f981ad12fce147264e2c6a6fdec36fb343490885a0fd1e5d957b349d992",
+   "zone": "Ra_Flameroad_fellon"
+  },
+  {
+   "file": "ra-flameroad-s13-spawns.json",
+   "bytes": 22603,
+   "sha256": "64ad5046d14f13372f4627589b0ad373afeadc981094d85353ccdb5355b02d41",
+   "mif": "ground/ramos/ra_flameroad_s13/ra_flameroad_s13.mif",
+   "mifSha256": "08665e97b14b60413c567d32d66230931d9d3e3aeb9c17c58df53a3a6c43de79",
+   "zone": "Ra_Flameroad_S13"
+  },
+  {
+   "file": "ra-flameroad-utrian-spawns.json",
+   "bytes": 56985,
+   "sha256": "abd95c880c1dc6f9f929ea0df8de70b7da3135aaace10887d01088e7e849dbdf",
+   "mif": "ground/ramos/ra_flameroad_utrian/ra_flameroad_utrian.mif",
+   "mifSha256": "6984603a81ed63caf5282ade21ec1b37281a6e71fc69f9fc2fbe91095f5bf19f",
+   "zone": "Ra_Flameroad_utrian"
+  },
+  {
+   "file": "ra-fortress-flame-01-spawns.json",
+   "bytes": 41568,
+   "sha256": "0689cfc69cf14b7e8501bfb959a538c5631126130a7c7025010dfd0d6ef1d494",
+   "mif": "ground/ramos/ra_fortress_flame_01/ra_fortress_flame_01.mif",
+   "mifSha256": "c857558f49ea8125946bb41cf7ab75082ba1dff7ae73c951d91ee342db963a4d",
+   "zone": "Ra_Fortress_Flame_01"
+  },
+  {
+   "file": "ra-fortress-flame-02-gold-spawns.json",
+   "bytes": 22445,
+   "sha256": "7fd797c4e30aa35538b04319b564c0300016df52fb8f5d893babdc9985e5027a",
+   "mif": "ground/ramos/ra_fortress_flame_02_gold/ra_fortress_flame_02_gold.mif",
+   "mifSha256": "d4a67148a2fe71bd6875972506ba8615cc11b420f47828b16e807ef4a3d1fd91",
+   "zone": "Ra_Fortress_Flame_02_Gold"
+  },
+  {
+   "file": "ra-fortress-flame-02-spawns.json",
+   "bytes": 65268,
+   "sha256": "66fb8716b8f07cabecb1e4b739ddd7a9a5c7d55fc600ff32a219fc2a96a37bdd",
+   "mif": "ground/ramos/ra_fortress_flame_02/ra_fortress_flame_02.mif",
+   "mifSha256": "bccc2782f6a20c0ae0331dd7417803bf644ca64e959635e18a468dbf3617a672",
+   "zone": "Ra_Fortress_Flame_02"
+  },
+  {
+   "file": "ra-fortress-flame-03-spawns.json",
+   "bytes": 5068,
+   "sha256": "87b9b97624c20fb9ae30c270e6678b75cc57285d60c9bbef49b031364c2a92f5",
+   "mif": "ground/ramos/ra_fortress_flame_03/ra_fortress_flame_03.mif",
+   "mifSha256": "50a21c0d7dbf5fec02676e9d1c15fd2e06c788ab80547157ffdc64b39d10c11e",
+   "zone": "Ra_Fortress_Flame_03"
+  },
+  {
+   "file": "ra-fortress-flame-04-spawns.json",
+   "bytes": 1051,
+   "sha256": "08828a7a894c768e51dccb88f070fb246041b22816c1e9609e525304a8b260e0",
+   "mif": "ground/ramos/ra_fortress_flame_04/ra_fortress_flame_04.mif",
+   "mifSha256": "099db5f17acad47f311a0d336abd4e79493ebc785d2c604d0dde498bb22b8fac",
+   "zone": "Ra_Fortress_Flame_04"
+  },
+  {
+   "file": "ra-fury-altar-spawns.json",
+   "bytes": 39203,
+   "sha256": "a47681731d7e50c05f2917db8316d4ad816c1b8fc78f85d12e78fffe6a65c91e",
+   "mif": "ground/ramos/ra_fury_altar/ra_fury_altar.mif",
+   "mifSha256": "95d78afc82925491c98f290973131fef3d907c190e4d71d90e241cf04b1db613",
+   "zone": "Ra_Fury_Altar"
+  },
+  {
+   "file": "ra-fury-heart-spawns.json",
+   "bytes": 50491,
+   "sha256": "c9bba5afacbe90235ca309cdd6091d779cd6819cda0a34cc29ffaed08fefdada",
+   "mif": "ground/ramos/ra_fury_heart/ra_fury_heart.mif",
+   "mifSha256": "1520272497b8dbcf742e82f2aaeec504dc12fdfd86ccbb84dbb91eea7a464a11",
+   "zone": "Ra_Fury_Heart"
+  },
+  {
+   "file": "ra-fury-rajenon-spawns.json",
+   "bytes": 49704,
+   "sha256": "4df42b0f1715cb2a805b2eef731a2b8287b309bfc07d35ec1104f331fb811d81",
+   "mif": "ground/ramos/ra_fury_rajenon/ra_fury_rajenon.mif",
+   "mifSha256": "8bbf168082eb9dbf7d105f671763cb3e6a1557d426415a916a041e1da3d371d2",
+   "zone": "Ra_Fury_Rajenon"
+  },
+  {
+   "file": "ra-fury-rawusiel-spawns.json",
+   "bytes": 40680,
+   "sha256": "351db75f3ab51ca51c0bf206a6c1fd03512eed38c52758facb53dc9767fbd180",
+   "mif": "ground/ramos/ra_fury_rawusiel/ra_fury_rawusiel.mif",
+   "mifSha256": "05e2a33087d8e17270a107671520fbb74a6060ea4910fbbe6487e328c908918f",
+   "zone": "Ra_Fury_Rawusiel"
+  },
+  {
+   "file": "ra-fury-s21-spawns.json",
+   "bytes": 12521,
+   "sha256": "38acb512866b9e777aad5747ed03ba17e74e74a962df656c153cd870b9cfe940",
+   "mif": "ground/ramos/ra_fury_s21/ra_fury_s21_new.mif",
+   "mifSha256": "5d13a8e88a954570240686cf03b02653a43967d20f6363f8b52f4c2616333a25",
+   "zone": "Ra_Fury_S21"
+  },
+  {
+   "file": "ra-gallia-s23-spawns.json",
+   "bytes": 17469,
+   "sha256": "c4051b213641137e781d76b6f8c15597785c1c2553e075a6c0de66a1d4d416d0",
+   "mif": "ground/ramos/ra_gallia_s23/ra_gallia_s23.mif",
+   "mifSha256": "4627c141d515f20a2a6e20ba3862f2a2895b0957d14e514a657f583d0c617511",
+   "zone": "Ra_Gallia_S23"
+  },
+  {
+   "file": "ra-mt-antria-spawns.json",
+   "bytes": 37917,
+   "sha256": "e0cc61cd1fe0da995d276e37dbffdcf487083388b7eb5bc7fae6359f84d15706",
+   "mif": "ground/ramos/ra_mt_antria/ra_mt_antria.mif",
+   "mifSha256": "9f28db7c9a95fb18f30c4ec0dd5086d438cf0a42cb18a94a7fb7f2be527a88f1",
+   "zone": "Ra_Mt_Antria"
+  },
+  {
+   "file": "ra-mt-astere-spawns.json",
+   "bytes": 45354,
+   "sha256": "72115805d5d7d1f4eb4228b2b21d8f70ba26dc6365c2fb9670ebc2d429291f4b",
+   "mif": "ground/ramos/ra_mt_astere/ra_mt_astere.mif",
+   "mifSha256": "bb6363aff93b4846a9edec0576d755d66ceaf270a48e497256728bf0b32b9b16",
+   "zone": "Ra_Mt_Astere"
+  },
+  {
+   "file": "ra-mt-colosseum-spawns.json",
+   "bytes": 44218,
+   "sha256": "781e86579fba1463a3ad7ac073f77e7f4d3c5f0f2667f5b61966cc670ccbf1eb",
+   "mif": "ground/ramos/ra_mt_colosseum/ra_mt_colosseum_new.mif",
+   "mifSha256": "6b4aaa1a239e7ebd4cc1940bf6920774daa66ce18f7bb482990684287a66afa4",
+   "zone": "Ra_Mt_Colosseum"
+  },
+  {
+   "file": "ra-mt-gallia-spawns.json",
+   "bytes": 38548,
+   "sha256": "7628220d8e783deb03fe3db2588344da60c4ebc4e31a58c5f8bb7fa2edef21ad",
+   "mif": "ground/ramos/ra_mt_gallia/ra_mt_gallia.mif",
+   "mifSha256": "fa5f89f2f0ffb9ed3da618e0d8e0582c4c1e6e0fb17a43b10d76926dbbe9a372",
+   "zone": "Ra_Mt_Gallia"
+  },
+  {
+   "file": "ra-mt-s22-spawns.json",
+   "bytes": 14228,
+   "sha256": "d33e3ecbda6298bed85fb9ba6f8a18de152e64cf2bd11d1b2ae2bee24c637714",
+   "mif": "ground/ramos/ra_mt_s22/ra_mt_s22.mif",
+   "mifSha256": "38398dd09d2c15b27c22c4e4cc0c7ba1ad87d9edb554934f117315de1ba79b7e",
+   "zone": "Ra_Mt_S22"
+  },
+  {
+   "file": "ra-ramos-city-spawns.json",
+   "bytes": 13464,
+   "sha256": "0c32e13224bdd3a36d91e4057ed5ca49a5d8a8289ba366063300e1e1a1edb8bb",
+   "mif": "ground/ramos/ra_ramos_city/ra_ramos_city.mif",
+   "mifSha256": "4396beaaef02f056801f9e5f55152c6b47d2c85c41d828a000525685aa8d12fd",
+   "zone": "Ra_Ramos_city"
+  },
+  {
+   "file": "ra-temple-of-fire-spawns.json",
+   "bytes": 32104,
+   "sha256": "8dd125903d25b2fd686d3fc08bbc56ff0cdd0a28352be6089329d814e69766f2",
+   "mif": "ground/ramos/ra_temple_of_fire/ra_temple_of_fire.mif",
+   "mifSha256": "cd1f7b43fe355fa690d130fab08983846b7b2cb7817b4869117709c88bd1df99",
+   "zone": "Ra_Temple_of_Fire"
+  },
+  {
+   "file": "rajenon-s20-spawns.json",
+   "bytes": 18244,
+   "sha256": "34213b1899a2d4c8ffc1f056eed103f6c2fff272fa97b0d10443fe3cce3a6504",
+   "mif": "ground/ramos/rajenon_s20/rajenon_s20.mif",
+   "mifSha256": "68e44f5baa074b5c1c78c2d0843f418097740b4679fad97ef7e8cbea4d83e63e",
+   "zone": "Rajenon_S20"
+  },
+  {
+   "file": "sarron-east-spawns.json",
+   "bytes": 47374,
+   "sha256": "c84bd64a1dc247c041bd4e73039284357e7f216a7fc72cfcea97e562a6e46108",
+   "mif": "ground/pirke/sarron_east/sarron_east.mif",
+   "mifSha256": "7e4f59af61c376f6bec474e4bf0c9fa12b2f7988b0901a1d13d2409eb769d151",
+   "zone": "Pi_Sarron_east"
+  },
+  {
+   "file": "sarron-s09-spawns.json",
+   "bytes": 19059,
+   "sha256": "ca20c4ab3839f654e6f9a5a554e341c816a6ea855a701e150f19e8eff1846fe2",
+   "mif": "ground/pirke/sarron_s09/sarron_s09_new.mif",
+   "mifSha256": "3d03f132909f63620fae33955820ad52a9da668ac8d103cd92625a1e1cd05dbc",
+   "zone": "Sarron_S09"
+  },
+  {
+   "file": "t-abas-spawns.json",
+   "bytes": 29418,
+   "sha256": "b003968cb18bcc3f252558d14f928c24ca76bbabb1cfd38757f7c50973515d82",
+   "mif": "ground/ahkin/t_abas/t_abas.mif",
+   "mifSha256": "728162485d665f3cc11088f049d7455f029740232f06594bc5158a04af1a2a7a",
+   "zone": "T_Abas"
+  },
+  {
+   "file": "t-chico-spawns.json",
+   "bytes": 61516,
+   "sha256": "954459a26d1839337ae4243633a52176e6426100dd281bc3b035c563e3982ba1",
+   "mif": "ground/haz/t_chico/t_chico.mif",
+   "mifSha256": "3128125a7822d8dc0763b0da48b50e311c6248fc052ba72fb9e92ba5307798ec",
+   "zone": "T_Chico"
+  },
+  {
+   "file": "test-plane-spawns.json",
+   "bytes": 11933,
+   "sha256": "738557414975bbb1478b8c4eccea4c678c1992f3d1628204117e861a44b605b2",
+   "mif": "ground/test_plane/test_plane.mif",
+   "mifSha256": "f138235084d2e32cb28568852b6390460adc18b9afd50ca07b56194d0e5f0f42",
+   "zone": "test_Plane"
+  },
+  {
+   "file": "test-plane02-spawns.json",
+   "bytes": 1020,
+   "sha256": "86b8baddd8addcb6c253c584653a16f030a24dd66054a11c37e5947f7537d68a",
+   "mif": "ground/test_plane02/test_plane02.mif",
+   "mifSha256": "5c2f157a8060c94c8f57dd911fcc5e12aebb53e3abb1e325cb5c39acd4727142",
+   "zone": "test_Plane02"
+  },
+  {
+   "file": "tutorial-map1-spawns.json",
+   "bytes": 55509,
+   "sha256": "88e072002d15ee71b50715ea10c4294a83d1a6df2b050d863d710eccbaba4a4e",
+   "mif": "ground/pirke/tutorial_map/tutorial_map.mif",
+   "mifSha256": "c29736533dfd5fb72d0a6a3117881324027365314195d0f226027b0cda20a42d",
+   "zone": "tutorial_map1"
+  },
+  {
+   "file": "tutorial-map2-spawns.json",
+   "bytes": 55509,
+   "sha256": "856349b51464a705bd75af67fbeac3a8325e883f13967243b1c0f0dba27d4b54",
+   "mif": "ground/pirke/tutorial_map/tutorial_map.mif",
+   "mifSha256": "c29736533dfd5fb72d0a6a3117881324027365314195d0f226027b0cda20a42d",
+   "zone": "tutorial_map2"
+  },
+  {
+   "file": "tutorial-map3-spawns.json",
+   "bytes": 55509,
+   "sha256": "df4329aadeaf0f5179e42ba5dcda7acf32a82afe3e043d5c591cce23562751ba",
+   "mif": "ground/pirke/tutorial_map/tutorial_map.mif",
+   "mifSha256": "c29736533dfd5fb72d0a6a3117881324027365314195d0f226027b0cda20a42d",
+   "zone": "tutorial_map3"
+  },
+  {
+   "file": "tutorial-map4-spawns.json",
+   "bytes": 55509,
+   "sha256": "dfeaa18bd0e7ce94c67b74a81260d2b09f415ffb467045b4ab8bb90194ba5378",
+   "mif": "ground/pirke/tutorial_map/tutorial_map.mif",
+   "mifSha256": "c29736533dfd5fb72d0a6a3117881324027365314195d0f226027b0cda20a42d",
+   "zone": "tutorial_map4"
+  },
+  {
+   "file": "tutorial-map5-spawns.json",
+   "bytes": 55509,
+   "sha256": "ab81b314498271ea8f27c12913c6d32c51674b5c0a2f17e8dcd62243ae6eaea0",
+   "mif": "ground/pirke/tutorial_map/tutorial_map.mif",
+   "mifSha256": "c29736533dfd5fb72d0a6a3117881324027365314195d0f226027b0cda20a42d",
+   "zone": "tutorial_map5"
+  },
+  {
+   "file": "tutorial-spawns.json",
+   "bytes": 65896,
+   "sha256": "2ad57bd80b3cca198eea02ca958930b4173a57be7852c2031c40519fe24e28f2",
+   "mif": "ground/pirke/tutorial_map/tutorial_map.mif",
+   "mifSha256": "c29736533dfd5fb72d0a6a3117881324027365314195d0f226027b0cda20a42d",
+   "zone": "tutorial_map"
+  },
+  {
+   "file": "zone-167-spawns.json",
+   "bytes": 9224,
+   "sha256": "c7796dfb88d144c9aa92d5f3e0aa4926ca99d65f2243f435fde144bb919aa481",
+   "mif": "ground/pirke/sarron_s09/rococo_01.mif",
+   "mifSha256": "611b56954728d7727b619817d7d666f40ef580ae79e762f0738f1558f7417ef1",
+   "zone": ""
+  },
+  {
+   "file": "zone-168-spawns.json",
+   "bytes": 9397,
+   "sha256": "a3b724cf9b654e8be0e3022710d078aa45ca0bd93f1ab2eb4dc8e659350613c7",
+   "mif": "ground/pirke/pi_jungle_s10/swamp_01.mif",
+   "mifSha256": "9dcb58cc714174ec0f70d2ce6cdadacd2ca957078fb4fd046d2327035080b3a4",
+   "zone": ""
+  },
+  {
+   "file": "zone-169-spawns.json",
+   "bytes": 14599,
+   "sha256": "d9aeb3e7dbe4ee76712c747abc62544a54115f1efb83c18ad50c682f72ca319b",
+   "mif": "ground/ahkin/ah_yullai_s16/shadow_01.mif",
+   "mifSha256": "2d9ff12483675f6c53a3b942a8e7c0ef462cfd0de21a077e268e5159c8a21597",
+   "zone": ""
+  },
+  {
+   "file": "zone-170-spawns.json",
+   "bytes": 8449,
+   "sha256": "df25203683409be68501f927b7ee663ae7a6cad5bd648daa743c438b7bc9336c",
+   "mif": "ground/ahkin/ah_yullai_s07/raseed_01.mif",
+   "mifSha256": "71417f8401c7fd63bd9389c34e5bf7f4d35ec6c2cd3b5fdc4a2972187629059e",
+   "zone": ""
+  },
+  {
+   "file": "zone-171-spawns.json",
+   "bytes": 9223,
+   "sha256": "eccbef04bb8082ce38549e2ff1348b3261e850661c9f573dfbf543eec9631fe8",
+   "mif": "ground/pirke/sarron_s09/rococo_02.mif",
+   "mifSha256": "7f2bc3b8438e7e46bfe90d15877199cec5d97eb903457fe647c53d55d9b46141",
+   "zone": ""
+  },
+  {
+   "file": "zone-172-spawns.json",
+   "bytes": 9396,
+   "sha256": "e5f29e07c03c0eac4f6552a8771f849632cbfc626b4d70171b292f94511661c0",
+   "mif": "ground/pirke/pi_jungle_s10/swamp_02.mif",
+   "mifSha256": "ad90350ea0b1d06d360ed4fb44afc73c081252f71cac8055e2325feed66407d2",
+   "zone": ""
+  },
+  {
+   "file": "zone-173-spawns.json",
+   "bytes": 13724,
+   "sha256": "ebc05edd81bbcaaee2c39557473512b40994c243ceda6ab2eb81c44ab388b4ff",
+   "mif": "ground/ahkin/ah_yullai_s16/shadow_02.mif",
+   "mifSha256": "4c29755b99a42d379b7ca24ec707f08f1bdfcd51c41e8ba3de350c69794d477e",
+   "zone": ""
+  },
+  {
+   "file": "zone-174-spawns.json",
+   "bytes": 7605,
+   "sha256": "59c7b5be122890ea0f0946af45ebf367e72f63934ac3217cc864b9b230e59a94",
+   "mif": "ground/ahkin/ah_yullai_s07/raseed_02.mif",
+   "mifSha256": "1da5ab34c6277d65b566facffd1f92cff8791730241f4effe28e95df2de0a9b0",
+   "zone": ""
+  },
+  {
+   "file": "zone-175-spawns.json",
+   "bytes": 17307,
+   "sha256": "15fa8d4c507afa07ccf76e911ded5ad545b2a039459ea610f4abb8fb7ba3d557",
+   "mif": "ground/ahkin/t_abas/event_abas.mif",
+   "mifSha256": "14b37d303356f9f52b3c78c9dc7fb0267aab39c6aa887840703883123b5daabe",
+   "zone": ""
+  }
+ ]
+}

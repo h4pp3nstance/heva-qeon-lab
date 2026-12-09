@@ -1,0 +1,625 @@
+{
+ "source": {
+  "mif": "ground/ahkin/ah_yullai_s07/ah_yullai_s07.mif",
+  "mifSha256": "ecfe8c1fe5e3b37a70c4eb1b2d0b2fdf2de45f44f0721494461fc9da7abfc656",
+  "zone": "Ah_Yullai_S07",
+  "zoneRow": 156,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [
+  {
+   "seq": 0,
+   "templateIndex": 139,
+   "name": "MON_AH_DURAHAN_N_GIANT",
+   "key": "None_Key",
+   "x": 6334.0,
+   "z": 4109.0,
+   "unusedField": 30.0,
+   "height": 1259.56,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 1,
+   "templateIndex": 139,
+   "name": "MON_AH_DURAHAN_N_GIANT",
+   "key": "None_Key",
+   "x": 7115.0,
+   "z": 4106.0,
+   "unusedField": 30.0,
+   "height": 1259.56,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 2,
+   "templateIndex": 139,
+   "name": "MON_AH_DURAHAN_N_GIANT",
+   "key": "None_Key",
+   "x": 6719.0,
+   "z": 4430.0,
+   "unusedField": 30.0,
+   "height": 1259.56,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 3,
+   "templateIndex": 1047,
+   "name": "MON_N_TREASURE_BOX_N_LEVEL40",
+   "key": "None_Key",
+   "x": 6696.0,
+   "z": 5163.0,
+   "unusedField": 30.0,
+   "height": 1529.09,
+   "headingDegrees": 179.0
+  }
+ ],
+ "mobs": [
+  {
+   "seq": 0,
+   "pool": 0,
+   "poolIndex": 0,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 7278.97,
+   "z": 1290.26,
+   "height": 888.77,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 1,
+   "pool": 0,
+   "poolIndex": 1,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 7278.97,
+   "z": 1290.26,
+   "height": 888.77,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 2,
+   "pool": 0,
+   "poolIndex": 2,
+   "row": 138,
+   "name": "MON_AH_DURAHAN_N_ARCHER",
+   "x": 7278.97,
+   "z": 1290.26,
+   "height": 888.77,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 3,
+   "pool": 0,
+   "poolIndex": 3,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 7278.97,
+   "z": 1290.26,
+   "height": 888.77,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 4,
+   "pool": 1,
+   "poolIndex": 0,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 11206.92,
+   "z": 2896.93,
+   "height": 507.2,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 5,
+   "pool": 1,
+   "poolIndex": 1,
+   "row": 138,
+   "name": "MON_AH_DURAHAN_N_ARCHER",
+   "x": 11206.92,
+   "z": 2896.93,
+   "height": 507.2,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 6,
+   "pool": 1,
+   "poolIndex": 2,
+   "row": 138,
+   "name": "MON_AH_DURAHAN_N_ARCHER",
+   "x": 11206.92,
+   "z": 2896.93,
+   "height": 507.2,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 7,
+   "pool": 1,
+   "poolIndex": 3,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 11206.92,
+   "z": 2896.93,
+   "height": 507.2,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 8,
+   "pool": 2,
+   "poolIndex": 0,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 4624.35,
+   "z": 1852.78,
+   "height": 750.97,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 9,
+   "pool": 2,
+   "poolIndex": 1,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 4624.35,
+   "z": 1852.78,
+   "height": 750.97,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 10,
+   "pool": 2,
+   "poolIndex": 2,
+   "row": 138,
+   "name": "MON_AH_DURAHAN_N_ARCHER",
+   "x": 4624.35,
+   "z": 1852.78,
+   "height": 750.97,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 11,
+   "pool": 3,
+   "poolIndex": 0,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 5412.8,
+   "z": 2324.06,
+   "height": 856.52,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 12,
+   "pool": 3,
+   "poolIndex": 1,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 5412.8,
+   "z": 2324.06,
+   "height": 856.52,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 13,
+   "pool": 3,
+   "poolIndex": 2,
+   "row": 138,
+   "name": "MON_AH_DURAHAN_N_ARCHER",
+   "x": 5412.8,
+   "z": 2324.06,
+   "height": 856.52,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 14,
+   "pool": 3,
+   "poolIndex": 3,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 5412.8,
+   "z": 2324.06,
+   "height": 856.52,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 15,
+   "pool": 4,
+   "poolIndex": 0,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 7440.39,
+   "z": 2266.16,
+   "height": 931.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 16,
+   "pool": 4,
+   "poolIndex": 1,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 7440.39,
+   "z": 2266.16,
+   "height": 931.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 17,
+   "pool": 4,
+   "poolIndex": 2,
+   "row": 138,
+   "name": "MON_AH_DURAHAN_N_ARCHER",
+   "x": 7440.39,
+   "z": 2266.16,
+   "height": 931.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 18,
+   "pool": 5,
+   "poolIndex": 0,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 9381.46,
+   "z": 2250.82,
+   "height": 602.44,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 19,
+   "pool": 5,
+   "poolIndex": 1,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 9381.46,
+   "z": 2250.82,
+   "height": 602.44,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 20,
+   "pool": 5,
+   "poolIndex": 2,
+   "row": 138,
+   "name": "MON_AH_DURAHAN_N_ARCHER",
+   "x": 9381.46,
+   "z": 2250.82,
+   "height": 602.44,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 21,
+   "pool": 6,
+   "poolIndex": 0,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 2164.23,
+   "z": 2700.33,
+   "height": 517.69,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 22,
+   "pool": 6,
+   "poolIndex": 1,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 2164.23,
+   "z": 2700.33,
+   "height": 517.69,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 23,
+   "pool": 6,
+   "poolIndex": 2,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 2164.23,
+   "z": 2700.33,
+   "height": 517.69,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 24,
+   "pool": 7,
+   "poolIndex": 0,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 2930.61,
+   "z": 2264.28,
+   "height": 550.42,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 25,
+   "pool": 7,
+   "poolIndex": 1,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 2930.61,
+   "z": 2264.28,
+   "height": 550.42,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 26,
+   "pool": 7,
+   "poolIndex": 2,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 2930.61,
+   "z": 2264.28,
+   "height": 550.42,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 27,
+   "pool": 7,
+   "poolIndex": 3,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 2930.61,
+   "z": 2264.28,
+   "height": 550.42,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 28,
+   "pool": 8,
+   "poolIndex": 0,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 8766.08,
+   "z": 1575.5,
+   "height": 716.06,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 29,
+   "pool": 8,
+   "poolIndex": 1,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 8766.08,
+   "z": 1575.5,
+   "height": 716.06,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 30,
+   "pool": 8,
+   "poolIndex": 2,
+   "row": 138,
+   "name": "MON_AH_DURAHAN_N_ARCHER",
+   "x": 8766.08,
+   "z": 1575.5,
+   "height": 716.06,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 31,
+   "pool": 9,
+   "poolIndex": 0,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 10815.71,
+   "z": 2170.2,
+   "height": 524.09,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 32,
+   "pool": 9,
+   "poolIndex": 1,
+   "row": 137,
+   "name": "MON_HA_DURAHAN_N_N",
+   "x": 10815.71,
+   "z": 2170.2,
+   "height": 524.09,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 818,
+   "mifRow": 818,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 0.0,
+   "x": 737.16,
+   "y": 582.08,
+   "z": 3209.18,
+   "worldId": 101,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  },
+  {
+   "seq": 1,
+   "row": 818,
+   "mifRow": 818,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 0.0,
+   "x": 12655.87,
+   "y": 580.19,
+   "z": 3187.78,
+   "worldId": 102,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  }
+ ]
+}

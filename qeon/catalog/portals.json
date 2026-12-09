@@ -1,0 +1,9392 @@
+{
+ "source": {
+  "table": "data/heva_zone_new.xtb",
+  "tableSha256": "3f7f7b253af764011de458fe21db23117b1a85831c8da072f768abb14016a26f",
+  "mifRoot": "extracted/core/ground",
+  "rows": 306,
+  "zonesResolved": 166,
+  "gates": 436,
+  "crossZone": 308,
+  "sameZone": 128
+ },
+ "zones": {
+  "1": {
+   "zone": "Chico_Beach01",
+   "music": "sound/music/M_BEACH.ogg",
+   "mif": "ground/haz/chico_beach01/chico_beach01.mif",
+   "spawnMarker": {
+    "name": "Beach01_S_01",
+    "x": 12417,
+    "y": 719,
+    "z": 17606
+   },
+   "warpIds": [
+    "NPC_Ha_Kai_N_Beach01"
+   ]
+  },
+  "2": {
+   "zone": "T_Chico",
+   "music": "sound/music/M_CHICO.ogg",
+   "mif": "ground/haz/t_chico/t_chico.mif",
+   "spawnMarker": {
+    "name": "ChicoTown_S",
+    "x": 9381,
+    "y": 2090,
+    "z": 10977
+   },
+   "warpIds": [
+    "teleport_cat"
+   ]
+  },
+  "3": {
+   "zone": "Chico_Beach02",
+   "music": "sound/music/M_BEACH.ogg",
+   "mif": "ground/haz/chico_beach02/chico_beach02.mif",
+   "spawnMarker": {
+    "name": "Beach02_S",
+    "x": 19325,
+    "y": 2104,
+    "z": 11839
+   },
+   "warpIds": [
+    "NPC_Ha_Kai_N_Beach2"
+   ]
+  },
+  "4": {
+   "zone": "Chico_Beach03",
+   "music": "sound/music/M_BEACH2.ogg",
+   "mif": "ground/haz/chico_beach03/chico_beach03.mif",
+   "spawnMarker": {
+    "name": "Chico_Beach03_S",
+    "x": 7467,
+    "y": 1740,
+    "z": 25944
+   },
+   "warpIds": [
+    "NPC_Ha_Kai_N_Beach"
+   ]
+  },
+  "5": {
+   "zone": "Chico_Beach04",
+   "music": "sound/music/M_BEACH.ogg",
+   "mif": "ground/haz/chico_beach04/chico_beach04.mif",
+   "spawnMarker": {
+    "name": "��ŸƮ ����Ʈ",
+    "x": 5458,
+    "y": 1086,
+    "z": 3124
+   },
+   "warpIds": [
+    "NPC_Ha_Kai_N_Beach04"
+   ]
+  },
+  "6": {
+   "zone": "F_HazA",
+   "music": "sound/music/M_BEACH2.ogg",
+   "mif": "ground/haz/f_haza/f_haza.mif",
+   "spawnMarker": {
+    "name": "��ŸƮ ����Ʈ",
+    "x": 3776,
+    "y": 1583,
+    "z": 4803
+   },
+   "warpIds": [
+    "NPC_Ha_Kai_N_HazA"
+   ]
+  },
+  "7": {
+   "zone": "F_HazA02",
+   "music": "sound/music/M_BEACH2.ogg",
+   "mif": "ground/haz/f_haza02/f_haza02.mif",
+   "spawnMarker": {
+    "name": "��ŸƮ ����Ʈ",
+    "x": 3891,
+    "y": 1946,
+    "z": 4304
+   },
+   "warpIds": [
+    "NPC_Ha_Kai_N_HazA02"
+   ]
+  },
+  "8": {
+   "zone": "F_HazA01",
+   "music": "sound/music/M_BEACH2.ogg",
+   "mif": "ground/haz/f_haza01/f_haza01.mif",
+   "spawnMarker": {
+    "name": "HazA01_S",
+    "x": 1740,
+    "y": 3188,
+    "z": 1729
+   },
+   "warpIds": [
+    "NPC_Ha_Kai_N_HazA01"
+   ]
+  },
+  "10": {
+   "zone": "F_HazCave",
+   "music": "sound/music/Cristal_Cave1.ogg",
+   "mif": "ground/haz/f_hazcave/f_hazcave.mif",
+   "spawnMarker": {
+    "name": "F_HazCave_S",
+    "x": 3841,
+    "y": 3137,
+    "z": 9655
+   },
+   "warpIds": []
+  },
+  "11": {
+   "zone": "F_HazCave01",
+   "music": "sound/music/Cristal_Cave1.ogg",
+   "mif": "ground/haz/f_hazcave01/f_hazcave01.mif",
+   "spawnMarker": {
+    "name": "F_HazCave01_S",
+    "x": 1365,
+    "y": 2598,
+    "z": 1974
+   },
+   "warpIds": [
+    "NPC_Pi_Kai_N_HazCave01"
+   ]
+  },
+  "13": {
+   "zone": "HazPlain01",
+   "music": "sound/music/M_PLAIN.ogg",
+   "mif": "ground/haz/hazplain01/hazplain01.mif",
+   "spawnMarker": {
+    "name": "Plain01_S",
+    "x": 4641,
+    "y": 1708,
+    "z": 2474
+   },
+   "warpIds": [
+    "NPC_HA_KAI_N_PLAIN1"
+   ]
+  },
+  "14": {
+   "zone": "HazPlain02",
+   "music": "sound/music/M_PLAIN.ogg",
+   "mif": "ground/haz/hazplain02/hazplain02.mif",
+   "spawnMarker": {
+    "name": "HazPlain02_S",
+    "x": 24218,
+    "y": 2515,
+    "z": 4547
+   },
+   "warpIds": [
+    "NPC_HA_KAI_N_PLAIN2"
+   ]
+  },
+  "15": {
+   "zone": "HazPlain03",
+   "music": "sound/music/M_PLAIN.ogg",
+   "mif": "ground/haz/hazplain03/hazplain03.mif",
+   "spawnMarker": {
+    "name": "HazPlain03_S",
+    "x": 7794,
+    "y": 2580,
+    "z": 16772
+   },
+   "warpIds": [
+    "NPC_Ha_Kai_N_Plain3"
+   ]
+  },
+  "16": {
+   "zone": "HazPlain04",
+   "music": "sound/music/M_PLAIN.ogg",
+   "mif": "ground/haz/hazplain04/hazplain04.mif",
+   "spawnMarker": {
+    "name": "HazPlain04_S",
+    "x": 5140,
+    "y": 1781,
+    "z": 3227
+   },
+   "warpIds": [
+    "NPC_HA_KAI_N_PLAIN4"
+   ]
+  },
+  "18": {
+   "zone": "HazPrairie01",
+   "music": "sound/music/Haz_Bgrass.ogg",
+   "mif": "ground/haz/hazprairie01/hazprairie01.mif",
+   "spawnMarker": {
+    "name": "HazPrairie01_S",
+    "x": 4043,
+    "y": 1785,
+    "z": 3339
+   },
+   "warpIds": [
+    "NPC_HA_KAI_N_PRAIRIE"
+   ]
+  },
+  "19": {
+   "zone": "HazPrairie02",
+   "music": "sound/music/Haz_Bgrass.ogg",
+   "mif": "ground/haz/hazprairie02/hazprairie02.mif",
+   "spawnMarker": {
+    "name": "HazPrairie02_S",
+    "x": 7320,
+    "y": 1538,
+    "z": 5091
+   },
+   "warpIds": [
+    "NPC_HA_KAI_N_PRAIRIE2"
+   ]
+  },
+  "20": {
+   "zone": "HazPrairie03",
+   "music": "sound/music/Haz_Bgrass.ogg",
+   "mif": "ground/haz/hazprairie03/hazprairie03.mif",
+   "spawnMarker": {
+    "name": "HazPrairie03_S",
+    "x": 7918,
+    "y": 2812,
+    "z": 1844
+   },
+   "warpIds": [
+    "NPC_HA_KAI_N_PRAIRIE1"
+   ]
+  },
+  "21": {
+   "zone": "HazPrairie04",
+   "music": "sound/music/Haz_Bgrass.ogg",
+   "mif": "ground/haz/hazprairie04/hazprairie04.mif",
+   "spawnMarker": {
+    "name": "HazPrairie04_S",
+    "x": 5538,
+    "y": 1246,
+    "z": 2465
+   },
+   "warpIds": [
+    "NPC_Ha_Kai_N_Prairie3"
+   ]
+  },
+  "26": {
+   "zone": "Ha_Re_goblinmine99",
+   "music": "sound/music/M_GOBL-IM.ogg",
+   "mif": "ground/haz/ha_re_goblinmine01/ha_re_goblinmine01.mif",
+   "spawnMarker": {
+    "name": "��ŸƮ ����Ʈ",
+    "x": 14631,
+    "y": 4671,
+    "z": 11003
+   },
+   "warpIds": []
+  },
+  "27": {
+   "zone": "Ha_Re_goblinmine03",
+   "music": "sound/music/M_GOBL-IM.ogg",
+   "mif": "ground/haz/ha_re_goblinmine03/ha_re_goblinmine03.mif",
+   "spawnMarker": {
+    "name": "goblinmine03_S01",
+    "x": 10878,
+    "y": 1993,
+    "z": 3615
+   },
+   "warpIds": []
+  },
+  "28": {
+   "zone": "Ha_Re_goblinmine01",
+   "music": "sound/music/M_GOBL-IM.ogg",
+   "mif": "ground/haz/ha_re_goblinmine01/ha_re_goblinmine01.mif",
+   "spawnMarker": {
+    "name": "��ŸƮ ����Ʈ",
+    "x": 14631,
+    "y": 4671,
+    "z": 11003
+   },
+   "warpIds": []
+  },
+  "29": {
+   "zone": "Ha_Re_goblinmine02",
+   "music": "sound/music/M_GOBL-IM.ogg",
+   "mif": "ground/haz/ha_re_goblinmine02/ha_re_goblinmine02.mif",
+   "spawnMarker": {
+    "name": "��ŸƮ ����Ʈ",
+    "x": 13921,
+    "y": 4327,
+    "z": 11367
+   },
+   "warpIds": []
+  },
+  "30": {
+   "zone": "Ha_Crab_N_N",
+   "music": "sound/music/M_BADAGAE.ogg",
+   "mif": "ground/haz/ha_crab_n_n/ha_crab_n_n.mif",
+   "spawnMarker": {
+    "name": "��ŸƮ����Ʈ",
+    "x": 2799,
+    "y": 3957,
+    "z": 9277
+   },
+   "warpIds": []
+  },
+  "31": {
+   "zone": "tutorial_map1",
+   "music": "sound/music/Tutori.ogg",
+   "mif": "ground/pirke/tutorial_map/tutorial_map.mif",
+   "spawnMarker": {
+    "name": "Tutorial_s",
+    "x": 8062,
+    "y": 4789,
+    "z": 1289
+   },
+   "warpIds": []
+  },
+  "32": {
+   "zone": "tutorial_map2",
+   "music": "sound/music/Tutori.ogg",
+   "mif": "ground/pirke/tutorial_map/tutorial_map.mif",
+   "spawnMarker": {
+    "name": "Tutorial_s",
+    "x": 8062,
+    "y": 4789,
+    "z": 1289
+   },
+   "warpIds": []
+  },
+  "33": {
+   "zone": "tutorial_map3",
+   "music": "sound/music/Tutori.ogg",
+   "mif": "ground/pirke/tutorial_map/tutorial_map.mif",
+   "spawnMarker": {
+    "name": "Tutorial_s",
+    "x": 8062,
+    "y": 4789,
+    "z": 1289
+   },
+   "warpIds": []
+  },
+  "34": {
+   "zone": "tutorial_map4",
+   "music": "sound/music/Tutori.ogg",
+   "mif": "ground/pirke/tutorial_map/tutorial_map.mif",
+   "spawnMarker": {
+    "name": "Tutorial_s",
+    "x": 8062,
+    "y": 4789,
+    "z": 1289
+   },
+   "warpIds": []
+  },
+  "35": {
+   "zone": "tutorial_map5",
+   "music": "sound/music/Tutori.ogg",
+   "mif": "ground/pirke/tutorial_map/tutorial_map.mif",
+   "spawnMarker": {
+    "name": "Tutorial_s",
+    "x": 8062,
+    "y": 4789,
+    "z": 1289
+   },
+   "warpIds": []
+  },
+  "36": {
+   "zone": "tutorial_map",
+   "music": "sound/music/Tutori.ogg",
+   "mif": "ground/pirke/tutorial_map/tutorial_map.mif",
+   "spawnMarker": {
+    "name": "Tutorial_s",
+    "x": 8062,
+    "y": 4789,
+    "z": 1289
+   },
+   "warpIds": []
+  },
+  "37": {
+   "zone": "test_Plane",
+   "music": "sound/music/M_TITLE.ogg",
+   "mif": "ground/test_plane/test_plane.mif",
+   "spawnMarker": {
+    "name": "��ŸƮ ����Ʈ",
+    "x": 9748,
+    "y": 308,
+    "z": 9761
+   },
+   "warpIds": []
+  },
+  "38": {
+   "zone": "test_Plane02",
+   "music": "sound/music/M_TITLE.ogg",
+   "mif": "ground/test_plane02/test_plane02.mif",
+   "spawnMarker": {
+    "name": "��ŸƮ ����Ʈ",
+    "x": 9760,
+    "y": 308,
+    "z": 9386
+   },
+   "warpIds": []
+  },
+  "41": {
+   "zone": "T_Abas",
+   "music": "sound/music/M_AVASM.ogg",
+   "mif": "ground/ahkin/t_abas/t_abas.mif",
+   "spawnMarker": {
+    "name": "Akin_Start",
+    "x": 17830,
+    "y": 614,
+    "z": 4359
+   },
+   "warpIds": [
+    "TELEPORT_CAT01"
+   ]
+  },
+  "43": {
+   "zone": "Ahkin_SandStorm_south",
+   "music": "sound/music/M_AVAS.ogg",
+   "mif": "ground/ahkin/ahkin_sandstorm_south/ahkin_sandstorm_south.mif",
+   "spawnMarker": {
+    "name": "AhSandStorm01_S",
+    "x": 2602,
+    "y": 1188,
+    "z": 9747
+   },
+   "warpIds": [
+    "NPC_AH_KAI_N_SANDSTORM1"
+   ]
+  },
+  "44": {
+   "zone": "Ahkin_SandStorm_east",
+   "music": "sound/music/M_AVAS.ogg",
+   "mif": "ground/ahkin/ahkin_sandstorm_east/ahkin_sandstorm_east.mif",
+   "spawnMarker": {
+    "name": "AhSandStorm02_S",
+    "x": 2902,
+    "y": 1455,
+    "z": 6497
+   },
+   "warpIds": [
+    "NPC_AH_KAI_N_SANDSTORM3"
+   ]
+  },
+  "45": {
+   "zone": "Ahkin_SandStorm_west",
+   "music": "sound/music/M_AVAS_F.ogg",
+   "mif": "ground/ahkin/ahkin_sandstorm_west/ahkin_sandstorm_west.mif",
+   "spawnMarker": {
+    "name": "AhSandStorm03_S",
+    "x": 2939,
+    "y": 1259,
+    "z": 15480
+   },
+   "warpIds": [
+    "NPC_Ah_Kai_N_Sandstorm2"
+   ]
+  },
+  "46": {
+   "zone": "Ahkin_SandStorm_north",
+   "music": "sound/music/M_AVAS_F.ogg",
+   "mif": "ground/ahkin/ahkin_sandstorm_north/ahkin_sandstorm_north.mif",
+   "spawnMarker": {
+    "name": "AhSandStorm04_S",
+    "x": 3805,
+    "y": 1103,
+    "z": 6292
+   },
+   "warpIds": [
+    "NPC_AH_KAI_N_SANDSTORM"
+   ]
+  },
+  "48": {
+   "zone": "Ah_Yullai_south",
+   "music": "sound/music/Y_dungeon_P.ogg",
+   "mif": "ground/ahkin/ah_yullai_south/ah_yullai_south.mif",
+   "spawnMarker": {
+    "name": "Yullai_south_S",
+    "x": 4332,
+    "y": 2715,
+    "z": 4740
+   },
+   "warpIds": [
+    "NPC_Ah_Kai_N_Yullai1"
+   ]
+  },
+  "49": {
+   "zone": "Ah_Yullai_center",
+   "music": "sound/music/Y_dungeon_P.ogg",
+   "mif": "ground/ahkin/ah_yullai_center/ah_yullai_center.mif",
+   "spawnMarker": {
+    "name": "center_S",
+    "x": 7600,
+    "y": 1768,
+    "z": 1165
+   },
+   "warpIds": [
+    "NPC_Ah_Kai_yullai_center"
+   ]
+  },
+  "50": {
+   "zone": "Ah_Yullai_north",
+   "music": "sound/music/Y_dungeon_P.ogg",
+   "mif": "ground/ahkin/ah_yullai_north/ah_yullai_north_new.mif",
+   "spawnMarker": {
+    "name": "Yullai_North_Start",
+    "x": 2638,
+    "y": 3346,
+    "z": 2482
+   },
+   "warpIds": [
+    "NPC_AH_KAI_N_YULLAI2"
+   ]
+  },
+  "63": {
+   "zone": "Ah_gaul_south",
+   "music": "sound/music/GAUL_CANYON.ogg",
+   "mif": "ground/ahkin/ah_gaul_south/ah_gaul_south.mif",
+   "spawnMarker": {
+    "name": "gaul_south_s",
+    "x": 939,
+    "y": 1452,
+    "z": 8823
+   },
+   "warpIds": [
+    "NPC_AH_KAI_N_GAUL1"
+   ]
+  },
+  "64": {
+   "zone": "Ah_gaul_center",
+   "music": "sound/music/GAUL_CANYON.ogg",
+   "mif": "ground/ahkin/ah_gaul_center/ah_gaul_center.mif",
+   "spawnMarker": {
+    "name": "gaul_center_S",
+    "x": 4079,
+    "y": 686,
+    "z": 1459
+   },
+   "warpIds": [
+    "NPC_AH_KAI_N_GAUL3"
+   ]
+  },
+  "65": {
+   "zone": "Ah_gaul_north",
+   "music": "sound/music/GAUL_CANYON.ogg",
+   "mif": "ground/ahkin/ah_gaul_north/ah_gaul_north.mif",
+   "spawnMarker": {
+    "name": "gaul_north_S",
+    "x": 10506,
+    "y": 136,
+    "z": 2516
+   },
+   "warpIds": [
+    "NPC_AH_KAI_N_GAUL"
+   ]
+  },
+  "67": {
+   "zone": "Ah_Re_selleste01",
+   "music": "sound/music/CELESTE_NEST.ogg",
+   "mif": "ground/ahkin/ah_re_selleste01/ah_re_selleste01.mif",
+   "spawnMarker": {
+    "name": "Ah_Selleste01_S",
+    "x": 23292,
+    "y": 2730,
+    "z": 3727
+   },
+   "warpIds": []
+  },
+  "68": {
+   "zone": "Ah_Re_selleste02",
+   "music": "sound/music/CELESTE_NEST.ogg",
+   "mif": "ground/ahkin/ah_re_selleste02/ah_re_selleste02.mif",
+   "spawnMarker": {
+    "name": "Ah_Selleste02_S",
+    "x": 5377,
+    "y": 7088,
+    "z": 4227
+   },
+   "warpIds": []
+  },
+  "75": {
+   "zone": "Pi_Sarron_east",
+   "music": "sound/music/M_rococo.ogg",
+   "mif": "ground/pirke/sarron_east/sarron_east.mif",
+   "spawnMarker": {
+    "name": "Sarron_east_S_01",
+    "x": 1443,
+    "y": 3641,
+    "z": 4822
+   },
+   "warpIds": [
+    "NPC_Pi_Kai_N_Sharron1"
+   ]
+  },
+  "76": {
+   "zone": "Pi_Sarron_north",
+   "music": "sound/music/M_rococo.ogg",
+   "mif": "ground/pirke/sarron_north/sarron_north.mif",
+   "spawnMarker": {
+    "name": "SharronNorth_S",
+    "x": 2416,
+    "y": 1017,
+    "z": 15152
+   },
+   "warpIds": [
+    "NPC_Pi_Kai_N_Sharron2"
+   ]
+  },
+  "78": {
+   "zone": "Pi_jungle_east",
+   "music": "sound/music/Pirke_Field04.ogg",
+   "mif": "ground/pirke/pi_jungle_east/pi_jungle_east.mif",
+   "spawnMarker": {
+    "name": "JungleEast_S",
+    "x": 4145,
+    "y": 2242,
+    "z": 13703
+   },
+   "warpIds": [
+    "NPC_Pi_Kai_N_Jungle1"
+   ]
+  },
+  "79": {
+   "zone": "Pi_jungle_north",
+   "music": "sound/music/Pirke_Field04.ogg",
+   "mif": "ground/pirke/pi_jungle_north/pi_jungle_north.mif",
+   "spawnMarker": {
+    "name": "JungleNorth_S",
+    "x": 3441,
+    "y": 2084,
+    "z": 9269
+   },
+   "warpIds": [
+    "NPC_Pi_Kai_N_Jungle2"
+   ]
+  },
+  "80": {
+   "zone": "Pi_jungle_west",
+   "music": "sound/music/Pirke_Field04.ogg",
+   "mif": "ground/pirke/pi_jungle_west/pi_jungle_west.mif",
+   "spawnMarker": {
+    "name": "jungle_west_S",
+    "x": 2856,
+    "y": 3330,
+    "z": 4201
+   },
+   "warpIds": [
+    "NPC_Pi_Kai_N_Jungle3"
+   ]
+  },
+  "82": {
+   "zone": "Pi_Swamp_Poison",
+   "music": "sound/music/M_marimi.ogg",
+   "mif": "ground/pirke/pi_swamp_poison/pi_swamp_poison.mif",
+   "spawnMarker": {
+    "name": "Swamp_Poison_S",
+    "x": 6986,
+    "y": 1403,
+    "z": 20738
+   },
+   "warpIds": [
+    "NPC_Pi_Kai_N_PoisonSwamp"
+   ]
+  },
+  "84": {
+   "zone": "Pi_Swamp_Argant",
+   "music": "sound/music/M_marimi.ogg",
+   "mif": "ground/pirke/pi_swamp_argant/pi_swamp_argant.mif",
+   "spawnMarker": {
+    "name": "Swamp_Argant_S",
+    "x": 3522,
+    "y": 475,
+    "z": 4613
+   },
+   "warpIds": [
+    "NPC_Pi_Kai_N_Argant"
+   ]
+  },
+  "85": {
+   "zone": "Pi_swamp_Silentgarden",
+   "music": "sound/music/M_marimi.ogg",
+   "mif": "ground/pirke/pi_swamp_silentgarden/pi_swamp_silentgarden.mif",
+   "spawnMarker": {
+    "name": "Pi_Silentgarden_S",
+    "x": 3884,
+    "y": 843,
+    "z": 3157
+   },
+   "warpIds": [
+    "NPC_Pi_Kai_N_Silentgarden"
+   ]
+  },
+  "86": {
+   "zone": "Pi_Swamp_Fallen",
+   "music": "sound/music/M_marimi.ogg",
+   "mif": "ground/pirke/pi_swamp_fallen/pi_swamp_fallen.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 7913,
+    "y": 848,
+    "z": 3873
+   },
+   "warpIds": []
+  },
+  "87": {
+   "zone": "Pi_Shadow_EvilSpirit",
+   "music": "sound/music/M_marimi.ogg",
+   "mif": "ground/pirke/pi_shadow_evilspirit/pi_shadow_evilspirit.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 3334,
+    "y": 756,
+    "z": 5744
+   },
+   "warpIds": [
+    "NPC_Pi_Kai_N_EvilSpirit"
+   ]
+  },
+  "95": {
+   "zone": "Pi_Re_prison",
+   "music": "sound/music/Dun_Byron3.ogg",
+   "mif": "ground/pirke/pi_re_prison/pi_re_prison.mif",
+   "spawnMarker": {
+    "name": "Pi_Re_prison_start",
+    "x": 9059,
+    "y": 1708,
+    "z": 3986
+   },
+   "warpIds": []
+  },
+  "97": {
+   "zone": "Pi_Pirk_Town",
+   "music": "sound/music/Pirke_village.ogg",
+   "mif": "ground/pirke/pi_pirk_town/pi_pirk_town.mif",
+   "spawnMarker": {
+    "name": "PirkeTown_S",
+    "x": 16338,
+    "y": 5522,
+    "z": 9129
+   },
+   "warpIds": [
+    "NPC_Pi_Kai_N_N"
+   ]
+  },
+  "99": {
+   "zone": "Pi_Laboratory_God_01",
+   "music": "sound/music/M_changjo.ogg",
+   "mif": "ground/pirke/pi_laboratory_god_01/pi_laboratory_god_01.mif",
+   "spawnMarker": {
+    "name": "Pi_Laboratory01_S_01",
+    "x": 1033,
+    "y": 1354,
+    "z": 5263
+   },
+   "warpIds": []
+  },
+  "100": {
+   "zone": "Pi_Laboratory_God_02",
+   "music": "sound/music/M_changjo.ogg",
+   "mif": "ground/pirke/pi_laboratory_god_02/pi_laboratory_god_02.mif",
+   "spawnMarker": {
+    "name": "Pi_Laboratory02_S_01",
+    "x": 5110,
+    "y": 1368,
+    "z": 7920
+   },
+   "warpIds": []
+  },
+  "101": {
+   "zone": "Pi_Laboratory_God_03",
+   "music": "sound/music/M_changjo.ogg",
+   "mif": "ground/pirke/pi_laboratory_god_03/pi_laboratory_god_03.mif",
+   "spawnMarker": {
+    "name": "��ŸƮ����Ʈ",
+    "x": 17070,
+    "y": 5222,
+    "z": 3056
+   },
+   "warpIds": []
+  },
+  "103": {
+   "zone": "Pi_Amuk_Cave",
+   "music": "sound/music/Dun_Byron1.ogg",
+   "mif": "ground/haz/pi_amuk_cave/pi_amuk_cave.mif",
+   "spawnMarker": {
+    "name": "Amuke_Portal_Start",
+    "x": 3941,
+    "y": 4516,
+    "z": 13968
+   },
+   "warpIds": []
+  },
+  "104": {
+   "zone": "Pi_Amuk_Cave_Free",
+   "music": "sound/music/Dun_Byron1.ogg",
+   "mif": "ground/haz/pi_amuk_cave/pi_amuk_cave_free.mif",
+   "spawnMarker": {
+    "name": "Amuke_Portal_Start",
+    "x": 3941,
+    "y": 4516,
+    "z": 13968
+   },
+   "warpIds": []
+  },
+  "105": {
+   "zone": "Ra_Flameroad_fellon",
+   "music": "sound/music/Ramos_Field.ogg",
+   "mif": "ground/ramos/ra_flameroad_fellon/ra_flameroad_fellon.mif",
+   "spawnMarker": {
+    "name": "fellon_S",
+    "x": 5102,
+    "y": 2234,
+    "z": 1455
+   },
+   "warpIds": [
+    "NPC_Ra_Kai_N_fellon"
+   ]
+  },
+  "106": {
+   "zone": "Ra_Flameroad_utrian",
+   "music": "sound/music/Ramos_Field.ogg",
+   "mif": "ground/ramos/ra_flameroad_utrian/ra_flameroad_utrian.mif",
+   "spawnMarker": {
+    "name": "utrian_S",
+    "x": 2173,
+    "y": 1259,
+    "z": 3982
+   },
+   "warpIds": [
+    "NPC_Ra_Kai_N_utrian"
+   ]
+  },
+  "108": {
+   "zone": "Ra_Fury_Rawusiel",
+   "music": "sound/music/Ramos_Field.ogg",
+   "mif": "ground/ramos/ra_fury_rawusiel/ra_fury_rawusiel.mif",
+   "spawnMarker": {
+    "name": "Rawusiel_S",
+    "x": 2778,
+    "y": 652,
+    "z": 17260
+   },
+   "warpIds": [
+    "NPC_Ra_Kai_N_Rawusiel"
+   ]
+  },
+  "109": {
+   "zone": "Ra_Fury_Rajenon",
+   "music": "sound/music/Ramos_Field.ogg",
+   "mif": "ground/ramos/ra_fury_rajenon/ra_fury_rajenon.mif",
+   "spawnMarker": {
+    "name": "Ra_Rajenon_S_01",
+    "x": 8604,
+    "y": 113,
+    "z": 5277
+   },
+   "warpIds": [
+    "NPC_Ra_Kai_N_Rajenon"
+   ]
+  },
+  "110": {
+   "zone": "Ra_Fury_Altar",
+   "music": "sound/music/Ramos_Field.ogg",
+   "mif": "ground/ramos/ra_fury_altar/ra_fury_altar.mif",
+   "spawnMarker": {
+    "name": "Ra_Altar_S_01",
+    "x": 1921,
+    "y": 748,
+    "z": 11064
+   },
+   "warpIds": [
+    "NPC_Ra_Kai_N_Altar"
+   ]
+  },
+  "111": {
+   "zone": "Ra_Fury_Heart",
+   "music": "sound/music/Ramos_Field.ogg",
+   "mif": "ground/ramos/ra_fury_heart/ra_fury_heart.mif",
+   "spawnMarker": {
+    "name": "Heart_S",
+    "x": 2264,
+    "y": 1999,
+    "z": 11318
+   },
+   "warpIds": [
+    "NPC_Ra_Kai_N_Heart"
+   ]
+  },
+  "113": {
+   "zone": "Ra_Mt_Antria",
+   "music": "sound/music/Ramos_Field2.ogg",
+   "mif": "ground/ramos/ra_mt_antria/ra_mt_antria.mif",
+   "spawnMarker": {
+    "name": "Ra_Antria_S_01",
+    "x": 14068,
+    "y": 1346,
+    "z": 3584
+   },
+   "warpIds": [
+    "NPC_Ra_Kai_N_Antria"
+   ]
+  },
+  "114": {
+   "zone": "Ra_Mt_Astere",
+   "music": "sound/music/Ramos_Field2.ogg",
+   "mif": "ground/ramos/ra_mt_astere/ra_mt_astere.mif",
+   "spawnMarker": {
+    "name": "Ra_Astere_S_01",
+    "x": 18662,
+    "y": 2157,
+    "z": 2075
+   },
+   "warpIds": [
+    "NPC_Ra_Kai_N_Astere"
+   ]
+  },
+  "115": {
+   "zone": "Ra_Mt_Colosseum",
+   "music": "sound/music/Ramos_Field2.ogg",
+   "mif": "ground/ramos/ra_mt_colosseum/ra_mt_colosseum_new.mif",
+   "spawnMarker": {
+    "name": "Ra_Mt_Colosseum_S",
+    "x": 8410,
+    "y": 81,
+    "z": 3840
+   },
+   "warpIds": [
+    "NPC_Ra_Kai_N_Colosseum"
+   ]
+  },
+  "116": {
+   "zone": "Ra_Mt_Gallia",
+   "music": "sound/music/Ramos_Field2.ogg",
+   "mif": "ground/ramos/ra_mt_gallia/ra_mt_gallia.mif",
+   "spawnMarker": {
+    "name": "Ra_Gallia_S_01",
+    "x": 4087,
+    "y": 622,
+    "z": 1535
+   },
+   "warpIds": [
+    "NPC_Ra_Kai_N_Gallia"
+   ]
+  },
+  "118": {
+   "zone": "Ra_Temple_of_Fire",
+   "music": "sound/music/Ramos_Field2.ogg",
+   "mif": "ground/ramos/ra_temple_of_fire/ra_temple_of_fire.mif",
+   "spawnMarker": {
+    "name": "Ra_Temple_of_Fire_S01",
+    "x": 7900,
+    "y": 1267,
+    "z": 2821
+   },
+   "warpIds": []
+  },
+  "126": {
+   "zone": "Ra_Ramos_city",
+   "music": "sound/music/Ramos_Village.ogg",
+   "mif": "ground/ramos/ra_ramos_city/ra_ramos_city.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 7314,
+    "y": 2126,
+    "z": 7070
+   },
+   "warpIds": [
+    "NPC_Ra_Kai_N_teleport"
+   ]
+  },
+  "128": {
+   "zone": "Ra_Fortress_Flame_01",
+   "music": "sound/music/ramos_dun.ogg",
+   "mif": "ground/ramos/ra_fortress_flame_01/ra_fortress_flame_01.mif",
+   "spawnMarker": {
+    "name": "Fortress_01_Start",
+    "x": 3273,
+    "y": 3115,
+    "z": 7313
+   },
+   "warpIds": []
+  },
+  "129": {
+   "zone": "Ra_Fortress_Flame_02",
+   "music": "sound/music/ramos_dun.ogg",
+   "mif": "ground/ramos/ra_fortress_flame_02/ra_fortress_flame_02.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 14401,
+    "y": 3209,
+    "z": 8857
+   },
+   "warpIds": []
+  },
+  "130": {
+   "zone": "Ra_Fortress_Flame_03",
+   "music": "sound/music/ramos_dun.ogg",
+   "mif": "ground/ramos/ra_fortress_flame_03/ra_fortress_flame_03.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 6026,
+    "y": 4370,
+    "z": 14954
+   },
+   "warpIds": []
+  },
+  "131": {
+   "zone": "Ra_Fortress_Flame_04",
+   "music": "sound/music/ramos_dun.ogg",
+   "mif": "ground/ramos/ra_fortress_flame_04/ra_fortress_flame_04.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 16741,
+    "y": 1165,
+    "z": 1952
+   },
+   "warpIds": []
+  },
+  "141": {
+   "zone": "Fr_Snow_S26",
+   "music": "sound/music/Snow_Field_02.ogg",
+   "mif": "ground/frein/fr_snow_s26/fr_snow_s26.mif",
+   "spawnMarker": {
+    "name": "Fr_Snow_S26_S",
+    "x": 1381,
+    "y": 539,
+    "z": 9357
+   },
+   "warpIds": []
+  },
+  "142": {
+   "zone": "Fr_Avril_S25",
+   "music": "sound/music/Snow_Field_01.ogg",
+   "mif": "ground/frein/fr_avril_s25/fr_avril_s25_new.mif",
+   "spawnMarker": {
+    "name": "Fr_Avril_S25_S",
+    "x": 1547,
+    "y": 741,
+    "z": 7693
+   },
+   "warpIds": []
+  },
+  "143": {
+   "zone": "Ah_gaul_S24",
+   "music": "sound/music/GAUL_CANYON.ogg",
+   "mif": "ground/ahkin/ah_gaul_s24/ah_gaul_s24.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 1291,
+    "y": 641,
+    "z": 1228
+   },
+   "warpIds": []
+  },
+  "144": {
+   "zone": "Ra_Gallia_S23",
+   "music": "sound/music/Ramos_Field.ogg",
+   "mif": "ground/ramos/ra_gallia_s23/ra_gallia_s23.mif",
+   "spawnMarker": {
+    "name": "Ra_Gallia_S23_S",
+    "x": 7200,
+    "y": 1148,
+    "z": 4243
+   },
+   "warpIds": []
+  },
+  "145": {
+   "zone": "Ra_Mt_S22",
+   "music": "sound/music/Ramos_Field.ogg",
+   "mif": "ground/ramos/ra_mt_s22/ra_mt_s22.mif",
+   "spawnMarker": {
+    "name": "Ra_Mt_S22_S",
+    "x": 2460,
+    "y": 1467,
+    "z": 6863
+   },
+   "warpIds": []
+  },
+  "146": {
+   "zone": "Ra_Fury_S21",
+   "music": "sound/music/Ramos_Field2.ogg",
+   "mif": "ground/ramos/ra_fury_s21/ra_fury_s21_new.mif",
+   "spawnMarker": {
+    "name": "Ra_Fury_S21_S",
+    "x": 3512,
+    "y": 1310,
+    "z": 5091
+   },
+   "warpIds": []
+  },
+  "147": {
+   "zone": "Rajenon_S20",
+   "music": "sound/music/Ramos_Field2.ogg",
+   "mif": "ground/ramos/rajenon_s20/rajenon_s20.mif",
+   "spawnMarker": {
+    "name": "Rajenon_S20_S",
+    "x": 6830,
+    "y": 1398,
+    "z": 5431
+   },
+   "warpIds": []
+  },
+  "148": {
+   "zone": "Pi_Swamp_S18",
+   "music": "sound/music/M_rococo.ogg",
+   "mif": "ground/pirke/pi_swamp_s18/pi_swamp_s18_new.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 2176,
+    "y": 463,
+    "z": 3795
+   },
+   "warpIds": []
+  },
+  "149": {
+   "zone": "Pi_Swamp_S19",
+   "music": "sound/music/M_rococo.ogg",
+   "mif": "ground/pirke/pi_swamp_s19/pi_swamp_s19.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 3118,
+    "y": 832,
+    "z": 1642
+   },
+   "warpIds": []
+  },
+  "150": {
+   "zone": "HazPlain_S01",
+   "music": "sound/music/M_PLAIN.ogg",
+   "mif": "ground/haz/hazplain_s01/hazplain_s01.mif",
+   "spawnMarker": {
+    "name": "PlainS1_S",
+    "x": 4277,
+    "y": 1380,
+    "z": 5355
+   },
+   "warpIds": []
+  },
+  "151": {
+   "zone": "HazPlain_S02",
+   "music": "sound/music/M_PLAIN.ogg",
+   "mif": "ground/haz/hazplain_s02/hazplain_s02.mif",
+   "spawnMarker": {
+    "name": "PlainS2_S",
+    "x": 3079,
+    "y": 2559,
+    "z": 3997
+   },
+   "warpIds": []
+  },
+  "152": {
+   "zone": "HazPrairie_S03",
+   "music": "sound/music/M_PLAIN.ogg",
+   "mif": "ground/haz/hazprairie_s03/hazprairie_s03.mif",
+   "spawnMarker": {
+    "name": "PlainS3_S",
+    "x": 2474,
+    "y": 1821,
+    "z": 2208
+   },
+   "warpIds": []
+  },
+  "153": {
+   "zone": "HazPrairie_S04",
+   "music": "sound/music/M_PLAIN.ogg",
+   "mif": "ground/haz/hazprairie_s04/hazprairie_s04.mif",
+   "spawnMarker": {
+    "name": "HazPrairie_S",
+    "x": 1300,
+    "y": 1257,
+    "z": 6779
+   },
+   "warpIds": []
+  },
+  "154": {
+   "zone": "Ahkin_SandStorm_S05",
+   "music": "sound/music/M_AVAS.ogg",
+   "mif": "ground/ahkin/ahkin_sandstorm_s05/ahkin_sandstorm_s05.mif",
+   "spawnMarker": {
+    "name": "SandStormS5_S",
+    "x": 6737,
+    "y": 580,
+    "z": 4297
+   },
+   "warpIds": []
+  },
+  "155": {
+   "zone": "Ahkin_SandStorm_S06",
+   "music": "sound/music/Y_dungeon_P.ogg",
+   "mif": "ground/ahkin/ahkin_sandstorm_s06/ahkin_sandstorm_s06_new.mif",
+   "spawnMarker": {
+    "name": "SandStormS6_S",
+    "x": 5394,
+    "y": 2162,
+    "z": 5349
+   },
+   "warpIds": []
+  },
+  "156": {
+   "zone": "Ah_Yullai_S07",
+   "music": "sound/music/Y_dungeon_P.ogg",
+   "mif": "ground/ahkin/ah_yullai_s07/ah_yullai_s07.mif",
+   "spawnMarker": {
+    "name": "YullaiS7_S",
+    "x": 1116,
+    "y": 522,
+    "z": 2951
+   },
+   "warpIds": []
+  },
+  "157": {
+   "zone": "Ah_gaul_S08",
+   "music": "sound/music/GAUL_CANYON.ogg",
+   "mif": "ground/ahkin/ah_gaul_s08/ah_gaul_s08_new.mif",
+   "spawnMarker": {
+    "name": "GaulS8_S",
+    "x": 2800,
+    "y": 1452,
+    "z": 3315
+   },
+   "warpIds": []
+  },
+  "158": {
+   "zone": "Sarron_S09",
+   "music": "sound/music/M_rococo.ogg",
+   "mif": "ground/pirke/sarron_s09/sarron_s09_new.mif",
+   "spawnMarker": {
+    "name": "Sarron_S09_S",
+    "x": 2993,
+    "y": 1837,
+    "z": 5616
+   },
+   "warpIds": []
+  },
+  "159": {
+   "zone": "Pi_jungle_S10",
+   "music": "sound/music/M_rococo.ogg",
+   "mif": "ground/pirke/pi_jungle_s10/pi_jungle_s10.mif",
+   "spawnMarker": {
+    "name": "JungleS10_S",
+    "x": 3116,
+    "y": 2957,
+    "z": 7404
+   },
+   "warpIds": []
+  },
+  "160": {
+   "zone": "F_HazA_S11",
+   "music": "sound/music/M_BEACH2.ogg",
+   "mif": "ground/haz/f_haza_s11/f_haza_s11.mif",
+   "spawnMarker": {
+    "name": "��ŸƮ����Ʈ",
+    "x": 1594,
+    "y": 683,
+    "z": 2201
+   },
+   "warpIds": []
+  },
+  "162": {
+   "zone": "Ra_Flameroad_S13",
+   "music": "sound/music/Ramos_Field.ogg",
+   "mif": "ground/ramos/ra_flameroad_s13/ra_flameroad_s13.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 3240,
+    "y": 1317,
+    "z": 3839
+   },
+   "warpIds": []
+  },
+  "163": {
+   "zone": "Ahkin_SandStorm_S14",
+   "music": "sound/music/Y_dungeon_P.ogg",
+   "mif": "ground/ahkin/ahkin_sandstorm_s14/ahkin_sandstorm_s14.mif",
+   "spawnMarker": {
+    "name": "SandStormS14_S",
+    "x": 3795,
+    "y": 684,
+    "z": 1937
+   },
+   "warpIds": []
+  },
+  "164": {
+   "zone": "Ahkin_SandStorm_S15",
+   "music": "sound/music/Y_dungeon_P.ogg",
+   "mif": "ground/ahkin/ahkin_sandstorm_s15/ahkin_sandstorm_s15.mif",
+   "spawnMarker": {
+    "name": "SandStormS15_S",
+    "x": 4304,
+    "y": 1654,
+    "z": 2132
+   },
+   "warpIds": []
+  },
+  "165": {
+   "zone": "Ah_Yullai_S16",
+   "music": "sound/music/Y_dungeon_P.ogg",
+   "mif": "ground/ahkin/ah_yullai_s16/ah_yullai_s16.mif",
+   "spawnMarker": {
+    "name": "Yillai_S16_Start",
+    "x": 2163,
+    "y": 943,
+    "z": 2079
+   },
+   "warpIds": []
+  },
+  "166": {
+   "zone": "Pi_jungle_S17",
+   "music": "sound/music/Pirke_Field04.ogg",
+   "mif": "ground/pirke/pi_jungle_s17/pi_jungle_s17.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 2050,
+    "y": 1185,
+    "z": 5094
+   },
+   "warpIds": []
+  },
+  "167": {
+   "zone": "",
+   "music": "sound/music/M_rococo.ogg",
+   "mif": "ground/pirke/sarron_s09/rococo_01.mif",
+   "spawnMarker": {
+    "name": "sarron09_s",
+    "x": 4682,
+    "y": 3369,
+    "z": 7623
+   },
+   "warpIds": []
+  },
+  "168": {
+   "zone": "",
+   "music": "sound/music/M_rococo.ogg",
+   "mif": "ground/pirke/pi_jungle_s10/swamp_01.mif",
+   "spawnMarker": {
+    "name": "JungleS10_S",
+    "x": 2996,
+    "y": 2956,
+    "z": 7412
+   },
+   "warpIds": []
+  },
+  "169": {
+   "zone": "",
+   "music": "sound/music/M_AVAS.ogg",
+   "mif": "ground/ahkin/ah_yullai_s16/shadow_01.mif",
+   "spawnMarker": {
+    "name": "Yillai_S16_Start",
+    "x": 2163,
+    "y": 943,
+    "z": 2079
+   },
+   "warpIds": []
+  },
+  "170": {
+   "zone": "",
+   "music": "sound/music/M_AVAS.ogg",
+   "mif": "ground/ahkin/ah_yullai_s07/raseed_01.mif",
+   "spawnMarker": {
+    "name": "YullaiS7_S",
+    "x": 1116,
+    "y": 522,
+    "z": 2951
+   },
+   "warpIds": []
+  },
+  "171": {
+   "zone": "",
+   "music": "sound/music/M_rococo.ogg",
+   "mif": "ground/pirke/sarron_s09/rococo_02.mif",
+   "spawnMarker": {
+    "name": "sarron09_s",
+    "x": 4682,
+    "y": 3369,
+    "z": 7623
+   },
+   "warpIds": []
+  },
+  "172": {
+   "zone": "",
+   "music": "sound/music/M_rococo.ogg",
+   "mif": "ground/pirke/pi_jungle_s10/swamp_02.mif",
+   "spawnMarker": {
+    "name": "JungleS10_S",
+    "x": 2996,
+    "y": 2956,
+    "z": 7412
+   },
+   "warpIds": []
+  },
+  "173": {
+   "zone": "",
+   "music": "sound/music/M_AVAS.ogg",
+   "mif": "ground/ahkin/ah_yullai_s16/shadow_02.mif",
+   "spawnMarker": {
+    "name": "Yillai_S16_Start",
+    "x": 2163,
+    "y": 943,
+    "z": 2079
+   },
+   "warpIds": []
+  },
+  "174": {
+   "zone": "",
+   "music": "sound/music/M_AVAS.ogg",
+   "mif": "ground/ahkin/ah_yullai_s07/raseed_02.mif",
+   "spawnMarker": {
+    "name": "YullaiS7_S",
+    "x": 1116,
+    "y": 522,
+    "z": 2951
+   },
+   "warpIds": []
+  },
+  "175": {
+   "zone": "",
+   "music": "sound/music/M_AVASM.ogg",
+   "mif": "ground/ahkin/t_abas/event_abas.mif",
+   "spawnMarker": {
+    "name": "Event_Statr",
+    "x": 24472,
+    "y": 862,
+    "z": 4360
+   },
+   "warpIds": []
+  },
+  "190": {
+   "zone": "Pi_Re_Jakaid",
+   "music": "sound/music/Dun_Raid.ogg",
+   "mif": "ground/pirke/pi_re_jakaid/pi_re_jakaid.mif",
+   "spawnMarker": {
+    "name": "START",
+    "x": 12677,
+    "y": 1689,
+    "z": 1342
+   },
+   "warpIds": []
+  },
+  "191": {
+   "zone": "Pi_Re_Jakaid_Free",
+   "music": "sound/music/Dun_Raid.ogg",
+   "mif": "ground/pirke/pi_re_jakaid/pi_re_jakaid_free.mif",
+   "spawnMarker": {
+    "name": "START",
+    "x": 12677,
+    "y": 1689,
+    "z": 1342
+   },
+   "warpIds": []
+  },
+  "200": {
+   "zone": "Ha_Si_goblinmine01",
+   "music": "sound/music/M_GOBL-IM.ogg",
+   "mif": "ground/haz/ha_re_goblinmine01/ha_si_goblinmine01.mif",
+   "spawnMarker": {
+    "name": "��ŸƮ ����Ʈ",
+    "x": 14631,
+    "y": 4671,
+    "z": 11003
+   },
+   "warpIds": []
+  },
+  "201": {
+   "zone": "Ha_Si_goblinmine02",
+   "music": "sound/music/M_GOBL-IM.ogg",
+   "mif": "ground/haz/ha_re_goblinmine02/ha_si_goblinmine02.mif",
+   "spawnMarker": {
+    "name": "��ŸƮ ����Ʈ",
+    "x": 13921,
+    "y": 4327,
+    "z": 11367
+   },
+   "warpIds": []
+  },
+  "202": {
+   "zone": "Ha_Si_Crab",
+   "music": "sound/music/M_BADAGAE.ogg",
+   "mif": "ground/haz/ha_crab_n_n/ha_crab_n_s.mif",
+   "spawnMarker": {
+    "name": "��ŸƮ����Ʈ",
+    "x": 2799,
+    "y": 3957,
+    "z": 9277
+   },
+   "warpIds": []
+  },
+  "203": {
+   "zone": "Ha_Cp_SeashoreCave",
+   "music": "sound/music/Dun_rainbow.ogg",
+   "mif": "ground/haz/ha_cp_seashorecave/ha_cp_seashorecave.mif",
+   "spawnMarker": {
+    "name": "SeashoreCave_Start",
+    "x": 21065,
+    "y": 2281,
+    "z": 16101
+   },
+   "warpIds": []
+  },
+  "205": {
+   "zone": "Ha_Cp_Factory01",
+   "music": "sound/music/Dun_couple1.ogg",
+   "mif": "ground/haz/ha_cp_factory01/ha_cp_factory01.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 1740,
+    "y": 1265,
+    "z": 584
+   },
+   "warpIds": []
+  },
+  "206": {
+   "zone": "Ha_Cp_Factory02",
+   "music": "sound/music/Dun_couple1.ogg",
+   "mif": "ground/haz/ha_cp_factory02/ha_cp_factory02.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 4310,
+    "y": 883,
+    "z": 1264
+   },
+   "warpIds": []
+  },
+  "207": {
+   "zone": "Ha_Pr_StormScarp40",
+   "music": "sound/music/M_PLUS.ogg",
+   "mif": "ground/haz/ha_pr_stormscarp40/ha_pr_stormscarp40.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 4232,
+    "y": 1562,
+    "z": 4886
+   },
+   "warpIds": []
+  },
+  "208": {
+   "zone": "Ha_Cp_Factory03",
+   "music": "sound/music/Dun_couple1.ogg",
+   "mif": "ground/haz/ha_cp_factory03/ha_cp_factory03.mif",
+   "spawnMarker": {
+    "name": "S_Ha_Cp_Factory03",
+    "x": 3470,
+    "y": 5098,
+    "z": 1815
+   },
+   "warpIds": []
+  },
+  "209": {
+   "zone": "Ah_Pr_Nightmare",
+   "music": "sound/music/Snow_Dun_02.ogg",
+   "mif": "ground/ahkin/ah_pr_nightmare/ah_pr_nightmare.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 31813,
+    "y": 2524,
+    "z": 3490
+   },
+   "warpIds": []
+  },
+  "210": {
+   "zone": "Ha_Cp_Factory04",
+   "music": "sound/music/Dun_couple1.ogg",
+   "mif": "ground/haz/ha_cp_factory04/ha_cp_factory04.mif",
+   "spawnMarker": {
+    "name": "Start",
+    "x": 2066,
+    "y": 4505,
+    "z": 862
+   },
+   "warpIds": []
+  },
+  "220": {
+   "zone": "Ha_BYRON_01",
+   "music": "sound/music/Dun_Byron1.ogg",
+   "mif": "ground/haz/ha_byron_01/ha_byron_01.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 3230,
+    "y": 5188,
+    "z": 3365
+   },
+   "warpIds": []
+  },
+  "221": {
+   "zone": "Ha_BYRON_02",
+   "music": "sound/music/Dun_Byron2.ogg",
+   "mif": "ground/haz/ha_byron_02/ha_byron_02.mif",
+   "spawnMarker": {
+    "name": "Byron_Start",
+    "x": 1302,
+    "y": 3135,
+    "z": 630
+   },
+   "warpIds": []
+  },
+  "222": {
+   "zone": "Ha_BYRON_03",
+   "music": "sound/music/Dun_Byron3.ogg",
+   "mif": "ground/haz/ha_byron_03/ha_byron_03.mif",
+   "spawnMarker": {
+    "name": "S_Ha_Byron3_01",
+    "x": 17476,
+    "y": 1708,
+    "z": 3655
+   },
+   "warpIds": []
+  },
+  "230": {
+   "zone": "Pi_Si_psyche",
+   "music": "sound/music/Pirke_Quset.ogg",
+   "mif": "ground/pirke/pi_jungle_north/pi_si_psyche.mif",
+   "spawnMarker": {
+    "name": "Pi_Si_psyche_start",
+    "x": 3913,
+    "y": 1804,
+    "z": 9246
+   },
+   "warpIds": []
+  },
+  "231": {
+   "zone": "Pi_Si_ancientdragon",
+   "music": "sound/music/Z101_Event003.ogg",
+   "mif": "ground/pirke/pi_laboratory_god_03/pi_si_ancientdragon.mif",
+   "spawnMarker": {
+    "name": "Pi_Si_ancientdragon_sta",
+    "x": 15595,
+    "y": 6487,
+    "z": 22011
+   },
+   "warpIds": []
+  },
+  "232": {
+   "zone": "Pi_Si_PirkTown",
+   "music": "sound/music/Pirke_village.ogg",
+   "mif": "ground/pirke/pi_pirk_town/pi_si_pirktown.mif",
+   "spawnMarker": {
+    "name": "Pi_Si_PirkTown_Start",
+    "x": 14986,
+    "y": 7423,
+    "z": 13617
+   },
+   "warpIds": []
+  },
+  "233": {
+   "zone": "Pi_Si_EvilSpirit",
+   "music": "sound/music/Pirke_Quset.ogg",
+   "mif": "ground/pirke/pi_shadow_evilspirit/pi_si_evilspirit.mif",
+   "spawnMarker": {
+    "name": "Si_EvilSpirit_start",
+    "x": 3700,
+    "y": 758,
+    "z": 5785
+   },
+   "warpIds": []
+  },
+  "234": {
+   "zone": "Pi_Si_Battlefield",
+   "music": "sound/music/Pirke_Quest5.ogg",
+   "mif": "ground/pirke/pi_si_battlefield/pi_si_battlefield.mif",
+   "spawnMarker": {
+    "name": "Si_Battlefield_start",
+    "x": 2277,
+    "y": 1733,
+    "z": 6351
+   },
+   "warpIds": []
+  },
+  "236": {
+   "zone": "Ha_Crab_N_Gold",
+   "music": "sound/music/M_BADAGAE.ogg",
+   "mif": "ground/haz/ha_crab_n_gold/ha_crab_n_gold.mif",
+   "spawnMarker": {
+    "name": "GOLD_S",
+    "x": 1242,
+    "y": 2216,
+    "z": 2671
+   },
+   "warpIds": []
+  },
+  "237": {
+   "zone": "Ha_BYRON_Gold",
+   "music": "sound/music/Dun_Byron1.ogg",
+   "mif": "ground/haz/ha_byron_gold/ha_byron_gold.mif",
+   "spawnMarker": {
+    "name": "GOLD_S",
+    "x": 1577,
+    "y": 4358,
+    "z": 5925
+   },
+   "warpIds": []
+  },
+  "238": {
+   "zone": "Ha_Gold_goblinmine",
+   "music": "sound/music/M_GOBL-IM.ogg",
+   "mif": "ground/haz/ha_gold_goblinmine/ha_gold_goblinmine.mif",
+   "spawnMarker": {
+    "name": "GOLD_S",
+    "x": 747,
+    "y": 1027,
+    "z": 986
+   },
+   "warpIds": []
+  },
+  "239": {
+   "zone": "Ah_Gold_selleste01",
+   "music": "sound/music/CELESTE_NEST.ogg",
+   "mif": "ground/ahkin/ah_gold_selleste01/ah_gold_selleste01.mif",
+   "spawnMarker": {
+    "name": "GOLD_S",
+    "x": 1387,
+    "y": 757,
+    "z": 1327
+   },
+   "warpIds": []
+  },
+  "240": {
+   "zone": "Ah_Gold_selleste02",
+   "music": "sound/music/CELESTE_NEST.ogg",
+   "mif": "ground/ahkin/ah_gold_selleste02/ah_gold_selleste02.mif",
+   "spawnMarker": {
+    "name": "GOLD_S",
+    "x": 1138,
+    "y": 2076,
+    "z": 3769
+   },
+   "warpIds": []
+  },
+  "241": {
+   "zone": "Ha_Cp_SeashoreCave_Gold",
+   "music": "sound/music/Dun_rainbow.ogg",
+   "mif": "ground/haz/ha_cp_seashorecave_gold/ha_cp_seashorecave_gold.mif",
+   "spawnMarker": {
+    "name": "GOLD_S",
+    "x": 10984,
+    "y": 1434,
+    "z": 2057
+   },
+   "warpIds": []
+  },
+  "242": {
+   "zone": "Pi_Laboratory_God_02_Gold",
+   "music": "sound/music/M_changjo.ogg",
+   "mif": "ground/pirke/pi_laboratory_god_02_gold/pi_laboratory_god_02_gold.mif",
+   "spawnMarker": {
+    "name": "GOLD_S",
+    "x": 2352,
+    "y": 653,
+    "z": 1157
+   },
+   "warpIds": []
+  },
+  "243": {
+   "zone": "Pi_Laboratory_God_03_Gold",
+   "music": "sound/music/M_changjo.ogg",
+   "mif": "ground/pirke/pi_laboratory_god_03_gold/pi_laboratory_god_03_gold.mif",
+   "spawnMarker": {
+    "name": "GOLD_S",
+    "x": 4171,
+    "y": 989,
+    "z": 1593
+   },
+   "warpIds": []
+  },
+  "244": {
+   "zone": "Ra_Fortress_Flame_02_Gold",
+   "music": "sound/music/ramos_dun.ogg",
+   "mif": "ground/ramos/ra_fortress_flame_02_gold/ra_fortress_flame_02_gold.mif",
+   "spawnMarker": {
+    "name": "GOLD_S",
+    "x": 14165,
+    "y": 2544,
+    "z": 5069
+   },
+   "warpIds": []
+  },
+  "245": {
+   "zone": "Pi_Re_prison_Gold",
+   "music": "sound/music/Dun_Byron3.ogg",
+   "mif": "ground/pirke/pi_re_prison_gold/pi_re_prison_gold.mif",
+   "spawnMarker": {
+    "name": "GOLD_S",
+    "x": 3880,
+    "y": 300,
+    "z": 3250
+   },
+   "warpIds": []
+  },
+  "246": {
+   "zone": "Fr_Thunderhammer_ship_Gold",
+   "music": "sound/music/Snow_Village.ogg",
+   "mif": "ground/frein/fr_thunderhammer_ship_gold/fr_thunderhammer_ship_gold.mif",
+   "spawnMarker": {
+    "name": "GOLD_S",
+    "x": 1380,
+    "y": 2155,
+    "z": 8137
+   },
+   "warpIds": []
+  },
+  "250": {
+   "zone": "Pa_Battlefield01",
+   "music": "sound/music/Fight1.ogg",
+   "mif": "ground/haz/pa_battlefield01/pa_battlefield01.mif",
+   "spawnMarker": {
+    "name": "PC01",
+    "x": 2680,
+    "y": 2265,
+    "z": 4923
+   },
+   "warpIds": []
+  },
+  "251": {
+   "zone": "Pa_Battlefield02",
+   "music": "sound/music/Fight1.ogg",
+   "mif": "ground/pirke/pa_battlefield02/pa_battlefield02.mif",
+   "spawnMarker": {
+    "name": "PC01",
+    "x": 1087,
+    "y": 2409,
+    "z": 3506
+   },
+   "warpIds": []
+  },
+  "252": {
+   "zone": "Pa_Battlefield03",
+   "music": "sound/music/Fight1.ogg",
+   "mif": "ground/haz/pa_battlefield03/pa_battlefield03.mif",
+   "spawnMarker": {
+    "name": "PC01",
+    "x": 3691,
+    "y": 2767,
+    "z": 7643
+   },
+   "warpIds": []
+  },
+  "258": {
+   "zone": "challenge_goblinmine",
+   "music": "sound/music/M_GOBL-IM.ogg",
+   "mif": "ground/haz/ha_re_goblinmine02/challenge_goblinmine.mif",
+   "spawnMarker": {
+    "name": "battle_S",
+    "x": 17567,
+    "y": 3342,
+    "z": 16466
+   },
+   "warpIds": []
+  },
+  "259": {
+   "zone": "challenge_Level01",
+   "music": "sound/music/Z101_Event003.ogg",
+   "mif": "ground/pirke/pi_laboratory_god_03/challenge_level01.mif",
+   "spawnMarker": {
+    "name": "challenge_Level01_S",
+    "x": 15001,
+    "y": 6892,
+    "z": 24819
+   },
+   "warpIds": []
+  },
+  "260": {
+   "zone": "Gi_Battlefield01",
+   "music": "sound/music/Fight1.ogg",
+   "mif": "ground/ahkin/gi_battlefield01/gi_battlefield01.mif",
+   "spawnMarker": {
+    "name": "Battle_S",
+    "x": 9770,
+    "y": 1673,
+    "z": 6729
+   },
+   "warpIds": []
+  },
+  "261": {
+   "zone": "Gi_Battlefield02",
+   "music": "sound/music/Fight1.ogg",
+   "mif": "ground/pirke/gi_battlefield02/gi_battlefield02.mif",
+   "spawnMarker": {
+    "name": "PC01",
+    "x": 9296,
+    "y": 1703,
+    "z": 9398
+   },
+   "warpIds": []
+  },
+  "262": {
+   "zone": "Gi_Battlefield03",
+   "music": "sound/music/Fight_GPVP.ogg",
+   "mif": "ground/pirke/gi_battlefield03/gi_battlefield03.mif",
+   "spawnMarker": {
+    "name": "Gi_Battlefield03_S",
+    "x": 3224,
+    "y": 546,
+    "z": 3890
+   },
+   "warpIds": []
+  },
+  "263": {
+   "zone": "Gi_Dragon_Island",
+   "music": "sound/music/Snow_Field_02.ogg",
+   "mif": "ground/haz/gi_dragon_island/gi_dragon_island.mif",
+   "spawnMarker": {
+    "name": "#Gi_Dragon_Island_S01",
+    "x": 3167,
+    "y": 1095,
+    "z": 18876
+   },
+   "warpIds": []
+  },
+  "265": {
+   "zone": "PvP_Lobby_N",
+   "music": "sound/music/Ramos_Field2.ogg",
+   "mif": "ground/ramos/pvp_lobby_n/pvp_lobby_n.mif",
+   "spawnMarker": {
+    "name": "PvP_Lobby_S01",
+    "x": 7410,
+    "y": 1034,
+    "z": 6379
+   },
+   "warpIds": []
+  },
+  "266": {
+   "zone": "CvC_Chicoarena",
+   "music": "sound/music/Clone_Fight.ogg",
+   "mif": "ground/haz/cvc_chicoarena/cvc_chicoarena.mif",
+   "spawnMarker": {
+    "name": "PC01",
+    "x": 458,
+    "y": 3514,
+    "z": 1285
+   },
+   "warpIds": []
+  },
+  "267": {
+   "zone": "CvC_Lizardtemple",
+   "music": "sound/music/Clone_Fight.ogg",
+   "mif": "ground/pirke/cvc_lizardtemple/cvc_lizardtemple.mif",
+   "spawnMarker": {
+    "name": "PC06",
+    "x": 526,
+    "y": 3721,
+    "z": 1463
+   },
+   "warpIds": []
+  },
+  "268": {
+   "zone": "CvC_Snow_Valley",
+   "music": "sound/music/Clone_Fight.ogg",
+   "mif": "ground/frein/cvc_snow_valley/cvc_snow_valley.mif",
+   "spawnMarker": {
+    "name": "PC01",
+    "x": 595,
+    "y": 2474,
+    "z": 1460
+   },
+   "warpIds": []
+  },
+  "269": {
+   "zone": "CvC_Dimensiongap",
+   "music": "sound/music/Clone_Fight.ogg",
+   "mif": "ground/haz/cvc_dimensiongap/cvc_dimensiongap.mif",
+   "spawnMarker": {
+    "name": "PC01",
+    "x": 540,
+    "y": 968,
+    "z": 1440
+   },
+   "warpIds": []
+  },
+  "270": {
+   "zone": "Battle_Abaron",
+   "music": "sound/music/GAUL_CANYON.ogg",
+   "mif": "ground/ahkin/ah_gaul_north/battle_abaron.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 14576,
+    "y": 1372,
+    "z": 12528
+   },
+   "warpIds": []
+  },
+  "271": {
+   "zone": "Battle_Silentgarden",
+   "music": "sound/music/M_marimi.ogg",
+   "mif": "ground/pirke/pi_swamp_argant/battle_argant.mif",
+   "spawnMarker": {
+    "name": "start",
+    "x": 12404,
+    "y": 5072,
+    "z": 17127
+   },
+   "warpIds": []
+  },
+  "272": {
+   "zone": "Battle_Aska",
+   "music": "sound/music/Haz_Bgrass.ogg",
+   "mif": "ground/haz/hazprairie02/battle_aska.mif",
+   "spawnMarker": {
+    "name": "Battle_Aska_s",
+    "x": 7320,
+    "y": 1538,
+    "z": 5091
+   },
+   "warpIds": []
+  },
+  "273": {
+   "zone": "Battle_Haman",
+   "music": "sound/music/M_AVAS.ogg",
+   "mif": "ground/ahkin/ahkin_sandstorm_east/battle_haman.mif",
+   "spawnMarker": {
+    "name": "Battle_Haman_S",
+    "x": 2902,
+    "y": 1455,
+    "z": 6497
+   },
+   "warpIds": []
+  },
+  "280": {
+   "zone": "Fr_Nemesis_city",
+   "music": "sound/music/Snow_Village.ogg",
+   "mif": "ground/frein/fr_nemesis_city/fr_nemesis_city.mif",
+   "spawnMarker": {
+    "name": "Fr_Nemesis_S",
+    "x": 10382,
+    "y": 2644,
+    "z": 4162
+   },
+   "warpIds": [
+    "NPC_Fr_Kai_N_Nemesis"
+   ]
+  },
+  "281": {
+   "zone": "Fr_Hoicewoods",
+   "music": "sound/music/Snow_Field_02.ogg",
+   "mif": "ground/frein/fr_hoicewoods/fr_hoicewoods.mif",
+   "spawnMarker": {
+    "name": "Fr_Hoicewoods_S",
+    "x": 2369,
+    "y": 795,
+    "z": 14341
+   },
+   "warpIds": [
+    "NPC_Fr_Kai_N_Hoicewoods"
+   ]
+  },
+  "282": {
+   "zone": "Fr_Permanent_snow",
+   "music": "sound/music/Snow_Field_02.ogg",
+   "mif": "ground/frein/fr_permanent_snow/fr_permanent_snow.mif",
+   "spawnMarker": {
+    "name": "Fr_Permanent_snow_S",
+    "x": 5456,
+    "y": 644,
+    "z": 7487
+   },
+   "warpIds": [
+    "NPC_Fr_Kai_N_Permanent"
+   ]
+  },
+  "283": {
+   "zone": "Fr_Yeriel_city",
+   "music": "sound/music/Snow_Field_02.ogg",
+   "mif": "ground/frein/fr_yeriel_city/fr_yeriel_city.mif",
+   "spawnMarker": {
+    "name": "Fr_Yeriel_S",
+    "x": 1949,
+    "y": 2101,
+    "z": 14017
+   },
+   "warpIds": [
+    "NPC_Fr_Yeriel_N_Kai"
+   ]
+  },
+  "284": {
+   "zone": "Fr_Avril_Valley",
+   "music": "sound/music/Snow_Field_01.ogg",
+   "mif": "ground/frein/fr_avril_valley/fr_avril_valley.mif",
+   "spawnMarker": {
+    "name": "Fr_Avril_S",
+    "x": 3632,
+    "y": 1199,
+    "z": 11552
+   },
+   "warpIds": [
+    "NPC_Fr_Avril_N_Kai"
+   ]
+  },
+  "291": {
+   "zone": "Fr_Thunderhammer_ship",
+   "music": "sound/music/Snow_Field_01.ogg",
+   "mif": "ground/frein/fr_thunderhammer_ship/fr_thunderhammer_ship.mif",
+   "spawnMarker": {
+    "name": "Fr_Ironpirate_S_01",
+    "x": 1479,
+    "y": 2140,
+    "z": 4583
+   },
+   "warpIds": []
+  }
+ },
+ "portals": {
+  "1": [
+   {
+    "gate": "Beach01_P_01",
+    "x": 11800,
+    "y": 724,
+    "z": 17551,
+    "destRow": 3,
+    "destZone": "Chico_Beach02",
+    "destMarker": "Beach02_D2",
+    "dest": {
+     "x": 30887,
+     "y": 2075,
+     "z": 24923
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Beach01_P_D2@",
+    "x": 29386,
+    "y": 7358,
+    "z": 9189,
+    "destRow": 1,
+    "destZone": "Chico_Beach01",
+    "destMarker": "Beach01_D_10",
+    "dest": {
+     "x": 24370,
+     "y": 802,
+     "z": 22065
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Chico_Beach01_P_01",
+    "x": 21288,
+    "y": 702,
+    "z": 32176,
+    "destRow": 5,
+    "destZone": "Chico_Beach04",
+    "destMarker": "Beach04_D_01",
+    "dest": {
+     "x": 5212,
+     "y": 1081,
+     "z": 2567
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Beach01_P_D1@",
+    "x": 24397,
+    "y": 804,
+    "z": 22763,
+    "destRow": 1,
+    "destZone": "Chico_Beach01",
+    "destMarker": "Beach01_D_11",
+    "dest": {
+     "x": 29901,
+     "y": 7266,
+     "z": 8186
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "2": [
+   {
+    "gate": "@Chico_G_Battlefield03",
+    "x": 6149,
+    "y": 1886,
+    "z": 10022,
+    "destRow": 262,
+    "destZone": "Gi_Battlefield03",
+    "destMarker": "#Gi_Battlefield03_In01",
+    "dest": {
+     "x": 1462,
+     "y": 724,
+     "z": 5769
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "ChicoTown_G_to_Beach04",
+    "x": 2942,
+    "y": 2864,
+    "z": 16639,
+    "destRow": 5,
+    "destZone": "Chico_Beach04",
+    "destMarker": "Beach04_D_02",
+    "dest": {
+     "x": 1641,
+     "y": 1601,
+     "z": 13660
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "ChicoTown_to_HazA",
+    "x": 17732,
+    "y": 2538,
+    "z": 20760,
+    "destRow": 6,
+    "destZone": "F_HazA",
+    "destMarker": "FHAZA_D_01",
+    "dest": {
+     "x": 3767,
+     "y": 1577,
+     "z": 4477
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Chico_G_to_CrabLair",
+    "x": 17863,
+    "y": 1744,
+    "z": 18844,
+    "destRow": 30,
+    "destZone": "Ha_Crab_N_N",
+    "destMarker": "CRAB_D",
+    "dest": {
+     "x": 2796,
+     "y": 3958,
+     "z": 8989
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "ChicoTown_G_PVP",
+    "x": 3540,
+    "y": 3334,
+    "z": 20968,
+    "destRow": 265,
+    "destZone": "PvP_Lobby_N",
+    "destMarker": "PvP_Lobby_D01",
+    "dest": {
+     "x": 7401,
+     "y": 1034,
+     "z": 6236
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "ChicoTown_G_CHALLENGE",
+    "x": 3552,
+    "y": 4063,
+    "z": 21962,
+    "destRow": 258,
+    "destZone": "challenge_goblinmine",
+    "destMarker": "battle_S",
+    "dest": {
+     "x": 17567,
+     "y": 3342,
+     "z": 16466
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "ChicoTown_G_COUPLE",
+    "x": 6848,
+    "y": 3173,
+    "z": 19803,
+    "destRow": 205,
+    "destZone": "Ha_Cp_Factory01",
+    "destMarker": "CU_D",
+    "dest": {
+     "x": 1518,
+     "y": 1265,
+     "z": 583
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "ChicoTown_G_GUILDRAID",
+    "x": 17666,
+    "y": 3871,
+    "z": 23610,
+    "destRow": 103,
+    "destZone": "Pi_Amuk_Cave",
+    "destMarker": "Amuke_Portal_Start",
+    "dest": {
+     "x": 3941,
+     "y": 4516,
+     "z": 13968
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@ChicoTown_G_SUDDEN",
+    "x": 8689,
+    "y": 3154,
+    "z": 19381,
+    "destRow": 27,
+    "destZone": "Ha_Re_goblinmine03",
+    "destMarker": "goblinmine03_S01",
+    "dest": {
+     "x": 10878,
+     "y": 1993,
+     "z": 3615
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Chico_G_Dragon_Island",
+    "x": 12764,
+    "y": 1765,
+    "z": 7880,
+    "destRow": 263,
+    "destZone": "Gi_Dragon_Island",
+    "destMarker": "#Gi_Dragon_Island_D01",
+    "dest": {
+     "x": 3377,
+     "y": 1095,
+     "z": 18874
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@ChicoTown_G_FREERAID",
+    "x": 13349,
+    "y": 3154,
+    "z": 20403,
+    "destRow": 104,
+    "destZone": "Pi_Amuk_Cave_Free",
+    "destMarker": "Amuke_Portal_Start",
+    "dest": {
+     "x": 3941,
+     "y": 4516,
+     "z": 13968
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "3": [
+   {
+    "gate": "Beach02_W_D11",
+    "x": 17759,
+    "y": 2168,
+    "z": 20495,
+    "destRow": 3,
+    "destZone": "Chico_Beach02",
+    "destMarker": "Beach02_D11",
+    "dest": {
+     "x": 51161,
+     "y": 738,
+     "z": 39926
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Beach02_P_02",
+    "x": 31284,
+    "y": 2067,
+    "z": 24393,
+    "destRow": 1,
+    "destZone": "Chico_Beach01",
+    "destMarker": "Beach01_D_01",
+    "dest": {
+     "x": 12222,
+     "y": 671,
+     "z": 17182
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Beach02_W_D10",
+    "x": 50544,
+    "y": 952,
+    "z": 40973,
+    "destRow": 3,
+    "destZone": "Chico_Beach02",
+    "destMarker": "Beach02_D10",
+    "dest": {
+     "x": 18300,
+     "y": 2268,
+     "z": 20625
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Beach02_G_to_Beach03",
+    "x": 18650,
+    "y": 2157,
+    "z": 12067,
+    "destRow": 4,
+    "destZone": "Chico_Beach03",
+    "destMarker": "Chico_Beach03_D_02",
+    "dest": {
+     "x": 22218,
+     "y": 1042,
+     "z": 6928
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "4": [
+   {
+    "gate": "Chico_Beach03_P_02",
+    "x": 22308,
+    "y": 1095,
+    "z": 6078,
+    "destRow": 3,
+    "destZone": "Chico_Beach02",
+    "destMarker": "Beach02_D1",
+    "dest": {
+     "x": 19328,
+     "y": 2152,
+     "z": 12323
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "5": [
+   {
+    "gate": "to_beach01",
+    "x": 4714,
+    "y": 1098,
+    "z": 3033,
+    "destRow": 1,
+    "destZone": "Chico_Beach01",
+    "destMarker": "Chico_Beach01_D_02",
+    "dest": {
+     "x": 22030,
+     "y": 641,
+     "z": 31804
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Beach04_P_D1@",
+    "x": 15427,
+    "y": 1542,
+    "z": 8078,
+    "destRow": 5,
+    "destZone": "Chico_Beach04",
+    "destMarker": "Beach04_D_11@",
+    "dest": {
+     "x": 26670,
+     "y": 737,
+     "z": 30028
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Beach04_P_D2@",
+    "x": 26174,
+    "y": 830,
+    "z": 30951,
+    "destRow": 5,
+    "destZone": "Chico_Beach04",
+    "destMarker": "Beach04_D_10@",
+    "dest": {
+     "x": 16016,
+     "y": 1520,
+     "z": 8018
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Beach04_G_to_CHICO",
+    "x": 863,
+    "y": 1610,
+    "z": 13898,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_Beach04",
+    "dest": {
+     "x": 3448,
+     "y": 2864,
+     "z": 16115
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "6": [
+   {
+    "gate": "FHAZA_P_01",
+    "x": 3191,
+    "y": 1599,
+    "z": 4808,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_HazA",
+    "dest": {
+     "x": 17426,
+     "y": 2659,
+     "z": 19936
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "HazA_P_02",
+    "x": 4865,
+    "y": 662,
+    "z": 20669,
+    "destRow": 7,
+    "destZone": "F_HazA02",
+    "destMarker": "HazA02_D_01",
+    "dest": {
+     "x": 3455,
+     "y": 1949,
+     "z": 4264
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "HazA_P_D01@",
+    "x": 19328,
+    "y": 1621,
+    "z": 12497,
+    "destRow": 6,
+    "destZone": "F_HazA",
+    "destMarker": "HazA_D11",
+    "dest": {
+     "x": 35689,
+     "y": 313,
+     "z": 5069
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "HazA_P_D02@",
+    "x": 35390,
+    "y": 405,
+    "z": 6085,
+    "destRow": 6,
+    "destZone": "F_HazA",
+    "destMarker": "HazA02_D_10",
+    "dest": {
+     "x": 19961,
+     "y": 1609,
+     "z": 12579
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "7": [
+   {
+    "gate": "HazA02_P_01",
+    "x": 3049,
+    "y": 1963,
+    "z": 4283,
+    "destRow": 6,
+    "destZone": "F_HazA",
+    "destMarker": "HazA_D_02",
+    "dest": {
+     "x": 5466,
+     "y": 635,
+     "z": 20349
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "HazA02_P_02",
+    "x": 2850,
+    "y": 1410,
+    "z": 17611,
+    "destRow": 160,
+    "destZone": "F_HazA_S11",
+    "destMarker": "HazA_S11_D_01",
+    "dest": {
+     "x": 1166,
+     "y": 694,
+     "z": 2118
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "HazA02_P_D02@",
+    "x": 34653,
+    "y": 398,
+    "z": 31011,
+    "destRow": 7,
+    "destZone": "F_HazA02",
+    "destMarker": "HazA02_D10@",
+    "dest": {
+     "x": 18635,
+     "y": 1597,
+     "z": 3977
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "F_HazA02_P_D01@",
+    "x": 17979,
+    "y": 1596,
+    "z": 4147,
+    "destRow": 7,
+    "destZone": "F_HazA02",
+    "destMarker": "HazA02_D11@",
+    "dest": {
+     "x": 34860,
+     "y": 313,
+     "z": 30157
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "8": [
+   {
+    "gate": "F_HazA01_P_01",
+    "x": 626,
+    "y": 3202,
+    "z": 1807,
+    "destRow": 160,
+    "destZone": "F_HazA_S11",
+    "destMarker": "HazAS11_D_02",
+    "dest": {
+     "x": 6505,
+     "y": 1823,
+     "z": 5206
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "F_HazA01_P_02",
+    "x": 3461,
+    "y": 3891,
+    "z": 18302,
+    "destRow": 13,
+    "destZone": "HazPlain01",
+    "destMarker": "Plain01_D_01",
+    "dest": {
+     "x": 4651,
+     "y": 1708,
+     "z": 2790
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "10": [
+   {
+    "gate": "F_HazCave_P_01",
+    "x": 3199,
+    "y": 3161,
+    "z": 10099,
+    "destRow": 87,
+    "destZone": "Pi_Shadow_EvilSpirit",
+    "destMarker": "Pi_EvilSpirit_D_02",
+    "dest": {
+     "x": 3831,
+     "y": 3570,
+     "z": 8776
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "F_HazCave_P_02",
+    "x": 18279,
+    "y": 4984,
+    "z": 11285,
+    "destRow": 11,
+    "destZone": "F_HazCave01",
+    "destMarker": "F_HazCave01_D_01",
+    "dest": {
+     "x": 1291,
+     "y": 2597,
+     "z": 1542
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "11": [
+   {
+    "gate": "F_HazCave01_P_01",
+    "x": 5717,
+    "y": 520,
+    "z": 8133,
+    "destRow": 105,
+    "destZone": "Ra_Flameroad_fellon",
+    "destMarker": "fellon_D_01",
+    "dest": {
+     "x": 5310,
+     "y": 2234,
+     "z": 1864
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "F_HazCave01_P_01",
+    "x": 673,
+    "y": 2599,
+    "z": 1675,
+    "destRow": 10,
+    "destZone": "F_HazCave",
+    "destMarker": "F_HazCave_D_02",
+    "dest": {
+     "x": 17523,
+     "y": 4955,
+     "z": 11093
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "13": [
+   {
+    "gate": "Plain01_W_D6@",
+    "x": 19279,
+    "y": 2207,
+    "z": 8368,
+    "destRow": 13,
+    "destZone": "HazPlain01",
+    "destMarker": "Plain01_D6",
+    "dest": {
+     "x": 31880,
+     "y": 1793,
+     "z": 3979
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Plain01_W_D5@",
+    "x": 31143,
+    "y": 2009,
+    "z": 5114,
+    "destRow": 13,
+    "destZone": "HazPlain01",
+    "destMarker": "Plain01_D5",
+    "dest": {
+     "x": 19838,
+     "y": 2228,
+     "z": 8324
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "HazPlain01_P_02",
+    "x": 4344,
+    "y": 2320,
+    "z": 19043,
+    "destRow": 150,
+    "destZone": "HazPlain_S01",
+    "destMarker": "PlainS1_D1",
+    "dest": {
+     "x": 4380,
+     "y": 1380,
+     "z": 5024
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Plain01_P_01",
+    "x": 3939,
+    "y": 1705,
+    "z": 2582,
+    "destRow": 8,
+    "destZone": "F_HazA01",
+    "destMarker": "F_HazA01_D_02",
+    "dest": {
+     "x": 4070,
+     "y": 3874,
+     "z": 18237
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "14": [
+   {
+    "gate": "HazPlain02_W_D14@",
+    "x": 18397,
+    "y": 1617,
+    "z": 16104,
+    "destRow": 14,
+    "destZone": "HazPlain02",
+    "destMarker": "HazPlain02_D14",
+    "dest": {
+     "x": 3427,
+     "y": 8009,
+     "z": 30809
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "HazPlain02_W_D13@",
+    "x": 2948,
+    "y": 8155,
+    "z": 31839,
+    "destRow": 14,
+    "destZone": "HazPlain02",
+    "destMarker": "HazPlain02_D13",
+    "dest": {
+     "x": 18375,
+     "y": 1629,
+     "z": 16930
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "HazPlain02_G_to_PlainS1",
+    "x": 24062,
+    "y": 2558,
+    "z": 3887,
+    "destRow": 150,
+    "destZone": "HazPlain_S01",
+    "destMarker": "PlainS1_D2",
+    "dest": {
+     "x": 14542,
+     "y": 2278,
+     "z": 3689
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "HazPlain02_G_to_HazPla",
+    "x": 7549,
+    "y": 1997,
+    "z": 4293,
+    "destRow": 15,
+    "destZone": "HazPlain03",
+    "destMarker": "HazPlain03_D1",
+    "dest": {
+     "x": 7821,
+     "y": 2580,
+     "z": 16495
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "15": [
+   {
+    "gate": "HazPlain03_G_to_PlainS2",
+    "x": 7520,
+    "y": 1924,
+    "z": 33271,
+    "destRow": 151,
+    "destZone": "HazPlain_S02",
+    "destMarker": "PlainS2_D1",
+    "dest": {
+     "x": 3020,
+     "y": 2559,
+     "z": 3792
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "HazPlain03_G_to_HazPlai",
+    "x": 7298,
+    "y": 2634,
+    "z": 16632,
+    "destRow": 14,
+    "destZone": "HazPlain02",
+    "destMarker": "HazPlain02_D2",
+    "dest": {
+     "x": 7595,
+     "y": 1947,
+     "z": 4973
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "16": [
+   {
+    "gate": "HazPlain04_W_D7@",
+    "x": 17202,
+    "y": 2069,
+    "z": 12397,
+    "destRow": 16,
+    "destZone": "HazPlain04",
+    "destMarker": "HazPlain04_D7",
+    "dest": {
+     "x": 2816,
+     "y": 8010,
+     "z": 32687
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "HazPlain04_W_D6@",
+    "x": 2440,
+    "y": 8145,
+    "z": 33476,
+    "destRow": 16,
+    "destZone": "HazPlain04",
+    "destMarker": "HazPlain04_D6",
+    "dest": {
+     "x": 17829,
+     "y": 2051,
+     "z": 12566
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "HazPlain04_G_to_PlainS2",
+    "x": 4514,
+    "y": 1771,
+    "z": 3099,
+    "destRow": 151,
+    "destZone": "HazPlain_S02",
+    "destMarker": "PlainS2_D2",
+    "dest": {
+     "x": 14522,
+     "y": 2559,
+     "z": 3544
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "HazPlain04_G_to_HazPrai",
+    "x": 2735,
+    "y": 3276,
+    "z": 20376,
+    "destRow": 20,
+    "destZone": "HazPrairie03",
+    "destMarker": "HazPrairie03_D1",
+    "dest": {
+     "x": 8006,
+     "y": 2813,
+     "z": 1461
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@HazPlain04_G_BYRON_01",
+    "x": 8884,
+    "y": 3164,
+    "z": 16520,
+    "destRow": 220,
+    "destZone": "Ha_BYRON_01",
+    "destMarker": "ByronD01",
+    "dest": {
+     "x": 3212,
+     "y": 5207,
+     "z": 3013
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "18": [
+   {
+    "gate": "HazPrairie01_G_to_HazPl",
+    "x": 3892,
+    "y": 1838,
+    "z": 3761,
+    "destRow": 153,
+    "destZone": "HazPrairie_S04",
+    "destMarker": "HazPrairie_S04_D_02",
+    "dest": {
+     "x": 9929,
+     "y": 1453,
+     "z": 7653
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "HazPrairie01_P02",
+    "x": 19724,
+    "y": 2522,
+    "z": 20043,
+    "destRow": 21,
+    "destZone": "HazPrairie04",
+    "destMarker": "HazPrairie04_D1",
+    "dest": {
+     "x": 5562,
+     "y": 1246,
+     "z": 2243
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "19": [
+   {
+    "gate": "HazPrairie02_W_D11@",
+    "x": 20137,
+    "y": 864,
+    "z": 12465,
+    "destRow": 19,
+    "destZone": "HazPrairie02",
+    "destMarker": "HazPrairie02_D11",
+    "dest": {
+     "x": 36883,
+     "y": 1441,
+     "z": 4804
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "HazPrairie02_W_D10@",
+    "x": 36244,
+    "y": 1693,
+    "z": 5697,
+    "destRow": 19,
+    "destZone": "HazPrairie02",
+    "destMarker": "HazPrairie02_D10",
+    "dest": {
+     "x": 20891,
+     "y": 874,
+     "z": 12527
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "HazPrairie02_G_to_Prair",
+    "x": 6662,
+    "y": 1591,
+    "z": 4938,
+    "destRow": 152,
+    "destZone": "HazPrairie_S03",
+    "destMarker": "PlainS3_D2",
+    "dest": {
+     "x": 12619,
+     "y": 2466,
+     "z": 2741
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "HazPrairie02_G_to_HazPr",
+    "x": 5954,
+    "y": 1800,
+    "z": 17324,
+    "destRow": 153,
+    "destZone": "HazPrairie_S04",
+    "destMarker": "HazPrairie_S04_D_01",
+    "dest": {
+     "x": 1611,
+     "y": 1245,
+     "z": 7095
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "20": [
+   {
+    "gate": "HazPrairie03_P01",
+    "x": 7384,
+    "y": 2814,
+    "z": 1523,
+    "destRow": 16,
+    "destZone": "HazPlain04",
+    "destMarker": "HazPlain04_D3",
+    "dest": {
+     "x": 3325,
+     "y": 3238,
+     "z": 20363
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "HazPrairie03_W_D11@",
+    "x": 16817,
+    "y": 3331,
+    "z": 12916,
+    "destRow": 20,
+    "destZone": "HazPrairie03",
+    "destMarker": "HazPrairie03_D11",
+    "dest": {
+     "x": 31072,
+     "y": 611,
+     "z": 4203
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "HazPrairie03_W_D10@",
+    "x": 30317,
+    "y": 828,
+    "z": 5115,
+    "destRow": 20,
+    "destZone": "HazPrairie03",
+    "destMarker": "HazPrairie03_D10",
+    "dest": {
+     "x": 17416,
+     "y": 3334,
+     "z": 13596
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "HazPrairie03_G_to_Prair",
+    "x": 3396,
+    "y": 4399,
+    "z": 17199,
+    "destRow": 152,
+    "destZone": "HazPrairie_S03",
+    "destMarker": "PlainS3_D1",
+    "dest": {
+     "x": 2812,
+     "y": 1819,
+     "z": 2101
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "21": [
+   {
+    "gate": "HazPrairie04_W_D11@",
+    "x": 17924,
+    "y": 1199,
+    "z": 10125,
+    "destRow": 21,
+    "destZone": "HazPrairie04",
+    "destMarker": "HazPrairie04_D11",
+    "dest": {
+     "x": 29827,
+     "y": 649,
+     "z": 3543
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "HazPrairie04_W_D10@",
+    "x": 29180,
+    "y": 862,
+    "z": 4793,
+    "destRow": 21,
+    "destZone": "HazPrairie04",
+    "destMarker": "HazPrairie04_D10",
+    "dest": {
+     "x": 18590,
+     "y": 1175,
+     "z": 10370
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "HazPrairie04_G_to_HazPl",
+    "x": 4800,
+    "y": 1242,
+    "z": 2144,
+    "destRow": 18,
+    "destZone": "HazPrairie01",
+    "destMarker": "HazPrairie01_D02",
+    "dest": {
+     "x": 19328,
+     "y": 2466,
+     "z": 19673
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@HazPrairie01_G_to_Gobl",
+    "x": 15405,
+    "y": 1321,
+    "z": 7188,
+    "destRow": 28,
+    "destZone": "Ha_Re_goblinmine01",
+    "destMarker": "Mine_D_01",
+    "dest": {
+     "x": 14316,
+     "y": 4725,
+     "z": 11397
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "HazPrairie04_G_to_SandS",
+    "x": 3950,
+    "y": 1004,
+    "z": 18494,
+    "destRow": 41,
+    "destZone": "T_Abas",
+    "destMarker": "Akin_D_01",
+    "dest": {
+     "x": 4279,
+     "y": 2290,
+     "z": 8943
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "26": [
+   {
+    "gate": "Mine_P_02",
+    "x": 7147,
+    "y": 2626,
+    "z": 19904,
+    "destRow": 29,
+    "destZone": "Ha_Re_goblinmine02",
+    "destMarker": "Mine02_D_01",
+    "dest": {
+     "x": 13593,
+     "y": 4383,
+     "z": 11668
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Mine_P_01",
+    "x": 13784,
+    "y": 4825,
+    "z": 11480,
+    "destRow": 21,
+    "destZone": "HazPrairie04",
+    "destMarker": "HazPrairie04_D_Goble",
+    "dest": {
+     "x": 15818,
+     "y": 1245,
+     "z": 6409
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Mine_W_to_D2",
+    "x": 10823,
+    "y": 4777,
+    "z": 14139,
+    "destRow": 28,
+    "destZone": "Ha_Re_goblinmine01",
+    "destMarker": "Mine_D_02",
+    "dest": {
+     "x": 14094,
+     "y": 4217,
+     "z": 17895
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Mine_W_to_D3",
+    "x": 12636,
+    "y": 3586,
+    "z": 18324,
+    "destRow": 28,
+    "destZone": "Ha_Re_goblinmine01",
+    "destMarker": "Mine_D_03",
+    "dest": {
+     "x": 8245,
+     "y": 2812,
+     "z": 19804
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "27": [
+   {
+    "gate": "@gob03_to_Tchico00@",
+    "x": 10900,
+    "y": 1936,
+    "z": 1170,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_SUDDEN",
+    "dest": {
+     "x": 8494,
+     "y": 3098,
+     "z": 18173
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@gob03_to_Tchico01@",
+    "x": 860,
+    "y": 1128,
+    "z": 2323,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_SUDDEN",
+    "dest": {
+     "x": 8494,
+     "y": 3098,
+     "z": 18173
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@gob03_to_Tchico02@",
+    "x": 3433,
+    "y": 1125,
+    "z": 9986,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_SUDDEN",
+    "dest": {
+     "x": 8494,
+     "y": 3098,
+     "z": 18173
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@gob03_to_Tchico03@",
+    "x": 11764,
+    "y": 1128,
+    "z": 13271,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_SUDDEN",
+    "dest": {
+     "x": 8494,
+     "y": 3098,
+     "z": 18173
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@gob03_to_Tchico04@",
+    "x": 18299,
+    "y": 1128,
+    "z": 9982,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_SUDDEN",
+    "dest": {
+     "x": 8494,
+     "y": 3098,
+     "z": 18173
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@gob03_to_Tchico05@",
+    "x": 20923,
+    "y": 1128,
+    "z": 2321,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_Indun",
+    "dest": {
+     "x": 18422,
+     "y": 4336,
+     "z": 17969
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   }
+  ],
+  "28": [
+   {
+    "gate": "Mine_P_02",
+    "x": 7147,
+    "y": 2626,
+    "z": 19904,
+    "destRow": 29,
+    "destZone": "Ha_Re_goblinmine02",
+    "destMarker": "Mine02_D_01",
+    "dest": {
+     "x": 13593,
+     "y": 4383,
+     "z": 11668
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Mine_P_01",
+    "x": 13784,
+    "y": 4825,
+    "z": 11480,
+    "destRow": 21,
+    "destZone": "HazPrairie04",
+    "destMarker": "HazPrairie04_D_Goble",
+    "dest": {
+     "x": 15818,
+     "y": 1245,
+     "z": 6409
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Mine_W_to_D2",
+    "x": 10823,
+    "y": 4777,
+    "z": 14139,
+    "destRow": 28,
+    "destZone": "Ha_Re_goblinmine01",
+    "destMarker": "Mine_D_02",
+    "dest": {
+     "x": 14094,
+     "y": 4217,
+     "z": 17895
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Mine_W_to_D3",
+    "x": 12636,
+    "y": 3586,
+    "z": 18324,
+    "destRow": 28,
+    "destZone": "Ha_Re_goblinmine01",
+    "destMarker": "Mine_D_03",
+    "dest": {
+     "x": 8245,
+     "y": 2812,
+     "z": 19804
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "29": [
+   {
+    "gate": "Mine02_P02",
+    "x": 7934,
+    "y": 2963,
+    "z": 21430,
+    "destRow": 21,
+    "destZone": "HazPrairie04",
+    "destMarker": "HazPrairie04_D_Goble",
+    "dest": {
+     "x": 15818,
+     "y": 1245,
+     "z": 6409
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "$GOLD_GATE",
+    "x": 10055,
+    "y": 2992,
+    "z": 20826,
+    "destRow": 238,
+    "destZone": "Ha_Gold_goblinmine",
+    "destMarker": "GOLD_S",
+    "dest": {
+     "x": 747,
+     "y": 1027,
+     "z": 986
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "30": [
+   {
+    "gate": "CRAB_P",
+    "x": 2329,
+    "y": 3963,
+    "z": 9284,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_Crab",
+    "dest": {
+     "x": 18415,
+     "y": 1789,
+     "z": 18265
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@P_Crap_End01@",
+    "x": 2596,
+    "y": 1775,
+    "z": 21987,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_Crab",
+    "dest": {
+     "x": 18415,
+     "y": 1789,
+     "z": 18265
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "$GOLD_GATE",
+    "x": 2316,
+    "y": 1795,
+    "z": 21349,
+    "destRow": 236,
+    "destZone": "Ha_Crab_N_Gold",
+    "destMarker": "GOLD_S",
+    "dest": {
+     "x": 1242,
+     "y": 2216,
+     "z": 2671
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "31": [
+   {
+    "gate": "@Tutorial_W_D2@",
+    "x": 7145,
+    "y": 6447,
+    "z": 18075,
+    "destRow": 36,
+    "destZone": "tutorial_map",
+    "destMarker": "Tutorial_D2",
+    "dest": {
+     "x": 3221,
+     "y": 6271,
+     "z": 16291
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "32": [
+   {
+    "gate": "@Tutorial_W_D2@",
+    "x": 7145,
+    "y": 6447,
+    "z": 18075,
+    "destRow": 36,
+    "destZone": "tutorial_map",
+    "destMarker": "Tutorial_D2",
+    "dest": {
+     "x": 3221,
+     "y": 6271,
+     "z": 16291
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "33": [
+   {
+    "gate": "@Tutorial_W_D2@",
+    "x": 7145,
+    "y": 6447,
+    "z": 18075,
+    "destRow": 36,
+    "destZone": "tutorial_map",
+    "destMarker": "Tutorial_D2",
+    "dest": {
+     "x": 3221,
+     "y": 6271,
+     "z": 16291
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "34": [
+   {
+    "gate": "@Tutorial_W_D2@",
+    "x": 7145,
+    "y": 6447,
+    "z": 18075,
+    "destRow": 36,
+    "destZone": "tutorial_map",
+    "destMarker": "Tutorial_D2",
+    "dest": {
+     "x": 3221,
+     "y": 6271,
+     "z": 16291
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "35": [
+   {
+    "gate": "@Tutorial_W_D2@",
+    "x": 7145,
+    "y": 6447,
+    "z": 18075,
+    "destRow": 36,
+    "destZone": "tutorial_map",
+    "destMarker": "Tutorial_D2",
+    "dest": {
+     "x": 3221,
+     "y": 6271,
+     "z": 16291
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "36": [
+   {
+    "gate": "@Tutorial_W_D2@",
+    "x": 7145,
+    "y": 6447,
+    "z": 18075,
+    "destRow": 36,
+    "destZone": "tutorial_map",
+    "destMarker": "Tutorial_D2",
+    "dest": {
+     "x": 3221,
+     "y": 6271,
+     "z": 16291
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "41": [
+   {
+    "gate": "Akin_P_01",
+    "x": 24934,
+    "y": 872,
+    "z": 4617,
+    "destRow": 43,
+    "destZone": "Ahkin_SandStorm_south",
+    "destMarker": "AhSandStorm01_D1",
+    "dest": {
+     "x": 2994,
+     "y": 1204,
+     "z": 9722
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@PVP_Potal@",
+    "x": 18438,
+    "y": 612,
+    "z": 4874,
+    "destRow": 175,
+    "destZone": "",
+    "destMarker": "Akin_D_01",
+    "dest": {
+     "x": 24574,
+     "y": 862,
+     "z": 4401
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   },
+   {
+    "gate": "Akin_P_03",
+    "x": 3718,
+    "y": 2284,
+    "z": 9263,
+    "destRow": 21,
+    "destZone": "HazPrairie04",
+    "destMarker": "HazPrairie04_D2",
+    "dest": {
+     "x": 4605,
+     "y": 1012,
+     "z": 18525
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "43": [
+   {
+    "gate": "AhSandStorm01_W_D5@",
+    "x": 12487,
+    "y": 2018,
+    "z": 9032,
+    "destRow": 43,
+    "destZone": "Ahkin_SandStorm_south",
+    "destMarker": "AhSandStorm01_D5",
+    "dest": {
+     "x": 34240,
+     "y": 1360,
+     "z": 3988
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "AhSandStorm01_R_D4@",
+    "x": 33648,
+    "y": 1559,
+    "z": 4870,
+    "destRow": 43,
+    "destZone": "Ahkin_SandStorm_south",
+    "destMarker": "AhSandStorm01_D4",
+    "dest": {
+     "x": 12966,
+     "y": 2163,
+     "z": 8260
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "AhSandStorm01_G_to_S05",
+    "x": 20192,
+    "y": 1706,
+    "z": 5024,
+    "destRow": 154,
+    "destZone": "Ahkin_SandStorm_S05",
+    "destMarker": "sandstom_S05_D1",
+    "dest": {
+     "x": 6101,
+     "y": 580,
+     "z": 4590
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "AhSandsouth_G_to_Prai04",
+    "x": 2814,
+    "y": 1220,
+    "z": 10344,
+    "destRow": 41,
+    "destZone": "T_Abas",
+    "destMarker": "Akin_D_02",
+    "dest": {
+     "x": 24574,
+     "y": 862,
+     "z": 4401
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "44": [
+   {
+    "gate": "AhSandStorm02_G_to_AhSa",
+    "x": 2387,
+    "y": 1441,
+    "z": 6218,
+    "destRow": 164,
+    "destZone": "Ahkin_SandStorm_S15",
+    "destMarker": "SandStormS15_D2",
+    "dest": {
+     "x": 16160,
+     "y": 1840,
+     "z": 3792
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "AhSandStorm02_G_to_AhSa",
+    "x": 25818,
+    "y": 1439,
+    "z": 18116,
+    "destRow": 155,
+    "destZone": "Ahkin_SandStorm_S06",
+    "destMarker": "SandStormS6_D1",
+    "dest": {
+     "x": 5369,
+     "y": 2158,
+     "z": 5675
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "AhSandStorm02_W_D11@",
+    "x": 14269,
+    "y": 1754,
+    "z": 5332,
+    "destRow": 44,
+    "destZone": "Ahkin_SandStorm_east",
+    "destMarker": "AhSandStorm02_D11",
+    "dest": {
+     "x": 44491,
+     "y": 474,
+     "z": 4031
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "AhSandStorm02_W_D10@",
+    "x": 43764,
+    "y": 710,
+    "z": 5112,
+    "destRow": 44,
+    "destZone": "Ahkin_SandStorm_east",
+    "destMarker": "AhSandStorm02_D10",
+    "dest": {
+     "x": 14612,
+     "y": 1751,
+     "z": 4495
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "45": [
+   {
+    "gate": "AhSandStorm03_W_D11@",
+    "x": 9916,
+    "y": 1391,
+    "z": 8579,
+    "destRow": 45,
+    "destZone": "Ahkin_SandStorm_west",
+    "destMarker": "AhSandStorm03_D11",
+    "dest": {
+     "x": 30596,
+     "y": 539,
+     "z": 5137
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "AhSandStorm03_G_to_AhSa",
+    "x": 2748,
+    "y": 1300,
+    "z": 16011,
+    "destRow": 154,
+    "destZone": "Ahkin_SandStorm_S05",
+    "destMarker": "SandStormS5_D2",
+    "dest": {
+     "x": 13614,
+     "y": 579,
+     "z": 4612
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "AhSandStorm03_G_to_AhSa",
+    "x": 24828,
+    "y": 1297,
+    "z": 10251,
+    "destRow": 164,
+    "destZone": "Ahkin_SandStorm_S15",
+    "destMarker": "SandStormS15_D1",
+    "dest": {
+     "x": 4283,
+     "y": 1654,
+     "z": 1924
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "AhSandStorm03_W_D10@",
+    "x": 30001,
+    "y": 689,
+    "z": 6081,
+    "destRow": 45,
+    "destZone": "Ahkin_SandStorm_west",
+    "destMarker": "AhSandStorm03_D10",
+    "dest": {
+     "x": 9854,
+     "y": 1257,
+     "z": 7797
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "46": [
+   {
+    "gate": "AhSandStorm04_G_to_AhSa",
+    "x": 3527,
+    "y": 1142,
+    "z": 6890,
+    "destRow": 155,
+    "destZone": "Ahkin_SandStorm_S06",
+    "destMarker": "SandStormS6_D2",
+    "dest": {
+     "x": 14587,
+     "y": 1208,
+     "z": 8254
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "AhSandStorm04_G_to_Sand",
+    "x": 13434,
+    "y": 1640,
+    "z": 9185,
+    "destRow": 163,
+    "destZone": "Ahkin_SandStorm_S14",
+    "destMarker": "SandStormS14_D1",
+    "dest": {
+     "x": 3916,
+     "y": 683,
+     "z": 1737
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "AhSandStorm04_P_Selle",
+    "x": 9569,
+    "y": 2007,
+    "z": 4871,
+    "destRow": 67,
+    "destZone": "Ah_Re_selleste01",
+    "destMarker": "Ah_Selleste01_D1",
+    "dest": {
+     "x": 23535,
+     "y": 2733,
+     "z": 3614
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "48": [
+   {
+    "gate": "Yullai_south_P_01",
+    "x": 3608,
+    "y": 2807,
+    "z": 4552,
+    "destRow": 163,
+    "destZone": "Ahkin_SandStorm_S14",
+    "destMarker": "SandStormS14_D2",
+    "dest": {
+     "x": 16021,
+     "y": 1036,
+     "z": 3116
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Yullai_south_P_02",
+    "x": 18371,
+    "y": 2810,
+    "z": 3358,
+    "destRow": 165,
+    "destZone": "Ah_Yullai_S16",
+    "destMarker": "Yillai_S16_D01",
+    "dest": {
+     "x": 1777,
+     "y": 1002,
+     "z": 2134
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Yullai_south_P_BOSSin",
+    "x": 10738,
+    "y": 3254,
+    "z": 2521,
+    "destRow": 48,
+    "destZone": "Ah_Yullai_south",
+    "destMarker": "Yullai_south_D_BOSSout",
+    "dest": {
+     "x": 23107,
+     "y": 2034,
+     "z": 15755
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Yullai_south_W_D1@",
+    "x": 13276,
+    "y": 961,
+    "z": 5547,
+    "destRow": 48,
+    "destZone": "Ah_Yullai_south",
+    "destMarker": "Yullai_south_D_11",
+    "dest": {
+     "x": 26318,
+     "y": 1237,
+     "z": 8703
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Yullai_south_P_BOSSout",
+    "x": 22045,
+    "y": 2197,
+    "z": 15726,
+    "destRow": 48,
+    "destZone": "Ah_Yullai_south",
+    "destMarker": "Yullai_south_D_BOSSin",
+    "dest": {
+     "x": 10642,
+     "y": 3103,
+     "z": 1816
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Yullai_south_W_D02@",
+    "x": 26029,
+    "y": 1323,
+    "z": 9515,
+    "destRow": 48,
+    "destZone": "Ah_Yullai_south",
+    "destMarker": "Yullai_south_W_D10",
+    "dest": {
+     "x": 12926,
+     "y": 961,
+     "z": 5099
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "49": [
+   {
+    "gate": "center_P_01",
+    "x": 8480,
+    "y": 1801,
+    "z": 1684,
+    "destRow": 165,
+    "destZone": "Ah_Yullai_S16",
+    "destMarker": "Yillai_S16_D02",
+    "dest": {
+     "x": 10237,
+     "y": 935,
+     "z": 2092
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Ah_Yullai_center_W_D10@",
+    "x": 5188,
+    "y": 1226,
+    "z": 5196,
+    "destRow": 49,
+    "destZone": "Ah_Yullai_center",
+    "destMarker": "Ah_Yullai_center_D_11",
+    "dest": {
+     "x": 17104,
+     "y": 1234,
+     "z": 4293
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Ah_Yullai_center_P_02",
+    "x": 5461,
+    "y": 953,
+    "z": 8701,
+    "destRow": 156,
+    "destZone": "Ah_Yullai_S07",
+    "destMarker": "YullaiS7_D1",
+    "dest": {
+     "x": 1116,
+     "y": 528,
+     "z": 3106
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Ah_Yullai_center_W_D02@",
+    "x": 16716,
+    "y": 1335,
+    "z": 5037,
+    "destRow": 49,
+    "destZone": "Ah_Yullai_center",
+    "destMarker": "Ah_Yullai_center_D_10",
+    "dest": {
+     "x": 4555,
+     "y": 1160,
+     "z": 5135
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "50": [
+   {
+    "gate": "Yullai_North_P",
+    "x": 1853,
+    "y": 3396,
+    "z": 2313,
+    "destRow": 156,
+    "destZone": "Ah_Yullai_S07",
+    "destMarker": "YullaiS7_D2",
+    "dest": {
+     "x": 12240,
+     "y": 527,
+     "z": 3121
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Yullai_North_P_03",
+    "x": 43724,
+    "y": 1974,
+    "z": 8389,
+    "destRow": 50,
+    "destZone": "Ah_Yullai_north",
+    "destMarker": "Yullai_North_D_02",
+    "dest": {
+     "x": 16535,
+     "y": 3384,
+     "z": 11647
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Yullai_North_P_02@",
+    "x": 16066,
+    "y": 3384,
+    "z": 11399,
+    "destRow": 50,
+    "destZone": "Ah_Yullai_north",
+    "destMarker": "Yullai_North_D_03",
+    "dest": {
+     "x": 44069,
+     "y": 1882,
+     "z": 7810
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Yullai_G_to_selleste",
+    "x": 31428,
+    "y": 2474,
+    "z": 12817,
+    "destRow": 68,
+    "destZone": "Ah_Re_selleste02",
+    "destMarker": "Ah_Selleste02_D",
+    "dest": {
+     "x": 5385,
+     "y": 7082,
+     "z": 3905
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Ah_Yullai_north_P_02",
+    "x": 16131,
+    "y": 3513,
+    "z": 13740,
+    "destRow": 63,
+    "destZone": "Ah_gaul_south",
+    "destMarker": "gaul_south_D_01",
+    "dest": {
+     "x": 1234,
+     "y": 1452,
+     "z": 9059
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "63": [
+   {
+    "gate": "gaul_south_P_01",
+    "x": 1038,
+    "y": 1489,
+    "z": 9699,
+    "destRow": 50,
+    "destZone": "Ah_Yullai_north",
+    "destMarker": "Ah_Yullai_north_D_02",
+    "dest": {
+     "x": 16385,
+     "y": 3424,
+     "z": 13148
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "gaul_south_W_D01@",
+    "x": 5438,
+    "y": 1925,
+    "z": 6843,
+    "destRow": 63,
+    "destZone": "Ah_gaul_south",
+    "destMarker": "gaul_south_D_11",
+    "dest": {
+     "x": 5972,
+     "y": 772,
+     "z": 24922
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "gaul_south_P_02",
+    "x": 15537,
+    "y": 1489,
+    "z": 2703,
+    "destRow": 157,
+    "destZone": "Ah_gaul_S08",
+    "destMarker": "GaulS8_D1",
+    "dest": {
+     "x": 2382,
+     "y": 1452,
+     "z": 3360
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "gaul_south_W_D02@",
+    "x": 5541,
+    "y": 910,
+    "z": 25578,
+    "destRow": 63,
+    "destZone": "Ah_gaul_south",
+    "destMarker": "gaul_south_D_10",
+    "dest": {
+     "x": 5701,
+     "y": 1920,
+     "z": 6338
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "64": [
+   {
+    "gate": "gaul_center_W_D01@",
+    "x": 10963,
+    "y": 1514,
+    "z": 7351,
+    "destRow": 64,
+    "destZone": "Ah_gaul_center",
+    "destMarker": "gaul_center_D_11",
+    "dest": {
+     "x": 21847,
+     "y": 658,
+     "z": 33508
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "gaul_center_W_D02@",
+    "x": 21442,
+    "y": 748,
+    "z": 34228,
+    "destRow": 64,
+    "destZone": "Ah_gaul_center",
+    "destMarker": "gaul_center_D_10",
+    "dest": {
+     "x": 10925,
+     "y": 1492,
+     "z": 6683
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "gaul_center_P_01",
+    "x": 3509,
+    "y": 729,
+    "z": 2149,
+    "destRow": 157,
+    "destZone": "Ah_gaul_S08",
+    "destMarker": "GaulS8_D2",
+    "dest": {
+     "x": 11372,
+     "y": 1459,
+     "z": 3087
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "gaul_center_P_02",
+    "x": 15443,
+    "y": 2347,
+    "z": 16992,
+    "destRow": 143,
+    "destZone": "Ah_gaul_S24",
+    "destMarker": "Eanron_D01",
+    "dest": {
+     "x": 876,
+     "y": 641,
+     "z": 1056
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "65": [
+   {
+    "gate": "gaul_north_P_01",
+    "x": 9590,
+    "y": 187,
+    "z": 2536,
+    "destRow": 143,
+    "destZone": "Ah_gaul_S24",
+    "destMarker": "Eanron_D02",
+    "dest": {
+     "x": 12503,
+     "y": 641,
+     "z": 1056
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "gaul_north_P_02",
+    "x": 13696,
+    "y": 2244,
+    "z": 12566,
+    "destRow": 97,
+    "destZone": "Pi_Pirk_Town",
+    "destMarker": "PirkeTown_D1",
+    "dest": {
+     "x": 6907,
+     "y": 4560,
+     "z": 10851
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "67": [
+   {
+    "gate": "@Ah_Selleste01_P3@",
+    "x": 8908,
+    "y": 3316,
+    "z": 7994,
+    "destRow": 67,
+    "destZone": "Ah_Re_selleste01",
+    "destMarker": "Ah_Selleste01_D4",
+    "dest": {
+     "x": 5385,
+     "y": 3068,
+     "z": 9748
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Ah_Selleste01_P1",
+    "x": 22927,
+    "y": 2730,
+    "z": 4010,
+    "destRow": 46,
+    "destZone": "Ahkin_SandStorm_north",
+    "destMarker": "AhSandStorm04_D_Selle",
+    "dest": {
+     "x": 9658,
+     "y": 2007,
+     "z": 4269
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Ah_Selleste01_P2",
+    "x": 2201,
+    "y": 2903,
+    "z": 7229,
+    "destRow": 46,
+    "destZone": "Ahkin_SandStorm_north",
+    "destMarker": "AhSandStorm04_D_Selle",
+    "dest": {
+     "x": 9658,
+     "y": 2007,
+     "z": 4269
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "$GOLD_GATE",
+    "x": 3168,
+    "y": 2907,
+    "z": 8510,
+    "destRow": 239,
+    "destZone": "Ah_Gold_selleste01",
+    "destMarker": "GOLD_S",
+    "dest": {
+     "x": 1387,
+     "y": 757,
+     "z": 1327
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "68": [
+   {
+    "gate": "Ah_Selleste02_P",
+    "x": 4884,
+    "y": 7083,
+    "z": 4035,
+    "destRow": 50,
+    "destZone": "Ah_Yullai_north",
+    "destMarker": "Yullai_north_D_SELLE",
+    "dest": {
+     "x": 33098,
+     "y": 2019,
+     "z": 11219
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@P_Seleste_End@",
+    "x": 7432,
+    "y": 4015,
+    "z": 13866,
+    "destRow": 50,
+    "destZone": "Ah_Yullai_north",
+    "destMarker": "Yullai_north_D_SELLE",
+    "dest": {
+     "x": 33098,
+     "y": 2019,
+     "z": 11219
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "$GOLD_GATE",
+    "x": 8352,
+    "y": 3861,
+    "z": 13777,
+    "destRow": 240,
+    "destZone": "Ah_Gold_selleste02",
+    "destMarker": "GOLD_S",
+    "dest": {
+     "x": 1138,
+     "y": 2076,
+     "z": 3769
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "75": [
+   {
+    "gate": "Sarron_east_P_01",
+    "x": 902,
+    "y": 3672,
+    "z": 4651,
+    "destRow": 97,
+    "destZone": "Pi_Pirk_Town",
+    "destMarker": "PirkeTown_D_02",
+    "dest": {
+     "x": 21873,
+     "y": 5372,
+     "z": 8230
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Sarron_east_W_D01@",
+    "x": 4145,
+    "y": 3372,
+    "z": 8100,
+    "destRow": 75,
+    "destZone": "Pi_Sarron_east",
+    "destMarker": "Sarron_east_D_11",
+    "dest": {
+     "x": 5102,
+     "y": 2178,
+     "z": 23941
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Sarron_east_P_02",
+    "x": 16055,
+    "y": 3672,
+    "z": 11414,
+    "destRow": 76,
+    "destZone": "Pi_Sarron_north",
+    "destMarker": "SharronNorth_D_01",
+    "dest": {
+     "x": 1268,
+     "y": 982,
+     "z": 15521
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Sarron_east_W_D02@",
+    "x": 4699,
+    "y": 2267,
+    "z": 24876,
+    "destRow": 75,
+    "destZone": "Pi_Sarron_east",
+    "destMarker": "Sarron_east_D_10",
+    "dest": {
+     "x": 4746,
+     "y": 3373,
+     "z": 8099
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "76": [
+   {
+    "gate": "SharronNorth_W_D6@",
+    "x": 8696,
+    "y": 3563,
+    "z": 6833,
+    "destRow": 76,
+    "destZone": "Pi_Sarron_north",
+    "destMarker": "SharronNorth_D6",
+    "dest": {
+     "x": 8879,
+     "y": 1083,
+     "z": 22501
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "SharronNorth_W_D5@",
+    "x": 8444,
+    "y": 1229,
+    "z": 23430,
+    "destRow": 76,
+    "destZone": "Pi_Sarron_north",
+    "destMarker": "SharronNorth_D5",
+    "dest": {
+     "x": 8379,
+     "y": 3559,
+     "z": 5676
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "SharronNorth_P_02",
+    "x": 24413,
+    "y": 2321,
+    "z": 7877,
+    "destRow": 158,
+    "destZone": "Sarron_S09",
+    "destMarker": "Sarron_S09_D_01",
+    "dest": {
+     "x": 2573,
+     "y": 1837,
+     "z": 5688
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "SharronNorth_P_01",
+    "x": 1956,
+    "y": 1129,
+    "z": 16270,
+    "destRow": 75,
+    "destZone": "Pi_Sarron_east",
+    "destMarker": "Sarron_east_D_02",
+    "dest": {
+     "x": 16005,
+     "y": 3645,
+     "z": 10911
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Sarronnorth_G_to_Seasho",
+    "x": 21300,
+    "y": 6253,
+    "z": 5709,
+    "destRow": 203,
+    "destZone": "Ha_Cp_SeashoreCave",
+    "destMarker": "SeashoreCave_D",
+    "dest": {
+     "x": 21289,
+     "y": 2282,
+     "z": 15651
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "78": [
+   {
+    "gate": "JungleEast_P_02",
+    "x": 15660,
+    "y": 2431,
+    "z": 17903,
+    "destRow": 166,
+    "destZone": "Pi_jungle_S17",
+    "destMarker": "Pi_jungle_S17_D_01",
+    "dest": {
+     "x": 1775,
+     "y": 1185,
+     "z": 5479
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "JungleEast_G_to_SharonS",
+    "x": 4912,
+    "y": 2330,
+    "z": 14743,
+    "destRow": 158,
+    "destZone": "Sarron_S09",
+    "destMarker": "Sarron_S09_D_02",
+    "dest": {
+     "x": 10240,
+     "y": 1833,
+     "z": 5576
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "JungleEast_W_D7@",
+    "x": 9693,
+    "y": 1985,
+    "z": 8701,
+    "destRow": 78,
+    "destZone": "Pi_jungle_east",
+    "destMarker": "JungleEast_D7",
+    "dest": {
+     "x": 28030,
+     "y": 2838,
+     "z": 9744
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "JungleEast_W_D6@",
+    "x": 27401,
+    "y": 2932,
+    "z": 10832,
+    "destRow": 78,
+    "destZone": "Pi_jungle_east",
+    "destMarker": "JungleEast_D6",
+    "dest": {
+     "x": 9965,
+     "y": 1962,
+     "z": 8307
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "79": [
+   {
+    "gate": "JungleNorth_W_D11@",
+    "x": 4129,
+    "y": 1921,
+    "z": 13474,
+    "destRow": 79,
+    "destZone": "Pi_jungle_north",
+    "destMarker": "JungleNorth_D11",
+    "dest": {
+     "x": 21033,
+     "y": 333,
+     "z": 4465
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "JungleNorth_W_D10@",
+    "x": 20324,
+    "y": 550,
+    "z": 5287,
+    "destRow": 79,
+    "destZone": "Pi_jungle_north",
+    "destMarker": "JungleNorth_D10",
+    "dest": {
+     "x": 4429,
+     "y": 1914,
+     "z": 13882
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "JungleNorth_G_to_Sharro",
+    "x": 2878,
+    "y": 2084,
+    "z": 9405,
+    "destRow": 166,
+    "destZone": "Pi_jungle_S17",
+    "destMarker": "Pi_jungle_S17_D_02",
+    "dest": {
+     "x": 12627,
+     "y": 1322,
+     "z": 4117
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "JungleNorth_P_02",
+    "x": 15839,
+    "y": 1521,
+    "z": 22002,
+    "destRow": 80,
+    "destZone": "Pi_jungle_west",
+    "destMarker": "jungle_west_D_01",
+    "dest": {
+     "x": 2961,
+     "y": 3330,
+     "z": 4606
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@jungle_north_G_to_GOD0",
+    "x": 2753,
+    "y": 3048,
+    "z": 13147,
+    "destRow": 99,
+    "destZone": "Pi_Laboratory_God_01",
+    "destMarker": "Pi_Laboratory01_D_01",
+    "dest": {
+     "x": 1437,
+     "y": 1348,
+     "z": 5501
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "80": [
+   {
+    "gate": "jungle_west_P_01",
+    "x": 2302,
+    "y": 3379,
+    "z": 4550,
+    "destRow": 79,
+    "destZone": "Pi_jungle_north",
+    "destMarker": "JungleNorth_D_02",
+    "dest": {
+     "x": 15372,
+     "y": 1353,
+     "z": 21270
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "jungle_west_W_D02@",
+    "x": 30685,
+    "y": 572,
+    "z": 27842,
+    "destRow": 80,
+    "destZone": "Pi_jungle_west",
+    "destMarker": "jungle_west_D10",
+    "dest": {
+     "x": 10664,
+     "y": 495,
+     "z": 8603
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "jungle_west_W_D01@",
+    "x": 10860,
+    "y": 487,
+    "z": 9165,
+    "destRow": 80,
+    "destZone": "Pi_jungle_west",
+    "destMarker": "jungle_west_W_D11",
+    "dest": {
+     "x": 31060,
+     "y": 482,
+     "z": 27086
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "jungle_west_P_02",
+    "x": 21580,
+    "y": 1394,
+    "z": 3480,
+    "destRow": 159,
+    "destZone": "Pi_jungle_S10",
+    "destMarker": "JungleS10_D_01",
+    "dest": {
+     "x": 2721,
+     "y": 2594,
+     "z": 6750
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "82": [
+   {
+    "gate": "Swamp_Poison_P_02",
+    "x": 22470,
+    "y": 1404,
+    "z": 19829,
+    "destRow": 148,
+    "destZone": "Pi_Swamp_S18",
+    "destMarker": "Pi_Swamp_S18_D_01",
+    "dest": {
+     "x": 1786,
+     "y": 449,
+     "z": 3901
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Swamp_Poison_P_01",
+    "x": 8207,
+    "y": 1401,
+    "z": 20003,
+    "destRow": 159,
+    "destZone": "Pi_jungle_S10",
+    "destMarker": "JungleS10_D2",
+    "dest": {
+     "x": 14189,
+     "y": 1426,
+     "z": 4136
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Poison_G_to_LaboGod03",
+    "x": 17660,
+    "y": 5711,
+    "z": 17824,
+    "destRow": 101,
+    "destZone": "Pi_Laboratory_God_03",
+    "destMarker": "Laboratory03_D_01",
+    "dest": {
+     "x": 17481,
+     "y": 5222,
+     "z": 3045
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "84": [
+   {
+    "gate": "Swamp_Argant_P_01",
+    "x": 3446,
+    "y": 460,
+    "z": 5470,
+    "destRow": 148,
+    "destZone": "Pi_Swamp_S18",
+    "destMarker": "Pi_Swamp_S18_D_02",
+    "dest": {
+     "x": 15397,
+     "y": 453,
+     "z": 3721
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Pi_Argant_P_02",
+    "x": 20274,
+    "y": 460,
+    "z": 5484,
+    "destRow": 149,
+    "destZone": "Pi_Swamp_S19",
+    "destMarker": "Pi_Swamp19_D_01",
+    "dest": {
+     "x": 2940,
+     "y": 825,
+     "z": 2038
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Swamp_Argant_W_D01@",
+    "x": 11791,
+    "y": 289,
+    "z": 3806,
+    "destRow": 84,
+    "destZone": "Pi_Swamp_Argant",
+    "destMarker": "Swamp_Argant_D_11",
+    "dest": {
+     "x": 28959,
+     "y": 4061,
+     "z": 3724
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Swamp_Argant_W_D02@",
+    "x": 28617,
+    "y": 4152,
+    "z": 4466,
+    "destRow": 84,
+    "destZone": "Pi_Swamp_Argant",
+    "destMarker": "Swamp_Argant_D_10",
+    "dest": {
+     "x": 11871,
+     "y": 289,
+     "z": 3115
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "85": [
+   {
+    "gate": "Pi_Silentgarden_W_D02@",
+    "x": 2951,
+    "y": 10171,
+    "z": 21289,
+    "destRow": 85,
+    "destZone": "Pi_swamp_Silentgarden",
+    "destMarker": "Pi_Silentgarden_D_10",
+    "dest": {
+     "x": 8532,
+     "y": 3947,
+     "z": 11419
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Pi_Silentgarden_P_01",
+    "x": 4008,
+    "y": 849,
+    "z": 3691,
+    "destRow": 149,
+    "destZone": "Pi_Swamp_S19",
+    "destMarker": "Pi_Swamp19_D_02",
+    "dest": {
+     "x": 6155,
+     "y": 4162,
+     "z": 8419
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Pi_Silentgarden_W_D01@",
+    "x": 8456,
+    "y": 4087,
+    "z": 12118,
+    "destRow": 85,
+    "destZone": "Pi_swamp_Silentgarden",
+    "destMarker": "Pi_Silentgarden_W_D11",
+    "dest": {
+     "x": 3266,
+     "y": 10114,
+     "z": 20708
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Pi_Silentgarden_P_02",
+    "x": 20782,
+    "y": 3283,
+    "z": 10174,
+    "destRow": 87,
+    "destZone": "Pi_Shadow_EvilSpirit",
+    "destMarker": "Pi_EvilSpirit_D_01",
+    "dest": {
+     "x": 3658,
+     "y": 744,
+     "z": 5419
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "87": [
+   {
+    "gate": "Pi_EvilSpirit_P_02",
+    "x": 4138,
+    "y": 3499,
+    "z": 9343,
+    "destRow": 10,
+    "destZone": "F_HazCave",
+    "destMarker": "F_HazCave_D_01",
+    "dest": {
+     "x": 3480,
+     "y": 3144,
+     "z": 9552
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Pi_EvilSpirit_P_01",
+    "x": 4147,
+    "y": 764,
+    "z": 6046,
+    "destRow": 85,
+    "destZone": "Pi_swamp_Silentgarden",
+    "destMarker": "Pi_Silentgarden_D_02",
+    "dest": {
+     "x": 20868,
+     "y": 3283,
+     "z": 9606
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "95": [
+   {
+    "gate": "Pi_Re_prison_P01",
+    "x": 8663,
+    "y": 1708,
+    "z": 3314,
+    "destRow": 116,
+    "destZone": "Ra_Mt_Gallia",
+    "destMarker": "Ra_Gallia_D_prison",
+    "dest": {
+     "x": 15375,
+     "y": 5915,
+     "z": 10338
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Pi_Re_prison_P02@",
+    "x": 9012,
+    "y": 5757,
+    "z": 21545,
+    "destRow": 116,
+    "destZone": "Ra_Mt_Gallia",
+    "destMarker": "Ra_Gallia_D_prison",
+    "dest": {
+     "x": 15375,
+     "y": 5915,
+     "z": 10338
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "$GOLD_GATE",
+    "x": 10360,
+    "y": 5757,
+    "z": 21274,
+    "destRow": 245,
+    "destZone": "Pi_Re_prison_Gold",
+    "destMarker": "GOLD_S",
+    "dest": {
+     "x": 3880,
+     "y": 300,
+     "z": 3250
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "97": [
+   {
+    "gate": "PirkeTown_G_to_gaul_nor",
+    "x": 6843,
+    "y": 5285,
+    "z": 12353,
+    "destRow": 65,
+    "destZone": "Ah_gaul_north",
+    "destMarker": "gaul_north_D_02",
+    "dest": {
+     "x": 13226,
+     "y": 2112,
+     "z": 12286
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "PirkeTown_G_to_Sarronea",
+    "x": 22512,
+    "y": 6094,
+    "z": 9576,
+    "destRow": 75,
+    "destZone": "Pi_Sarron_east",
+    "destMarker": "Sarron_east_D_01",
+    "dest": {
+     "x": 1460,
+     "y": 3642,
+     "z": 4498
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "99": [
+   {
+    "gate": "Pi_Laboratory01_P_01",
+    "x": 622,
+    "y": 1363,
+    "z": 5503,
+    "destRow": 79,
+    "destZone": "Pi_jungle_north",
+    "destMarker": "jungle_north_D_GOD01",
+    "dest": {
+     "x": 3372,
+     "y": 3003,
+     "z": 13052
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Pi_Laboratory01_P_02@",
+    "x": 24758,
+    "y": 7417,
+    "z": 5499,
+    "destRow": 100,
+    "destZone": "Pi_Laboratory_God_02",
+    "destMarker": "Pi_Laboratory02_D_01",
+    "dest": {
+     "x": 4324,
+     "y": 1368,
+     "z": 7886
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "100": [
+   {
+    "gate": "Pi_Laboratory02_P_02@",
+    "x": 9863,
+    "y": 3572,
+    "z": 5680,
+    "destRow": 100,
+    "destZone": "Pi_Laboratory_God_02",
+    "destMarker": "Pi_Laboratory02_D_03",
+    "dest": {
+     "x": 2282,
+     "y": 2077,
+     "z": 4950
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Pi_Laboratory02_P_03@",
+    "x": 1730,
+    "y": 1958,
+    "z": 4958,
+    "destRow": 100,
+    "destZone": "Pi_Laboratory_God_02",
+    "destMarker": "Pi_Laboratory02_D_02",
+    "dest": {
+     "x": 9433,
+     "y": 3563,
+     "z": 5708
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Pi_Laboratory02_P_05@",
+    "x": 7220,
+    "y": 3113,
+    "z": 3648,
+    "destRow": 100,
+    "destZone": "Pi_Laboratory_God_02",
+    "destMarker": "Pi_Laboratory02_D_04",
+    "dest": {
+     "x": 5363,
+     "y": 2312,
+     "z": 5247
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Pi_Laboratory02_P_07@",
+    "x": 9865,
+    "y": 3572,
+    "z": 10050,
+    "destRow": 100,
+    "destZone": "Pi_Laboratory_God_02",
+    "destMarker": "Pi_Laboratory02_D_08",
+    "dest": {
+     "x": 2013,
+     "y": 2146,
+     "z": 10336
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Pi_Laboratory02_P_08@",
+    "x": 1623,
+    "y": 1919,
+    "z": 10361,
+    "destRow": 100,
+    "destZone": "Pi_Laboratory_God_02",
+    "destMarker": "Pi_Laboratory02_D_07@",
+    "dest": {
+     "x": 9415,
+     "y": 3563,
+     "z": 10050
+    },
+    "destSource": "inline",
+    "mode": "move"
+   },
+   {
+    "gate": "@Pi_Laboratory02_P_09@",
+    "x": 5342,
+    "y": 3044,
+    "z": 11113,
+    "destRow": 100,
+    "destZone": "Pi_Laboratory_God_02",
+    "destMarker": "Pi_Laboratory02_D_10",
+    "dest": {
+     "x": 7542,
+     "y": 3005,
+     "z": 12397
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Pi_Laboratory02_P_10@",
+    "x": 7197,
+    "y": 2737,
+    "z": 12415,
+    "destRow": 100,
+    "destZone": "Pi_Laboratory_God_02",
+    "destMarker": "Pi_Laboratory02_D_09",
+    "dest": {
+     "x": 4975,
+     "y": 3019,
+     "z": 11005
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@ Pi_Laboratory02_P_11@",
+    "x": 10781,
+    "y": 3891,
+    "z": 12563,
+    "destRow": 100,
+    "destZone": "Pi_Laboratory_God_02",
+    "destMarker": "Pi_Laboratory02_D_07@",
+    "dest": {
+     "x": 9415,
+     "y": 3563,
+     "z": 10050
+    },
+    "destSource": "inline",
+    "mode": "move"
+   },
+   {
+    "gate": "@Pi_Laboratory02_P_04@",
+    "x": 5877,
+    "y": 2358,
+    "z": 5232,
+    "destRow": 100,
+    "destZone": "Pi_Laboratory_God_02",
+    "destMarker": "Pi_Laboratory02_D_05",
+    "dest": {
+     "x": 7669,
+     "y": 3231,
+     "z": 3635
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@Pi_Laboratory02_P_06@",
+    "x": 10687,
+    "y": 3523,
+    "z": 2828,
+    "destRow": 100,
+    "destZone": "Pi_Laboratory_God_02",
+    "destMarker": "Pi_Laboratory02_D_02",
+    "dest": {
+     "x": 9433,
+     "y": 3563,
+     "z": 5708
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@Pi_Laboratory02_P@",
+    "x": 26779,
+    "y": 3321,
+    "z": 6891,
+    "destRow": 79,
+    "destZone": "Pi_jungle_north",
+    "destMarker": "jungle_north_D_GOD01",
+    "dest": {
+     "x": 3372,
+     "y": 3003,
+     "z": 13052
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "$GOLD_GATE",
+    "x": 26798,
+    "y": 3294,
+    "z": 8774,
+    "destRow": 242,
+    "destZone": "Pi_Laboratory_God_02_Gold",
+    "destMarker": "GOLD_S",
+    "dest": {
+     "x": 2352,
+     "y": 653,
+     "z": 1157
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "101": [
+   {
+    "gate": "Laboratory03_P_01",
+    "x": 17280,
+    "y": 5252,
+    "z": 2480,
+    "destRow": 82,
+    "destZone": "Pi_Swamp_Poison",
+    "destMarker": "Poison_D_Out_LaboGod03",
+    "dest": {
+     "x": 17277,
+     "y": 5711,
+     "z": 17341
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Laboratory03_P_02@",
+    "x": 15082,
+    "y": 6573,
+    "z": 10002,
+    "destRow": 101,
+    "destZone": "Pi_Laboratory_God_03",
+    "destMarker": "Laboratory03_D_04",
+    "dest": {
+     "x": 3482,
+     "y": 3755,
+     "z": 15791
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Laboratory03_P_03@",
+    "x": 19468,
+    "y": 6573,
+    "z": 10004,
+    "destRow": 101,
+    "destZone": "Pi_Laboratory_God_03",
+    "destMarker": "Laboratory03_D_05",
+    "dest": {
+     "x": 31080,
+     "y": 3755,
+     "z": 15807
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Laboratory03_P_04@",
+    "x": 2955,
+    "y": 3788,
+    "z": 15791,
+    "destRow": 101,
+    "destZone": "Pi_Laboratory_God_03",
+    "destMarker": "Laboratory03_D_02",
+    "dest": {
+     "x": 15079,
+     "y": 6563,
+     "z": 9551
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Laboratory03_P_05@",
+    "x": 31614,
+    "y": 3788,
+    "z": 15803,
+    "destRow": 101,
+    "destZone": "Pi_Laboratory_God_03",
+    "destMarker": "Laboratory03_D_03",
+    "dest": {
+     "x": 19481,
+     "y": 6563,
+     "z": 9547
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Laboratory03_P_06@",
+    "x": 14007,
+    "y": 6114,
+    "z": 12914,
+    "destRow": 101,
+    "destZone": "Pi_Laboratory_God_03",
+    "destMarker": "Laboratory03_D_09",
+    "dest": {
+     "x": 15589,
+     "y": 6489,
+     "z": 21705
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Laboratory03_P_07@",
+    "x": 20579,
+    "y": 6114,
+    "z": 12902,
+    "destRow": 101,
+    "destZone": "Pi_Laboratory_God_03",
+    "destMarker": "Laboratory03_D_08",
+    "dest": {
+     "x": 18961,
+     "y": 6489,
+     "z": 21694
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@God_End02@",
+    "x": 18430,
+    "y": 6892,
+    "z": 25182,
+    "destRow": 82,
+    "destZone": "Pi_Swamp_Poison",
+    "destMarker": "Poison_D_Out_LaboGod03",
+    "dest": {
+     "x": 17277,
+     "y": 5711,
+     "z": 17341
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@God_End01@",
+    "x": 16048,
+    "y": 6892,
+    "z": 25220,
+    "destRow": 82,
+    "destZone": "Pi_Swamp_Poison",
+    "destMarker": "Poison_D_Out_LaboGod03",
+    "dest": {
+     "x": 17277,
+     "y": 5711,
+     "z": 17341
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@God_restart01@",
+    "x": 14918,
+    "y": 6892,
+    "z": 25466,
+    "destRow": 101,
+    "destZone": "Pi_Laboratory_God_03",
+    "destMarker": "Laboratory03_R_01",
+    "dest": {
+     "x": 17266,
+     "y": 5222,
+     "z": 3404
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@God_restart02@",
+    "x": 19601,
+    "y": 6892,
+    "z": 25446,
+    "destRow": 101,
+    "destZone": "Pi_Laboratory_God_03",
+    "destMarker": "Laboratory03_R_01",
+    "dest": {
+     "x": 17266,
+     "y": 5222,
+     "z": 3404
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "$GOLD_GATE_02",
+    "x": 19011,
+    "y": 6892,
+    "z": 26230,
+    "destRow": 243,
+    "destZone": "Pi_Laboratory_God_03_Gold",
+    "destMarker": "GOLD_S",
+    "dest": {
+     "x": 4171,
+     "y": 989,
+     "z": 1593
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "$GOLD_GATE_01",
+    "x": 15418,
+    "y": 6892,
+    "z": 26239,
+    "destRow": 243,
+    "destZone": "Pi_Laboratory_God_03_Gold",
+    "destMarker": "GOLD_S",
+    "dest": {
+     "x": 4171,
+     "y": 989,
+     "z": 1593
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "103": [
+   {
+    "gate": "Amuke_Inter",
+    "x": 3480,
+    "y": 4580,
+    "z": 14650,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_GUILDRAID",
+    "dest": {
+     "x": 16596,
+     "y": 3627,
+     "z": 21895
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Amuke_Outer@",
+    "x": 5542,
+    "y": 1316,
+    "z": 1580,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_GUILDRAID",
+    "dest": {
+     "x": 16596,
+     "y": 3627,
+     "z": 21895
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Amuke_Warp_Re_01@",
+    "x": 7637,
+    "y": 4609,
+    "z": 12745,
+    "destRow": 103,
+    "destZone": "Pi_Amuk_Cave",
+    "destMarker": "Amuke_Destination_01",
+    "dest": {
+     "x": 4116,
+     "y": 4509,
+     "z": 14152
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@Amuke_Warp_01@",
+    "x": 5251,
+    "y": 4603,
+    "z": 13485,
+    "destRow": 103,
+    "destZone": "Pi_Amuk_Cave",
+    "destMarker": "Amuke_Destination_02",
+    "dest": {
+     "x": 14448,
+     "y": 2222,
+     "z": 6568
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "104": [
+   {
+    "gate": "Amuke_Inter",
+    "x": 3480,
+    "y": 4580,
+    "z": 14650,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_FREERAID",
+    "dest": {
+     "x": 14097,
+     "y": 3158,
+     "z": 19055
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Amuke_Outer@",
+    "x": 5542,
+    "y": 1316,
+    "z": 1580,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_FREERAID",
+    "dest": {
+     "x": 14097,
+     "y": 3158,
+     "z": 19055
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Amuke_Warp_Re_01@",
+    "x": 7637,
+    "y": 4609,
+    "z": 12745,
+    "destRow": 104,
+    "destZone": "Pi_Amuk_Cave_Free",
+    "destMarker": "Amuke_Destination_01",
+    "dest": {
+     "x": 4116,
+     "y": 4509,
+     "z": 14152
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@Amuke_Warp_01@",
+    "x": 5251,
+    "y": 4603,
+    "z": 13485,
+    "destRow": 104,
+    "destZone": "Pi_Amuk_Cave_Free",
+    "destMarker": "Amuke_Destination_02",
+    "dest": {
+     "x": 14448,
+     "y": 2222,
+     "z": 6568
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "105": [
+   {
+    "gate": "fellon_P_01",
+    "x": 4665,
+    "y": 2234,
+    "z": 1930,
+    "destRow": 11,
+    "destZone": "F_HazCave01",
+    "destMarker": "F_HazCave01_D_02",
+    "dest": {
+     "x": 6012,
+     "y": 542,
+     "z": 7627
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "fellon_P_02",
+    "x": 4646,
+    "y": 2369,
+    "z": 24054,
+    "destRow": 162,
+    "destZone": "Ra_Flameroad_S13",
+    "destMarker": "Ra_S13_D_01",
+    "dest": {
+     "x": 2580,
+     "y": 1302,
+     "z": 3882
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "fellon_W_D01@",
+    "x": 22862,
+    "y": 2648,
+    "z": 12910,
+    "destRow": 105,
+    "destZone": "Ra_Flameroad_fellon",
+    "destMarker": "fellon_D_11",
+    "dest": {
+     "x": 11698,
+     "y": 2907,
+     "z": 48680
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "fellon_W_D02@",
+    "x": 11362,
+    "y": 3001,
+    "z": 49258,
+    "destRow": 105,
+    "destZone": "Ra_Flameroad_fellon",
+    "destMarker": "fellon_D_10",
+    "dest": {
+     "x": 23419,
+     "y": 2648,
+     "z": 12908
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "106": [
+   {
+    "gate": "Ra_utrian_W_D02@",
+    "x": 17957,
+    "y": 707,
+    "z": 3463,
+    "destRow": 106,
+    "destZone": "Ra_Flameroad_utrian",
+    "destMarker": "Ra_utrian_D_11",
+    "dest": {
+     "x": 15800,
+     "y": 1724,
+     "z": 28411
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Ra_utrian_W_D02@",
+    "x": 15543,
+    "y": 1706,
+    "z": 28888,
+    "destRow": 106,
+    "destZone": "Ra_Flameroad_utrian",
+    "destMarker": "Ra_utrian_D_10",
+    "dest": {
+     "x": 17919,
+     "y": 718,
+     "z": 2894
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@utrian_G_to_Flame_01",
+    "x": 17133,
+    "y": 5057,
+    "z": 19057,
+    "destRow": 128,
+    "destZone": "Ra_Fortress_Flame_01",
+    "destMarker": "Fortress01_D_01",
+    "dest": {
+     "x": 3473,
+     "y": 3115,
+     "z": 7701
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "utrian_P_02",
+    "x": 33511,
+    "y": 1257,
+    "z": 3848,
+    "destRow": 126,
+    "destZone": "Ra_Ramos_city",
+    "destMarker": "Ra_city_D_01",
+    "dest": {
+     "x": 1125,
+     "y": 399,
+     "z": 6141
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "utrian_P_01",
+    "x": 1460,
+    "y": 1259,
+    "z": 3955,
+    "destRow": 162,
+    "destZone": "Ra_Flameroad_S13",
+    "destMarker": "Ra_S13_D_02",
+    "dest": {
+     "x": 26948,
+     "y": 1228,
+     "z": 2817
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "108": [
+   {
+    "gate": "Rawusiel_P_01",
+    "x": 3431,
+    "y": 798,
+    "z": 17647,
+    "destRow": 126,
+    "destZone": "Ra_Ramos_city",
+    "destMarker": "Ra_city_D_02",
+    "dest": {
+     "x": 11882,
+     "y": 1265,
+     "z": 6588
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Rawusiel_P_02",
+    "x": 19568,
+    "y": 798,
+    "z": 17712,
+    "destRow": 146,
+    "destZone": "Ra_Fury_S21",
+    "destMarker": "Ra_Fury_S21_D_01",
+    "dest": {
+     "x": 3289,
+     "y": 1311,
+     "z": 5451
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "109": [
+   {
+    "gate": "Ra_Rajenon_P_01",
+    "x": 8000,
+    "y": 113,
+    "z": 6174,
+    "destRow": 147,
+    "destZone": "Rajenon_S20",
+    "destMarker": "Rajenon_S20_D_02",
+    "dest": {
+     "x": 23449,
+     "y": 3180,
+     "z": 8569
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Ra_Rajenon_P_02",
+    "x": 24444,
+    "y": 113,
+    "z": 6117,
+    "destRow": 111,
+    "destZone": "Ra_Fury_Heart",
+    "destMarker": "Heart_D_01",
+    "dest": {
+     "x": 2755,
+     "y": 1999,
+     "z": 11301
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "110": [
+   {
+    "gate": "Ra_Altar_P_01",
+    "x": 2403,
+    "y": 833,
+    "z": 11749,
+    "destRow": 146,
+    "destZone": "Ra_Fury_S21",
+    "destMarker": "Ra_Fury_S21_D_02",
+    "dest": {
+     "x": 15801,
+     "y": 1311,
+     "z": 5228
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Altar_P_02",
+    "x": 17421,
+    "y": 955,
+    "z": 16011,
+    "destRow": 147,
+    "destZone": "Rajenon_S20",
+    "destMarker": "Rajenon_S20_D_01",
+    "dest": {
+     "x": 6792,
+     "y": 1398,
+     "z": 5881
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "111": [
+   {
+    "gate": "Heart_P_01",
+    "x": 2883,
+    "y": 1999,
+    "z": 11965,
+    "destRow": 109,
+    "destZone": "Ra_Fury_Rajenon",
+    "destMarker": "Ra_Rajenon_D_02",
+    "dest": {
+     "x": 23994,
+     "y": 113,
+     "z": 5642
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Heart_P_02",
+    "x": 19141,
+    "y": 2091,
+    "z": 11883,
+    "destRow": 114,
+    "destZone": "Ra_Mt_Astere",
+    "destMarker": "Ra_Astere_D_01",
+    "dest": {
+     "x": 19131,
+     "y": 2179,
+     "z": 2078
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "113": [
+   {
+    "gate": "Ra_Antria_P_01",
+    "x": 14584,
+    "y": 1364,
+    "z": 3397,
+    "destRow": 116,
+    "destZone": "Ra_Mt_Gallia",
+    "destMarker": "Gallia_D_02",
+    "dest": {
+     "x": 18812,
+     "y": 5400,
+     "z": 10669
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Ra_Antria_P_02",
+    "x": 19507,
+    "y": 1486,
+    "z": 6532,
+    "destRow": 280,
+    "destZone": "Fr_Nemesis_city",
+    "destMarker": "Fr_Nemesis_S",
+    "dest": {
+     "x": 10382,
+     "y": 2644,
+     "z": 4162
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "114": [
+   {
+    "gate": "Ra_Astere_P_01",
+    "x": 19883,
+    "y": 2401,
+    "z": 2083,
+    "destRow": 111,
+    "destZone": "Ra_Fury_Heart",
+    "destMarker": "Heart_D_02",
+    "dest": {
+     "x": 19215,
+     "y": 2091,
+     "z": 11184
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Ra_Astere_P_03",
+    "x": 16965,
+    "y": 6017,
+    "z": 13935,
+    "destRow": 145,
+    "destZone": "Ra_Mt_S22",
+    "destMarker": "Ra_Mt_S22_D_01",
+    "dest": {
+     "x": 2314,
+     "y": 1468,
+     "z": 6471
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Ra_Astere_P_04@",
+    "x": 9622,
+    "y": 3616,
+    "z": 8261,
+    "destRow": 114,
+    "destZone": "Ra_Mt_Astere",
+    "destMarker": "Ra_Astere_D_05",
+    "dest": {
+     "x": 13050,
+     "y": 276,
+     "z": 24020
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Ra_Astere_P_05@",
+    "x": 12785,
+    "y": 368,
+    "z": 24858,
+    "destRow": 114,
+    "destZone": "Ra_Mt_Astere",
+    "destMarker": "Ra_Astere_D_04",
+    "dest": {
+     "x": 9673,
+     "y": 3617,
+     "z": 6991
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "115": [
+   {
+    "gate": "Ra_Mt_Colosseum_P_01",
+    "x": 7854,
+    "y": 242,
+    "z": 3526,
+    "destRow": 145,
+    "destZone": "Ra_Mt_S22",
+    "destMarker": "Ra_Mt_S22_D_02",
+    "dest": {
+     "x": 14233,
+     "y": 990,
+     "z": 1787
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Ra_Mt_Colosseum_P_02",
+    "x": 16138,
+    "y": 1694,
+    "z": 2374,
+    "destRow": 144,
+    "destZone": "Ra_Gallia_S23",
+    "destMarker": "Ra_Gallia_S23_D_01",
+    "dest": {
+     "x": 6984,
+     "y": 1145,
+     "z": 3834
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Ra_Mt_Colosseum_W_D01@",
+    "x": 9503,
+    "y": 685,
+    "z": 8058,
+    "destRow": 115,
+    "destZone": "Ra_Mt_Colosseum",
+    "destMarker": "Ra_Mt_Colosseum_D_11",
+    "dest": {
+     "x": 12402,
+     "y": 272,
+     "z": 21182
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Ra_Mt_Colosseum_W_02@",
+    "x": 11928,
+    "y": 365,
+    "z": 21964,
+    "destRow": 115,
+    "destZone": "Ra_Mt_Colosseum",
+    "destMarker": "Ra_Mt_Colosseum_D_10",
+    "dest": {
+     "x": 9499,
+     "y": 687,
+     "z": 7439
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "116": [
+   {
+    "gate": "Ra_Gallia_P_01",
+    "x": 3519,
+    "y": 751,
+    "z": 1305,
+    "destRow": 144,
+    "destZone": "Ra_Gallia_S23",
+    "destMarker": "Ra_Gallia_S23_D_02",
+    "dest": {
+     "x": 16314,
+     "y": 1596,
+     "z": 7143
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Gallia_P_02",
+    "x": 19022,
+    "y": 5584,
+    "z": 11809,
+    "destRow": 113,
+    "destZone": "Ra_Mt_Antria",
+    "destMarker": "Ra_Antria_D_01",
+    "dest": {
+     "x": 14077,
+     "y": 1346,
+     "z": 3206
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Ra_Gallia_G_to_prison",
+    "x": 15376,
+    "y": 5915,
+    "z": 10921,
+    "destRow": 95,
+    "destZone": "Pi_Re_prison",
+    "destMarker": "Pi_Re_prison_D01",
+    "dest": {
+     "x": 8658,
+     "y": 1708,
+     "z": 3992
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "118": [
+   {
+    "gate": "@Ra_Flame_Temple_P_02@",
+    "x": 7902,
+    "y": 8947,
+    "z": 29570,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_SUDDEN",
+    "dest": {
+     "x": 8494,
+     "y": 3098,
+     "z": 18173
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Ra_Flame_Temple_P_01@",
+    "x": 7900,
+    "y": 1267,
+    "z": 1925,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_SUDDEN",
+    "dest": {
+     "x": 8494,
+     "y": 3098,
+     "z": 18173
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "126": [
+   {
+    "gate": "Ra_city_P_01",
+    "x": 1045,
+    "y": 492,
+    "z": 6665,
+    "destRow": 106,
+    "destZone": "Ra_Flameroad_utrian",
+    "destMarker": "utrian_D_02",
+    "dest": {
+     "x": 33099,
+     "y": 1257,
+     "z": 3412
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Ra_city_P_02",
+    "x": 11752,
+    "y": 1286,
+    "z": 7074,
+    "destRow": 108,
+    "destZone": "Ra_Fury_Rawusiel",
+    "destMarker": "Rawusiel_D_01",
+    "dest": {
+     "x": 3222,
+     "y": 798,
+     "z": 17061
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "128": [
+   {
+    "gate": "Ra_Fortress01_P_02",
+    "x": 14036,
+    "y": 4442,
+    "z": 28200,
+    "destRow": 129,
+    "destZone": "Ra_Fortress_Flame_02",
+    "destMarker": "Ra_Fortress02_D_01",
+    "dest": {
+     "x": 14423,
+     "y": 3209,
+     "z": 8495
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Fortress01_P_01",
+    "x": 3490,
+    "y": 3115,
+    "z": 8400,
+    "destRow": 106,
+    "destZone": "Ra_Flameroad_utrian",
+    "destMarker": "utrian_D_Flame_01",
+    "dest": {
+     "x": 17172,
+     "y": 5059,
+     "z": 18191
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "129": [
+   {
+    "gate": "$GOLD_GATE_01",
+    "x": 6695,
+    "y": 5053,
+    "z": 16426,
+    "destRow": 244,
+    "destZone": "Ra_Fortress_Flame_02_Gold",
+    "destMarker": "GOLD_S",
+    "dest": {
+     "x": 14165,
+     "y": 2544,
+     "z": 5069
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Flame_P_END01@",
+    "x": 32182,
+    "y": 2544,
+    "z": 14983,
+    "destRow": 106,
+    "destZone": "Ra_Flameroad_utrian",
+    "destMarker": "utrian_D_Flame_01",
+    "dest": {
+     "x": 17172,
+     "y": 5059,
+     "z": 18191
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "$GOLD_GATE_02",
+    "x": 31196,
+    "y": 2544,
+    "z": 15996,
+    "destRow": 244,
+    "destZone": "Ra_Fortress_Flame_02_Gold",
+    "destMarker": "GOLD_S",
+    "dest": {
+     "x": 14165,
+     "y": 2544,
+     "z": 5069
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Flame_P_END02@",
+    "x": 7282,
+    "y": 5053,
+    "z": 14759,
+    "destRow": 106,
+    "destZone": "Ra_Flameroad_utrian",
+    "destMarker": "utrian_D_Flame_01",
+    "dest": {
+     "x": 17172,
+     "y": 5059,
+     "z": 18191
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "130": [
+   {
+    "gate": "Ra_Fortress03_P_01",
+    "x": 5829,
+    "y": 4370,
+    "z": 15598,
+    "destRow": 106,
+    "destZone": "Ra_Flameroad_utrian",
+    "destMarker": "Ra_utrian_D_04",
+    "dest": {
+     "x": 17825,
+     "y": 5062,
+     "z": 17457
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   }
+  ],
+  "141": [
+   {
+    "gate": "Fr_Snow_S26_P01",
+    "x": 1431,
+    "y": 652,
+    "z": 10247,
+    "destRow": 281,
+    "destZone": "Fr_Hoicewoods",
+    "destMarker": "Fr_Hoicewoods_D02",
+    "dest": {
+     "x": 53621,
+     "y": 2723,
+     "z": 29489
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Fr_Snow_S26_P02",
+    "x": 17216,
+    "y": 2044,
+    "z": 9709,
+    "destRow": 282,
+    "destZone": "Fr_Permanent_snow",
+    "destMarker": "Fr_Permanent_snow_D01",
+    "dest": {
+     "x": 5627,
+     "y": 651,
+     "z": 7373
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "142": [
+   {
+    "gate": "Fr_Avril_S25_P01",
+    "x": 937,
+    "y": 846,
+    "z": 8552,
+    "destRow": 283,
+    "destZone": "Fr_Yeriel_city",
+    "destMarker": "Fr_Yeriel_D02",
+    "dest": {
+     "x": 45660,
+     "y": 1979,
+     "z": 13312
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Fr_Avril_S25_P02",
+    "x": 15591,
+    "y": 2351,
+    "z": 12574,
+    "destRow": 284,
+    "destZone": "Fr_Avril_Valley",
+    "destMarker": "Fr_Avril_D01",
+    "dest": {
+     "x": 3858,
+     "y": 1201,
+     "z": 11551
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "143": [
+   {
+    "gate": "Eanron_P01",
+    "x": 406,
+    "y": 706,
+    "z": 1059,
+    "destRow": 64,
+    "destZone": "Ah_gaul_center",
+    "destMarker": "gaul_center_D_02",
+    "dest": {
+     "x": 15677,
+     "y": 2307,
+     "z": 16403
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Eanron_P02",
+    "x": 13024,
+    "y": 706,
+    "z": 1061,
+    "destRow": 65,
+    "destZone": "Ah_gaul_north",
+    "destMarker": "gaul_north_D_01",
+    "dest": {
+     "x": 10140,
+     "y": 121,
+     "z": 2524
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "144": [
+   {
+    "gate": "Ra_Gallia_S23_P_01",
+    "x": 7819,
+    "y": 1253,
+    "z": 3783,
+    "destRow": 115,
+    "destZone": "Ra_Mt_Colosseum",
+    "destMarker": "Ra_Mt_Colosseum_D_02",
+    "dest": {
+     "x": 15904,
+     "y": 1601,
+     "z": 3094
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Ra_Gallia_S23_P_02",
+    "x": 17244,
+    "y": 1700,
+    "z": 7448,
+    "destRow": 116,
+    "destZone": "Ra_Mt_Gallia",
+    "destMarker": "Ra_Gallia_D_01",
+    "dest": {
+     "x": 4113,
+     "y": 620,
+     "z": 1086
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "145": [
+   {
+    "gate": "Ra_Mt_S22_S",
+    "x": 1386,
+    "y": 1586,
+    "z": 6740,
+    "destRow": 114,
+    "destZone": "Ra_Mt_Astere",
+    "destMarker": "Ra_Astere_D_03",
+    "dest": {
+     "x": 16259,
+     "y": 5831,
+     "z": 13946
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Ra_Mt_S22_P_02",
+    "x": 14925,
+    "y": 1086,
+    "z": 1376,
+    "destRow": 115,
+    "destZone": "Ra_Mt_Colosseum",
+    "destMarker": "Ra_Mt_Colosseum_D_01",
+    "dest": {
+     "x": 8750,
+     "y": 148,
+     "z": 3400
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "146": [
+   {
+    "gate": "Ra_Fury_S21_P_01",
+    "x": 2743,
+    "y": 1311,
+    "z": 5507,
+    "destRow": 108,
+    "destZone": "Ra_Fury_Rawusiel",
+    "destMarker": "Rawusiel_D_02",
+    "dest": {
+     "x": 19785,
+     "y": 802,
+     "z": 17186
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Ra_Fury_S21_P_02",
+    "x": 16248,
+    "y": 1311,
+    "z": 5506,
+    "destRow": 110,
+    "destZone": "Ra_Fury_Altar",
+    "destMarker": "Ra_Altar_D_01",
+    "dest": {
+     "x": 2346,
+     "y": 833,
+     "z": 11164
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "147": [
+   {
+    "gate": "Rajenon_S20_P_01",
+    "x": 6383,
+    "y": 1411,
+    "z": 6136,
+    "destRow": 110,
+    "destZone": "Ra_Fury_Altar",
+    "destMarker": "Altar_D_02",
+    "dest": {
+     "x": 17389,
+     "y": 949,
+     "z": 15347
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Rajenon_S20_P_02",
+    "x": 23968,
+    "y": 3178,
+    "z": 8799,
+    "destRow": 109,
+    "destZone": "Ra_Fury_Rajenon",
+    "destMarker": "Ra_Rajenon_D_01",
+    "dest": {
+     "x": 8308,
+     "y": 113,
+     "z": 5770
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "148": [
+   {
+    "gate": "Pi_Swamp_S18_P_01",
+    "x": 1580,
+    "y": 460,
+    "z": 4474,
+    "destRow": 82,
+    "destZone": "Pi_Swamp_Poison",
+    "destMarker": "Swamp_Poison_D_02",
+    "dest": {
+     "x": 23220,
+     "y": 1397,
+     "z": 20152
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Pi_Swamp_S18_P_02",
+    "x": 15861,
+    "y": 461,
+    "z": 4316,
+    "destRow": 84,
+    "destZone": "Pi_Swamp_Argant",
+    "destMarker": "Swamp_Argant_D_01",
+    "dest": {
+     "x": 3934,
+     "y": 457,
+     "z": 4862
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "149": [
+   {
+    "gate": "Pi_Swamp19_P_01",
+    "x": 2956,
+    "y": 833,
+    "z": 2537,
+    "destRow": 84,
+    "destZone": "Pi_Swamp_Argant",
+    "destMarker": "Pi_Argant_D_02",
+    "dest": {
+     "x": 19914,
+     "y": 455,
+     "z": 4782
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Pi_Swamp19_P_01",
+    "x": 6200,
+    "y": 4159,
+    "z": 8871,
+    "destRow": 85,
+    "destZone": "Pi_swamp_Silentgarden",
+    "destMarker": "Pi_Silentgarden_D_01",
+    "dest": {
+     "x": 4331,
+     "y": 842,
+     "z": 3112
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "150": [
+   {
+    "gate": "PlainS1_G_to_Plain02",
+    "x": 15231,
+    "y": 2268,
+    "z": 3744,
+    "destRow": 14,
+    "destZone": "HazPlain02",
+    "destMarker": "HazPlain02_D1",
+    "dest": {
+     "x": 24038,
+     "y": 2516,
+     "z": 4602
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "PlainS1_P_01",
+    "x": 3695,
+    "y": 1432,
+    "z": 5262,
+    "destRow": 13,
+    "destZone": "HazPlain01",
+    "destMarker": "HazPlain01_D_02",
+    "dest": {
+     "x": 5135,
+     "y": 2278,
+     "z": 19125
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "151": [
+   {
+    "gate": "PlainS2_G_to_Plain03",
+    "x": 2616,
+    "y": 2611,
+    "z": 3956,
+    "destRow": 15,
+    "destZone": "HazPlain03",
+    "destMarker": "HazPlain03_D2",
+    "dest": {
+     "x": 8404,
+     "y": 1924,
+     "z": 33333
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "PlainS2_G_to_Plain04",
+    "x": 15233,
+    "y": 2609,
+    "z": 3882,
+    "destRow": 16,
+    "destZone": "HazPlain04",
+    "destMarker": "HazPlain04_D1",
+    "dest": {
+     "x": 5126,
+     "y": 1781,
+     "z": 2796
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "152": [
+   {
+    "gate": "PlainS3_G_to_HazPrairie",
+    "x": 2326,
+    "y": 1838,
+    "z": 1546,
+    "destRow": 20,
+    "destZone": "HazPrairie03",
+    "destMarker": "HazPrairie03_D20",
+    "dest": {
+     "x": 4168,
+     "y": 4319,
+     "z": 17447
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "PlainS3_G_to_HazPrairi",
+    "x": 13310,
+    "y": 2519,
+    "z": 2755,
+    "destRow": 19,
+    "destZone": "HazPrairie02",
+    "destMarker": "HazPrairie02_D1",
+    "dest": {
+     "x": 7352,
+     "y": 1538,
+     "z": 4804
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "153": [
+   {
+    "gate": "HazPrairie_S04_P_01",
+    "x": 1003,
+    "y": 1274,
+    "z": 7460,
+    "destRow": 19,
+    "destZone": "HazPrairie02",
+    "destMarker": "HazPrairie02_D2",
+    "dest": {
+     "x": 6782,
+     "y": 1749,
+     "z": 17259
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "HazPrairie_S04_P_01",
+    "x": 10159,
+    "y": 1484,
+    "z": 8253,
+    "destRow": 18,
+    "destZone": "HazPrairie01",
+    "destMarker": "HazPrairie01_D1",
+    "dest": {
+     "x": 4208,
+     "y": 1785,
+     "z": 2934
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "154": [
+   {
+    "gate": "SandStormS5_G_to_AhSand",
+    "x": 14090,
+    "y": 618,
+    "z": 4879,
+    "destRow": 45,
+    "destZone": "Ahkin_SandStorm_west",
+    "destMarker": "AhSandStorm03_D1",
+    "dest": {
+     "x": 2753,
+     "y": 1259,
+     "z": 15404
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "SandStormS5_G_to_AhSand",
+    "x": 6465,
+    "y": 617,
+    "z": 4740,
+    "destRow": 43,
+    "destZone": "Ahkin_SandStorm_south",
+    "destMarker": "AhSandStorm01_D2",
+    "dest": {
+     "x": 19507,
+     "y": 1698,
+     "z": 4822
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "155": [
+   {
+    "gate": "SandStormS6_G_to_AhSand",
+    "x": 14650,
+    "y": 1255,
+    "z": 8806,
+    "destRow": 46,
+    "destZone": "Ahkin_SandStorm_north",
+    "destMarker": "AhSandStorm04_D1",
+    "dest": {
+     "x": 3977,
+     "y": 1108,
+     "z": 6471
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "SandStormS6_G_to_AhSand",
+    "x": 4946,
+    "y": 2191,
+    "z": 5593,
+    "destRow": 44,
+    "destZone": "Ahkin_SandStorm_east",
+    "destMarker": "AhSandStorm02_D2",
+    "dest": {
+     "x": 25796,
+     "y": 1439,
+     "z": 17656
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "156": [
+   {
+    "gate": "YullaiS7_G_to_YullaiCen",
+    "x": 738,
+    "y": 582,
+    "z": 3199,
+    "destRow": 49,
+    "destZone": "Ah_Yullai_center",
+    "destMarker": "Ah_Yullai_center_D_02",
+    "dest": {
+     "x": 4731,
+     "y": 922,
+     "z": 8891
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "YullaiS7_G_to_YullaiNor",
+    "x": 12663,
+    "y": 580,
+    "z": 3194,
+    "destRow": 50,
+    "destZone": "Ah_Yullai_north",
+    "destMarker": "Yullai_North_D",
+    "dest": {
+     "x": 2327,
+     "y": 3345,
+     "z": 2837
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "157": [
+   {
+    "gate": "GaulS8_G_to_GaulSouth",
+    "x": 1859,
+    "y": 1531,
+    "z": 3503,
+    "destRow": 63,
+    "destZone": "Ah_gaul_south",
+    "destMarker": "gaul_south_D_02",
+    "dest": {
+     "x": 14946,
+     "y": 1455,
+     "z": 2706
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "GaulS8_G_to_GaulCenter",
+    "x": 11995,
+    "y": 1531,
+    "z": 3129,
+    "destRow": 64,
+    "destZone": "Ah_gaul_center",
+    "destMarker": "gaul_center_D_01",
+    "dest": {
+     "x": 4149,
+     "y": 686,
+     "z": 1862
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "158": [
+   {
+    "gate": "Sarron_S09_P_01",
+    "x": 2886,
+    "y": 1888,
+    "z": 6178,
+    "destRow": 76,
+    "destZone": "Pi_Sarron_north",
+    "destMarker": "SharronNorth_D2",
+    "dest": {
+     "x": 23673,
+     "y": 2294,
+     "z": 7647
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Sarron_S09_P_02",
+    "x": 9793,
+    "y": 1888,
+    "z": 5947,
+    "destRow": 78,
+    "destZone": "Pi_jungle_east",
+    "destMarker": "JungleEast_D1",
+    "dest": {
+     "x": 4459,
+     "y": 2278,
+     "z": 14114
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "159": [
+   {
+    "gate": "JungleS10_G_to_JugleWes",
+    "x": 2980,
+    "y": 2961,
+    "z": 7732,
+    "destRow": 80,
+    "destZone": "Pi_jungle_west",
+    "destMarker": "jungle_west_D_02",
+    "dest": {
+     "x": 20911,
+     "y": 1429,
+     "z": 3446
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "JungleS10_G_to_PoisonSw",
+    "x": 14967,
+    "y": 1388,
+    "z": 4021,
+    "destRow": 82,
+    "destZone": "Pi_Swamp_Poison",
+    "destMarker": "Swamp_Poison_D_01",
+    "dest": {
+     "x": 7510,
+     "y": 1397,
+     "z": 20498
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "160": [
+   {
+    "gate": "HazAS11_P_01",
+    "x": 668,
+    "y": 765,
+    "z": 2341,
+    "destRow": 7,
+    "destZone": "F_HazA02",
+    "destMarker": "HazA02_D_02",
+    "dest": {
+     "x": 3535,
+     "y": 1396,
+     "z": 17626
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "HazAS11_P_02",
+    "x": 5888,
+    "y": 1900,
+    "z": 5227,
+    "destRow": 8,
+    "destZone": "F_HazA01",
+    "destMarker": "F_HazA01_D_01",
+    "dest": {
+     "x": 1246,
+     "y": 3186,
+     "z": 1766
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "162": [
+   {
+    "gate": "Ra_S13_P_01",
+    "x": 2181,
+    "y": 1302,
+    "z": 4056,
+    "destRow": 105,
+    "destZone": "Ra_Flameroad_fellon",
+    "destMarker": "fellon_D_02",
+    "dest": {
+     "x": 5268,
+     "y": 2270,
+     "z": 24330
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Ra_S13_P_02",
+    "x": 27471,
+    "y": 1228,
+    "z": 3212,
+    "destRow": 106,
+    "destZone": "Ra_Flameroad_utrian",
+    "destMarker": "utrian_D_01",
+    "dest": {
+     "x": 2059,
+     "y": 1259,
+     "z": 3348
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "163": [
+   {
+    "gate": "SandStormS14_G_to_AhSan",
+    "x": 3405,
+    "y": 635,
+    "z": 1559,
+    "destRow": 46,
+    "destZone": "Ahkin_SandStorm_north",
+    "destMarker": "AhSandStorm04_D2",
+    "dest": {
+     "x": 13494,
+     "y": 1646,
+     "z": 8809
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "SandStormS14_G_to_Yulla",
+    "x": 16430,
+    "y": 1046,
+    "z": 3216,
+    "destRow": 48,
+    "destZone": "Ah_Yullai_south",
+    "destMarker": "Yullai_south_D_01",
+    "dest": {
+     "x": 4024,
+     "y": 2722,
+     "z": 4958
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "164": [
+   {
+    "gate": "SandStormS15_G_to_AhSan",
+    "x": 3852,
+    "y": 1688,
+    "z": 1913,
+    "destRow": 45,
+    "destZone": "Ahkin_SandStorm_west",
+    "destMarker": "AhSandStorm03_D15",
+    "dest": {
+     "x": 24257,
+     "y": 1259,
+     "z": 10268
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "SandStormS15_G_to_AhSan",
+    "x": 16640,
+    "y": 1876,
+    "z": 3783,
+    "destRow": 44,
+    "destZone": "Ahkin_SandStorm_east",
+    "destMarker": "AhSandStorm02_D1",
+    "dest": {
+     "x": 2859,
+     "y": 1442,
+     "z": 6133
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "165": [
+   {
+    "gate": "Yillai_S16_P01",
+    "x": 1399,
+    "y": 1056,
+    "z": 2170,
+    "destRow": 48,
+    "destZone": "Ah_Yullai_south",
+    "destMarker": "Yullai_south_D_02",
+    "dest": {
+     "x": 17760,
+     "y": 2725,
+     "z": 3653
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Yillai_S16_P02",
+    "x": 10666,
+    "y": 1001,
+    "z": 2190,
+    "destRow": 49,
+    "destZone": "Ah_Yullai_center",
+    "destMarker": "center_D_01",
+    "dest": {
+     "x": 7985,
+     "y": 1768,
+     "z": 1511
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "166": [
+   {
+    "gate": "Pi_jungle_S17_P_01",
+    "x": 2020,
+    "y": 1186,
+    "z": 6068,
+    "destRow": 78,
+    "destZone": "Pi_jungle_east",
+    "destMarker": "JungleEast_D2",
+    "dest": {
+     "x": 15996,
+     "y": 2087,
+     "z": 17913
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Pi_jungle_S17_P_02",
+    "x": 12809,
+    "y": 1322,
+    "z": 4540,
+    "destRow": 79,
+    "destZone": "Pi_jungle_north",
+    "destMarker": "JungleNorth_D1",
+    "dest": {
+     "x": 3436,
+     "y": 2084,
+     "z": 9011
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "167": [
+   {
+    "gate": "sarron_W_D1",
+    "x": 2913,
+    "y": 1752,
+    "z": 6554,
+    "destRow": 167,
+    "destZone": "",
+    "destMarker": "sarron_D1",
+    "dest": {
+     "x": 4267,
+     "y": 3369,
+     "z": 7649
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "sarron_W_D3",
+    "x": 3960,
+    "y": 3398,
+    "z": 7812,
+    "destRow": 167,
+    "destZone": "",
+    "destMarker": "sarron_D3",
+    "dest": {
+     "x": 2401,
+     "y": 1733,
+     "z": 6420
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "sarron_W_D2",
+    "x": 7138,
+    "y": 1759,
+    "z": 6814,
+    "destRow": 167,
+    "destZone": "",
+    "destMarker": "sarron_D2",
+    "dest": {
+     "x": 4965,
+     "y": 3369,
+     "z": 7837
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "sarron_W_D4",
+    "x": 5337,
+    "y": 3398,
+    "z": 7817,
+    "destRow": 167,
+    "destZone": "",
+    "destMarker": "sarron_D4",
+    "dest": {
+     "x": 6710,
+     "y": 1732,
+     "z": 6673
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "171": [
+   {
+    "gate": "sarron_W_D1",
+    "x": 2913,
+    "y": 1752,
+    "z": 6554,
+    "destRow": 171,
+    "destZone": "",
+    "destMarker": "sarron_D1",
+    "dest": {
+     "x": 4267,
+     "y": 3369,
+     "z": 7649
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "sarron_W_D3",
+    "x": 3960,
+    "y": 3398,
+    "z": 7812,
+    "destRow": 171,
+    "destZone": "",
+    "destMarker": "sarron_D3",
+    "dest": {
+     "x": 2401,
+     "y": 1733,
+     "z": 6420
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "sarron_W_D2",
+    "x": 7138,
+    "y": 1759,
+    "z": 6814,
+    "destRow": 171,
+    "destZone": "",
+    "destMarker": "sarron_D2",
+    "dest": {
+     "x": 4965,
+     "y": 3369,
+     "z": 7837
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "sarron_W_D4",
+    "x": 5337,
+    "y": 3398,
+    "z": 7817,
+    "destRow": 171,
+    "destZone": "",
+    "destMarker": "sarron_D4",
+    "dest": {
+     "x": 6710,
+     "y": 1732,
+     "z": 6673
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "175": [
+   {
+    "gate": "Event_P_01",
+    "x": 24313,
+    "y": 863,
+    "z": 4882,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_S",
+    "dest": {
+     "x": 9381,
+     "y": 2090,
+     "z": 10977
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Event_P_02",
+    "x": 24735,
+    "y": 864,
+    "z": 3915,
+    "destRow": 41,
+    "destZone": "T_Abas",
+    "destMarker": "Akin_Start",
+    "dest": {
+     "x": 17830,
+     "y": 614,
+     "z": 4359
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Event_P_03",
+    "x": 2774,
+    "y": 2287,
+    "z": 9094,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_S",
+    "dest": {
+     "x": 9381,
+     "y": 2090,
+     "z": 10977
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Event_P_04",
+    "x": 3607,
+    "y": 2294,
+    "z": 9807,
+    "destRow": 41,
+    "destZone": "T_Abas",
+    "destMarker": "Akin_Start",
+    "dest": {
+     "x": 17830,
+     "y": 614,
+     "z": 4359
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "190": [
+   {
+    "gate": "@UP_POTAL@",
+    "x": 10921,
+    "y": 6269,
+    "z": 24385,
+    "destRow": 190,
+    "destZone": "Pi_Re_Jakaid",
+    "destMarker": "POTAL_D",
+    "dest": {
+     "x": 10843,
+     "y": 8960,
+     "z": 24365
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@outpotal@",
+    "x": 5249,
+    "y": 10219,
+    "z": 29698,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_GUILDRAID",
+    "dest": {
+     "x": 16596,
+     "y": 3627,
+     "z": 21895
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "191": [
+   {
+    "gate": "@UP_POTAL@",
+    "x": 10921,
+    "y": 6269,
+    "z": 24385,
+    "destRow": 191,
+    "destZone": "Pi_Re_Jakaid_Free",
+    "destMarker": "POTAL_D",
+    "dest": {
+     "x": 10843,
+     "y": 8960,
+     "z": 24365
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@outpotal@",
+    "x": 5249,
+    "y": 10219,
+    "z": 29698,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_FREERAID",
+    "dest": {
+     "x": 14097,
+     "y": 3158,
+     "z": 19055
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "200": [
+   {
+    "gate": "Mine_P_02",
+    "x": 7147,
+    "y": 2626,
+    "z": 19904,
+    "destRow": 201,
+    "destZone": "Ha_Si_goblinmine02",
+    "destMarker": "Mine02_D_01",
+    "dest": {
+     "x": 13593,
+     "y": 4383,
+     "z": 11668
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Mine_P_01",
+    "x": 13812,
+    "y": 4824,
+    "z": 11472,
+    "destRow": 21,
+    "destZone": "HazPrairie04",
+    "destMarker": "HazPrairie04_D_Goble",
+    "dest": {
+     "x": 15818,
+     "y": 1245,
+     "z": 6409
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Mine_W_to_D2",
+    "x": 10797,
+    "y": 4776,
+    "z": 14151,
+    "destRow": 200,
+    "destZone": "Ha_Si_goblinmine01",
+    "destMarker": "Mine_D_02",
+    "dest": {
+     "x": 14114,
+     "y": 4219,
+     "z": 17864
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Mine_W_to_D3",
+    "x": 12686,
+    "y": 3589,
+    "z": 18270,
+    "destRow": 200,
+    "destZone": "Ha_Si_goblinmine01",
+    "destMarker": "Mine_D_03",
+    "dest": {
+     "x": 8611,
+     "y": 2876,
+     "z": 19755
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "201": [
+   {
+    "gate": "Mine02_P02",
+    "x": 7934,
+    "y": 2963,
+    "z": 21430,
+    "destRow": 21,
+    "destZone": "HazPrairie04",
+    "destMarker": "HazPrairie04_D_Goble",
+    "dest": {
+     "x": 15818,
+     "y": 1245,
+     "z": 6409
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "202": [
+   {
+    "gate": "CRAB_P",
+    "x": 2329,
+    "y": 3963,
+    "z": 9284,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_Crab",
+    "dest": {
+     "x": 18415,
+     "y": 1789,
+     "z": 18265
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Warp02@",
+    "x": 2499,
+    "y": 1795,
+    "z": 21583,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_Crab",
+    "dest": {
+     "x": 18415,
+     "y": 1789,
+     "z": 18265
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "203": [
+   {
+    "gate": "SeashoreCave_P01",
+    "x": 21016,
+    "y": 2293,
+    "z": 16925,
+    "destRow": 76,
+    "destZone": "Pi_Sarron_north",
+    "destMarker": "Sarronnorth_D_Seasho",
+    "dest": {
+     "x": 21234,
+     "y": 6253,
+     "z": 5202
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@SeashoreCave_P02@",
+    "x": 2136,
+    "y": 499,
+    "z": 7904,
+    "destRow": 76,
+    "destZone": "Pi_Sarron_north",
+    "destMarker": "Sarronnorth_D_Seasho",
+    "dest": {
+     "x": 21234,
+     "y": 6253,
+     "z": 5202
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "$GOLD_GATE",
+    "x": 2005,
+    "y": 540,
+    "z": 9725,
+    "destRow": 241,
+    "destZone": "Ha_Cp_SeashoreCave_Gold",
+    "destMarker": "GOLD_S",
+    "dest": {
+     "x": 10984,
+     "y": 1434,
+     "z": 2057
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "205": [
+   {
+    "gate": "@PC_MORIA01_P01@",
+    "x": 12169,
+    "y": 10166,
+    "z": 10185,
+    "destRow": 205,
+    "destZone": "Ha_Cp_Factory01",
+    "destMarker": "@PC_MORIA01_D01@",
+    "dest": {
+     "x": 14797,
+     "y": 8951,
+     "z": 2117
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@PC_MORIA01_P02@",
+    "x": 15570,
+    "y": 9247,
+    "z": 6738,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_COUPLE",
+    "dest": {
+     "x": 6248,
+     "y": 3160,
+     "z": 18839
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "CU01_G_CHICO",
+    "x": 1002,
+    "y": 1265,
+    "z": 638,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_COUPLE",
+    "dest": {
+     "x": 6248,
+     "y": 3160,
+     "z": 18839
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "206": [
+   {
+    "gate": "@PC_MORIA02_P01@",
+    "x": 8563,
+    "y": 8297,
+    "z": 17819,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_COUPLE",
+    "dest": {
+     "x": 6248,
+     "y": 3160,
+     "z": 18839
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "CU02_G_CHICO",
+    "x": 3644,
+    "y": 883,
+    "z": 1297,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_COUPLE",
+    "dest": {
+     "x": 6248,
+     "y": 3160,
+     "z": 18839
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "207": [
+   {
+    "gate": "StormScarp_P_01",
+    "x": 3122,
+    "y": 1601,
+    "z": 4858,
+    "destRow": 41,
+    "destZone": "T_Abas",
+    "destMarker": "Akin_D_04",
+    "dest": {
+     "x": 16238,
+     "y": 2635,
+     "z": 11010
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   }
+  ],
+  "208": [
+   {
+    "gate": "@PC_MORIA03_P01@",
+    "x": 18597,
+    "y": 8242,
+    "z": 15206,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_COUPLE",
+    "dest": {
+     "x": 6248,
+     "y": 3160,
+     "z": 18839
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "CU03_G_CHICO",
+    "x": 2803,
+    "y": 5138,
+    "z": 1815,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_COUPLE",
+    "dest": {
+     "x": 6248,
+     "y": 3160,
+     "z": 18839
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "209": [
+   {
+    "gate": "Pr_Nightmare_P01",
+    "x": 32417,
+    "y": 2627,
+    "z": 2596,
+    "destRow": 283,
+    "destZone": "Fr_Yeriel_city",
+    "destMarker": "Fr_Yeriel_D_Indun_01",
+    "dest": {
+     "x": 14271,
+     "y": 1640,
+     "z": 9063
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Pr_Nightmare_P02@",
+    "x": 7559,
+    "y": 3316,
+    "z": 12772,
+    "destRow": 283,
+    "destZone": "Fr_Yeriel_city",
+    "destMarker": "Fr_Yeriel_D_Indun_01",
+    "dest": {
+     "x": 14271,
+     "y": 1640,
+     "z": 9063
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "210": [
+   {
+    "gate": "@PC_MORIA04_P01@",
+    "x": 9652,
+    "y": 9541,
+    "z": 14269,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_COUPLE",
+    "dest": {
+     "x": 6248,
+     "y": 3160,
+     "z": 18839
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "CU04_G_CHICO",
+    "x": 1262,
+    "y": 4543,
+    "z": 865,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_COUPLE",
+    "dest": {
+     "x": 6248,
+     "y": 3160,
+     "z": 18839
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "220": [
+   {
+    "gate": "P_Ha_Byron01",
+    "x": 2655,
+    "y": 5177,
+    "z": 3357,
+    "destRow": 16,
+    "destZone": "HazPlain04",
+    "destMarker": "HazPlain04_D_OUTBYRON",
+    "dest": {
+     "x": 9193,
+     "y": 3164,
+     "z": 17065
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@OUTPOTAL@",
+    "x": 31855,
+    "y": 625,
+    "z": 23523,
+    "destRow": 16,
+    "destZone": "HazPlain04",
+    "destMarker": "HazPlain04_D_OUTBYRON",
+    "dest": {
+     "x": 9193,
+     "y": 3164,
+     "z": 17065
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "$GOLD_GATE",
+    "x": 32794,
+    "y": 629,
+    "z": 23063,
+    "destRow": 237,
+    "destZone": "Ha_BYRON_Gold",
+    "destMarker": "GOLD_S",
+    "dest": {
+     "x": 1577,
+     "y": 4358,
+     "z": 5925
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "221": [
+   {
+    "gate": "@gotoplay@",
+    "x": 15733,
+    "y": 2822,
+    "z": 7932,
+    "destRow": 221,
+    "destZone": "Ha_BYRON_02",
+    "destMarker": "Byron2_D_02",
+    "dest": {
+     "x": 4643,
+     "y": 3110,
+     "z": 837
+    },
+    "destSource": "inline",
+    "mode": "move"
+   },
+   {
+    "gate": "@BYRON2FEND@",
+    "x": 23556,
+    "y": 3946,
+    "z": 3686,
+    "destRow": 11,
+    "destZone": "F_HazCave01",
+    "destMarker": "Cave02_D_02",
+    "dest": {
+     "x": 7689,
+     "y": 1043,
+     "z": 4523
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   }
+  ],
+  "222": [
+   {
+    "gate": "P_Ha_Byron3_01",
+    "x": 17493,
+    "y": 1708,
+    "z": 2940,
+    "destRow": 11,
+    "destZone": "F_HazCave01",
+    "destMarker": "Cave02_D_02",
+    "dest": {
+     "x": 7689,
+     "y": 1043,
+     "z": 4523
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   },
+   {
+    "gate": "@P_Ha_Byron3_End@",
+    "x": 19072,
+    "y": 3339,
+    "z": 24723,
+    "destRow": 221,
+    "destZone": "Ha_BYRON_02",
+    "destMarker": "Ha_Byron2_D_01",
+    "dest": {
+     "x": 2011,
+     "y": 3154,
+     "z": 649
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@P_Ha_Byron3_out1@",
+    "x": 25575,
+    "y": 1969,
+    "z": 10242,
+    "destRow": 222,
+    "destZone": "Ha_BYRON_03",
+    "destMarker": "D_Ha_Byron3_random",
+    "dest": {
+     "x": 17515,
+     "y": 4046,
+     "z": 29215
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@P_Ha_Byron3_inroom05@",
+    "x": 18101,
+    "y": 3688,
+    "z": 27298,
+    "destRow": 222,
+    "destZone": "Ha_BYRON_03",
+    "destMarker": "D_Ha_Byron3_room05",
+    "dest": {
+     "x": 38878,
+     "y": 1711,
+     "z": 18003
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@P_Ha_Byron3_inroom04@",
+    "x": 17597,
+    "y": 3760,
+    "z": 27549,
+    "destRow": 222,
+    "destZone": "Ha_BYRON_03",
+    "destMarker": "D_Ha_Byron3_room04",
+    "dest": {
+     "x": 44891,
+     "y": 1711,
+     "z": 18006
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@P_Ha_Byron3_inroom03@",
+    "x": 17466,
+    "y": 3873,
+    "z": 28171,
+    "destRow": 222,
+    "destZone": "Ha_BYRON_03",
+    "destMarker": "D_Ha_Byron3_room03",
+    "dest": {
+     "x": 38160,
+     "y": 1711,
+     "z": 7548
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@P_Ha_Byron3_inroom06@",
+    "x": 17786,
+    "y": 3924,
+    "z": 28589,
+    "destRow": 222,
+    "destZone": "Ha_BYRON_03",
+    "destMarker": "D_Ha_Byron3_room06",
+    "dest": {
+     "x": 31067,
+     "y": 1711,
+     "z": 18175
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@P_Ha_Byron3_inroom01@",
+    "x": 18526,
+    "y": 3735,
+    "z": 27727,
+    "destRow": 222,
+    "destZone": "Ha_BYRON_03",
+    "destMarker": "D_Ha_Byron3_room01",
+    "dest": {
+     "x": 25541,
+     "y": 1711,
+     "z": 7128
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@P_Ha_Byron3_inroom02@",
+    "x": 18308,
+    "y": 3859,
+    "z": 28384,
+    "destRow": 222,
+    "destZone": "Ha_BYRON_03",
+    "destMarker": "D_Ha_Byron3_room02",
+    "dest": {
+     "x": 31516,
+     "y": 1711,
+     "z": 7128
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@P_Ha_Byron3_out2@",
+    "x": 31447,
+    "y": 2145,
+    "z": 11038,
+    "destRow": 222,
+    "destZone": "Ha_BYRON_03",
+    "destMarker": "D_Ha_Byron3_random",
+    "dest": {
+     "x": 17515,
+     "y": 4046,
+     "z": 29215
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@P_Ha_Byron3_out3@",
+    "x": 42422,
+    "y": 1711,
+    "z": 7143,
+    "destRow": 222,
+    "destZone": "Ha_BYRON_03",
+    "destMarker": "D_Ha_Byron3_random",
+    "dest": {
+     "x": 17515,
+     "y": 4046,
+     "z": 29215
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@P_Ha_Byron3_out4@",
+    "x": 44784,
+    "y": 1969,
+    "z": 21095,
+    "destRow": 222,
+    "destZone": "Ha_BYRON_03",
+    "destMarker": "D_Ha_Byron3_random",
+    "dest": {
+     "x": 17515,
+     "y": 4046,
+     "z": 29215
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@P_Ha_Byron3_out5@",
+    "x": 38868,
+    "y": 2145,
+    "z": 21853,
+    "destRow": 222,
+    "destZone": "Ha_BYRON_03",
+    "destMarker": "D_Ha_Byron3_random",
+    "dest": {
+     "x": 17515,
+     "y": 4046,
+     "z": 29215
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@P_Ha_Byron3_out6@",
+    "x": 28185,
+    "y": 1711,
+    "z": 18079,
+    "destRow": 222,
+    "destZone": "Ha_BYRON_03",
+    "destMarker": "D_Ha_Byron3_END",
+    "dest": {
+     "x": 18908,
+     "y": 3343,
+     "z": 25309
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "230": [
+   {
+    "gate": "Pi_Si_psyche_P01",
+    "x": 2778,
+    "y": 2084,
+    "z": 9379,
+    "destRow": 97,
+    "destZone": "Pi_Pirk_Town",
+    "destMarker": "PirkeTown_S",
+    "dest": {
+     "x": 16338,
+     "y": 5522,
+     "z": 9129
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Pi_Si_psyche_P02",
+    "x": 12943,
+    "y": 1055,
+    "z": 9617,
+    "destRow": 230,
+    "destZone": "Pi_Si_psyche",
+    "destMarker": "Pi_Si_psyche_D03",
+    "dest": {
+     "x": 3301,
+     "y": 3003,
+     "z": 12900
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@Pi_Si_psyche_P03@",
+    "x": 2925,
+    "y": 3033,
+    "z": 13212,
+    "destRow": 230,
+    "destZone": "Pi_Si_psyche",
+    "destMarker": "Pi_Si_psyche_D02",
+    "dest": {
+     "x": 13444,
+     "y": 1009,
+     "z": 9786
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "231": [
+   {
+    "gate": "Pi_Si_ancientdragon_P01",
+    "x": 15600,
+    "y": 6516,
+    "z": 21243,
+    "destRow": 82,
+    "destZone": "Pi_Swamp_Poison",
+    "destMarker": "PoisonSwamp_D8",
+    "dest": {
+     "x": 14205,
+     "y": 6389,
+     "z": 14977
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   }
+  ],
+  "232": [
+   {
+    "gate": "Pi_Si_PirkTown_P01",
+    "x": 14859,
+    "y": 5527,
+    "z": 10160,
+    "destRow": 97,
+    "destZone": "Pi_Pirk_Town",
+    "destMarker": "PirkeTown_S",
+    "dest": {
+     "x": 16338,
+     "y": 5522,
+     "z": 9129
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "233": [
+   {
+    "gate": "Si_EvilSpirit_P01",
+    "x": 4120,
+    "y": 766,
+    "z": 6039,
+    "destRow": 97,
+    "destZone": "Pi_Pirk_Town",
+    "destMarker": "PirkeTown_S",
+    "dest": {
+     "x": 16338,
+     "y": 5522,
+     "z": 9129
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Pi_Si_EvilSpirit_P02@",
+    "x": 13681,
+    "y": 2429,
+    "z": 9614,
+    "destRow": 232,
+    "destZone": "Pi_Si_PirkTown",
+    "destMarker": "Pi_Si_PirkTown_D01",
+    "dest": {
+     "x": 14846,
+     "y": 7419,
+     "z": 14084
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "234": [
+   {
+    "gate": "Si_Battlefield_P01",
+    "x": 2924,
+    "y": 1752,
+    "z": 6550,
+    "destRow": 97,
+    "destZone": "Pi_Pirk_Town",
+    "destMarker": "PirkeTown_S",
+    "dest": {
+     "x": 16338,
+     "y": 5522,
+     "z": 9129
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "236": [
+   {
+    "gate": "@OUT_P@",
+    "x": 13771,
+    "y": 1019,
+    "z": 4494,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_Crab",
+    "dest": {
+     "x": 18415,
+     "y": 1789,
+     "z": 18265
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "237": [
+   {
+    "gate": "@OUT_P_01@",
+    "x": 12518,
+    "y": 2246,
+    "z": 9781,
+    "destRow": 16,
+    "destZone": "HazPlain04",
+    "destMarker": "HazPlain04_D_OUTBYRON",
+    "dest": {
+     "x": 9193,
+     "y": 3164,
+     "z": 17065
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@OUT_P_02@",
+    "x": 18620,
+    "y": 1544,
+    "z": 4033,
+    "destRow": 16,
+    "destZone": "HazPlain04",
+    "destMarker": "HazPlain04_D_OUTBYRON",
+    "dest": {
+     "x": 9193,
+     "y": 3164,
+     "z": 17065
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "238": [
+   {
+    "gate": "@OUT_P@",
+    "x": 15478,
+    "y": 955,
+    "z": 4678,
+    "destRow": 21,
+    "destZone": "HazPrairie04",
+    "destMarker": "HazPrairie04_D_Goble",
+    "dest": {
+     "x": 15818,
+     "y": 1245,
+     "z": 6409
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "239": [
+   {
+    "gate": "@OUT_P@",
+    "x": 12581,
+    "y": 1975,
+    "z": 6656,
+    "destRow": 46,
+    "destZone": "Ahkin_SandStorm_north",
+    "destMarker": "AhSandStorm04_D_Selle",
+    "dest": {
+     "x": 9658,
+     "y": 2007,
+     "z": 4269
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "240": [
+   {
+    "gate": "@OUT_P@",
+    "x": 17624,
+    "y": 1002,
+    "z": 8047,
+    "destRow": 50,
+    "destZone": "Ah_Yullai_north",
+    "destMarker": "Yullai_north_D_SELLE",
+    "dest": {
+     "x": 33098,
+     "y": 2019,
+     "z": 11219
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "241": [
+   {
+    "gate": "@OUT_P@",
+    "x": 9268,
+    "y": 651,
+    "z": 8455,
+    "destRow": 76,
+    "destZone": "Pi_Sarron_north",
+    "destMarker": "Sarronnorth_D_Seasho",
+    "dest": {
+     "x": 21234,
+     "y": 6253,
+     "z": 5202
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "242": [
+   {
+    "gate": "@OUT_P@",
+    "x": 2362,
+    "y": 872,
+    "z": 15452,
+    "destRow": 79,
+    "destZone": "Pi_jungle_north",
+    "destMarker": "jungle_north_D_GOD01",
+    "dest": {
+     "x": 3372,
+     "y": 3003,
+     "z": 13052
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "243": [
+   {
+    "gate": "@OUT_P@",
+    "x": 4172,
+    "y": 1933,
+    "z": 7597,
+    "destRow": 82,
+    "destZone": "Pi_Swamp_Poison",
+    "destMarker": "Poison_D_Out_LaboGod03",
+    "dest": {
+     "x": 17277,
+     "y": 5711,
+     "z": 17341
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@God03_Inwarp_01_P@",
+    "x": 4179,
+    "y": 968,
+    "z": 2607,
+    "destRow": 243,
+    "destZone": "Pi_Laboratory_God_03_Gold",
+    "destMarker": "God03_Inwarp_01_D",
+    "dest": {
+     "x": 4172,
+     "y": 1895,
+     "z": 6764
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "@God03_Inwarp_02_P@",
+    "x": 4162,
+    "y": 1415,
+    "z": 5375,
+    "destRow": 243,
+    "destZone": "Pi_Laboratory_God_03_Gold",
+    "destMarker": "God03_Inwarp_01_D",
+    "dest": {
+     "x": 4172,
+     "y": 1895,
+     "z": 6764
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "244": [
+   {
+    "gate": "@OUT_P@",
+    "x": 702,
+    "y": 4066,
+    "z": 6516,
+    "destRow": 106,
+    "destZone": "Ra_Flameroad_utrian",
+    "destMarker": "utrian_D_Flame_01",
+    "dest": {
+     "x": 17172,
+     "y": 5059,
+     "z": 18191
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "245": [
+   {
+    "gate": "@OUT_P@",
+    "x": 3868,
+    "y": 1659,
+    "z": 15160,
+    "destRow": 116,
+    "destZone": "Ra_Mt_Gallia",
+    "destMarker": "Ra_Gallia_D_prison",
+    "dest": {
+     "x": 15375,
+     "y": 5915,
+     "z": 10338
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "246": [
+   {
+    "gate": "@OUT_P@",
+    "x": 3299,
+    "y": 344,
+    "z": 5764,
+    "destRow": 280,
+    "destZone": "Fr_Nemesis_city",
+    "destMarker": "Fr_Nemesis_D_Ship01",
+    "dest": {
+     "x": 31639,
+     "y": 1702,
+     "z": 9555
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "262": [
+   {
+    "gate": "@Gi_Battlefield03_Out04",
+    "x": 6248,
+    "y": 701,
+    "z": 77,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_S",
+    "dest": {
+     "x": 9381,
+     "y": 2090,
+     "z": 10977
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Gi_Battlefield03_Out01",
+    "x": 217,
+    "y": 701,
+    "z": 5640,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_S",
+    "dest": {
+     "x": 9381,
+     "y": 2090,
+     "z": 10977
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Gi_Battlefield03_Out02",
+    "x": 5985,
+    "y": 701,
+    "z": 11458,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_S",
+    "dest": {
+     "x": 9381,
+     "y": 2090,
+     "z": 10977
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@Gi_Battlefield03_Out03",
+    "x": 11512,
+    "y": 701,
+    "z": 5368,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_S",
+    "dest": {
+     "x": 9381,
+     "y": 2090,
+     "z": 10977
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "263": [
+   {
+    "gate": "Gi_Dragon_Island_P01",
+    "x": 2553,
+    "y": 1090,
+    "z": 20278,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_S",
+    "dest": {
+     "x": 9381,
+     "y": 2090,
+     "z": 10977
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Gi_Dragon_Island_P02",
+    "x": 4159,
+    "y": 1095,
+    "z": 9738,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_S",
+    "dest": {
+     "x": 9381,
+     "y": 2090,
+     "z": 10977
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Gi_Dragon_Island_P03",
+    "x": 13092,
+    "y": 1095,
+    "z": 2328,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_S",
+    "dest": {
+     "x": 9381,
+     "y": 2090,
+     "z": 10977
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Gi_Dragon_Island_P04",
+    "x": 22163,
+    "y": 1095,
+    "z": 1535,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_S",
+    "dest": {
+     "x": 9381,
+     "y": 2090,
+     "z": 10977
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Gi_Dragon_Island_P05",
+    "x": 30049,
+    "y": 2639,
+    "z": 13986,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_S",
+    "dest": {
+     "x": 9381,
+     "y": 2090,
+     "z": 10977
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Gi_Dragon_Island_P06",
+    "x": 35429,
+    "y": 2971,
+    "z": 13927,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_S",
+    "dest": {
+     "x": 9381,
+     "y": 2090,
+     "z": 10977
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "265": [
+   {
+    "gate": "PvP_Lobby_P01",
+    "x": 7402,
+    "y": 986,
+    "z": 7457,
+    "destRow": 2,
+    "destZone": "T_Chico",
+    "destMarker": "ChicoTown_D_PVP_02",
+    "dest": {
+     "x": 5068,
+     "y": 3230,
+     "z": 19239
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "270": [
+   {
+    "gate": "Battle_Abaron_P01",
+    "x": 7349,
+    "y": 298,
+    "z": 6503,
+    "destRow": 270,
+    "destZone": "Battle_Abaron",
+    "destMarker": "Battle_Abaron_D07",
+    "dest": {
+     "x": 5629,
+     "y": 4189,
+     "z": 2525
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Battle_Abaron_P02",
+    "x": 11732,
+    "y": 298,
+    "z": 6504,
+    "destRow": 270,
+    "destZone": "Battle_Abaron",
+    "destMarker": "Battle_Abaron_D03",
+    "dest": {
+     "x": 12448,
+     "y": 717,
+     "z": 8757
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Battle_Abaron_P03",
+    "x": 12628,
+    "y": 760,
+    "z": 8265,
+    "destRow": 270,
+    "destZone": "Battle_Abaron",
+    "destMarker": "Battle_Abaron_D02",
+    "dest": {
+     "x": 11327,
+     "y": 233,
+     "z": 6511
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Battle_Abaron_P07",
+    "x": 5628,
+    "y": 4255,
+    "z": 2072,
+    "destRow": 270,
+    "destZone": "Battle_Abaron",
+    "destMarker": "Battle_Abaron_D01",
+    "dest": {
+     "x": 7751,
+     "y": 233,
+     "z": 6488
+    },
+    "destSource": "inline",
+    "mode": "move"
+   },
+   {
+    "gate": "Battle_Abaron_P08",
+    "x": 5038,
+    "y": 4221,
+    "z": 4348,
+    "destRow": 270,
+    "destZone": "Battle_Abaron",
+    "destMarker": "Battle_Abaron_D06",
+    "dest": {
+     "x": 3509,
+     "y": 4384,
+     "z": 737
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Battle_Abaron_P09",
+    "x": 6213,
+    "y": 4221,
+    "z": 4361,
+    "destRow": 270,
+    "destZone": "Battle_Abaron",
+    "destMarker": "Battle_Abaron_D05",
+    "dest": {
+     "x": 7756,
+     "y": 4384,
+     "z": 771
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Battle_Abaron_P06",
+    "x": 3169,
+    "y": 4297,
+    "z": 418,
+    "destRow": 270,
+    "destZone": "Battle_Abaron",
+    "destMarker": "Battle_Abaron_D08",
+    "dest": {
+     "x": 5635,
+     "y": 4189,
+     "z": 4037
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Battle_Abaron_P05",
+    "x": 8065,
+    "y": 4297,
+    "z": 449,
+    "destRow": 270,
+    "destZone": "Battle_Abaron",
+    "destMarker": "Battle_Abaron_D08",
+    "dest": {
+     "x": 5635,
+     "y": 4189,
+     "z": 4037
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Battle_Abaron_P10",
+    "x": 14323,
+    "y": 1769,
+    "z": 13220,
+    "destRow": 65,
+    "destZone": "Ah_gaul_north",
+    "destMarker": "Gaul_North_D_12",
+    "dest": {
+     "x": 14136,
+     "y": 1281,
+     "z": 12064
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   },
+   {
+    "gate": "Battle_Abaron_P12",
+    "x": 9790,
+    "y": 1781,
+    "z": 13298,
+    "destRow": 65,
+    "destZone": "Ah_gaul_north",
+    "destMarker": "Gaul_North_D_12",
+    "dest": {
+     "x": 14136,
+     "y": 1281,
+     "z": 12064
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   },
+   {
+    "gate": "Battle_Abaron_P11",
+    "x": 10729,
+    "y": 2519,
+    "z": 16244,
+    "destRow": 65,
+    "destZone": "Ah_gaul_north",
+    "destMarker": "Gaul_North_D_12",
+    "dest": {
+     "x": 14136,
+     "y": 1281,
+     "z": 12064
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   }
+  ],
+  "271": [
+   {
+    "gate": "Battle_Argant_P01",
+    "x": 12004,
+    "y": 5231,
+    "z": 17859,
+    "destRow": 84,
+    "destZone": "Pi_Swamp_Argant",
+    "destMarker": "Pi_Argant_D_05",
+    "dest": {
+     "x": 12010,
+     "y": 5072,
+     "z": 16989
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   },
+   {
+    "gate": "Battle_Argant_P02",
+    "x": 14425,
+    "y": 3256,
+    "z": 13754,
+    "destRow": 84,
+    "destZone": "Pi_Swamp_Argant",
+    "destMarker": "Pi_Argant_D_05",
+    "dest": {
+     "x": 12010,
+     "y": 5072,
+     "z": 16989
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   },
+   {
+    "gate": "Battle_Argant_P04",
+    "x": 3440,
+    "y": 460,
+    "z": 4675,
+    "destRow": 84,
+    "destZone": "Pi_Swamp_Argant",
+    "destMarker": "Pi_Argant_D_05",
+    "dest": {
+     "x": 12010,
+     "y": 5072,
+     "z": 16989
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   },
+   {
+    "gate": "Battle_Argant_P03",
+    "x": 20289,
+    "y": 460,
+    "z": 4711,
+    "destRow": 84,
+    "destZone": "Pi_Swamp_Argant",
+    "destMarker": "Pi_Argant_D_05",
+    "dest": {
+     "x": 12010,
+     "y": 5072,
+     "z": 16989
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   }
+  ],
+  "272": [
+   {
+    "gate": "Battle_Aska_P1",
+    "x": 6662,
+    "y": 1591,
+    "z": 4938,
+    "destRow": 18,
+    "destZone": "HazPrairie01",
+    "destMarker": "HazPrairie01_D10",
+    "dest": {
+     "x": 19328,
+     "y": 2466,
+     "z": 19673
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   },
+   {
+    "gate": "Battle_Aska_P2",
+    "x": 5954,
+    "y": 1800,
+    "z": 17324,
+    "destRow": 18,
+    "destZone": "HazPrairie01",
+    "destMarker": "HazPrairie01_D10",
+    "dest": {
+     "x": 19328,
+     "y": 2466,
+     "z": 19673
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   },
+   {
+    "gate": "Battle_Aska_P3",
+    "x": 22194,
+    "y": 3692,
+    "z": 24001,
+    "destRow": 18,
+    "destZone": "HazPrairie01",
+    "destMarker": "HazPrairie01_D10",
+    "dest": {
+     "x": 19328,
+     "y": 2466,
+     "z": 19673
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   }
+  ],
+  "273": [
+   {
+    "gate": "Battle_Haman_P01",
+    "x": 2387,
+    "y": 1441,
+    "z": 6218,
+    "destRow": 46,
+    "destZone": "Ahkin_SandStorm_north",
+    "destMarker": "SandStorm04_D10",
+    "dest": {
+     "x": 8963,
+     "y": 875,
+     "z": 11385
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   },
+   {
+    "gate": "Battle_Haman_P02",
+    "x": 25818,
+    "y": 1439,
+    "z": 18116,
+    "destRow": 46,
+    "destZone": "Ahkin_SandStorm_north",
+    "destMarker": "SandStorm04_D10",
+    "dest": {
+     "x": 8963,
+     "y": 875,
+     "z": 11385
+    },
+    "destSource": "inline",
+    "mode": "entry"
+   },
+   {
+    "gate": "AhSandStorm02_W_D10@",
+    "x": 43764,
+    "y": 710,
+    "z": 5112,
+    "destRow": 44,
+    "destZone": "Ahkin_SandStorm_east",
+    "destMarker": "AhSandStorm02_D10",
+    "dest": {
+     "x": 14612,
+     "y": 1751,
+     "z": 4495
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "280": [
+   {
+    "gate": "Fr_Nemesis_P02",
+    "x": 33382,
+    "y": 4866,
+    "z": 29459,
+    "destRow": 281,
+    "destZone": "Fr_Hoicewoods",
+    "destMarker": "Fr_Hoicewoods_D01",
+    "dest": {
+     "x": 2600,
+     "y": 790,
+     "z": 14561
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Fr_Nemesis_P_Ship01",
+    "x": 30823,
+    "y": 1807,
+    "z": 9223,
+    "destRow": 291,
+    "destZone": "Fr_Thunderhammer_ship",
+    "destMarker": "Fr_Ironpirate_D_01",
+    "dest": {
+     "x": 1512,
+     "y": 2140,
+     "z": 4820
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Fr_Nemesis_P01_Ra",
+    "x": 10673,
+    "y": 2392,
+    "z": 3036,
+    "destRow": 113,
+    "destZone": "Ra_Mt_Antria",
+    "destMarker": "Ra_Antria_D_02",
+    "dest": {
+     "x": 18499,
+     "y": 1402,
+     "z": 6580
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "281": [
+   {
+    "gate": "Fr_Hoicewoods_P01",
+    "x": 2076,
+    "y": 887,
+    "z": 15079,
+    "destRow": 280,
+    "destZone": "Fr_Nemesis_city",
+    "destMarker": "Fr_Nemesis_D02",
+    "dest": {
+     "x": 32737,
+     "y": 4781,
+     "z": 29213
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Fr_Hoicewoods_P02",
+    "x": 53667,
+    "y": 2830,
+    "z": 30074,
+    "destRow": 141,
+    "destZone": "Fr_Snow_S26",
+    "destMarker": "Fr_Snow_S26_D01",
+    "dest": {
+     "x": 1360,
+     "y": 541,
+     "z": 9570
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Fr_Hoicewoods_P11@",
+    "x": 37749,
+    "y": 1017,
+    "z": 6733,
+    "destRow": 281,
+    "destZone": "Fr_Hoicewoods",
+    "destMarker": "Fr_Hoicewoods_D12",
+    "dest": {
+     "x": 63981,
+     "y": 598,
+     "z": 7240
+    },
+    "destSource": "marker",
+    "mode": "move"
+   },
+   {
+    "gate": "Fr_Hoicewoods_P12@",
+    "x": 63375,
+    "y": 758,
+    "z": 8215,
+    "destRow": 281,
+    "destZone": "Fr_Hoicewoods",
+    "destMarker": "Fr_Hoicewoods_D11",
+    "dest": {
+     "x": 38459,
+     "y": 832,
+     "z": 6810
+    },
+    "destSource": "marker",
+    "mode": "move"
+   }
+  ],
+  "282": [
+   {
+    "gate": "Fr_Permanent_snow_P01",
+    "x": 4879,
+    "y": 728,
+    "z": 7960,
+    "destRow": 141,
+    "destZone": "Fr_Snow_S26",
+    "destMarker": "Fr_Snow_S26_D02",
+    "dest": {
+     "x": 17063,
+     "y": 1950,
+     "z": 8958
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Fr_Permanent_snow_P02",
+    "x": 15053,
+    "y": 3221,
+    "z": 40798,
+    "destRow": 283,
+    "destZone": "Fr_Yeriel_city",
+    "destMarker": "Fr_Yeriel_D01",
+    "dest": {
+     "x": 2115,
+     "y": 2101,
+     "z": 14273
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "283": [
+   {
+    "gate": "Fr_Yeriel_P01",
+    "x": 1362,
+    "y": 2206,
+    "z": 14540,
+    "destRow": 282,
+    "destZone": "Fr_Permanent_snow",
+    "destMarker": "Fr_Permanent_snow_D02",
+    "dest": {
+     "x": 15856,
+     "y": 3124,
+     "z": 40725
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Fr_Yeriel_P02",
+    "x": 46200,
+    "y": 2086,
+    "z": 13803,
+    "destRow": 142,
+    "destZone": "Fr_Avril_S25",
+    "destMarker": "Fr_Avril_S25_D01",
+    "dest": {
+     "x": 1371,
+     "y": 741,
+     "z": 7908
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "Fr_Yeriel_P_Indun_01",
+    "x": 14681,
+    "y": 1815,
+    "z": 9586,
+    "destRow": 209,
+    "destZone": "Ah_Pr_Nightmare",
+    "destMarker": "Pr_Nightmare_D01",
+    "dest": {
+     "x": 32180,
+     "y": 2572,
+     "z": 3186
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "284": [
+   {
+    "gate": "Fr_Avril_P01",
+    "x": 3459,
+    "y": 1255,
+    "z": 12189,
+    "destRow": 142,
+    "destZone": "Fr_Avril_S25",
+    "destMarker": "Fr_Avril_S25_D02",
+    "dest": {
+     "x": 15067,
+     "y": 2276,
+     "z": 11720
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ],
+  "291": [
+   {
+    "gate": "Fr_Ironpirate_P_01",
+    "x": 751,
+    "y": 2178,
+    "z": 4910,
+    "destRow": 280,
+    "destZone": "Fr_Nemesis_city",
+    "destMarker": "Fr_Nemesis_D_Ship01",
+    "dest": {
+     "x": 31639,
+     "y": 1702,
+     "z": 9555
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "$GOLD_GATE",
+    "x": 30203,
+    "y": 2754,
+    "z": 21187,
+    "destRow": 246,
+    "destZone": "Fr_Thunderhammer_ship_Gold",
+    "destMarker": "GOLD_S",
+    "dest": {
+     "x": 1380,
+     "y": 2155,
+     "z": 8137
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   },
+   {
+    "gate": "@P_Crap_End01@",
+    "x": 31571,
+    "y": 2754,
+    "z": 20652,
+    "destRow": 280,
+    "destZone": "Fr_Nemesis_city",
+    "destMarker": "Fr_Nemesis_D_Ship01",
+    "dest": {
+     "x": 31639,
+     "y": 1702,
+     "z": 9555
+    },
+    "destSource": "marker",
+    "mode": "entry"
+   }
+  ]
+ },
+ "undestined": [
+  {
+   "srcRow": 1,
+   "gate": "Beach01_D_01"
+  },
+  {
+   "srcRow": 284,
+   "gate": "Fr_Avril_P02"
+  }
+ ]
+}

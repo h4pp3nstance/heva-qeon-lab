@@ -1,0 +1,712 @@
+{
+ "source": {
+  "mif": "ground/ramos/ra_fury_s21/ra_fury_s21_new.mif",
+  "mifSha256": "5d13a8e88a954570240686cf03b02653a43967d20f6363f8b52f4c2616333a25",
+  "zone": "Ra_Fury_S21",
+  "zoneRow": 146,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [
+  {
+   "seq": 0,
+   "templateIndex": 2901,
+   "name": "NPC_AH_SOUTHSANDSTORM_PARTY_01",
+   "key": "None_Key",
+   "x": 5402.0,
+   "z": 6127.0,
+   "unusedField": 13.0,
+   "height": 1438.95,
+   "headingDegrees": 133.0
+  },
+  {
+   "seq": 1,
+   "templateIndex": 2901,
+   "name": "NPC_AH_SOUTHSANDSTORM_PARTY_01",
+   "key": "None_Key",
+   "x": 7105.0,
+   "z": 7201.0,
+   "unusedField": 16.0,
+   "height": 1643.34,
+   "headingDegrees": 160.0
+  },
+  {
+   "seq": 2,
+   "templateIndex": 2901,
+   "name": "NPC_AH_SOUTHSANDSTORM_PARTY_01",
+   "key": "None_Key",
+   "x": 11880.0,
+   "z": 7190.0,
+   "unusedField": 18.0,
+   "height": 1643.34,
+   "headingDegrees": 200.0
+  },
+  {
+   "seq": 3,
+   "templateIndex": 2901,
+   "name": "NPC_AH_SOUTHSANDSTORM_PARTY_01",
+   "key": "None_Key",
+   "x": 13582.0,
+   "z": 6127.0,
+   "unusedField": 15.0,
+   "height": 1438.95,
+   "headingDegrees": 230.0
+  },
+  {
+   "seq": 4,
+   "templateIndex": 2911,
+   "name": "NPC_RA_FURY_S21_PARTY_01",
+   "key": "None_Key",
+   "x": 5404.0,
+   "z": 6124.0,
+   "unusedField": 13.0,
+   "height": 1438.95,
+   "headingDegrees": 133.0
+  },
+  {
+   "seq": 5,
+   "templateIndex": 2911,
+   "name": "NPC_RA_FURY_S21_PARTY_01",
+   "key": "None_Key",
+   "x": 7102.0,
+   "z": 7202.0,
+   "unusedField": 16.0,
+   "height": 1643.34,
+   "headingDegrees": 160.0
+  },
+  {
+   "seq": 6,
+   "templateIndex": 2911,
+   "name": "NPC_RA_FURY_S21_PARTY_01",
+   "key": "None_Key",
+   "x": 11881.0,
+   "z": 7187.0,
+   "unusedField": 18.0,
+   "height": 1643.34,
+   "headingDegrees": 200.0
+  },
+  {
+   "seq": 7,
+   "templateIndex": 2901,
+   "name": "NPC_AH_SOUTHSANDSTORM_PARTY_01",
+   "key": "None_Key",
+   "x": 9492.0,
+   "z": 7335.0,
+   "unusedField": 40.0,
+   "height": 1770.6,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 8,
+   "templateIndex": 2912,
+   "name": "NPC_RA_FURY_S21_PARTY_02",
+   "key": "None_Key",
+   "x": 9489.0,
+   "z": 7332.0,
+   "unusedField": 40.0,
+   "height": 1770.6,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 9,
+   "templateIndex": 2911,
+   "name": "NPC_RA_FURY_S21_PARTY_01",
+   "key": "None_Key",
+   "x": 13579.0,
+   "z": 6125.0,
+   "unusedField": 15.0,
+   "height": 1438.95,
+   "headingDegrees": 230.0
+  },
+  {
+   "seq": 10,
+   "templateIndex": 2923,
+   "name": "NPC_RA_FURY_S21_PARTY_02Q",
+   "key": "None_Key",
+   "x": 3990.0,
+   "z": 4419.0,
+   "unusedField": 24.0,
+   "height": 1280.03,
+   "headingDegrees": 180.0
+  }
+ ],
+ "mobs": [
+  {
+   "seq": 0,
+   "pool": 0,
+   "poolIndex": 0,
+   "row": 229,
+   "name": "MON_RA_RABIRIS_BR_DEPREAVITY",
+   "x": 5673.65,
+   "z": 4061.52,
+   "height": 1404.63,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 1,
+   "pool": 0,
+   "poolIndex": 1,
+   "row": 229,
+   "name": "MON_RA_RABIRIS_BR_DEPREAVITY",
+   "x": 5673.65,
+   "z": 4061.52,
+   "height": 1404.63,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 2,
+   "pool": 1,
+   "poolIndex": 0,
+   "row": 229,
+   "name": "MON_RA_RABIRIS_BR_DEPREAVITY",
+   "x": 6091.72,
+   "z": 3716.66,
+   "height": 1394.68,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 3,
+   "pool": 1,
+   "poolIndex": 1,
+   "row": 236,
+   "name": "MON_RA_FLAMESPIRIT_RE_N",
+   "x": 6091.72,
+   "z": 3716.66,
+   "height": 1394.68,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 4,
+   "pool": 2,
+   "poolIndex": 0,
+   "row": 229,
+   "name": "MON_RA_RABIRIS_BR_DEPREAVITY",
+   "x": 7514.27,
+   "z": 2954.69,
+   "height": 1325.85,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 5,
+   "pool": 2,
+   "poolIndex": 1,
+   "row": 236,
+   "name": "MON_RA_FLAMESPIRIT_RE_N",
+   "x": 7514.27,
+   "z": 2954.69,
+   "height": 1325.85,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 6,
+   "pool": 3,
+   "poolIndex": 0,
+   "row": 236,
+   "name": "MON_RA_FLAMESPIRIT_RE_N",
+   "x": 9304.0,
+   "z": 1926.5,
+   "height": 1299.16,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 7,
+   "pool": 3,
+   "poolIndex": 1,
+   "row": 236,
+   "name": "MON_RA_FLAMESPIRIT_RE_N",
+   "x": 9304.0,
+   "z": 1926.5,
+   "height": 1299.16,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 8,
+   "pool": 4,
+   "poolIndex": 0,
+   "row": 236,
+   "name": "MON_RA_FLAMESPIRIT_RE_N",
+   "x": 11007.19,
+   "z": 2792.88,
+   "height": 1325.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 9,
+   "pool": 4,
+   "poolIndex": 1,
+   "row": 236,
+   "name": "MON_RA_FLAMESPIRIT_RE_N",
+   "x": 11007.19,
+   "z": 2792.88,
+   "height": 1325.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 10,
+   "pool": 5,
+   "poolIndex": 0,
+   "row": 236,
+   "name": "MON_RA_FLAMESPIRIT_RE_N",
+   "x": 11586.59,
+   "z": 2908.42,
+   "height": 1325.8,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 11,
+   "pool": 5,
+   "poolIndex": 1,
+   "row": 236,
+   "name": "MON_RA_FLAMESPIRIT_RE_N",
+   "x": 11586.59,
+   "z": 2908.42,
+   "height": 1325.8,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 12,
+   "pool": 5,
+   "poolIndex": 2,
+   "row": 237,
+   "name": "MON_RA_FLAMESPIRIT_RE_WILD",
+   "x": 11586.59,
+   "z": 2908.42,
+   "height": 1325.8,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 13,
+   "pool": 6,
+   "poolIndex": 0,
+   "row": 236,
+   "name": "MON_RA_FLAMESPIRIT_RE_N",
+   "x": 12874.29,
+   "z": 3755.26,
+   "height": 1404.63,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 14,
+   "pool": 6,
+   "poolIndex": 1,
+   "row": 236,
+   "name": "MON_RA_FLAMESPIRIT_RE_N",
+   "x": 12874.29,
+   "z": 3755.26,
+   "height": 1404.63,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 15,
+   "pool": 6,
+   "poolIndex": 2,
+   "row": 236,
+   "name": "MON_RA_FLAMESPIRIT_RE_N",
+   "x": 12874.29,
+   "z": 3755.26,
+   "height": 1404.63,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 16,
+   "pool": 7,
+   "poolIndex": 0,
+   "row": 236,
+   "name": "MON_RA_FLAMESPIRIT_RE_N",
+   "x": 13301.54,
+   "z": 4090.29,
+   "height": 1394.69,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 17,
+   "pool": 7,
+   "poolIndex": 1,
+   "row": 237,
+   "name": "MON_RA_FLAMESPIRIT_RE_WILD",
+   "x": 13301.54,
+   "z": 4090.29,
+   "height": 1394.69,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 18,
+   "pool": 7,
+   "poolIndex": 2,
+   "row": 236,
+   "name": "MON_RA_FLAMESPIRIT_RE_N",
+   "x": 13301.54,
+   "z": 4090.29,
+   "height": 1394.69,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 19,
+   "pool": 8,
+   "poolIndex": 0,
+   "row": 236,
+   "name": "MON_RA_FLAMESPIRIT_RE_N",
+   "x": 7896.2,
+   "z": 2764.29,
+   "height": 1325.85,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 20,
+   "pool": 8,
+   "poolIndex": 1,
+   "row": 236,
+   "name": "MON_RA_FLAMESPIRIT_RE_N",
+   "x": 7896.2,
+   "z": 2764.29,
+   "height": 1325.85,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 21,
+   "pool": 9,
+   "poolIndex": 0,
+   "row": 236,
+   "name": "MON_RA_FLAMESPIRIT_RE_N",
+   "x": 9718.21,
+   "z": 1885.04,
+   "height": 1293.83,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 22,
+   "pool": 9,
+   "poolIndex": 1,
+   "row": 237,
+   "name": "MON_RA_FLAMESPIRIT_RE_WILD",
+   "x": 9718.21,
+   "z": 1885.04,
+   "height": 1293.83,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 844,
+   "mifRow": 844,
+   "name": "BG_tornado_gate_BLUE_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 30.0,
+   "x": 2771.0,
+   "y": 1408.0,
+   "z": 5473.0,
+   "worldId": 101,
+   "clientComment": "회오리_게이트_푸른색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 1,
+   "row": 844,
+   "mifRow": 844,
+   "name": "BG_tornado_gate_BLUE_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 155.0,
+   "x": 16190.0,
+   "y": 1441.0,
+   "z": 5451.0,
+   "worldId": 102,
+   "clientComment": "회오리_게이트_푸른색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 2,
+   "row": 320,
+   "mifRow": 320,
+   "name": "BG_MAGIC_STONE",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 46.5,
+   "x": 13719.0,
+   "y": 1487.0,
+   "z": 5954.0,
+   "worldId": 103,
+   "clientComment": "마법돌",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 3,
+   "row": 320,
+   "mifRow": 320,
+   "name": "BG_MAGIC_STONE",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 69.0,
+   "x": 13512.0,
+   "y": 1504.0,
+   "z": 6309.0,
+   "worldId": 104,
+   "clientComment": "마법돌",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 4,
+   "row": 320,
+   "mifRow": 320,
+   "name": "BG_MAGIC_STONE",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 12088.0,
+   "y": 1687.0,
+   "z": 7120.0,
+   "worldId": 105,
+   "clientComment": "마법돌",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 5,
+   "row": 320,
+   "mifRow": 320,
+   "name": "BG_MAGIC_STONE",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 42.0,
+   "x": 11728.0,
+   "y": 1714.0,
+   "z": 7321.0,
+   "worldId": 106,
+   "clientComment": "마법돌",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 6,
+   "row": 320,
+   "mifRow": 320,
+   "name": "BG_MAGIC_STONE",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 352.5,
+   "x": 9711.0,
+   "y": 1827.0,
+   "z": 7336.0,
+   "worldId": 107,
+   "clientComment": "마법돌",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 7,
+   "row": 320,
+   "mifRow": 320,
+   "name": "BG_MAGIC_STONE",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 25.5,
+   "x": 9304.0,
+   "y": 1840.0,
+   "z": 7406.0,
+   "worldId": 108,
+   "clientComment": "마법돌",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 8,
+   "row": 320,
+   "mifRow": 320,
+   "name": "BG_MAGIC_STONE",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 327.0,
+   "x": 7309.0,
+   "y": 1684.0,
+   "z": 7276.0,
+   "worldId": 109,
+   "clientComment": "마법돌",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 9,
+   "row": 320,
+   "mifRow": 320,
+   "name": "BG_MAGIC_STONE",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 6894.0,
+   "y": 1697.0,
+   "z": 7202.0,
+   "worldId": 110,
+   "clientComment": "마법돌",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 10,
+   "row": 320,
+   "mifRow": 320,
+   "name": "BG_MAGIC_STONE",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 295.5,
+   "x": 5551.0,
+   "y": 1487.0,
+   "z": 6288.0,
+   "worldId": 111,
+   "clientComment": "마법돌",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 11,
+   "row": 320,
+   "mifRow": 320,
+   "name": "BG_MAGIC_STONE",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 334.5,
+   "x": 5220.0,
+   "y": 1503.0,
+   "z": 6038.0,
+   "worldId": 112,
+   "clientComment": "마법돌",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  }
+ ]
+}

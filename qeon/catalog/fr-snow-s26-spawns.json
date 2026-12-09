@@ -1,0 +1,1356 @@
+{
+ "source": {
+  "mif": "ground/frein/fr_snow_s26/fr_snow_s26.mif",
+  "mifSha256": "9e5f216a286e2bdbca8ee0f4fa5f99377aa888a780cef1e3057980df5884d910",
+  "zone": "Fr_Snow_S26",
+  "zoneRow": 141,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [
+  {
+   "seq": 0,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 5519.0,
+   "z": 4167.0,
+   "unusedField": 15.0,
+   "height": 204.97,
+   "headingDegrees": 156.0
+  },
+  {
+   "seq": 1,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 5550.0,
+   "z": 3950.0,
+   "unusedField": 15.0,
+   "height": 207.75,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 2,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 10177.0,
+   "z": 4646.0,
+   "unusedField": 35.0,
+   "height": 675.1,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 3,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 11550.0,
+   "z": 1629.0,
+   "unusedField": 4.0,
+   "height": 643.91,
+   "headingDegrees": 181.0
+  },
+  {
+   "seq": 4,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 13649.0,
+   "z": 4347.0,
+   "unusedField": 9.0,
+   "height": 1062.42,
+   "headingDegrees": 181.0
+  },
+  {
+   "seq": 5,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 15870.0,
+   "z": 9103.0,
+   "unusedField": 6.0,
+   "height": 1951.57,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 6,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 16028.0,
+   "z": 9318.0,
+   "unusedField": 6.0,
+   "height": 1939.11,
+   "headingDegrees": 211.0
+  },
+  {
+   "seq": 7,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 11033.0,
+   "z": 6675.0,
+   "unusedField": 22.0,
+   "height": 1023.28,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 8,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 11130.0,
+   "z": 6612.0,
+   "unusedField": 22.0,
+   "height": 1025.04,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 9,
+   "templateIndex": 3352,
+   "name": "MON_WO_MEDIUM_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 14736.0,
+   "z": 6823.0,
+   "unusedField": 29.0,
+   "height": 1806.01,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 10,
+   "templateIndex": 3352,
+   "name": "MON_WO_MEDIUM_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 14857.0,
+   "z": 6910.0,
+   "unusedField": 29.0,
+   "height": 1777.04,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 11,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 15877.0,
+   "z": 9267.0,
+   "unusedField": 6.0,
+   "height": 1941.55,
+   "headingDegrees": 148.0
+  },
+  {
+   "seq": 12,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 13806.0,
+   "z": 4442.0,
+   "unusedField": 9.0,
+   "height": 1077.33,
+   "headingDegrees": 215.0
+  },
+  {
+   "seq": 13,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 11690.0,
+   "z": 1523.0,
+   "unusedField": 4.0,
+   "height": 640.11,
+   "headingDegrees": 205.0
+  },
+  {
+   "seq": 14,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 10335.0,
+   "z": 4600.0,
+   "unusedField": 27.0,
+   "height": 678.79,
+   "headingDegrees": 208.0
+  },
+  {
+   "seq": 15,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 5658.0,
+   "z": 4082.0,
+   "unusedField": 15.0,
+   "height": 213.76,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 16,
+   "templateIndex": 3353,
+   "name": "MON_WO_LARGE_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 2026.0,
+   "z": 7176.0,
+   "unusedField": 32.0,
+   "height": 503.13,
+   "headingDegrees": 160.0
+  },
+  {
+   "seq": 17,
+   "templateIndex": 3351,
+   "name": "MON_WO_SMALL_BOX_N_PART14",
+   "key": "None_Key",
+   "x": 1931.0,
+   "z": 7312.0,
+   "unusedField": 32.0,
+   "height": 508.44,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 18,
+   "templateIndex": 3358,
+   "name": "NPC_N_MINERAL_N_N_PART14",
+   "key": "None_Key",
+   "x": 8086.0,
+   "z": 1489.0,
+   "unusedField": 1.0,
+   "height": 599.08,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 19,
+   "templateIndex": 3358,
+   "name": "NPC_N_MINERAL_N_N_PART14",
+   "key": "None_Key",
+   "x": 15702.0,
+   "z": 7737.0,
+   "unusedField": 7.0,
+   "height": 1903.5,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 20,
+   "templateIndex": 3359,
+   "name": "NPC_N_WOOD_N_N_PART14",
+   "key": "None_Key",
+   "x": 13972.0,
+   "z": 4862.0,
+   "unusedField": 11.0,
+   "height": 1107.74,
+   "headingDegrees": 180.0
+  }
+ ],
+ "mobs": [
+  {
+   "seq": 0,
+   "pool": 0,
+   "poolIndex": 0,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 1297.26,
+   "z": 7759.52,
+   "height": 473.59,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 1,
+   "pool": 0,
+   "poolIndex": 1,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 1297.26,
+   "z": 7759.52,
+   "height": 473.59,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 2,
+   "pool": 0,
+   "poolIndex": 2,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 1297.26,
+   "z": 7759.52,
+   "height": 473.59,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 3,
+   "pool": 1,
+   "poolIndex": 0,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 2601.35,
+   "z": 5517.57,
+   "height": 336.61,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 4,
+   "pool": 1,
+   "poolIndex": 1,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 2601.35,
+   "z": 5517.57,
+   "height": 336.61,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 5,
+   "pool": 1,
+   "poolIndex": 2,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 2601.35,
+   "z": 5517.57,
+   "height": 336.61,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 6,
+   "pool": 1,
+   "poolIndex": 3,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 2601.35,
+   "z": 5517.57,
+   "height": 336.61,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 7,
+   "pool": 2,
+   "poolIndex": 0,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 1735.9,
+   "z": 6761.86,
+   "height": 450.96,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 8,
+   "pool": 2,
+   "poolIndex": 1,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 1735.9,
+   "z": 6761.86,
+   "height": 450.96,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 9,
+   "pool": 2,
+   "poolIndex": 2,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 1735.9,
+   "z": 6761.86,
+   "height": 450.96,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 10,
+   "pool": 3,
+   "poolIndex": 0,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 3593.91,
+   "z": 3992.7,
+   "height": 140.1,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 11,
+   "pool": 3,
+   "poolIndex": 1,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 3593.91,
+   "z": 3992.7,
+   "height": 140.1,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 12,
+   "pool": 3,
+   "poolIndex": 2,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 3593.91,
+   "z": 3992.7,
+   "height": 140.1,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 13,
+   "pool": 4,
+   "poolIndex": 0,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 3844.11,
+   "z": 4813.45,
+   "height": 152.54,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 14,
+   "pool": 4,
+   "poolIndex": 1,
+   "row": 1260,
+   "name": "MON_FR_HOICE_N_MEDIUMISTIC",
+   "x": 3844.11,
+   "z": 4813.45,
+   "height": 152.54,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 15,
+   "pool": 4,
+   "poolIndex": 2,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 3844.11,
+   "z": 4813.45,
+   "height": 152.54,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 16,
+   "pool": 5,
+   "poolIndex": 0,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 4795.36,
+   "z": 3905.23,
+   "height": 159.71,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 17,
+   "pool": 5,
+   "poolIndex": 1,
+   "row": 1260,
+   "name": "MON_FR_HOICE_N_MEDIUMISTIC",
+   "x": 4795.36,
+   "z": 3905.23,
+   "height": 159.71,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 18,
+   "pool": 5,
+   "poolIndex": 2,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 4795.36,
+   "z": 3905.23,
+   "height": 159.71,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 19,
+   "pool": 6,
+   "poolIndex": 0,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 6309.27,
+   "z": 3373.57,
+   "height": 573.81,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 20,
+   "pool": 6,
+   "poolIndex": 1,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 6309.27,
+   "z": 3373.57,
+   "height": 573.81,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 21,
+   "pool": 6,
+   "poolIndex": 2,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 6309.27,
+   "z": 3373.57,
+   "height": 573.81,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 22,
+   "pool": 7,
+   "poolIndex": 0,
+   "row": 1260,
+   "name": "MON_FR_HOICE_N_MEDIUMISTIC",
+   "x": 6338.47,
+   "z": 2640.67,
+   "height": 628.97,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 23,
+   "pool": 7,
+   "poolIndex": 1,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 6338.47,
+   "z": 2640.67,
+   "height": 628.97,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 24,
+   "pool": 7,
+   "poolIndex": 2,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 6338.47,
+   "z": 2640.67,
+   "height": 628.97,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 25,
+   "pool": 8,
+   "poolIndex": 0,
+   "row": 1267,
+   "name": "MON_FR_YETI_N_WARRIOR",
+   "x": 7710.21,
+   "z": 2535.14,
+   "height": 598.85,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 26,
+   "pool": 8,
+   "poolIndex": 1,
+   "row": 1260,
+   "name": "MON_FR_HOICE_N_MEDIUMISTIC",
+   "x": 7710.21,
+   "z": 2535.14,
+   "height": 598.85,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 27,
+   "pool": 8,
+   "poolIndex": 2,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 7710.21,
+   "z": 2535.14,
+   "height": 598.85,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 28,
+   "pool": 8,
+   "poolIndex": 3,
+   "row": 1260,
+   "name": "MON_FR_HOICE_N_MEDIUMISTIC",
+   "x": 7710.21,
+   "z": 2535.14,
+   "height": 598.85,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 29,
+   "pool": 9,
+   "poolIndex": 0,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 8621.92,
+   "z": 3714.09,
+   "height": 502.48,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 30,
+   "pool": 9,
+   "poolIndex": 1,
+   "row": 1260,
+   "name": "MON_FR_HOICE_N_MEDIUMISTIC",
+   "x": 8621.92,
+   "z": 3714.09,
+   "height": 502.48,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 31,
+   "pool": 9,
+   "poolIndex": 2,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 8621.92,
+   "z": 3714.09,
+   "height": 502.48,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 32,
+   "pool": 10,
+   "poolIndex": 0,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 9643.21,
+   "z": 3860.88,
+   "height": 627.37,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 33,
+   "pool": 10,
+   "poolIndex": 1,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 9643.21,
+   "z": 3860.88,
+   "height": 627.37,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 34,
+   "pool": 10,
+   "poolIndex": 2,
+   "row": 1267,
+   "name": "MON_FR_YETI_N_WARRIOR",
+   "x": 9643.21,
+   "z": 3860.88,
+   "height": 627.37,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 35,
+   "pool": 11,
+   "poolIndex": 0,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 10522.81,
+   "z": 2255.95,
+   "height": 695.38,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 36,
+   "pool": 11,
+   "poolIndex": 1,
+   "row": 1260,
+   "name": "MON_FR_HOICE_N_MEDIUMISTIC",
+   "x": 10522.81,
+   "z": 2255.95,
+   "height": 695.38,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 37,
+   "pool": 11,
+   "poolIndex": 2,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 10522.81,
+   "z": 2255.95,
+   "height": 695.38,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 38,
+   "pool": 12,
+   "poolIndex": 0,
+   "row": 1267,
+   "name": "MON_FR_YETI_N_WARRIOR",
+   "x": 10142.41,
+   "z": 1118.06,
+   "height": 543.17,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 39,
+   "pool": 12,
+   "poolIndex": 1,
+   "row": 1267,
+   "name": "MON_FR_YETI_N_WARRIOR",
+   "x": 10142.41,
+   "z": 1118.06,
+   "height": 543.17,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 40,
+   "pool": 12,
+   "poolIndex": 2,
+   "row": 1267,
+   "name": "MON_FR_YETI_N_WARRIOR",
+   "x": 10142.41,
+   "z": 1118.06,
+   "height": 543.17,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 41,
+   "pool": 12,
+   "poolIndex": 3,
+   "row": 1268,
+   "name": "MON_FR_YETI_N_WIZARD",
+   "x": 10142.41,
+   "z": 1118.06,
+   "height": 543.17,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 42,
+   "pool": 13,
+   "poolIndex": 0,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 10205.31,
+   "z": 5564.66,
+   "height": 1043.99,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 43,
+   "pool": 13,
+   "poolIndex": 1,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 10205.31,
+   "z": 5564.66,
+   "height": 1043.99,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 44,
+   "pool": 14,
+   "poolIndex": 0,
+   "row": 1260,
+   "name": "MON_FR_HOICE_N_MEDIUMISTIC",
+   "x": 11408.51,
+   "z": 6241.45,
+   "height": 1036.01,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 45,
+   "pool": 14,
+   "poolIndex": 1,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 11408.51,
+   "z": 6241.45,
+   "height": 1036.01,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 46,
+   "pool": 15,
+   "poolIndex": 0,
+   "row": 1267,
+   "name": "MON_FR_YETI_N_WARRIOR",
+   "x": 14687.18,
+   "z": 5928.66,
+   "height": 1694.9,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 47,
+   "pool": 15,
+   "poolIndex": 1,
+   "row": 1268,
+   "name": "MON_FR_YETI_N_WIZARD",
+   "x": 14687.18,
+   "z": 5928.66,
+   "height": 1694.9,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 48,
+   "pool": 15,
+   "poolIndex": 2,
+   "row": 1260,
+   "name": "MON_FR_HOICE_N_MEDIUMISTIC",
+   "x": 14687.18,
+   "z": 5928.66,
+   "height": 1694.9,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 49,
+   "pool": 16,
+   "poolIndex": 0,
+   "row": 1267,
+   "name": "MON_FR_YETI_N_WARRIOR",
+   "x": 15783.35,
+   "z": 5353.85,
+   "height": 1699.37,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 50,
+   "pool": 16,
+   "poolIndex": 1,
+   "row": 1267,
+   "name": "MON_FR_YETI_N_WARRIOR",
+   "x": 15783.35,
+   "z": 5353.85,
+   "height": 1699.37,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 51,
+   "pool": 16,
+   "poolIndex": 2,
+   "row": 1268,
+   "name": "MON_FR_YETI_N_WIZARD",
+   "x": 15783.35,
+   "z": 5353.85,
+   "height": 1699.37,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 52,
+   "pool": 17,
+   "poolIndex": 0,
+   "row": 1267,
+   "name": "MON_FR_YETI_N_WARRIOR",
+   "x": 16043.71,
+   "z": 6949.04,
+   "height": 1871.73,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 53,
+   "pool": 17,
+   "poolIndex": 1,
+   "row": 1267,
+   "name": "MON_FR_YETI_N_WARRIOR",
+   "x": 16043.71,
+   "z": 6949.04,
+   "height": 1871.73,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 54,
+   "pool": 17,
+   "poolIndex": 2,
+   "row": 1267,
+   "name": "MON_FR_YETI_N_WARRIOR",
+   "x": 16043.71,
+   "z": 6949.04,
+   "height": 1871.73,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 55,
+   "pool": 17,
+   "poolIndex": 3,
+   "row": 1268,
+   "name": "MON_FR_YETI_N_WIZARD",
+   "x": 16043.71,
+   "z": 6949.04,
+   "height": 1871.73,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 56,
+   "pool": 18,
+   "poolIndex": 0,
+   "row": 1267,
+   "name": "MON_FR_YETI_N_WARRIOR",
+   "x": 15061.8,
+   "z": 4202.61,
+   "height": 1693.5,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 57,
+   "pool": 18,
+   "poolIndex": 1,
+   "row": 1259,
+   "name": "MON_FR_HOICE_N_HUNTER",
+   "x": 15061.8,
+   "z": 4202.61,
+   "height": 1693.5,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 58,
+   "pool": 18,
+   "poolIndex": 2,
+   "row": 1260,
+   "name": "MON_FR_HOICE_N_MEDIUMISTIC",
+   "x": 15061.8,
+   "z": 4202.61,
+   "height": 1693.5,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 59,
+   "pool": 18,
+   "poolIndex": 3,
+   "row": 1267,
+   "name": "MON_FR_YETI_N_WARRIOR",
+   "x": 15061.8,
+   "z": 4202.61,
+   "height": 1693.5,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 60,
+   "pool": 19,
+   "poolIndex": 0,
+   "row": 1268,
+   "name": "MON_FR_YETI_N_WIZARD",
+   "x": 13441.99,
+   "z": 2175.5,
+   "height": 1031.77,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 61,
+   "pool": 19,
+   "poolIndex": 1,
+   "row": 1267,
+   "name": "MON_FR_YETI_N_WARRIOR",
+   "x": 13441.99,
+   "z": 2175.5,
+   "height": 1031.77,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 62,
+   "pool": 19,
+   "poolIndex": 2,
+   "row": 1267,
+   "name": "MON_FR_YETI_N_WARRIOR",
+   "x": 13441.99,
+   "z": 2175.5,
+   "height": 1031.77,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 63,
+   "pool": 20,
+   "poolIndex": 0,
+   "row": 1258,
+   "name": "MON_FR_HOICE_N_WARRIOR",
+   "x": 12301.49,
+   "z": 2396.68,
+   "height": 1069.59,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 64,
+   "pool": 20,
+   "poolIndex": 1,
+   "row": 1268,
+   "name": "MON_FR_YETI_N_WIZARD",
+   "x": 12301.49,
+   "z": 2396.68,
+   "height": 1069.59,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 65,
+   "pool": 20,
+   "poolIndex": 2,
+   "row": 1260,
+   "name": "MON_FR_HOICE_N_MEDIUMISTIC",
+   "x": 12301.49,
+   "z": 2396.68,
+   "height": 1069.59,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 66,
+   "pool": 20,
+   "poolIndex": 3,
+   "row": 1267,
+   "name": "MON_FR_YETI_N_WARRIOR",
+   "x": 12301.49,
+   "z": 2396.68,
+   "height": 1069.59,
+   "radius": 1000.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 818,
+   "mifRow": 818,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 5.0,
+   "x": 1435.0,
+   "y": 638.0,
+   "z": 10262.0,
+   "worldId": 101,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  },
+  {
+   "seq": 1,
+   "row": 818,
+   "mifRow": 818,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 355.0,
+   "x": 17208.0,
+   "y": 2035.0,
+   "z": 9720.0,
+   "worldId": 102,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  }
+ ]
+}

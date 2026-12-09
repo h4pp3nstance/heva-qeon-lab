@@ -1,0 +1,90 @@
+{
+ "source": {
+  "mif": "ground/pirke/pi_laboratory_god_03/pi_si_ancientdragon.mif",
+  "mifSha256": "f9533ffecc0f64ac144b568425564a16afc3e227759ee52ada0f66d6f352bd97",
+  "zone": "Pi_Si_ancientdragon",
+  "zoneRow": 231,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [
+  {
+   "seq": 0,
+   "templateIndex": 2202,
+   "name": "NPC_PI_PARASIEL01_N_DRANGON",
+   "key": "None_Key",
+   "x": 14946.0,
+   "z": 25987.0,
+   "unusedField": 278.0,
+   "height": 6891.84,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 1,
+   "templateIndex": 2203,
+   "name": "NPC_PI_URANOS_N_DRANGON",
+   "key": "None_Key",
+   "x": 14005.0,
+   "z": 25826.0,
+   "unusedField": 278.0,
+   "height": 6891.84,
+   "headingDegrees": 144.0
+  },
+  {
+   "seq": 2,
+   "templateIndex": 2204,
+   "name": "NPC_PI_RGVEDA_N_DRANGON",
+   "key": "None_Key",
+   "x": 15836.0,
+   "z": 25714.0,
+   "unusedField": 278.0,
+   "height": 6891.84,
+   "headingDegrees": 215.0
+  },
+  {
+   "seq": 3,
+   "templateIndex": 2205,
+   "name": "NPC_PI_TRVEDA_N_DRANGON",
+   "key": "None_Key",
+   "x": 13860.0,
+   "z": 24748.0,
+   "unusedField": 278.0,
+   "height": 6891.84,
+   "headingDegrees": 95.0
+  },
+  {
+   "seq": 4,
+   "templateIndex": 2199,
+   "name": "NPC_PI_PATRIA_N_DRANGON",
+   "key": "None_Key",
+   "x": 16035.0,
+   "z": 24731.0,
+   "unusedField": 278.0,
+   "height": 6891.84,
+   "headingDegrees": 272.0
+  }
+ ],
+ "mobs": [],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 751,
+   "mifRow": 751,
+   "name": "BG_gate_ff_PURPLE_01",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 15590.0,
+   "y": 6505.0,
+   "z": 21271.0,
+   "worldId": 101,
+   "clientComment": "배경포탈위치_필드바닥_보라색",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": ""
+  }
+ ]
+}

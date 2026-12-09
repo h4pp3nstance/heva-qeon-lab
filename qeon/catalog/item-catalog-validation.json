@@ -1,0 +1,140 @@
+{
+ "run": "qeon/artifacts/item-catalog-01",
+ "cases": [
+  {
+   "type": 4,
+   "content": 1,
+   "expected_name": "cu_HPPotion_Small",
+   "live_name": "CU_HPPOTION_SMALL",
+   "name_matches": true,
+   "expected_cash": 0,
+   "live_cash": 0,
+   "cash_matches": true,
+   "basis": "heva_itemetc.xtb row 1; lab fallback item (4:1)"
+  },
+  {
+   "type": 4,
+   "content": 21,
+   "expected_name": "cu_MPPotion_Small",
+   "live_name": "CU_MPPOTION_SMALL",
+   "name_matches": true,
+   "expected_cash": 0,
+   "live_cash": 0,
+   "cash_matches": true,
+   "basis": "heva_itemetc.xtb row 21"
+  },
+  {
+   "type": 4,
+   "content": 131,
+   "expected_name": "bg_ShabbyBag",
+   "live_name": "BG_SHABBYBAG",
+   "name_matches": true,
+   "expected_cash": 0,
+   "live_cash": 0,
+   "cash_matches": true,
+   "basis": "heva_itemetc.xtb row 131; live byte +0x16 = 0 confirms the task's expectation of cash=1 does NOT hold; the client's own flag decides"
+  },
+  {
+   "type": 4,
+   "content": 619,
+   "expected_name": "CASH_Bag2_etc",
+   "live_name": "CASH_BAG2_ETC",
+   "name_matches": true,
+   "expected_cash": 1,
+   "live_cash": 1,
+   "cash_matches": true,
+   "basis": "user purchase replay interactive-20261017-222911 (cash slot 3)"
+  },
+  {
+   "type": 3,
+   "content": 1131,
+   "expected_name": "CASH_Avatar_body_panda_T2",
+   "live_name": "CASH_AVATAR_BODY_PANDA_T2",
+   "name_matches": true,
+   "expected_cash": 1,
+   "live_cash": 1,
+   "cash_matches": true,
+   "basis": "user purchase replay interactive-20261017-222911 (cash slot 2)"
+  },
+  {
+   "type": 4,
+   "content": 394,
+   "expected_name": "Gb_GoldenMarble_C",
+   "live_name": "GB_GOLDENMARBLE_C",
+   "name_matches": true,
+   "expected_cash": 1,
+   "live_cash": 1,
+   "cash_matches": true,
+   "basis": "live row, GB_ prefix without CASH_"
+  }
+ ],
+ "failures": [],
+ "cash_prefix": {
+  "cash=0": {
+   "count": 3,
+   "sample": [
+    {
+     "type": 4,
+     "content": 591,
+     "name": "CASH_SKILLPIONTBOOK_ETC"
+    },
+    {
+     "type": 4,
+     "content": 595,
+     "name": "CASH_PACK_ITEM2_ETC"
+    },
+    {
+     "type": 4,
+     "content": 596,
+     "name": "CASH_PACK_ITEM1_ETC"
+    }
+   ]
+  },
+  "cash=1": {
+   "count": 892,
+   "sample": [
+    {
+     "type": 3,
+     "content": 3,
+     "name": "CASH_AVATAR_HELMET_FAIRYM"
+    },
+    {
+     "type": 3,
+     "content": 4,
+     "name": "CASH_AVATAR_TOP_FAIRYM"
+    },
+    {
+     "type": 3,
+     "content": 5,
+     "name": "CASH_AVATAR_HAND_FAIRYM"
+    },
+    {
+     "type": 3,
+     "content": 6,
+     "name": "CASH_AVATAR_SHOES_FAIRYM"
+    },
+    {
+     "type": 3,
+     "content": 7,
+     "name": "CASH_AVATAR_BACK_FAIRYWING"
+    },
+    {
+     "type": 3,
+     "content": 10,
+     "name": "CASH_AVATAR_HELMET_PIRATEM"
+    },
+    {
+     "type": 3,
+     "content": 11,
+     "name": "CASH_AVATAR_BODY_PIRATEM"
+    },
+    {
+     "type": 3,
+     "content": 12,
+     "name": "CASH_AVATAR_HAND_PIRATEM"
+    }
+   ]
+  }
+ },
+ "note": "Names are compared case-insensitively: the live table stores identity names upper-cased while extracted XTB keeps the authored case."
+}

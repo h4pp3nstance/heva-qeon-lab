@@ -1,0 +1,3832 @@
+{
+ "source": {
+  "mif": "ground/ahkin/ahkin_sandstorm_west/ahkin_sandstorm_west.mif",
+  "mifSha256": "0ff2b4ebbb10b7898e9251f7e2baccc09fdea9b6d1c1358854f28c7e5f4a9cb3",
+  "zone": "Ahkin_SandStorm_west",
+  "zoneRow": 45,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [
+  {
+   "seq": 0,
+   "templateIndex": 2506,
+   "name": "FOX_SHOP01_1",
+   "key": "None_Key",
+   "x": 31472.0,
+   "z": 5454.0,
+   "unusedField": 67.0,
+   "height": 531.67,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 1,
+   "templateIndex": 2428,
+   "name": "NPC_AH_QUESTBOARD_N_SANDSTORM2",
+   "key": "None_Key",
+   "x": 32404.0,
+   "z": 5574.0,
+   "unusedField": 67.0,
+   "height": 535.24,
+   "headingDegrees": 191.0
+  },
+  {
+   "seq": 2,
+   "templateIndex": 2418,
+   "name": "NPC_AH_KAI_N_SANDSTORM2",
+   "key": "None_Key",
+   "x": 32851.0,
+   "z": 5119.0,
+   "unusedField": 67.0,
+   "height": 524.26,
+   "headingDegrees": 245.0
+  },
+  {
+   "seq": 3,
+   "templateIndex": 2424,
+   "name": "NPC_AH_BALE_N_SANDSTORM2",
+   "key": "None_Key",
+   "x": 32409.0,
+   "z": 3957.0,
+   "unusedField": 67.0,
+   "height": 543.02,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 4,
+   "templateIndex": 2520,
+   "name": "NPC_AH_AMIR_N_N",
+   "key": "None_Key",
+   "x": 11888.0,
+   "z": 4643.0,
+   "unusedField": 130.0,
+   "height": 1622.27,
+   "headingDegrees": 198.0
+  },
+  {
+   "seq": 5,
+   "templateIndex": 3257,
+   "name": "BG_EAGLE01_FLY",
+   "key": "None_Key",
+   "x": 7940.0,
+   "z": 4101.0,
+   "unusedField": 75.0,
+   "height": 1834.97,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 6,
+   "templateIndex": 3257,
+   "name": "BG_EAGLE01_FLY",
+   "key": "None_Key",
+   "x": 13270.0,
+   "z": 11561.0,
+   "unusedField": 72.0,
+   "height": 1515.04,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 7,
+   "templateIndex": 2415,
+   "name": "NPC_AH_TRUTHTRAVLER_N_N",
+   "key": "None_Key",
+   "x": 21035.0,
+   "z": 10804.0,
+   "unusedField": 88.0,
+   "height": 1322.06,
+   "headingDegrees": 197.0
+  },
+  {
+   "seq": 8,
+   "templateIndex": 3185,
+   "name": "MON_AH_CHINAWARE_N_QUEST",
+   "key": "None_Key",
+   "x": 18519.0,
+   "z": 10915.0,
+   "unusedField": 56.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 9,
+   "templateIndex": 3185,
+   "name": "MON_AH_CHINAWARE_N_QUEST",
+   "key": "None_Key",
+   "x": 18590.0,
+   "z": 10856.0,
+   "unusedField": 55.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 10,
+   "templateIndex": 3185,
+   "name": "MON_AH_CHINAWARE_N_QUEST",
+   "key": "None_Key",
+   "x": 17747.0,
+   "z": 9446.0,
+   "unusedField": 55.0,
+   "height": 1258.85,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 11,
+   "templateIndex": 3185,
+   "name": "MON_AH_CHINAWARE_N_QUEST",
+   "key": "None_Key",
+   "x": 15671.0,
+   "z": 7947.0,
+   "unusedField": 15.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 12,
+   "templateIndex": 3185,
+   "name": "MON_AH_CHINAWARE_N_QUEST",
+   "key": "None_Key",
+   "x": 5869.0,
+   "z": 3397.0,
+   "unusedField": 42.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 13,
+   "templateIndex": 3185,
+   "name": "MON_AH_CHINAWARE_N_QUEST",
+   "key": "None_Key",
+   "x": 2578.0,
+   "z": 7193.0,
+   "unusedField": 17.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 14,
+   "templateIndex": 3185,
+   "name": "MON_AH_CHINAWARE_N_QUEST",
+   "key": "None_Key",
+   "x": 3100.0,
+   "z": 11049.0,
+   "unusedField": 4.0,
+   "height": 1258.84,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 15,
+   "templateIndex": 3185,
+   "name": "MON_AH_CHINAWARE_N_QUEST",
+   "key": "None_Key",
+   "x": 2607.0,
+   "z": 7284.0,
+   "unusedField": 17.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 16,
+   "templateIndex": 3185,
+   "name": "MON_AH_CHINAWARE_N_QUEST",
+   "key": "None_Key",
+   "x": 2530.0,
+   "z": 7553.0,
+   "unusedField": 17.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 17,
+   "templateIndex": 3185,
+   "name": "MON_AH_CHINAWARE_N_QUEST",
+   "key": "None_Key",
+   "x": 3071.0,
+   "z": 11155.0,
+   "unusedField": 4.0,
+   "height": 1258.85,
+   "headingDegrees": 181.0
+  },
+  {
+   "seq": 18,
+   "templateIndex": 3185,
+   "name": "MON_AH_CHINAWARE_N_QUEST",
+   "key": "None_Key",
+   "x": 2676.0,
+   "z": 7199.0,
+   "unusedField": 17.0,
+   "height": 1258.84,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 19,
+   "templateIndex": 3185,
+   "name": "MON_AH_CHINAWARE_N_QUEST",
+   "key": "None_Key",
+   "x": 15772.0,
+   "z": 7924.0,
+   "unusedField": 15.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 20,
+   "templateIndex": 3185,
+   "name": "MON_AH_CHINAWARE_N_QUEST",
+   "key": "None_Key",
+   "x": 18523.0,
+   "z": 11207.0,
+   "unusedField": 26.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 21,
+   "templateIndex": 3185,
+   "name": "MON_AH_CHINAWARE_N_QUEST",
+   "key": "None_Key",
+   "x": 4500.0,
+   "z": 6309.0,
+   "unusedField": 17.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 22,
+   "templateIndex": 2416,
+   "name": "NPC_AH_BAIN_N_N",
+   "key": "None_Key",
+   "x": 6089.0,
+   "z": 10309.0,
+   "unusedField": 57.0,
+   "height": 1228.53,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 23,
+   "templateIndex": 112,
+   "name": "MON_AH_ROHAMU_N_SANDMAN",
+   "key": "None_Key",
+   "x": 7966.0,
+   "z": 4671.0,
+   "unusedField": 75.0,
+   "height": 1834.97,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 24,
+   "templateIndex": 2425,
+   "name": "NPC_AH_BENSAMIN_N_SANDSTORM2",
+   "key": "None_Key",
+   "x": 12575.0,
+   "z": 12392.0,
+   "unusedField": 72.0,
+   "height": 1515.04,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 25,
+   "templateIndex": 2692,
+   "name": "NPC_AH_HADIS_N_SPFORCES",
+   "key": "None_Key",
+   "x": 13361.0,
+   "z": 12322.0,
+   "unusedField": 72.0,
+   "height": 1515.04,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 26,
+   "templateIndex": 2414,
+   "name": "NPC_AH_PUPLEFLAG_N_N",
+   "key": "None_Key",
+   "x": 12961.0,
+   "z": 12466.0,
+   "unusedField": 72.0,
+   "height": 1515.04,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 27,
+   "templateIndex": 3327,
+   "name": "MON_WO_SMALL_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 4183.0,
+   "z": 14806.0,
+   "unusedField": 1.0,
+   "height": 1258.85,
+   "headingDegrees": 205.0
+  },
+  {
+   "seq": 28,
+   "templateIndex": 3327,
+   "name": "MON_WO_SMALL_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 4057.0,
+   "z": 14825.0,
+   "unusedField": 1.0,
+   "height": 1258.85,
+   "headingDegrees": 142.0
+  },
+  {
+   "seq": 29,
+   "templateIndex": 3328,
+   "name": "MON_WO_MEDIUM_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 7177.0,
+   "z": 13060.0,
+   "unusedField": 31.0,
+   "height": 1258.85,
+   "headingDegrees": 155.0
+  },
+  {
+   "seq": 30,
+   "templateIndex": 3327,
+   "name": "MON_WO_SMALL_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 7038.0,
+   "z": 13020.0,
+   "unusedField": 8.0,
+   "height": 1258.85,
+   "headingDegrees": 178.0
+  },
+  {
+   "seq": 31,
+   "templateIndex": 3327,
+   "name": "MON_WO_SMALL_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 7327.0,
+   "z": 12988.0,
+   "unusedField": 31.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 32,
+   "templateIndex": 3327,
+   "name": "MON_WO_SMALL_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 2938.0,
+   "z": 9121.0,
+   "unusedField": 18.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 33,
+   "templateIndex": 3328,
+   "name": "MON_WO_MEDIUM_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 2846.0,
+   "z": 9291.0,
+   "unusedField": 74.0,
+   "height": 1258.85,
+   "headingDegrees": 204.0
+  },
+  {
+   "seq": 34,
+   "templateIndex": 3327,
+   "name": "MON_WO_SMALL_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 3016.0,
+   "z": 9301.0,
+   "unusedField": 18.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 35,
+   "templateIndex": 3329,
+   "name": "MON_WO_LARGE_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 4850.0,
+   "z": 4546.0,
+   "unusedField": 122.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 36,
+   "templateIndex": 3328,
+   "name": "MON_WO_MEDIUM_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 4880.0,
+   "z": 4334.0,
+   "unusedField": 11.0,
+   "height": 1258.85,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 37,
+   "templateIndex": 3328,
+   "name": "MON_WO_MEDIUM_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 9407.0,
+   "z": 5204.0,
+   "unusedField": 80.0,
+   "height": 1567.98,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 38,
+   "templateIndex": 3327,
+   "name": "MON_WO_SMALL_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 9551.0,
+   "z": 5256.0,
+   "unusedField": 80.0,
+   "height": 1552.74,
+   "headingDegrees": 164.0
+  },
+  {
+   "seq": 39,
+   "templateIndex": 3327,
+   "name": "MON_WO_SMALL_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 14994.0,
+   "z": 7951.0,
+   "unusedField": 27.0,
+   "height": 1258.85,
+   "headingDegrees": 115.0
+  },
+  {
+   "seq": 40,
+   "templateIndex": 3327,
+   "name": "MON_WO_SMALL_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 15316.0,
+   "z": 8109.0,
+   "unusedField": 13.0,
+   "height": 1258.85,
+   "headingDegrees": 200.0
+  },
+  {
+   "seq": 41,
+   "templateIndex": 3327,
+   "name": "MON_WO_SMALL_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 19498.0,
+   "z": 10808.0,
+   "unusedField": 85.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 42,
+   "templateIndex": 3328,
+   "name": "MON_WO_MEDIUM_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 19649.0,
+   "z": 10764.0,
+   "unusedField": 85.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 43,
+   "templateIndex": 3327,
+   "name": "MON_WO_SMALL_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 19797.0,
+   "z": 10763.0,
+   "unusedField": 85.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 44,
+   "templateIndex": 3327,
+   "name": "MON_WO_SMALL_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 22602.0,
+   "z": 12252.0,
+   "unusedField": 87.0,
+   "height": 1258.85,
+   "headingDegrees": 178.0
+  },
+  {
+   "seq": 45,
+   "templateIndex": 3328,
+   "name": "MON_WO_MEDIUM_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 22481.0,
+   "z": 12363.0,
+   "unusedField": 87.0,
+   "height": 1258.85,
+   "headingDegrees": 211.0
+  },
+  {
+   "seq": 46,
+   "templateIndex": 3329,
+   "name": "MON_WO_LARGE_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 19427.0,
+   "z": 13266.0,
+   "unusedField": 16.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 47,
+   "templateIndex": 3327,
+   "name": "MON_WO_SMALL_BOX_N_PART6",
+   "key": "None_Key",
+   "x": 19275.0,
+   "z": 13223.0,
+   "unusedField": 16.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 48,
+   "templateIndex": 3281,
+   "name": "NPC_N_MINERAL_N_PART6",
+   "key": "None_Key",
+   "x": 1725.0,
+   "z": 12052.0,
+   "unusedField": 6.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 49,
+   "templateIndex": 3281,
+   "name": "NPC_N_MINERAL_N_PART6",
+   "key": "None_Key",
+   "x": 4488.0,
+   "z": 8825.0,
+   "unusedField": 18.0,
+   "height": 1309.48,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 50,
+   "templateIndex": 3281,
+   "name": "NPC_N_MINERAL_N_PART6",
+   "key": "None_Key",
+   "x": 13641.0,
+   "z": 9732.0,
+   "unusedField": 38.0,
+   "height": 1258.85,
+   "headingDegrees": 179.0
+  },
+  {
+   "seq": 51,
+   "templateIndex": 3281,
+   "name": "NPC_N_MINERAL_N_PART6",
+   "key": "None_Key",
+   "x": 8510.0,
+   "z": 12073.0,
+   "unusedField": 12.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 52,
+   "templateIndex": 3281,
+   "name": "NPC_N_MINERAL_N_PART6",
+   "key": "None_Key",
+   "x": 21552.0,
+   "z": 13757.0,
+   "unusedField": 92.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 53,
+   "templateIndex": 3282,
+   "name": "NPC_N_WOOD_N_PART6",
+   "key": "None_Key",
+   "x": 5201.0,
+   "z": 10346.0,
+   "unusedField": 3.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 54,
+   "templateIndex": 3282,
+   "name": "NPC_N_WOOD_N_PART6",
+   "key": "None_Key",
+   "x": 10607.0,
+   "z": 12408.0,
+   "unusedField": 40.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 55,
+   "templateIndex": 3282,
+   "name": "NPC_N_WOOD_N_PART6",
+   "key": "None_Key",
+   "x": 3828.0,
+   "z": 7135.0,
+   "unusedField": 17.0,
+   "height": 1298.22,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 56,
+   "templateIndex": 3282,
+   "name": "NPC_N_WOOD_N_PART6",
+   "key": "None_Key",
+   "x": 13938.0,
+   "z": 5963.0,
+   "unusedField": 48.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 57,
+   "templateIndex": 3282,
+   "name": "NPC_N_WOOD_N_PART6",
+   "key": "None_Key",
+   "x": 24005.0,
+   "z": 12047.0,
+   "unusedField": 93.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 58,
+   "templateIndex": 3282,
+   "name": "NPC_N_WOOD_N_PART6",
+   "key": "None_Key",
+   "x": 17168.0,
+   "z": 11689.0,
+   "unusedField": 26.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 59,
+   "templateIndex": 3281,
+   "name": "NPC_N_MINERAL_N_PART6",
+   "key": "None_Key",
+   "x": 18251.0,
+   "z": 8062.0,
+   "unusedField": 14.0,
+   "height": 1330.2,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 60,
+   "templateIndex": 3281,
+   "name": "NPC_N_MINERAL_N_PART6",
+   "key": "None_Key",
+   "x": 6686.0,
+   "z": 13499.0,
+   "unusedField": 7.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 61,
+   "templateIndex": 3281,
+   "name": "NPC_N_MINERAL_N_PART6",
+   "key": "None_Key",
+   "x": 2642.0,
+   "z": 7054.0,
+   "unusedField": 17.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 62,
+   "templateIndex": 3281,
+   "name": "NPC_N_MINERAL_N_PART6",
+   "key": "None_Key",
+   "x": 7490.0,
+   "z": 3967.0,
+   "unusedField": 75.0,
+   "height": 1593.38,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 63,
+   "templateIndex": 3282,
+   "name": "NPC_N_WOOD_N_PART6",
+   "key": "None_Key",
+   "x": 18827.0,
+   "z": 10803.0,
+   "unusedField": 55.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 64,
+   "templateIndex": 3282,
+   "name": "NPC_N_WOOD_N_PART6",
+   "key": "None_Key",
+   "x": 10540.0,
+   "z": 8501.0,
+   "unusedField": 19.0,
+   "height": 1391.04,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 65,
+   "templateIndex": 3282,
+   "name": "NPC_N_WOOD_N_PART6",
+   "key": "None_Key",
+   "x": 2892.0,
+   "z": 9728.0,
+   "unusedField": 74.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 66,
+   "templateIndex": 3282,
+   "name": "NPC_N_WOOD_N_PART6",
+   "key": "None_Key",
+   "x": 2001.0,
+   "z": 13377.0,
+   "unusedField": 5.0,
+   "height": 1258.85,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 67,
+   "templateIndex": 111,
+   "name": "TORNADO_01",
+   "key": "None_Key",
+   "x": 8294.0,
+   "z": 4689.0,
+   "unusedField": 75.0,
+   "height": 1834.97,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 68,
+   "templateIndex": 111,
+   "name": "TORNADO_01",
+   "key": "None_Key",
+   "x": 7638.0,
+   "z": 4706.0,
+   "unusedField": 75.0,
+   "height": 1834.97,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 69,
+   "templateIndex": 111,
+   "name": "TORNADO_01",
+   "key": "None_Key",
+   "x": 8183.0,
+   "z": 4372.0,
+   "unusedField": 75.0,
+   "height": 1834.97,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 70,
+   "templateIndex": 111,
+   "name": "TORNADO_01",
+   "key": "None_Key",
+   "x": 7782.0,
+   "z": 4407.0,
+   "unusedField": 75.0,
+   "height": 1834.97,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 71,
+   "templateIndex": 1045,
+   "name": "MON_N_TREASURE_BOX_N_LEVEL30",
+   "key": "None_Key",
+   "x": 8483.0,
+   "z": 5148.0,
+   "unusedField": 117.0,
+   "height": 2259.23,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 72,
+   "templateIndex": 1563,
+   "name": "MON_AH_FIELDBOSS_ROHAMU",
+   "key": "NPC_FIELDBOSS_ROHAMU",
+   "x": 21061.0,
+   "z": 13330.0,
+   "unusedField": 128.0,
+   "height": 1258.85,
+   "headingDegrees": 171.0
+  }
+ ],
+ "mobs": [
+  {
+   "seq": 0,
+   "pool": 0,
+   "poolIndex": 0,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 4730.9,
+   "z": 13997.76,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 1,
+   "pool": 0,
+   "poolIndex": 1,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 4730.9,
+   "z": 13997.76,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 2,
+   "pool": 0,
+   "poolIndex": 2,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 4730.9,
+   "z": 13997.76,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 3,
+   "pool": 1,
+   "poolIndex": 0,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 2552.49,
+   "z": 11191.32,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 4,
+   "pool": 1,
+   "poolIndex": 1,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 2552.49,
+   "z": 11191.32,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 5,
+   "pool": 1,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 2552.49,
+   "z": 11191.32,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 6,
+   "pool": 2,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 3784.58,
+   "z": 9978.34,
+   "height": 1258.85,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    12
+   ]
+  },
+  {
+   "seq": 7,
+   "pool": 2,
+   "poolIndex": 1,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 3784.58,
+   "z": 9978.34,
+   "height": 1258.85,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    12
+   ]
+  },
+  {
+   "seq": 8,
+   "pool": 2,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 3784.58,
+   "z": 9978.34,
+   "height": 1258.85,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    12
+   ]
+  },
+  {
+   "seq": 9,
+   "pool": 2,
+   "poolIndex": 3,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 3784.58,
+   "z": 9978.34,
+   "height": 1258.85,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    12
+   ]
+  },
+  {
+   "seq": 10,
+   "pool": 3,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 4554.27,
+   "z": 9811.25,
+   "height": 1258.85,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 11,
+   "pool": 3,
+   "poolIndex": 1,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 4554.27,
+   "z": 9811.25,
+   "height": 1258.85,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 12,
+   "pool": 3,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 4554.27,
+   "z": 9811.25,
+   "height": 1258.85,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 13,
+   "pool": 3,
+   "poolIndex": 3,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 4554.27,
+   "z": 9811.25,
+   "height": 1258.85,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 14,
+   "pool": 4,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 4926.02,
+   "z": 8300.66,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 15,
+   "pool": 4,
+   "poolIndex": 1,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 4926.02,
+   "z": 8300.66,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 16,
+   "pool": 4,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 4926.02,
+   "z": 8300.66,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 17,
+   "pool": 4,
+   "poolIndex": 3,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 4926.02,
+   "z": 8300.66,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 18,
+   "pool": 5,
+   "poolIndex": 0,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 4771.11,
+   "z": 7818.11,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 19,
+   "pool": 5,
+   "poolIndex": 1,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 4771.11,
+   "z": 7818.11,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 20,
+   "pool": 5,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 4771.11,
+   "z": 7818.11,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 21,
+   "pool": 5,
+   "poolIndex": 3,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 4771.11,
+   "z": 7818.11,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 22,
+   "pool": 6,
+   "poolIndex": 0,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 3920.17,
+   "z": 6764.35,
+   "height": 1258.85,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 23,
+   "pool": 6,
+   "poolIndex": 1,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 3920.17,
+   "z": 6764.35,
+   "height": 1258.85,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 24,
+   "pool": 6,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 3920.17,
+   "z": 6764.35,
+   "height": 1258.85,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 25,
+   "pool": 6,
+   "poolIndex": 3,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 3920.17,
+   "z": 6764.35,
+   "height": 1258.85,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 26,
+   "pool": 6,
+   "poolIndex": 4,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 3920.17,
+   "z": 6764.35,
+   "height": 1258.85,
+   "radius": 900.0,
+   "extra": [
+    1,
+    100,
+    18
+   ]
+  },
+  {
+   "seq": 27,
+   "pool": 7,
+   "poolIndex": 0,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 6162.17,
+   "z": 2607.37,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 28,
+   "pool": 7,
+   "poolIndex": 1,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 6162.17,
+   "z": 2607.37,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 29,
+   "pool": 7,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 6162.17,
+   "z": 2607.37,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 30,
+   "pool": 8,
+   "poolIndex": 0,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 7615.78,
+   "z": 2381.3,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 31,
+   "pool": 8,
+   "poolIndex": 1,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 7615.78,
+   "z": 2381.3,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 32,
+   "pool": 8,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 7615.78,
+   "z": 2381.3,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 33,
+   "pool": 9,
+   "poolIndex": 0,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 8084.48,
+   "z": 2437.52,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 34,
+   "pool": 9,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 8084.48,
+   "z": 2437.52,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 35,
+   "pool": 9,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 8084.48,
+   "z": 2437.52,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 36,
+   "pool": 10,
+   "poolIndex": 0,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 9527.75,
+   "z": 3106.41,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 37,
+   "pool": 10,
+   "poolIndex": 1,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 9527.75,
+   "z": 3106.41,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 38,
+   "pool": 10,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 9527.75,
+   "z": 3106.41,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 39,
+   "pool": 11,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 9633.6,
+   "z": 4434.96,
+   "height": 1586.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 40,
+   "pool": 11,
+   "poolIndex": 1,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 9633.6,
+   "z": 4434.96,
+   "height": 1586.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 41,
+   "pool": 11,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 9633.6,
+   "z": 4434.96,
+   "height": 1586.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 42,
+   "pool": 12,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 5963.5,
+   "z": 4042.7,
+   "height": 1593.38,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 43,
+   "pool": 12,
+   "poolIndex": 1,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 5963.5,
+   "z": 4042.7,
+   "height": 1593.38,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 44,
+   "pool": 13,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 6389.92,
+   "z": 3818.95,
+   "height": 1593.38,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 45,
+   "pool": 13,
+   "poolIndex": 1,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 6389.92,
+   "z": 3818.95,
+   "height": 1593.38,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 46,
+   "pool": 13,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 6389.92,
+   "z": 3818.95,
+   "height": 1593.38,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 47,
+   "pool": 14,
+   "poolIndex": 0,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 12354.37,
+   "z": 3927.76,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 48,
+   "pool": 14,
+   "poolIndex": 1,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 12354.37,
+   "z": 3927.76,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 49,
+   "pool": 14,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 12354.37,
+   "z": 3927.76,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 50,
+   "pool": 15,
+   "poolIndex": 0,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 14146.54,
+   "z": 5534.19,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 51,
+   "pool": 15,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 14146.54,
+   "z": 5534.19,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 52,
+   "pool": 15,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 14146.54,
+   "z": 5534.19,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 53,
+   "pool": 16,
+   "poolIndex": 0,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 9692.9,
+   "z": 11451.75,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 54,
+   "pool": 16,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 9692.9,
+   "z": 11451.75,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 55,
+   "pool": 16,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 9692.9,
+   "z": 11451.75,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 56,
+   "pool": 17,
+   "poolIndex": 0,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 7446.3,
+   "z": 9835.54,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 57,
+   "pool": 17,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 7446.3,
+   "z": 9835.54,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 58,
+   "pool": 17,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 7446.3,
+   "z": 9835.54,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 59,
+   "pool": 18,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 15229.8,
+   "z": 11598.0,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 60,
+   "pool": 18,
+   "poolIndex": 1,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 15229.8,
+   "z": 11598.0,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 61,
+   "pool": 18,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 15229.8,
+   "z": 11598.0,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 62,
+   "pool": 19,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 16760.89,
+   "z": 10880.7,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 63,
+   "pool": 19,
+   "poolIndex": 1,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 16760.89,
+   "z": 10880.7,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 64,
+   "pool": 19,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 16760.89,
+   "z": 10880.7,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 65,
+   "pool": 19,
+   "poolIndex": 3,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 16760.89,
+   "z": 10880.7,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 66,
+   "pool": 20,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 18185.3,
+   "z": 11809.0,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 67,
+   "pool": 20,
+   "poolIndex": 1,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 18185.3,
+   "z": 11809.0,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 68,
+   "pool": 20,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 18185.3,
+   "z": 11809.0,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 69,
+   "pool": 21,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 11802.89,
+   "z": 8970.18,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 70,
+   "pool": 21,
+   "poolIndex": 1,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 11802.89,
+   "z": 8970.18,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 71,
+   "pool": 21,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 11802.89,
+   "z": 8970.18,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 72,
+   "pool": 22,
+   "poolIndex": 0,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 13308.57,
+   "z": 9269.89,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 73,
+   "pool": 22,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 13308.57,
+   "z": 9269.89,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 74,
+   "pool": 22,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 13308.57,
+   "z": 9269.89,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 75,
+   "pool": 23,
+   "poolIndex": 0,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 14533.54,
+   "z": 7594.32,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 76,
+   "pool": 23,
+   "poolIndex": 1,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 14533.54,
+   "z": 7594.32,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 77,
+   "pool": 23,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 14533.54,
+   "z": 7594.32,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 78,
+   "pool": 24,
+   "poolIndex": 0,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 16301.71,
+   "z": 8220.43,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 79,
+   "pool": 24,
+   "poolIndex": 1,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 16301.71,
+   "z": 8220.43,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 80,
+   "pool": 24,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 16301.71,
+   "z": 8220.43,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 81,
+   "pool": 25,
+   "poolIndex": 0,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 20787.31,
+   "z": 10295.07,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 82,
+   "pool": 25,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 20787.31,
+   "z": 10295.07,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 83,
+   "pool": 25,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 20787.31,
+   "z": 10295.07,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 84,
+   "pool": 26,
+   "poolIndex": 0,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 22369.02,
+   "z": 10246.25,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 85,
+   "pool": 26,
+   "poolIndex": 1,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 22369.02,
+   "z": 10246.25,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 86,
+   "pool": 26,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 22369.02,
+   "z": 10246.25,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 87,
+   "pool": 27,
+   "poolIndex": 0,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 22963.38,
+   "z": 10312.11,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 88,
+   "pool": 27,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 22963.38,
+   "z": 10312.11,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 89,
+   "pool": 27,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 22963.38,
+   "z": 10312.11,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 90,
+   "pool": 28,
+   "poolIndex": 0,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 2829.92,
+   "z": 14646.28,
+   "height": 1258.85,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 91,
+   "pool": 28,
+   "poolIndex": 1,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 2829.92,
+   "z": 14646.28,
+   "height": 1258.85,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 92,
+   "pool": 29,
+   "poolIndex": 0,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 2383.18,
+   "z": 12120.95,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 93,
+   "pool": 29,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 2383.18,
+   "z": 12120.95,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 94,
+   "pool": 29,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 2383.18,
+   "z": 12120.95,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 95,
+   "pool": 30,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 3460.17,
+   "z": 8233.97,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 96,
+   "pool": 30,
+   "poolIndex": 1,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 3460.17,
+   "z": 8233.97,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 97,
+   "pool": 30,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 3460.17,
+   "z": 8233.97,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 98,
+   "pool": 30,
+   "poolIndex": 3,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 3460.17,
+   "z": 8233.97,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 99,
+   "pool": 31,
+   "poolIndex": 0,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 4140.61,
+   "z": 5012.16,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 100,
+   "pool": 31,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 4140.61,
+   "z": 5012.16,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 101,
+   "pool": 31,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 4140.61,
+   "z": 5012.16,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 102,
+   "pool": 32,
+   "poolIndex": 0,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 4503.0,
+   "z": 4104.47,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 103,
+   "pool": 32,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 4503.0,
+   "z": 4104.47,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 104,
+   "pool": 32,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 4503.0,
+   "z": 4104.47,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 105,
+   "pool": 33,
+   "poolIndex": 0,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 5471.15,
+   "z": 2983.49,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 106,
+   "pool": 33,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 5471.15,
+   "z": 2983.49,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 107,
+   "pool": 34,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 9044.46,
+   "z": 4034.86,
+   "height": 1593.38,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 108,
+   "pool": 34,
+   "poolIndex": 1,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 9044.46,
+   "z": 4034.86,
+   "height": 1593.38,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 109,
+   "pool": 34,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 9044.46,
+   "z": 4034.86,
+   "height": 1593.38,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 110,
+   "pool": 35,
+   "poolIndex": 0,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 13072.26,
+   "z": 4336.73,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 111,
+   "pool": 35,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 13072.26,
+   "z": 4336.73,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 112,
+   "pool": 35,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 13072.26,
+   "z": 4336.73,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 113,
+   "pool": 36,
+   "poolIndex": 0,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 14436.27,
+   "z": 6337.86,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 114,
+   "pool": 36,
+   "poolIndex": 1,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 14436.27,
+   "z": 6337.86,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 115,
+   "pool": 37,
+   "poolIndex": 0,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 14114.21,
+   "z": 9091.42,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 116,
+   "pool": 37,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 14114.21,
+   "z": 9091.42,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 117,
+   "pool": 37,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 14114.21,
+   "z": 9091.42,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 118,
+   "pool": 38,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 11126.82,
+   "z": 8416.2,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 119,
+   "pool": 38,
+   "poolIndex": 1,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 11126.82,
+   "z": 8416.2,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 120,
+   "pool": 38,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 11126.82,
+   "z": 8416.2,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 121,
+   "pool": 38,
+   "poolIndex": 3,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 11126.82,
+   "z": 8416.2,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 122,
+   "pool": 39,
+   "poolIndex": 0,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 20036.53,
+   "z": 10268.11,
+   "height": 1258.88,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 123,
+   "pool": 39,
+   "poolIndex": 1,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 20036.53,
+   "z": 10268.11,
+   "height": 1258.88,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 124,
+   "pool": 39,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 20036.53,
+   "z": 10268.11,
+   "height": 1258.88,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 125,
+   "pool": 40,
+   "poolIndex": 0,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 17129.07,
+   "z": 8006.1,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 126,
+   "pool": 40,
+   "poolIndex": 1,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 17129.07,
+   "z": 8006.1,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 127,
+   "pool": 40,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 17129.07,
+   "z": 8006.1,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 128,
+   "pool": 41,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 18226.94,
+   "z": 9157.38,
+   "height": 1258.86,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 129,
+   "pool": 41,
+   "poolIndex": 1,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 18226.94,
+   "z": 9157.38,
+   "height": 1258.86,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 130,
+   "pool": 41,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 18226.94,
+   "z": 9157.38,
+   "height": 1258.86,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 131,
+   "pool": 42,
+   "poolIndex": 0,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 18135.89,
+   "z": 10215.34,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 132,
+   "pool": 42,
+   "poolIndex": 1,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 18135.89,
+   "z": 10215.34,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 133,
+   "pool": 42,
+   "poolIndex": 2,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 18135.89,
+   "z": 10215.34,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 134,
+   "pool": 43,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 14532.98,
+   "z": 11795.0,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 135,
+   "pool": 43,
+   "poolIndex": 1,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 14532.98,
+   "z": 11795.0,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 136,
+   "pool": 43,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 14532.98,
+   "z": 11795.0,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 137,
+   "pool": 44,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 18863.29,
+   "z": 12387.64,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 138,
+   "pool": 44,
+   "poolIndex": 1,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 18863.29,
+   "z": 12387.64,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 139,
+   "pool": 44,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 18863.29,
+   "z": 12387.64,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 140,
+   "pool": 45,
+   "poolIndex": 0,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 23238.48,
+   "z": 12368.69,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 141,
+   "pool": 45,
+   "poolIndex": 1,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 23238.48,
+   "z": 12368.69,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 142,
+   "pool": 45,
+   "poolIndex": 2,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 23238.48,
+   "z": 12368.69,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 143,
+   "pool": 46,
+   "poolIndex": 0,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 22771.41,
+   "z": 12896.95,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 144,
+   "pool": 46,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 22771.41,
+   "z": 12896.95,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 145,
+   "pool": 46,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 22771.41,
+   "z": 12896.95,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 146,
+   "pool": 47,
+   "poolIndex": 0,
+   "row": 111,
+   "name": "TORNADO_01",
+   "x": 21220.62,
+   "z": 13083.75,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 147,
+   "pool": 47,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 21220.62,
+   "z": 13083.75,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 148,
+   "pool": 47,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 21220.62,
+   "z": 13083.75,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 149,
+   "pool": 48,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 20324.94,
+   "z": 12883.02,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 150,
+   "pool": 48,
+   "poolIndex": 1,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 20324.94,
+   "z": 12883.02,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 151,
+   "pool": 48,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 20324.94,
+   "z": 12883.02,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 152,
+   "pool": 49,
+   "poolIndex": 0,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 10467.6,
+   "z": 11506.23,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 153,
+   "pool": 49,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 10467.6,
+   "z": 11506.23,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 154,
+   "pool": 49,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 10467.6,
+   "z": 11506.23,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 155,
+   "pool": 50,
+   "poolIndex": 0,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 11457.5,
+   "z": 11870.18,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 156,
+   "pool": 50,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 11457.5,
+   "z": 11870.18,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 157,
+   "pool": 51,
+   "poolIndex": 0,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 5446.16,
+   "z": 13653.47,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 158,
+   "pool": 51,
+   "poolIndex": 1,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 5446.16,
+   "z": 13653.47,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 159,
+   "pool": 51,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 5446.16,
+   "z": 13653.47,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 160,
+   "pool": 52,
+   "poolIndex": 0,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 7033.71,
+   "z": 12406.77,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 161,
+   "pool": 52,
+   "poolIndex": 1,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 7033.71,
+   "z": 12406.77,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 162,
+   "pool": 52,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 7033.71,
+   "z": 12406.77,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 163,
+   "pool": 53,
+   "poolIndex": 0,
+   "row": 108,
+   "name": "SANDMAN_01",
+   "x": 7659.6,
+   "z": 11534.55,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 164,
+   "pool": 53,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 7659.6,
+   "z": 11534.55,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 165,
+   "pool": 53,
+   "poolIndex": 2,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 7659.6,
+   "z": 11534.55,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 166,
+   "pool": 54,
+   "poolIndex": 0,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 5597.98,
+   "z": 9724.95,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 167,
+   "pool": 54,
+   "poolIndex": 1,
+   "row": 109,
+   "name": "MEERKATS",
+   "x": 5597.98,
+   "z": 9724.95,
+   "height": 1258.85,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 168,
+   "pool": 55,
+   "poolIndex": 0,
+   "row": 110,
+   "name": "MEERKATS02",
+   "x": 3029.92,
+   "z": 7041.0,
+   "height": 1258.85,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 818,
+   "mifRow": 818,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 2742.0,
+   "y": 1309.0,
+   "z": 15878.0,
+   "worldId": 101,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  },
+  {
+   "seq": 1,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 355.0,
+   "x": 2392.0,
+   "y": 1262.0,
+   "z": 13168.0,
+   "worldId": 102,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 2,
+   "row": 800,
+   "mifRow": 800,
+   "name": "BG_cannon_STORM",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 3157.29,
+   "y": 1340.48,
+   "z": 13764.49,
+   "worldId": 103,
+   "clientComment": "회오리대포",
+   "actionType": 1,
+   "jumpPower": 1000,
+   "collisionMesh": "ground\\Trip\\Device\\BG_cannon\\BG_cannon_BBox.PBM"
+  },
+  {
+   "seq": 3,
+   "row": 800,
+   "mifRow": 800,
+   "name": "BG_cannon_STORM",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 8964.48,
+   "y": 1348.2,
+   "z": 8809.83,
+   "worldId": 104,
+   "clientComment": "회오리대포",
+   "actionType": 1,
+   "jumpPower": 1000,
+   "collisionMesh": "ground\\Trip\\Device\\BG_cannon\\BG_cannon_BBox.PBM"
+  },
+  {
+   "seq": 4,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 9076.16,
+   "y": 1258.84,
+   "z": 8341.43,
+   "worldId": 105,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 5,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 15545.67,
+   "y": 1258.85,
+   "z": 8808.83,
+   "worldId": 106,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 6,
+   "row": 800,
+   "mifRow": 800,
+   "name": "BG_cannon_STORM",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 15127.78,
+   "y": 1347.56,
+   "z": 9178.38,
+   "worldId": 107,
+   "clientComment": "회오리대포",
+   "actionType": 1,
+   "jumpPower": 1000,
+   "collisionMesh": "ground\\Trip\\Device\\BG_cannon\\BG_cannon_BBox.PBM"
+  },
+  {
+   "seq": 7,
+   "row": 844,
+   "mifRow": 844,
+   "name": "BG_tornado_gate_BLUE_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 90.0,
+   "x": 9964.0,
+   "y": 1557.0,
+   "z": 8438.0,
+   "worldId": 108,
+   "clientComment": "회오리_게이트_푸른색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 8,
+   "row": 844,
+   "mifRow": 844,
+   "name": "BG_tornado_gate_BLUE_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 60.0,
+   "x": 30100.0,
+   "y": 832.0,
+   "z": 5881.0,
+   "worldId": 109,
+   "clientComment": "회오리_게이트_푸른색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 9,
+   "row": 550,
+   "mifRow": 550,
+   "name": "BORN_TRAP",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 15.0,
+   "x": 4655.0,
+   "y": 1262.0,
+   "z": 14496.0,
+   "worldId": 110,
+   "clientComment": "살아있는뼈_트랩",
+   "actionType": 1,
+   "jumpPower": 100,
+   "collisionMesh": "ground\\Trip\\trap_born\\born_trap_BBOX.PBM"
+  },
+  {
+   "seq": 10,
+   "row": 550,
+   "mifRow": 550,
+   "name": "BORN_TRAP",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 220.0,
+   "x": 15396.0,
+   "y": 1262.0,
+   "z": 10758.0,
+   "worldId": 111,
+   "clientComment": "살아있는뼈_트랩",
+   "actionType": 1,
+   "jumpPower": 100,
+   "collisionMesh": "ground\\Trip\\trap_born\\born_trap_BBOX.PBM"
+  },
+  {
+   "seq": 11,
+   "row": 550,
+   "mifRow": 550,
+   "name": "BORN_TRAP",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 355.0,
+   "x": 12607.0,
+   "y": 1262.0,
+   "z": 9462.0,
+   "worldId": 112,
+   "clientComment": "살아있는뼈_트랩",
+   "actionType": 1,
+   "jumpPower": 100,
+   "collisionMesh": "ground\\Trip\\trap_born\\born_trap_BBOX.PBM"
+  },
+  {
+   "seq": 12,
+   "row": 500,
+   "mifRow": 500,
+   "name": "OBJ_cactus_t",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 345.0,
+   "x": 11027.0,
+   "y": 1262.0,
+   "z": 12490.0,
+   "worldId": 113,
+   "clientComment": "트랩 선인장",
+   "actionType": 1,
+   "jumpPower": 100,
+   "collisionMesh": "ground\\Trip\\trap_cactus\\trap_cactus_BBox01.PBM"
+  },
+  {
+   "seq": 13,
+   "row": 818,
+   "mifRow": 818,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 0.0,
+   "x": 24796.0,
+   "y": 1302.0,
+   "z": 10248.0,
+   "worldId": 114,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  },
+  {
+   "seq": 14,
+   "row": 800,
+   "mifRow": 800,
+   "name": "BG_cannon_STORM",
+   "key": "Level_0",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 23181.67,
+   "y": 1312.56,
+   "z": 11249.25,
+   "worldId": 115,
+   "clientComment": "회오리대포",
+   "actionType": 1,
+   "jumpPower": 1000,
+   "collisionMesh": "ground\\Trip\\Device\\BG_cannon\\BG_cannon_BBox.PBM"
+  },
+  {
+   "seq": 15,
+   "row": 833,
+   "mifRow": 833,
+   "name": "TG_hand",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 0.0,
+   "x": 23733.0,
+   "y": 1262.0,
+   "z": 10987.0,
+   "worldId": 116,
+   "clientComment": "표적위치 손가락(테스트)",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 16,
+   "row": 935,
+   "mifRow": 935,
+   "name": "BBox_300_50_900",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 0.0,
+   "x": 29860.0,
+   "y": 629.0,
+   "z": 5947.0,
+   "worldId": 117,
+   "clientComment": "막기 바운딩박스BBox_300_50_900",
+   "actionType": 1,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 17,
+   "row": 935,
+   "mifRow": 935,
+   "name": "BBox_300_50_900",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 300.0,
+   "x": 30124.0,
+   "y": 632.0,
+   "z": 6161.0,
+   "worldId": 118,
+   "clientComment": "막기 바운딩박스BBox_300_50_900",
+   "actionType": 1,
+   "jumpPower": null,
+   "collisionMesh": ""
+  }
+ ]
+}

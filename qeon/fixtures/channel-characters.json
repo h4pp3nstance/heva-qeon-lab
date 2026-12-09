@@ -1,0 +1,26 @@
+[
+  {
+    "request_hex": "8cf66e291663a9bd5a425268c829565c7457cc",
+    "request_logical_hex": "0e000300000007091100e8030000",
+    "response_hex": "c1c3086505e425b95ebbb16352c6ab1eb270e95b",
+    "description": "Version -> server-list"
+  },
+  {
+    "request_hex": "ac24af32b474476f7c05879bc181e48e42",
+    "request_logical_hex": "0a000400000001000000",
+    "response_hex": "c1c3006109d735b95ebbb42a1790ea1eb333a176535ca5",
+    "description": "Server 1 -> channel-list"
+  },
+  {
+    "request_hex": "89b33dc32795e32c2d592f549dfb",
+    "request_logical_hex": "0b000a0000000100000001",
+    "request_packet_index": 2,
+    "response_hex": "c3c31861092835c2c3106709d835b95ebbb12b1790ea",
+    "response_logical_frames": ["07001c00000000", "0f0012000000000000000000000000"],
+    "description": "Observed server 1/channel 1 selection -> lab ack and empty character-list",
+    "limitations": [
+      "Two serialized server frames, opcode 0x1c followed by 0x12",
+      "Response generated using existing lab writers with random fields zero; acceptance belongs to runtime evidence"
+    ]
+  }
+]

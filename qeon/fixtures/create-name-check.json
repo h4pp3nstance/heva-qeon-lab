@@ -1,0 +1,25 @@
+[
+  {
+    "request_logical_hex": "0e000300000007091100e8030000",
+    "response_hex": "c1c3086505e425b95ebbb16352c6ab1eb270e95b"
+  },
+  {
+    "request_logical_hex": "0a000400000001000000",
+    "response_hex": "c1c3006109d735b95ebbb42a1790ea1eb333a176535ca5"
+  },
+  {
+    "request_logical_hex": "0b000a0000000100000001",
+    "response_hex": "c2c30861199535b85ebbb1"
+  },
+  {
+    "request_logical_hex": "060012000000",
+    "request_packet_index": 1,
+    "response_hex": "c2c3106709d835b95ebbb12b1790ea"
+  },
+  {
+    "request_logical_hex": "0c0011000000746573746500",
+    "response_hex": "c3c31064097635",
+    "response_logical_hex": "07001100000000",
+    "description": "Check local test name teste, previously used by the comparison lab; acceptance still requires Qeon runtime evidence"
+  }
+]

@@ -1,0 +1,443 @@
+{
+ "source": {
+  "image": "qeon/artifacts/boot-original-04/image.bin",
+  "dispatchByteTable": "0x4d22f6 (byte: opcode -> handler index, 0x63 = unhandled)",
+  "dispatchDwordTable": "0x4d2166 (dword: handler index -> stub address)",
+  "method": "qeon/tools/image_query.py jumptable + disasm (stub jmp target = real handler)"
+ },
+ "note": "S2C opcode -> handler of the Qeon client. The client dispatches through a byte table (0x4d22f6) into a dword table of stub thunks (0x4d2166); each stub is a plain jmp to the real handler, so the map is complete for the 108 opcodes the client answers. 0x33 is the server message/event dispatcher (subtype byte at body+6, jump table 0x4ebb19 for subtypes 0x00..0x10).",
+ "opcodes": {
+  "0x00": {
+   "thunk": "0x4d211a",
+   "handler": null
+  },
+  "0x01": {
+   "thunk": "0x4d2013",
+   "handler": "0x4ebd95"
+  },
+  "0x07": {
+   "thunk": "0x4d1fe3",
+   "handler": "0x4df00e"
+  },
+  "0x0c": {
+   "thunk": "0x4d2125",
+   "handler": "0x4d8f45"
+  },
+  "0x0d": {
+   "thunk": "0x4d1e7b",
+   "handler": "0x4e1c08"
+  },
+  "0x10": {
+   "thunk": "0x4d202b",
+   "handler": "0x4df197"
+  },
+  "0x11": {
+   "thunk": "0x4d2159",
+   "handler": "0x4dd9d9"
+  },
+  "0x15": {
+   "thunk": "0x4d202b",
+   "handler": "0x4df197"
+  },
+  "0x16": {
+   "thunk": "0x4d2087",
+   "handler": "0x4dc5bc"
+  },
+  "0x17": {
+   "thunk": "0x4d2093",
+   "handler": "0x4dbfad"
+  },
+  "0x18": {
+   "thunk": "0x4d20ab",
+   "handler": "0x4e66ae"
+  },
+  "0x19": {
+   "thunk": "0x4d1f5f",
+   "handler": "0x4e4063"
+  },
+  "0x20": {
+   "thunk": "0x4d20cf",
+   "handler": "0x4d4fdb"
+  },
+  "0x21": {
+   "thunk": "0x4d209f",
+   "handler": "0x4dc0c3"
+  },
+  "0x22": {
+   "thunk": "0x4d1f83",
+   "handler": "0x4d95b0"
+  },
+  "0x23": {
+   "thunk": "0x4d207b",
+   "handler": "0x4e8349"
+  },
+  "0x31": {
+   "thunk": "0x4d1e93",
+   "handler": "0x4da6f1"
+  },
+  "0x32": {
+   "thunk": "0x4d1e33",
+   "handler": "0x477dd7"
+  },
+  "0x33": {
+   "thunk": "0x4d1daf",
+   "handler": "0x4ea305"
+  },
+  "0x39": {
+   "thunk": "0x4d20b7",
+   "handler": "0x4dc139"
+  },
+  "0x3a": {
+   "thunk": "0x4d2068",
+   "handler": null
+  },
+  "0x3d": {
+   "thunk": "0x4d1eab",
+   "handler": "0x4da965"
+  },
+  "0x3e": {
+   "thunk": "0x4d1e9f",
+   "handler": "0x4d98fb"
+  },
+  "0x3f": {
+   "thunk": "0x4d1d73",
+   "handler": "0x4d9a63"
+  },
+  "0x40": {
+   "thunk": "0x4d1d67",
+   "handler": "0x4d99ce"
+  },
+  "0x41": {
+   "thunk": "0x4d1d37",
+   "handler": "0x4d8f5a"
+  },
+  "0x42": {
+   "thunk": "0x4d1d43",
+   "handler": "0x4ddda4"
+  },
+  "0x43": {
+   "thunk": "0x4d1d4f",
+   "handler": "0x4e0d6a"
+  },
+  "0x44": {
+   "thunk": "0x4d1d5b",
+   "handler": "0x4d98da"
+  },
+  "0x45": {
+   "thunk": "0x4d1da3",
+   "handler": "0x4d9b8d"
+  },
+  "0x46": {
+   "thunk": "0x4d1cad",
+   "handler": "0x4d9d0c"
+  },
+  "0x47": {
+   "thunk": "0x4d1cb9",
+   "handler": "0x4d9f1f"
+  },
+  "0x48": {
+   "thunk": "0x4d1cc5",
+   "handler": "0x4d9fcb"
+  },
+  "0x49": {
+   "thunk": "0x4d1d0d",
+   "handler": "0x4d9e32"
+  },
+  "0x4a": {
+   "thunk": "0x4d1d19",
+   "handler": "0x4dcb6e"
+  },
+  "0x4b": {
+   "thunk": "0x4d1d25",
+   "handler": null
+  },
+  "0x4c": {
+   "thunk": "0x4d1cd1",
+   "handler": "0x4da03d"
+  },
+  "0x4d": {
+   "thunk": "0x4d1cdd",
+   "handler": "0x4e1549"
+  },
+  "0x4e": {
+   "thunk": "0x4d1cf5",
+   "handler": "0x4dcbd0"
+  },
+  "0x4f": {
+   "thunk": "0x4d1e27",
+   "handler": "0x4db2f6"
+  },
+  "0x50": {
+   "thunk": "0x4d1dbb",
+   "handler": "0x4e2230"
+  },
+  "0x51": {
+   "thunk": "0x4d1e3f",
+   "handler": "0x4dfbaa"
+  },
+  "0x52": {
+   "thunk": "0x4d1e4b",
+   "handler": "0x4e7668"
+  },
+  "0x53": {
+   "thunk": "0x4d1e87",
+   "handler": "0x4ece25"
+  },
+  "0x54": {
+   "thunk": "0x4d1dc7",
+   "handler": "0x4e9905"
+  },
+  "0x55": {
+   "thunk": "0x4d1dd3",
+   "handler": "0x4da82f"
+  },
+  "0x56": {
+   "thunk": "0x4d1ce9",
+   "handler": "0x4e2fc3"
+  },
+  "0x57": {
+   "thunk": "0x4d1d33",
+   "handler": "0x4d1d27"
+  },
+  "0x58": {
+   "thunk": "0x4d1d01",
+   "handler": "0x4da0d8"
+  },
+  "0x59": {
+   "thunk": "0x4d1f6b",
+   "handler": "0x4dbb4c"
+  },
+  "0x5a": {
+   "thunk": "0x4d1e57",
+   "handler": "0x4da334"
+  },
+  "0x5b": {
+   "thunk": "0x4d1e63",
+   "handler": "0x4e1722"
+  },
+  "0x5c": {
+   "thunk": "0x4d1ee7",
+   "handler": "0x4e2dcc"
+  },
+  "0x5d": {
+   "thunk": "0x4d1fcb",
+   "handler": "0x4e4710"
+  },
+  "0x5e": {
+   "thunk": "0x4d1f8f",
+   "handler": "0x4dbbda"
+  },
+  "0x5f": {
+   "thunk": "0x4d1f8f",
+   "handler": "0x4dbbda"
+  },
+  "0x60": {
+   "thunk": "0x4d205c",
+   "handler": "0x4e5aab"
+  },
+  "0x61": {
+   "thunk": "0x4d1eb7",
+   "handler": "0x4da99f"
+  },
+  "0x62": {
+   "thunk": "0x4d1ec3",
+   "handler": "0x4dabf5"
+  },
+  "0x63": {
+   "thunk": "0x4d1ecf",
+   "handler": "0x4dacab"
+  },
+  "0x64": {
+   "thunk": "0x4d1edb",
+   "handler": "0x4dad5f"
+  },
+  "0x65": {
+   "thunk": "0x4d1e0f",
+   "handler": "0x4dae60"
+  },
+  "0x66": {
+   "thunk": "0x4d1e03",
+   "handler": "0x4dcc7f"
+  },
+  "0x67": {
+   "thunk": "0x4d1e1b",
+   "handler": "0x4e2c48"
+  },
+  "0x68": {
+   "thunk": "0x4d1ddf",
+   "handler": "0x4dae26"
+  },
+  "0x69": {
+   "thunk": "0x4d1df7",
+   "handler": "0x4e2ac4"
+  },
+  "0x6a": {
+   "thunk": "0x4d1deb",
+   "handler": "0x4dae42"
+  },
+  "0x6b": {
+   "thunk": "0x4d1ef3",
+   "handler": "0x4de5cb"
+  },
+  "0x6c": {
+   "thunk": "0x4d1f77",
+   "handler": "0x4dbdb3"
+  },
+  "0x6d": {
+   "thunk": "0x4d1fa7",
+   "handler": "0x4e57b5"
+  },
+  "0x6e": {
+   "thunk": "0x4d1fb3",
+   "handler": "0x4e58a0"
+  },
+  "0x6f": {
+   "thunk": "0x4d1fbf",
+   "handler": "0x4dbf3e"
+  },
+  "0x71": {
+   "thunk": "0x4d1e6f",
+   "handler": "0x4e212c"
+  },
+  "0x72": {
+   "thunk": "0x4d1eff",
+   "handler": "0x4db610"
+  },
+  "0x73": {
+   "thunk": "0x4d1f0b",
+   "handler": "0x4db89c"
+  },
+  "0x74": {
+   "thunk": "0x4d1fd7",
+   "handler": "0x4d84f2"
+  },
+  "0x75": {
+   "thunk": "0x4d1ffb",
+   "handler": "0x477dd7"
+  },
+  "0x7a": {
+   "thunk": "0x4d1d97",
+   "handler": "0x4de0c2"
+  },
+  "0x7b": {
+   "thunk": "0x4d1d7f",
+   "handler": "0x4d9ad5"
+  },
+  "0x7c": {
+   "thunk": "0x4d1d8b",
+   "handler": "0x4d9b0c"
+  },
+  "0x80": {
+   "thunk": "0x4d1f17",
+   "handler": "0x4e9da6"
+  },
+  "0x81": {
+   "thunk": "0x4d1f23",
+   "handler": "0x4e34cb"
+  },
+  "0x82": {
+   "thunk": "0x4d1f2f",
+   "handler": "0x4db907"
+  },
+  "0x83": {
+   "thunk": "0x4d1f47",
+   "handler": "0x4db8c2"
+  },
+  "0x84": {
+   "thunk": "0x4d1f3b",
+   "handler": "0x4e3db3"
+  },
+  "0x85": {
+   "thunk": "0x4d1f53",
+   "handler": "0x4dbae0"
+  },
+  "0x86": {
+   "thunk": "0x4d1f9b",
+   "handler": "0x4e491d"
+  },
+  "0x87": {
+   "thunk": "0x4d2007",
+   "handler": "0x4de858"
+  },
+  "0x88": {
+   "thunk": "0x4d201f",
+   "handler": "0x4dd18f"
+  },
+  "0xe0": {
+   "thunk": "0x4d20c3",
+   "handler": "0x4e6bce"
+  },
+  "0xe3": {
+   "thunk": "0x4d2044",
+   "handler": "0x4e4214"
+  },
+  "0xe4": {
+   "thunk": "0x4d2038",
+   "handler": "0x4d6cff"
+  },
+  "0xe5": {
+   "thunk": "0x4d2050",
+   "handler": "0x4d79b4"
+  },
+  "0xe7": {
+   "thunk": "0x4d20ed",
+   "handler": "0x4e6e58"
+  },
+  "0xe8": {
+   "thunk": "0x4d20f6",
+   "handler": "0x4e6f0c"
+  },
+  "0xe9": {
+   "thunk": "0x4d20db",
+   "handler": "0x4d4619"
+  },
+  "0xea": {
+   "thunk": "0x4d20ff",
+   "handler": "0x477dd7"
+  },
+  "0xeb": {
+   "thunk": "0x4d1fef",
+   "handler": "0x4dd673"
+  },
+  "0xed": {
+   "thunk": "0x4d2108",
+   "handler": "0x4dd328"
+  },
+  "0xee": {
+   "thunk": "0x4d20e4",
+   "handler": "0x4d40c7"
+  },
+  "0xf0": {
+   "thunk": "0x4d2111",
+   "handler": "0x4dc396"
+  },
+  "0xf2": {
+   "thunk": "0x4d1f6b",
+   "handler": "0x4dbb4c"
+  },
+  "0xf5": {
+   "thunk": "0x4d211a",
+   "handler": null
+  },
+  "0xf6": {
+   "thunk": "0x4d201f",
+   "handler": "0x4dd18f"
+  },
+  "0xfb": {
+   "thunk": "0x4d1f6b",
+   "handler": "0x4dbb4c"
+  },
+  "0xfc": {
+   "thunk": "0x4d2013",
+   "handler": "0x4ebd95"
+  },
+  "0xfd": {
+   "thunk": "0x4d211a",
+   "handler": null
+  },
+  "0xfe": {
+   "thunk": "0x4d211a",
+   "handler": null
+  }
+ }
+}

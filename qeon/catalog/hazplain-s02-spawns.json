@@ -1,0 +1,944 @@
+{
+ "source": {
+  "mif": "ground/haz/hazplain_s02/hazplain_s02.mif",
+  "mifSha256": "99282a376b4b16eab210d7ec4319b1bb53cd2db22460bbb0721491bfaa283f0d",
+  "zone": "HazPlain_S02",
+  "zoneRow": 151,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [
+  {
+   "seq": 0,
+   "templateIndex": 3023,
+   "name": "BG_BUTTERFLY_01",
+   "key": "None_Key",
+   "x": 2286.0,
+   "z": 3845.0,
+   "unusedField": 29.0,
+   "height": 2559.01,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 1,
+   "templateIndex": 3023,
+   "name": "BG_BUTTERFLY_01",
+   "key": "None_Key",
+   "x": 5668.0,
+   "z": 3311.0,
+   "unusedField": 39.0,
+   "height": 2635.06,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 2,
+   "templateIndex": 3023,
+   "name": "BG_BUTTERFLY_01",
+   "key": "None_Key",
+   "x": 9551.0,
+   "z": 3577.0,
+   "unusedField": 17.0,
+   "height": 2821.2,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 3,
+   "templateIndex": 3023,
+   "name": "BG_BUTTERFLY_01",
+   "key": "None_Key",
+   "x": 13063.0,
+   "z": 2112.0,
+   "unusedField": 7.0,
+   "height": 2559.04,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 4,
+   "templateIndex": 3023,
+   "name": "BG_BUTTERFLY_01",
+   "key": "None_Key",
+   "x": 12915.0,
+   "z": 4726.0,
+   "unusedField": 25.0,
+   "height": 2877.48,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 5,
+   "templateIndex": 3023,
+   "name": "BG_BUTTERFLY_01",
+   "key": "None_Key",
+   "x": 11450.0,
+   "z": 4660.0,
+   "unusedField": 26.0,
+   "height": 3130.73,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 6,
+   "templateIndex": 3023,
+   "name": "BG_BUTTERFLY_01",
+   "key": "None_Key",
+   "x": 8362.0,
+   "z": 6345.0,
+   "unusedField": 22.0,
+   "height": 3103.32,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 7,
+   "templateIndex": 3023,
+   "name": "BG_BUTTERFLY_01",
+   "key": "None_Key",
+   "x": 9724.0,
+   "z": 6307.0,
+   "unusedField": 23.0,
+   "height": 3103.32,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 8,
+   "templateIndex": 3023,
+   "name": "BG_BUTTERFLY_01",
+   "key": "None_Key",
+   "x": 5779.0,
+   "z": 5303.0,
+   "unusedField": 36.0,
+   "height": 3031.16,
+   "headingDegrees": 180.0
+  },
+  {
+   "seq": 9,
+   "templateIndex": 78,
+   "name": "BROWINE_W_01",
+   "key": "None_Key",
+   "x": 11230.0,
+   "z": 7708.0,
+   "unusedField": 44.0,
+   "height": 3448.41,
+   "headingDegrees": 193.0
+  },
+  {
+   "seq": 10,
+   "templateIndex": 74,
+   "name": "BROWINE_H",
+   "key": "None_Key",
+   "x": 10534.0,
+   "z": 7889.0,
+   "unusedField": 46.0,
+   "height": 3363.83,
+   "headingDegrees": 99.0
+  },
+  {
+   "seq": 11,
+   "templateIndex": 74,
+   "name": "BROWINE_H",
+   "key": "None_Key",
+   "x": 10452.0,
+   "z": 7588.0,
+   "unusedField": 44.0,
+   "height": 3363.83,
+   "headingDegrees": 98.0
+  },
+  {
+   "seq": 12,
+   "templateIndex": 74,
+   "name": "BROWINE_H",
+   "key": "None_Key",
+   "x": 10369.0,
+   "z": 7303.0,
+   "unusedField": 23.0,
+   "height": 3363.83,
+   "headingDegrees": 104.0
+  },
+  {
+   "seq": 13,
+   "templateIndex": 74,
+   "name": "BROWINE_H",
+   "key": "None_Key",
+   "x": 11904.0,
+   "z": 7457.0,
+   "unusedField": 55.0,
+   "height": 3363.83,
+   "headingDegrees": 287.0
+  },
+  {
+   "seq": 14,
+   "templateIndex": 74,
+   "name": "BROWINE_H",
+   "key": "None_Key",
+   "x": 11830.0,
+   "z": 7168.0,
+   "unusedField": 45.0,
+   "height": 3363.83,
+   "headingDegrees": 262.0
+  },
+  {
+   "seq": 15,
+   "templateIndex": 74,
+   "name": "BROWINE_H",
+   "key": "None_Key",
+   "x": 11739.0,
+   "z": 6838.0,
+   "unusedField": 23.0,
+   "height": 3363.83,
+   "headingDegrees": 270.0
+  },
+  {
+   "seq": 16,
+   "templateIndex": 2685,
+   "name": "NPC_HA_TATRU_N_N",
+   "key": "None_Key",
+   "x": 3718.0,
+   "z": 4298.0,
+   "unusedField": 2.0,
+   "height": 2580.41,
+   "headingDegrees": 180.0
+  }
+ ],
+ "mobs": [
+  {
+   "seq": 0,
+   "pool": 0,
+   "poolIndex": 0,
+   "row": 70,
+   "name": "RACCOON_01_02",
+   "x": 4809.52,
+   "z": 4308.61,
+   "height": 2794.95,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 1,
+   "pool": 0,
+   "poolIndex": 1,
+   "row": 70,
+   "name": "RACCOON_01_02",
+   "x": 4809.52,
+   "z": 4308.61,
+   "height": 2794.95,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 2,
+   "pool": 0,
+   "poolIndex": 2,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 4809.52,
+   "z": 4308.61,
+   "height": 2794.95,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 3,
+   "pool": 1,
+   "poolIndex": 0,
+   "row": 70,
+   "name": "RACCOON_01_02",
+   "x": 4812.52,
+   "z": 2636.33,
+   "height": 2559.04,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 4,
+   "pool": 1,
+   "poolIndex": 1,
+   "row": 70,
+   "name": "RACCOON_01_02",
+   "x": 4812.52,
+   "z": 2636.33,
+   "height": 2559.04,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 5,
+   "pool": 1,
+   "poolIndex": 2,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 4812.52,
+   "z": 2636.33,
+   "height": 2559.04,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 6,
+   "pool": 2,
+   "poolIndex": 0,
+   "row": 70,
+   "name": "RACCOON_01_02",
+   "x": 6219.12,
+   "z": 2959.81,
+   "height": 2737.84,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 7,
+   "pool": 2,
+   "poolIndex": 1,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 6219.12,
+   "z": 2959.81,
+   "height": 2737.84,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 8,
+   "pool": 2,
+   "poolIndex": 2,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 6219.12,
+   "z": 2959.81,
+   "height": 2737.84,
+   "radius": 500.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 9,
+   "pool": 3,
+   "poolIndex": 0,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 8688.72,
+   "z": 3213.83,
+   "height": 2988.5,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 10,
+   "pool": 3,
+   "poolIndex": 1,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 8688.72,
+   "z": 3213.83,
+   "height": 2988.5,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 11,
+   "pool": 3,
+   "poolIndex": 2,
+   "row": 74,
+   "name": "BROWINE_H",
+   "x": 8688.72,
+   "z": 3213.83,
+   "height": 2988.5,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 12,
+   "pool": 4,
+   "poolIndex": 0,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 11874.86,
+   "z": 2839.73,
+   "height": 2553.64,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 13,
+   "pool": 4,
+   "poolIndex": 1,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 11874.86,
+   "z": 2839.73,
+   "height": 2553.64,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 14,
+   "pool": 4,
+   "poolIndex": 2,
+   "row": 74,
+   "name": "BROWINE_H",
+   "x": 11874.86,
+   "z": 2839.73,
+   "height": 2553.64,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 15,
+   "pool": 5,
+   "poolIndex": 0,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 14033.05,
+   "z": 2936.9,
+   "height": 2559.02,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 16,
+   "pool": 5,
+   "poolIndex": 1,
+   "row": 74,
+   "name": "BROWINE_H",
+   "x": 14033.05,
+   "z": 2936.9,
+   "height": 2559.02,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 17,
+   "pool": 6,
+   "poolIndex": 0,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 13553.58,
+   "z": 3941.51,
+   "height": 2627.22,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 18,
+   "pool": 6,
+   "poolIndex": 1,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 13553.58,
+   "z": 3941.51,
+   "height": 2627.22,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 19,
+   "pool": 6,
+   "poolIndex": 2,
+   "row": 74,
+   "name": "BROWINE_H",
+   "x": 13553.58,
+   "z": 3941.51,
+   "height": 2627.22,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 20,
+   "pool": 6,
+   "poolIndex": 3,
+   "row": 74,
+   "name": "BROWINE_H",
+   "x": 13553.58,
+   "z": 3941.51,
+   "height": 2627.22,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 21,
+   "pool": 7,
+   "poolIndex": 0,
+   "row": 70,
+   "name": "RACCOON_01_02",
+   "x": 3888.51,
+   "z": 3243.57,
+   "height": 2559.02,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 22,
+   "pool": 7,
+   "poolIndex": 1,
+   "row": 70,
+   "name": "RACCOON_01_02",
+   "x": 3888.51,
+   "z": 3243.57,
+   "height": 2559.02,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 23,
+   "pool": 8,
+   "poolIndex": 0,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 7548.58,
+   "z": 5855.16,
+   "height": 3103.33,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 24,
+   "pool": 8,
+   "poolIndex": 1,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 7548.58,
+   "z": 5855.16,
+   "height": 3103.33,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 25,
+   "pool": 8,
+   "poolIndex": 2,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 7548.58,
+   "z": 5855.16,
+   "height": 3103.33,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 26,
+   "pool": 9,
+   "poolIndex": 0,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 5780.15,
+   "z": 4703.0,
+   "height": 3003.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 27,
+   "pool": 9,
+   "poolIndex": 1,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 5780.15,
+   "z": 4703.0,
+   "height": 3003.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 28,
+   "pool": 9,
+   "poolIndex": 2,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 5780.15,
+   "z": 4703.0,
+   "height": 3003.45,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 29,
+   "pool": 10,
+   "poolIndex": 0,
+   "row": 70,
+   "name": "RACCOON_01_02",
+   "x": 7004.2,
+   "z": 5639.61,
+   "height": 3102.05,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 30,
+   "pool": 10,
+   "poolIndex": 1,
+   "row": 70,
+   "name": "RACCOON_01_02",
+   "x": 7004.2,
+   "z": 5639.61,
+   "height": 3102.05,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 31,
+   "pool": 10,
+   "poolIndex": 2,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 7004.2,
+   "z": 5639.61,
+   "height": 3102.05,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 32,
+   "pool": 11,
+   "poolIndex": 0,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 9411.24,
+   "z": 3183.91,
+   "height": 2975.43,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 33,
+   "pool": 11,
+   "poolIndex": 1,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 9411.24,
+   "z": 3183.91,
+   "height": 2975.43,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 34,
+   "pool": 11,
+   "poolIndex": 2,
+   "row": 74,
+   "name": "BROWINE_H",
+   "x": 9411.24,
+   "z": 3183.91,
+   "height": 2975.43,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 35,
+   "pool": 12,
+   "poolIndex": 0,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 12663.03,
+   "z": 2691.31,
+   "height": 2559.04,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 36,
+   "pool": 12,
+   "poolIndex": 1,
+   "row": 74,
+   "name": "BROWINE_H",
+   "x": 12663.03,
+   "z": 2691.31,
+   "height": 2559.04,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 37,
+   "pool": 12,
+   "poolIndex": 2,
+   "row": 74,
+   "name": "BROWINE_H",
+   "x": 12663.03,
+   "z": 2691.31,
+   "height": 2559.04,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 38,
+   "pool": 13,
+   "poolIndex": 0,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 11561.8,
+   "z": 5149.46,
+   "height": 3056.8,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 39,
+   "pool": 13,
+   "poolIndex": 1,
+   "row": 74,
+   "name": "BROWINE_H",
+   "x": 11561.8,
+   "z": 5149.46,
+   "height": 3056.8,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 40,
+   "pool": 13,
+   "poolIndex": 2,
+   "row": 74,
+   "name": "BROWINE_H",
+   "x": 11561.8,
+   "z": 5149.46,
+   "height": 3056.8,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 41,
+   "pool": 14,
+   "poolIndex": 0,
+   "row": 73,
+   "name": "BROWINE_W",
+   "x": 12777.91,
+   "z": 4378.06,
+   "height": 2868.97,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 42,
+   "pool": 14,
+   "poolIndex": 1,
+   "row": 74,
+   "name": "BROWINE_H",
+   "x": 12777.91,
+   "z": 4378.06,
+   "height": 2868.97,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 43,
+   "pool": 14,
+   "poolIndex": 2,
+   "row": 74,
+   "name": "BROWINE_H",
+   "x": 12777.91,
+   "z": 4378.06,
+   "height": 2868.97,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 818,
+   "mifRow": 813,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 0.0,
+   "x": 2639.6,
+   "y": 2610.56,
+   "z": 3950.94,
+   "worldId": 101,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  },
+  {
+   "seq": 1,
+   "row": 818,
+   "mifRow": 813,
+   "name": "BG_gate_ff_01",
+   "key": "None_Key",
+   "kind": 4,
+   "headingDegrees": 0.0,
+   "x": 15208.17,
+   "y": 2609.45,
+   "z": 3890.71,
+   "worldId": 102,
+   "clientComment": "BG_포탈이펙트",
+   "actionType": 4,
+   "jumpPower": null,
+   "collisionMesh": "ground\\Trip\\teleport_bbox.PBM"
+  }
+ ]
+}

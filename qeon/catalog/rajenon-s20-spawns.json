@@ -1,0 +1,1189 @@
+{
+ "source": {
+  "mif": "ground/ramos/rajenon_s20/rajenon_s20.mif",
+  "mifSha256": "68e44f5baa074b5c1c78c2d0843f418097740b4679fad97ef7e8cbea4d83e63e",
+  "zone": "Rajenon_S20",
+  "zoneRow": 147,
+  "table": "data/heva_NPC.xTB",
+  "objectRows": "qeon/catalog/list-object-rows.json",
+  "npcInterpretation": "Field order x, z, ? , height, heading taken from the MIF line; the third field is not used by the lab yet. Template index is the heva_NPC row.",
+  "deviceInterpretation": "Field order heading, x, height, z taken from the MIF [DEVICE Info] line. row is the client object row (data/list_object.xtb) the 0x3f spawn resolves, matched by NAME_ID (mifRow keeps the MIF number). worldId is the lab id (base+seq) written into the spawn body.",
+  "regenInterpretation": "Enemy pool: each sub-entry is one spawn placed at the pool position (x, height, z). radius is the pool's MIF radius; extra holds the two trailing numbers that are not interpreted yet (rate/respawn candidates)."
+ },
+ "npcs": [],
+ "mobs": [
+  {
+   "seq": 0,
+   "pool": 0,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 7282.42,
+   "z": 4227.95,
+   "height": 1298.1,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 1,
+   "pool": 0,
+   "poolIndex": 1,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 7282.42,
+   "z": 4227.95,
+   "height": 1298.1,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 2,
+   "pool": 0,
+   "poolIndex": 2,
+   "row": 237,
+   "name": "MON_RA_FLAMESPIRIT_RE_WILD",
+   "x": 7282.42,
+   "z": 4227.95,
+   "height": 1298.1,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 3,
+   "pool": 1,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 8262.76,
+   "z": 4308.61,
+   "height": 1298.24,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 4,
+   "pool": 1,
+   "poolIndex": 1,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 8262.76,
+   "z": 4308.61,
+   "height": 1298.24,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 5,
+   "pool": 1,
+   "poolIndex": 2,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 8262.76,
+   "z": 4308.61,
+   "height": 1298.24,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 6,
+   "pool": 1,
+   "poolIndex": 3,
+   "row": 237,
+   "name": "MON_RA_FLAMESPIRIT_RE_WILD",
+   "x": 8262.76,
+   "z": 4308.61,
+   "height": 1298.24,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 7,
+   "pool": 2,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 9835.37,
+   "z": 3296.44,
+   "height": 1298.18,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 8,
+   "pool": 2,
+   "poolIndex": 1,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 9835.37,
+   "z": 3296.44,
+   "height": 1298.18,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 9,
+   "pool": 2,
+   "poolIndex": 2,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 9835.37,
+   "z": 3296.44,
+   "height": 1298.18,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 10,
+   "pool": 2,
+   "poolIndex": 3,
+   "row": 237,
+   "name": "MON_RA_FLAMESPIRIT_RE_WILD",
+   "x": 9835.37,
+   "z": 3296.44,
+   "height": 1298.18,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 11,
+   "pool": 2,
+   "poolIndex": 4,
+   "row": 239,
+   "name": "MON_RA_FLAMESPIRIT_RE_GUARDIAN",
+   "x": 9835.37,
+   "z": 3296.44,
+   "height": 1298.18,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 12,
+   "pool": 3,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 13896.66,
+   "z": 3653.08,
+   "height": 1773.63,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 13,
+   "pool": 3,
+   "poolIndex": 1,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 13896.66,
+   "z": 3653.08,
+   "height": 1773.63,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 14,
+   "pool": 3,
+   "poolIndex": 2,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 13896.66,
+   "z": 3653.08,
+   "height": 1773.63,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 15,
+   "pool": 4,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 15903.49,
+   "z": 2742.29,
+   "height": 1751.64,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 16,
+   "pool": 4,
+   "poolIndex": 1,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 15903.49,
+   "z": 2742.29,
+   "height": 1751.64,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 17,
+   "pool": 4,
+   "poolIndex": 2,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 15903.49,
+   "z": 2742.29,
+   "height": 1751.64,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 18,
+   "pool": 5,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 13244.27,
+   "z": 6318.52,
+   "height": 2561.8,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 19,
+   "pool": 5,
+   "poolIndex": 1,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 13244.27,
+   "z": 6318.52,
+   "height": 2561.8,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 20,
+   "pool": 6,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 12358.69,
+   "z": 7554.31,
+   "height": 2754.51,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 21,
+   "pool": 6,
+   "poolIndex": 1,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 12358.69,
+   "z": 7554.31,
+   "height": 2754.51,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 22,
+   "pool": 7,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 15159.63,
+   "z": 9139.94,
+   "height": 3512.63,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 23,
+   "pool": 7,
+   "poolIndex": 1,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 15159.63,
+   "z": 9139.94,
+   "height": 3512.63,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 24,
+   "pool": 7,
+   "poolIndex": 2,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 15159.63,
+   "z": 9139.94,
+   "height": 3512.63,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 25,
+   "pool": 8,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 17652.47,
+   "z": 9983.78,
+   "height": 3707.16,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 26,
+   "pool": 8,
+   "poolIndex": 1,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 17652.47,
+   "z": 9983.78,
+   "height": 3707.16,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 27,
+   "pool": 9,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 16864.33,
+   "z": 8582.2,
+   "height": 3512.63,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 28,
+   "pool": 9,
+   "poolIndex": 1,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 16864.33,
+   "z": 8582.2,
+   "height": 3512.63,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 29,
+   "pool": 9,
+   "poolIndex": 2,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 16864.33,
+   "z": 8582.2,
+   "height": 3512.63,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 30,
+   "pool": 10,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 12263.14,
+   "z": 2769.8,
+   "height": 1673.06,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 31,
+   "pool": 10,
+   "poolIndex": 1,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 12263.14,
+   "z": 2769.8,
+   "height": 1673.06,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 32,
+   "pool": 10,
+   "poolIndex": 2,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 12263.14,
+   "z": 2769.8,
+   "height": 1673.06,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 33,
+   "pool": 11,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 11569.3,
+   "z": 7560.28,
+   "height": 2754.51,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 34,
+   "pool": 11,
+   "poolIndex": 1,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 11569.3,
+   "z": 7560.28,
+   "height": 2754.51,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 35,
+   "pool": 11,
+   "poolIndex": 2,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 11569.3,
+   "z": 7560.28,
+   "height": 2754.51,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 36,
+   "pool": 12,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 16820.59,
+   "z": 10232.96,
+   "height": 3707.16,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 37,
+   "pool": 12,
+   "poolIndex": 1,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 16820.59,
+   "z": 10232.96,
+   "height": 3707.16,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 38,
+   "pool": 12,
+   "poolIndex": 2,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 16820.59,
+   "z": 10232.96,
+   "height": 3707.16,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 39,
+   "pool": 13,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 12155.36,
+   "z": 6322.26,
+   "height": 2561.8,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 40,
+   "pool": 13,
+   "poolIndex": 1,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 12155.36,
+   "z": 6322.26,
+   "height": 2561.8,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 41,
+   "pool": 13,
+   "poolIndex": 2,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 12155.36,
+   "z": 6322.26,
+   "height": 2561.8,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 42,
+   "pool": 14,
+   "poolIndex": 0,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 22262.43,
+   "z": 8454.95,
+   "height": 3163.73,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 43,
+   "pool": 14,
+   "poolIndex": 1,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 22262.43,
+   "z": 8454.95,
+   "height": 3163.73,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 44,
+   "pool": 15,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 19830.99,
+   "z": 7584.09,
+   "height": 3022.87,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 45,
+   "pool": 15,
+   "poolIndex": 1,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 19830.99,
+   "z": 7584.09,
+   "height": 3022.87,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 46,
+   "pool": 15,
+   "poolIndex": 2,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 19830.99,
+   "z": 7584.09,
+   "height": 3022.87,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 47,
+   "pool": 16,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 22149.29,
+   "z": 7484.33,
+   "height": 3022.87,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 48,
+   "pool": 16,
+   "poolIndex": 1,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 22149.29,
+   "z": 7484.33,
+   "height": 3022.87,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 49,
+   "pool": 16,
+   "poolIndex": 2,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 22149.29,
+   "z": 7484.33,
+   "height": 3022.87,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 50,
+   "pool": 17,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 13324.31,
+   "z": 2808.74,
+   "height": 1671.48,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 51,
+   "pool": 17,
+   "poolIndex": 1,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 13324.31,
+   "z": 2808.74,
+   "height": 1671.48,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 52,
+   "pool": 17,
+   "poolIndex": 2,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 13324.31,
+   "z": 2808.74,
+   "height": 1671.48,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 53,
+   "pool": 18,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 12566.93,
+   "z": 3879.74,
+   "height": 1771.33,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 54,
+   "pool": 18,
+   "poolIndex": 1,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 12566.93,
+   "z": 3879.74,
+   "height": 1771.33,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 55,
+   "pool": 19,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 16621.43,
+   "z": 2666.75,
+   "height": 1743.58,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 56,
+   "pool": 19,
+   "poolIndex": 1,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 16621.43,
+   "z": 2666.75,
+   "height": 1743.58,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 57,
+   "pool": 19,
+   "poolIndex": 2,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 16621.43,
+   "z": 2666.75,
+   "height": 1743.58,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 58,
+   "pool": 20,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 15994.6,
+   "z": 3794.92,
+   "height": 1843.22,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 59,
+   "pool": 20,
+   "poolIndex": 1,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 15994.6,
+   "z": 3794.92,
+   "height": 1843.22,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 60,
+   "pool": 20,
+   "poolIndex": 2,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 15994.6,
+   "z": 3794.92,
+   "height": 1843.22,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 61,
+   "pool": 21,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 16641.66,
+   "z": 3821.94,
+   "height": 1836.09,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 62,
+   "pool": 21,
+   "poolIndex": 1,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 16641.66,
+   "z": 3821.94,
+   "height": 1836.09,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 63,
+   "pool": 21,
+   "poolIndex": 2,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 16641.66,
+   "z": 3821.94,
+   "height": 1836.09,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 64,
+   "pool": 22,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 20444.94,
+   "z": 7636.29,
+   "height": 3022.87,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 65,
+   "pool": 22,
+   "poolIndex": 1,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 20444.94,
+   "z": 7636.29,
+   "height": 3022.87,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 66,
+   "pool": 22,
+   "poolIndex": 2,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 20444.94,
+   "z": 7636.29,
+   "height": 3022.87,
+   "radius": 600.0,
+   "extra": [
+    1,
+    100,
+    15
+   ]
+  },
+  {
+   "seq": 67,
+   "pool": 23,
+   "poolIndex": 0,
+   "row": 231,
+   "name": "MON_RA_CORRUPTION_N_H_KNIGHT",
+   "x": 21126.83,
+   "z": 8480.26,
+   "height": 3178.03,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 68,
+   "pool": 23,
+   "poolIndex": 1,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 21126.83,
+   "z": 8480.26,
+   "height": 3178.03,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  },
+  {
+   "seq": 69,
+   "pool": 23,
+   "poolIndex": 2,
+   "row": 232,
+   "name": "MON_RA_GREMLINS_RE_DEMON",
+   "x": 21126.83,
+   "z": 8480.26,
+   "height": 3178.03,
+   "radius": 800.0,
+   "extra": [
+    1,
+    100,
+    10
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "seq": 0,
+   "row": 844,
+   "mifRow": 844,
+   "name": "BG_tornado_gate_BLUE_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 50.0,
+   "x": 6420.0,
+   "y": 1567.0,
+   "z": 6105.0,
+   "worldId": 101,
+   "clientComment": "회오리_게이트_푸른색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 1,
+   "row": 844,
+   "mifRow": 844,
+   "name": "BG_tornado_gate_BLUE_S",
+   "key": "None_Key",
+   "kind": 0,
+   "headingDegrees": 145.0,
+   "x": 23932.0,
+   "y": 3366.0,
+   "z": 8738.0,
+   "worldId": 102,
+   "clientComment": "회오리_게이트_푸른색_작음",
+   "actionType": null,
+   "jumpPower": null,
+   "collisionMesh": ""
+  },
+  {
+   "seq": 2,
+   "row": 640,
+   "mifRow": 640,
+   "name": "Tr_Ra_Jump_Flame",
+   "key": "None_Key",
+   "kind": 1,
+   "headingDegrees": 95.0,
+   "x": 10993.21,
+   "y": 1298.24,
+   "z": 3522.89,
+   "worldId": 103,
+   "clientComment": "홍염의성채_점프대",
+   "actionType": 1,
+   "jumpPower": 700,
+   "collisionMesh": ""
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+# Development dependencies for tests and lint.
+# Install with: python3 -m pip install -r requirements-dev.txt
+
+-r requirements.txt
+
+ruff>=0.13
+pytest>=8.0
