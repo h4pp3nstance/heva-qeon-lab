@@ -269,7 +269,9 @@ class SkillResponderMovingPlayerTest(unittest.TestCase):
 
 
 class SkillResponderBuffTest(unittest.TestCase):
-    """Enhancing (type 7) casts land on the caster, never on a creature.
+    """Self-targeted casts (targetType 1) land on the caster, never on a
+    creature. Enemy-targeted type-7 rows are the opposite case, pinned in
+    SkillResponderEnemyStatusTest below.
 
     Quick Move is skill_list.xtb row 49: c9 type 7 (Enhancing), c19 target
     type 1, and the buff data itself is client-table own (st_c_speed_inc,
@@ -350,8 +352,8 @@ class SkillResponderBuffTest(unittest.TestCase):
                                                    slots=self.make_slots())
         with mock.patch.dict(os.environ, {"QC_BUFF_PROBE": "off"}):
             responder.answer(self.buff_frame())
-        # A type-7 cast never falls through to the damage sweep (target type 1
-        # is the caster); "off" is the control that skips the status tick.
+        # A self-target cast never falls through to the damage sweep (target
+        # type 1 is the caster); "off" is the control that skips the status tick.
         kinds = [request["kind"] for request in worker.requests]
         self.assertEqual(kinds, ["skill-impact", "skill-cast-end"])
 
@@ -412,6 +414,173 @@ class SkillResponderBuffTest(unittest.TestCase):
         ])
         stats = worker.requests[1]
         self.assertEqual((stats["hp"], stats["mp"]), (5699, 3179))
+
+
+class SkillResponderEnemyStatusTest(unittest.TestCase):
+    """Enemy-targeted skills carry their row statuses to the victim.
+
+    Sword Crash (547) is skill_list.xtb type 7 (Enhancing) but target type
+    2 with status slot 0 = st_c_stun (70%, 3 s). Branching the buff probe on
+    type 7 sent its casts to the caster (selftick on the player, "Stun
+    diaktifkan" on the player — user report 9 Des). The split is target
+    type: 547/534 take the damage sweep, and because their rows have status
+    slots the 0x66 ticks ride the extended shape (mask bit 0) — the same
+    shape live used for skill 2331's hit at t=28.762 in 20261020.
+    """
+
+    def sword_crash_slots(self):
+        # No statuses here on purpose: the stun slot comes from the skill's
+        # skill_list.xtb row (columns 28-31), not from the quick-slots
+        # catalog — that is the source the responder reads directly.
+        return {"owned": [547],
+                "skillInfo": {547: {"name": "SK_W_ACT_swordcrash_01",
+                                    "type": 7, "targetType": 2,
+                                    "range": 300, "area": 500}}}
+
+    def test_type7_enemy_skill_stuns_the_creature_not_the_caster(self):
+        monsters = SkillResponderAoETest().make_scene()
+        responder, worker, casts = make_responder(
+            monsters, slots=self.sword_crash_slots())
+        records = []
+        responder.record = records.append
+        responder.answer(cast_frame(1_000, 2_000))
+        kinds = [(request["kind"],
+                  request.get("targetId", request.get("actorId")))
+                 for request in worker.requests]
+        self.assertEqual(kinds, [
+            ("skill-impact", None),
+            ("skill-damage", 2048),   # tick 1 on creature A
+            ("skill-damage", 2049),   # tick 1 on creature B
+            ("skill-damage", 2048),   # tick 2
+            ("skill-damage", 2049),   # tick 2
+            ("skill-cast-end", 1),
+        ])
+        # Every damage tick targets a creature (never the caster, id 1) and
+        # carries the extended status shape with slot-0 mask (stun).
+        ticks = [request for request in worker.requests
+                 if request["kind"] == "skill-damage"]
+        for tick in ticks:
+            self.assertEqual(tick["attackerId"], 1)
+            self.assertEqual(tick["skillId"], 547)
+            self.assertTrue(tick["extended"])
+            self.assertEqual(tick["statusMask"], 1)
+            self.assertNotEqual(tick["targetId"], 1)
+        self.assertEqual(list(dict.fromkeys(casts)), [2048, 2049])
+        record = records[-1]
+        self.assertEqual(record["target_type"], "area")
+        self.assertEqual(record["target_id"], 2048)
+        self.assertEqual([v["status_mask"] for v in record["victims"]], [1, 1])
+
+    def test_two_status_slots_set_two_mask_bits(self):
+        # Shadow Strike retail (267): slot 0 speed_dec + slot 1 defence_dec.
+        slots = {"owned": [267],
+                 "skillInfo": {267: {"name": "SK_W_ACT_SHADOWSTRIKE_01",
+                                     "type": 9, "targetType": 2,
+                                     "range": 500, "area": 150}}}
+        monsters = SkillResponderAoETest().make_scene()
+        responder, worker, _casts = make_responder(monsters, slots=slots)
+        responder.answer(cast_frame(1_000, 2_000))
+        ticks = [request for request in worker.requests
+                 if request["kind"] == "skill-damage"]
+        self.assertEqual([tick["targetId"] for tick in ticks], [2048, 2048])
+        for tick in ticks:
+            self.assertTrue(tick["extended"])
+            self.assertEqual(tick["statusMask"], 3)
+
+    def test_status_mask_reads_the_skill_list_row_directly(self):
+        # The xtb rows are the source: 547 slot0 stun -> mask 1, 267 slots
+        # 0+1 -> mask 3, 2334 (Wind Spin) has no status slots -> mask 0.
+        self.assertEqual(lab.skill_status_slots(547)[:1], ("st_c_stun",))
+        self.assertEqual(lab.skill_status_slots(999999), ())
+        responder, _worker, _casts = make_responder(
+            SkillResponderAoETest().make_scene(),
+            slots=self.sword_crash_slots())
+        self.assertEqual(responder._status_mask({"id": 547}), 1)
+        self.assertEqual(responder._status_mask({"id": 267}), 3)
+        self.assertEqual(responder._status_mask({"id": 2334}), 0)
+        self.assertEqual(responder._status_mask({"id": None}), 0)
+
+
+def target_cast_frame(slot, target_id, hit=0):
+    # Live C2S 0x63 body: owned index + target world id + hit byte
+    # (20261020 t=28.758: 00 c90f 00 for owned[0]=2331 on creature 4041).
+    body = bytes([slot]) + int(target_id).to_bytes(2, "little") + bytes([hit])
+    return {"opcode": 0x63, "bodyHex": body.hex(), "connection": 2}
+
+
+class SkillResponderTargetCastTest(unittest.TestCase):
+    """Targeted casts (C2S 0x63) name their creature; the answer is the
+    live batch 0x63 confirm + 0x68 flag + one 0x66 hit. Shadow Strike TU
+    (2331, type 8) is the live example: its xtb row carries the
+    attack-speed-down status, so the hit rides the extended shape."""
+
+    def make_slots(self):
+        return {"owned": [2331],
+                "skillInfo": {2331: {"name": "SK_W_ACT_SHADOWSTRIKE_TU",
+                                     "type": 8, "targetType": 2,
+                                     "range": 260, "area": 300}}}
+
+    def test_named_creature_takes_one_extended_tick(self):
+        monsters = SkillResponderAoETest().make_scene()
+        responder, worker, casts = make_responder(monsters,
+                                                  slots=self.make_slots())
+        records = []
+        responder.record = records.append
+        responder.answer_target(target_cast_frame(0, 2048))
+        kinds = [request["kind"] for request in worker.requests]
+        self.assertEqual(kinds, ["skill-target-cast", "object-activate",
+                                 "skill-damage"])
+        confirm, flag, tick = worker.requests
+        self.assertEqual((confirm["skillId"], confirm["actorId"],
+                          confirm["targetId"], confirm["hit"]),
+                         (2331, 1, 2048, 0))
+        self.assertEqual((flag["objectId"], flag["state"]), (1, 0))
+        self.assertEqual((tick["attackerId"], tick["targetId"],
+                          tick["skillId"], tick["damage"], tick["flags"]),
+                         (1, 2048, 2331, 3000, 0))
+        self.assertTrue(tick["extended"])
+        self.assertEqual(tick["statusMask"], 1)
+        self.assertEqual(casts, [2048])
+        record = records[-1]
+        self.assertEqual(record["target_type"], "target")
+        self.assertEqual(record["via"], "0x63")
+        self.assertEqual(record["target_id"], 2048)
+        self.assertEqual(record["victims"][0]["status_mask"], 1)
+
+    def test_hit_byte_echoes_on_the_tick(self):
+        monsters = SkillResponderAoETest().make_scene()
+        responder, worker, _casts = make_responder(monsters,
+                                                   slots=self.make_slots())
+        responder.answer_target(target_cast_frame(0, 2049, hit=1))
+        tick = worker.requests[-1]
+        self.assertEqual(tick["targetId"], 2049)
+        self.assertEqual(tick["flags"], 1)
+        self.assertEqual(worker.requests[0]["hit"], 1)
+
+    def test_missing_target_confirms_without_damage(self):
+        monsters = SkillResponderAoETest().make_scene()
+        responder, worker, casts = make_responder(monsters,
+                                                  slots=self.make_slots())
+        records = []
+        responder.record = records.append
+        responder.answer_target(target_cast_frame(0, 9999))
+        kinds = [request["kind"] for request in worker.requests]
+        self.assertEqual(kinds, ["skill-target-cast", "object-activate"])
+        self.assertEqual(casts, [])
+        self.assertEqual(records[-1]["target_type"], "target-missing")
+        self.assertEqual(records[-1]["damage"], 0)
+
+    def test_unknown_slot_is_recorded_and_answered_silently(self):
+        worker = StubWorker()
+        records = []
+        responder = lab.SkillResponder(worker, records.append,
+                                        lambda: [],
+                                        lambda victim, skill: (0, False),
+                                        slots=self.make_slots())
+        replies = responder.answer_target(target_cast_frame(9, 2048))
+        self.assertEqual(replies, [])
+        self.assertEqual(records, [{"kind": "skill_cast_unknown", "slot": 9,
+                                     "opcode": lab.SKILL_TARGET_CAST_OPCODE}])
 
 
 class SkillResponderUnknownSlotTest(unittest.TestCase):

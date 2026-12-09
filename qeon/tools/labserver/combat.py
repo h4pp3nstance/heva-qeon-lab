@@ -11,9 +11,10 @@ import time
 from pathlib import Path
 
 from .constants import (
-    ENHANCING_SKILL_TYPE, LAB_PLAYER_WORLD_ID, POSITION_RETRY_DELAY,
+    LAB_PLAYER_WORLD_ID, POSITION_RETRY_DELAY,
     POSITION_RETRY_LIMIT, POSITION_SAMPLE_WINDOW, QUICK_SLOTS_PATH,
-    SKILL_CAST_END_DELAY, SKILL_CAST_OPCODE, SKILL_TICK_DELAY, TABLES,
+    SKILL_CAST_END_DELAY, SKILL_CAST_OPCODE, SKILL_TARGET_CAST_OPCODE,
+    SKILL_TICK_DELAY, TABLES,
     TUTORIAL_ATTACK_RANGE_UNITS, TUTORIAL_COUNTER_FLOOR, TUTORIAL_LAB_PLAYER_HP,
     TUTORIAL_MAP_ID, TUTORIAL_NPC_STATS, TUTORIAL_SWING_LEGACY_OPCODE,
     TUTORIAL_SWING_OPCODE, TUTORIAL_TARGET_OPCODE, TUTORIAL_TARGET_OFFSET,
@@ -36,10 +37,41 @@ def buff_probe_mode() -> str:
     # row's status slots only from the 0x66 handler's EXTENDED branch
     # (body[10] & 0x40) and only for the slots its low six bits select. The
     # frame must also declare size 25 (sizeof(fsv_DAMAGE_OF_SKILL_1), body +
-    # 5) or AClientNetRecv.cpp:8901 asserts and blocks the handler. A type-7
-    # cast is answered with the impact, one zero-damage extended tick on the
+    # 5) or AClientNetRecv.cpp:8901 asserts and blocks the handler. A
+    # self-targeted cast is answered with the impact, one zero-damage
+    # extended tick on the
     # caster with the mask set, and the cast end.
     return os.environ.get("QC_BUFF_PROBE", "extended-status").strip().lower()
+
+
+_SKILL_STATUSES: dict[int, tuple[str, ...]] | None = None
+
+
+def skill_status_slots(skill_id) -> tuple[str, ...]:
+    """Status slot names of a skill row: skill_list.xtb columns 28-31
+    (상태변경ID1-4), loaded once and indexed by skill id (the same row
+    indexing persistence.py uses). This is the single source for which
+    status slots a skill has — the quick-slots catalog carries only the
+    bar/owned facts, so a status added to a row in the table needs no
+    catalog edit. A missing table or row yields no statuses (plain
+    damage ticks).
+    """
+    global _SKILL_STATUSES
+    if _SKILL_STATUSES is None:
+        _SKILL_STATUSES = {}
+        try:
+            rows = read_xtb(TABLES / "skill_list.xtb")["rows"]
+        except (OSError, ValueError, KeyError, IndexError, TypeError):
+            rows = []
+        for row_id, row in enumerate(rows):
+            if row and len(row) > 31:
+                names = tuple(str(name) for name in row[28:32])
+                if any(names):
+                    _SKILL_STATUSES[row_id] = names
+    try:
+        return _SKILL_STATUSES.get(int(skill_id), ())
+    except (TypeError, ValueError):
+        return ()
 
 
 def buff_sync_hp() -> int:
@@ -247,6 +279,30 @@ class SkillResponder:
                 or float(skill.get("range") or 0)
                 or TUTORIAL_ATTACK_RANGE_UNITS)
 
+    def _status_mask(self, skill: dict) -> int:
+        """Bit i set per filled status slot i of the skill's xtb row
+        (columns 28-31 via ``skill_status_slots``). The 0x66 handler keeps
+        the low six bits of body[10] and applies slot i when bit i is set."""
+        mask = 0
+        for index, name in enumerate(skill_status_slots(skill.get("id"))):
+            if index >= 4:
+                break
+            if name:
+                mask |= 1 << index
+        return mask
+
+    def _status_options(self, skill: dict) -> dict:
+        """Extra 0x66 options that apply the row's statuses to the victim:
+        the extended frame (body[10] & 0x40) with the slot mask. Live sends
+        exactly this shape for a status-carrying hit (20261020 t=28.762:
+        skill 2331, `... 41 ec ff ...`, mask 1 for its slot-0 status) next
+        to the plain short frames of status-less skills (2332 at t=30.326).
+        Empty for skills whose row has no status slots."""
+        mask = self._status_mask(skill)
+        if not mask:
+            return {}
+        return {"statusMask": mask, "extended": True}
+
     def _position_at(self, due: float) -> tuple[float, float] | None:
         """The player's position at `due`, interpolated from the reports.
 
@@ -336,7 +392,8 @@ class SkillResponder:
                                 "attackerId": self.player_id,
                                 "targetId": victim["id"],
                                 "skillId": skill_id,
-                                "damage": damage, "flags": 0})
+                                "damage": damage, "flags": 0,
+                                **self._status_options(skill)})
         return build
 
     def answer(self, frame: dict) -> list[tuple[str, bytes]]:
@@ -352,7 +409,13 @@ class SkillResponder:
             return []
         skill_id = skill.get("id")
         x, z, _y = parsed["position"]
-        if skill.get("type") == ENHANCING_SKILL_TYPE:
+        # The self/enemy split is the row's target type (column 19), not the
+        # skill type (column 9): type 7 (Enhancing) covers both self buffs
+        # (49 Quick Move, target 1) and enemy attacks whose payload is a
+        # status (547 Sword Crash / 534 Earthquake, target 2, st_c_stun).
+        # Branching on type 7 sent those casts down the buff probe and
+        # stunned the caster instead of the creature (user report 9 Des).
+        if skill.get("targetType") == 1:
             return self._answer_buff(skill, skill_id, parsed, x, z)
         focus = self._target(skill, x, z)
         replies: list[tuple[str, bytes]] = []
@@ -397,6 +460,10 @@ class SkillResponder:
         # hit (flag 1, the crash run and cast-fix-09 wire).
         tick2_plan: list[tuple[dict, int]] = []
         record_victims = []
+        # A row with status slots (547/534 stun, 521 attack-speed down, ...)
+        # rides the extended 0x66 shape on its ticks so the status lands on
+        # the victim; the killing blow keeps the plain flag-1 shape.
+        status_options = self._status_options(skill)
         for victim in victims:
             damage, killing = self.damage(victim, skill)
             victim_id = victim["id"]
@@ -414,13 +481,16 @@ class SkillResponder:
                                     "attackerId": self.player_id,
                                     "targetId": victim_id,
                                     "skillId": skill_id,
-                                    "damage": first, "flags": 0})
+                                    "damage": first, "flags": 0,
+                                    **status_options})
                 if tick is not None:
                     replies.append((f"skill:damage:{victim_id}", tick))
                 tick2_plan.append((victim, damage - first))
             record_victims.append({"id": victim_id, "key": victim.get("key"),
                                    "hp": victim.get("hp"), "damage": damage,
-                                   "killing": killing})
+                                   "killing": killing,
+                                   "status_mask": 0 if killing else
+                                   status_options.get("statusMask", 0)})
         primary = victims[0]
         # Tick 2 finishes the survivors' bars one second later — the live cast
         # pattern for Wind Spin's own «x 2(Detik)» sub-hits, damages 2889+2883
@@ -450,9 +520,81 @@ class SkillResponder:
                      "victims": record_victims, "target_type": "area"})
         return replies
 
+    def answer_target(self, frame: dict) -> list[tuple[str, bytes]]:
+        """Answer a targeted cast (C2S 0x63): the client names the creature.
+
+        Body [u8 owned index][u16 target][u8 hit] (live 20261020: index 0
+        -> 2331 at t=28.758, index 2 -> 2332 at t=30.323). The recorded
+        server answers in one batch: S2C 0x63 [skill][actor][target]
+        [zeros...hit], S2C 0x68 [actor], then one 0x66 hit (extended with
+        the row's status mask when the row has status slots, exactly like
+        live's 2331 answer). No settle and no deferred cast end ride this
+        shape in live. Unlike the 0x62 sweep the damage is a single tick
+        on the named creature — the client already split its multi-hit
+        skills into separate 0x63 presses (hit byte 0, then 1).
+        """
+        try:
+            raw = bytes.fromhex(frame.get("bodyHex") or "")
+        except ValueError:
+            return []
+        if len(raw) < 4:
+            return []
+        slot = raw[0]
+        skill = skill_for_slot(self.slots, slot)
+        if skill is None:
+            self.record({"kind": "skill_cast_unknown", "slot": slot,
+                         "opcode": SKILL_TARGET_CAST_OPCODE})
+            return []
+        skill_id = skill.get("id")
+        target_id = int.from_bytes(raw[1:3], "little")
+        hit = raw[3]
+        replies: list[tuple[str, bytes]] = []
+        confirm = self._build({"kind": "skill-target-cast",
+                               "skillId": skill_id,
+                               "actorId": self.player_id,
+                               "targetId": target_id, "hit": hit})
+        if confirm is not None:
+            replies.append((f"skill:target-cast:{target_id}", confirm))
+        flag = self._build({"kind": "object-activate",
+                            "objectId": self.player_id, "state": 0})
+        if flag is not None:
+            replies.append((f"skill:target-flag:{self.player_id}", flag))
+        victim = next((monster for monster in self.monsters()
+                       if monster.get("id") == target_id), None)
+        if victim is None or victim.get("hp", 0) <= 0:
+            self.record({"kind": "skill_cast", "slot": slot,
+                         "skill": skill.get("name"), "skill_id": skill_id,
+                         "target": None if victim is None else victim.get("key"),
+                         "target_id": target_id, "damage": 0,
+                         "killing": False, "hit": hit,
+                         "target_type": "target-missing", "via": "0x63"})
+            return replies
+        damage, killing = self.damage(victim, skill)
+        status_options = {} if killing else self._status_options(skill)
+        tick = self._build({"kind": "skill-damage",
+                            "attackerId": self.player_id,
+                            "targetId": target_id, "skillId": skill_id,
+                            "damage": damage,
+                            "flags": 1 if killing else hit,
+                            **status_options})
+        if tick is not None:
+            replies.append((f"skill:damage:{target_id}", tick))
+        self.record({"kind": "skill_cast", "slot": slot,
+                     "skill": skill.get("name"), "skill_id": skill_id,
+                     "target": victim.get("key"), "target_id": target_id,
+                     "damage": damage, "killing": killing, "hit": hit,
+                     "victims": [{"id": target_id, "key": victim.get("key"),
+                                  "hp": victim.get("hp"), "damage": damage,
+                                  "killing": killing,
+                                  "status_mask": status_options.get(
+                                      "statusMask", 0)}],
+                     "target_type": "target", "via": "0x63"})
+        return replies
+
     def _answer_buff(self, skill: dict, skill_id: int, parsed: dict,
                      x: float, z: float) -> list[tuple[str, bytes]]:
-        """Answer a type-7 Enhancing cast (Quick Move, owned slot 1).
+        """Answer a self-targeted cast (targetType 1; Quick Move, owned
+        slot 1). Enemy-targeted type-7 rows (547/534) never reach here.
 
         The buff data lives entirely in the client's own tables — skill row 49
         carries 상태변경ID1 st_c_speed_inc, chance 100, duration 180 s, value 70
@@ -781,6 +923,8 @@ class ZoneCombat(PositionSamples):
             self._swing(frame)
         elif opcode == SKILL_CAST_OPCODE:
             self.outbox.extend(self.skills.answer(frame))
+        elif opcode == SKILL_TARGET_CAST_OPCODE:
+            self.outbox.extend(self.skills.answer_target(frame))
         elif opcode == TUTORIAL_TARGET_OPCODE:
             self.skills.select(self._selected_world_id(frame))
         replies = self.outbox

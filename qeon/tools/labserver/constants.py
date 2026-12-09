@@ -326,6 +326,11 @@ TUTORIAL_EVENT_DEPTH = 4
 # off anything. C2S 0x53 is the talk request (kind u8 + entity u16).
 TUTORIAL_TARGET_OPCODE = 0x52
 TUTORIAL_TALK_OPCODE = 0x53
+# C2S 0x3d is the client using a world device: body is the device world
+# id u16 (live t=162.998: lever 5645, answered 1 ms later by S2C 0x3d
+# status state 1 for the same id). Distinct carrier from S2C 0x3d
+# status pushes, same opcode number in the other direction.
+TUTORIAL_DEVICE_USE_OPCODE = 0x3D
 # Ground truth talk staging (captures/sesi-referensi): the player
 # talks to Iris (C2S 0x53, entity 4000) exactly once in map 36, at t=44.824,
 # and that talk runs the On_Scene03 chain (Z36_Event003 + pause + the Kasias
@@ -406,6 +411,14 @@ TUTORIAL_TARGET_OFFSET = 1
 # them the client keeps its cast lock and the character cannot move.
 SKILL_CAST_OPCODE = 0x62
 SKILL_CAST_BODY_BYTES = 10
+# The client's own targeted-skill request: C2S 0x63 body [u8 owned index]
+# [u16 target world id][u8 hit index]. Skills the client classifies as
+# needing a current target (live 20261020: 2331 at t=28.758, then 2332/
+# 2333) leave through this frame instead of 0x62; the recorded server
+# answers S2C 0x63 [skill][actor][target][... hit][zeros], 0x68 [actor],
+# then the 0x66 hit. Without a current target the client never sends it
+# and prints the need-a-target string instead (user report 9 Des).
+SKILL_TARGET_CAST_OPCODE = 0x63
 # Live pacing of a cast round: the second 0x66 tick lands about 1.07 s after
 # the cast (captures/sesi-referensi.txt 56.544 -> 57.612, the
 # tooltip's own «x 2(times)» sub-hits) and the cast ends ~2.5-2.9 s after the
@@ -423,7 +436,12 @@ SKILL_CAST_END_DELAY = 2.6
 POSITION_RETRY_DELAY = 0.15
 POSITION_RETRY_LIMIT = 3
 POSITION_SAMPLE_WINDOW = 10.0
-# skill_list.xtb column 9 (스킬타입): 7 = Enhancing (buff self skill).
+# skill_list.xtb column 9 (스킬타입): 7 = Enhancing. This is NOT the
+# self/enemy split — column 19 (target type) is: type-7 rows come in both
+# flavours (49 Quick Move target 1 = self buff; 547 Sword Crash / 534
+# Earthquake target 2 = enemy attacks carrying st_c_stun). The skill
+# responder branches on targetType; this constant only names column 9 for
+# readers of the row layout (and the re-export in interactive_server).
 ENHANCING_SKILL_TYPE = 7
 # The wire shape that activates an Enhancing skill's status is not in any
 # live capture (no player buff cast exists in 20/21 Oct), so the reply is a
@@ -483,12 +501,17 @@ ZONE_COUNTER_DAMAGE = 24
 ZONE_ATTACK_MIN = 189
 ZONE_ATTACK_MAX_EXCLUSIVE = 206
 # Device rows carry their collision size in the row name ("BBox_2500*150*900");
-# the four BBox_HUGE rows share one weather PBM and carry no size, so they fall
-# back to a radius. Whether the MIF y is a box base or its centre is not pinned
-# by the evidence and the tutorial floors sit ~300 units apart (4789/5166/5494),
-# so the vertical band adds slack instead of assuming either reading.
+# the four BBox_HUGE rows share one weather PBM and carry no size in the name,
+# so they fall back to a radius. That radius is measured, not assumed: the
+# placement lines in tutorial_map.mif carry explicit bounds
+# (-10000..10000 on both horizontal axes, 0..20000 vertical), matching the
+# BG_ground_weather.PBM vertex bounds exactly (20,000 cube) -- a circle of
+# the half-extent covers every in-area position the tutorial uses. Whether
+# the MIF y is a box base or its centre is not pinned by the evidence and
+# the tutorial floors sit ~300 units apart (4789/5166/5494), so the vertical
+# band adds slack instead of assuming either reading.
 TUTORIAL_BOX_DIMENSIONS = re.compile(r"BBox_(\d+)\*(\d+)\*(\d+)")
-TUTORIAL_HUGE_RADIUS_UNITS = 500
+TUTORIAL_HUGE_RADIUS_UNITS = 10000
 TUTORIAL_VERTICAL_SLACK_UNITS = 150
 
 # The recorded zone script never starts scene 1: on the recorded server the
@@ -512,12 +535,13 @@ TUTORIAL_ENTRY_SCENE_HANDLER = "__entry_scene01"
 # the lab: capture sesi-referensi also carries S2C 0x3d
 # (handler 0x4da965: u16 id @body+0, object must be type 3, then
 # 0x486015(obj, u8 @body+10, u16 @body+11)) for id 3502 with state (3, 0) --
-# first at t=6.245, then every ~4.5-5.0 s, 79 times in the whole capture,
+# first at t=6.245, then every ~4.5 s, 79 times in the whole capture
+# (measured median interval 4.512 s over those frames, 9 Des),
 # and no other packet ever names 3502. The lab never sent 0x3d at all.
 TUTORIAL_PLATFORM_OBJECT_ID = 3502
 TUTORIAL_PLATFORM_STATUS_STATE = 3
 TUTORIAL_PLATFORM_SYNC_FIRST_DELAY = 5.0
-TUTORIAL_PLATFORM_SYNC_INTERVAL = 4.7
+TUTORIAL_PLATFORM_SYNC_INTERVAL = 4.5
 
 # TU_water_up, the tutorial fountain (list_object rows 808/809, MIF
 # Key_Dev_R2_Water3 / Key_Dev_R2_Water1): a BBox_200_500 collision box with
@@ -589,6 +613,94 @@ TUTORIAL_CANNONS = (
 TUTORIAL_GATE_WARP_RADIUS_UNITS = 120
 TUTORIAL_GATE_WARP = {"x": 7207, "y": 6440, "z": 18058}
 TUTORIAL_GATE_SPAWN = {"x": 3221, "y": 6271, "z": 16291, "heading": 0}
+# TU_STONEMAN_GATE / _BOX pairs (rows 585/586, Key_Dev_M{1,2,4}_Gate and
+# _ColBox1): live spawns every pair in the entry burst with fieldC 2
+# (ids 5601/5614 at t=1.282) so the statue and its collision box stand
+# from the start, and answers each crystal death with S2C 0x3d status
+# (state 3 for the pair's own gate, state 1 when Mon_Crystal4_Dead
+# re-activates the M1 pair: t=80.687/131.101/227.993 clusters). The lab
+# used to spawn+0x6a the gate at crystal death instead, which put the
+# statue up exactly when the live run breaks it open (user report,
+# 9 Des: path east open before the marble, closed after).
+TUTORIAL_STONEMAN_GATE_ROWS = (585, 586)
+TUTORIAL_STONEMAN_GATE_SPAWN_FIELDC = 2
+TUTORIAL_STONEMAN_GATE_STATE_OPEN = 3
+TUTORIAL_STONEMAN_GATE_STATE_LIVE = 1
+# Visual devices live carries in its entry burst (t=1.282/1.289) with a
+# per-device initial state: key -> (fieldC, tail). Decompile proof
+# (9 Des, Ghidra 12.2 on the runtime dump): spawn wrapper 0x4896ad ->
+# 0x508a60 applies the same status logic as the 0x3d handler 0x486015
+# at spawn time; the fieldC low byte is the initial state (its value
+# mod 3 selects the device action table) and the following word is
+# flags (0x8000/0x4000 bits). The stone-man gate pairs are handled
+# separately above and are not repeated here.
+TUTORIAL_DEVICE_ENTRY_STATES = {
+    "Key_Dev_M1_ColBox4": (2, 0),
+    "Key_Dev_M1_ColBox7": (2, 0),
+    "Key_Dev_M2_ColBox5": (2, 0),
+    "Key_Dev_M3_ColBox4": (2, 0),
+    "Key_Dev_M3_Lever": (0, 0),
+    "Key_Dev_M4_ColBox2": (2, 0),
+    "Key_Eff_M1_DemonGate": (0, 0),
+    "Key_Eff_M1_DemonGateLeft": (0, 0),
+    "Key_Eff_M1_DemonGateRight": (0, 0),
+    "Key_Eff_M1_DemonGateTop": (0, 0),
+    "Key_Eff_M1_Portal": (2, 128),
+    "Key_Eff_M1_Arrow1": (2, 0),
+    "Key_Eff_M1_Arrow2": (2, 0),
+    "Key_Eff_M1_Arrow3": (2, 0),
+    "Key_Eff_M1_Arrow4": (2, 0),
+    "Key_Eff_M1_Arrow5": (2, 0),
+    "Key_Eff_M1_Arrow6": (2, 0),
+    "Key_Eff_M1_Arrow7": (2, 0),
+    "Key_Eff_M1_Arrow8": (2, 0),
+    "Key_Eff_M1_Arrow9": (2, 0),
+    "Key_Eff_M1_Arrow10": (2, 0),
+    "Key_Eff_M1_Arrow11": (0, 0),
+    "Key_Eff_M1_Arrow12": (0, 0),
+    "Key_Eff_M1_Arrow13": (0, 0),
+    "Key_Eff_M1_Arrow14": (0, 0),
+    "Key_Eff_M1_Arrow15": (2, 0),
+    "Key_Eff_M1_Arrow16": (2, 0),
+    "Key_Eff_M2_Arrow1": (2, 0),
+    "Key_Eff_M2_Arrow2": (2, 0),
+    "Key_Eff_M2_Arrow3": (2, 0),
+    "Key_Eff_M2_Arrow4": (2, 0),
+    "Key_Eff_M3_Arrow4": (2, 0),
+    "Key_Eff_M3_Arrow6": (2, 0),
+    "Key_Eff_M3_Arrow7": (0, 0),
+    "Key_Eff_M3_Arrow8": (0, 0),
+    "Key_Eff_M3_Warp": (2, 128),
+    "Key_Eff_M4_Arrow1": (2, 0),
+    "Key_Eff_M4_Arrow2": (0, 0),
+    "Key_Eff_M4_Arrow3": (0, 0),
+    "Key_Eff_M4_Arrow4": (0, 0),
+    "Key_Eff_M4_Arrow5": (0, 0),
+}
+# Demon-gate rows whose live activation is a one-shot break effect:
+# 0x3d state 1 with flags 0x8000 at every crystal death cluster
+# (t=80.687 Left, t=131.101 Right, t=156.007 Top, t=227.996 gate).
+TUTORIAL_DEVICE_BREAK_ROWS = (584, 611, 612, 613)
+TUTORIAL_DEVICE_BREAK_FLAGS = 0x8000
+# (trigger, device key) -> (state, flags) where the zone event record's
+# plain Key_ action is an OFF in the live run (state 1 frames at the
+# cluster times), overriding the default on=3/off=1 rule.
+TUTORIAL_DEVICE_STATUS_OVERRIDES = {
+    ("CL_Tu_M1_Irise-2", "Key_Eff_M1_Arrow1"): (1, 0),
+    ("CL_Tu_M1_Irise-1", "Key_Eff_M1_Arrow1"): (1, 0),
+    ("CL_Tu_M1_Irise", "Key_Eff_M1_Arrow1"): (1, 0),
+    ("Mon_M1_StateDesperate2_Dead", "Key_Eff_M1_Arrow4"): (1, 0),
+    ("Mon_M1_StateDesperate1_Dead", "Key_Eff_M1_Arrow5"): (1, 0),
+    ("Mon_M1_StateDesperate3_Dead", "Key_Eff_M1_Arrow6"): (1, 0),
+    ("Mon_M1_StateDesperate3_Dead-0", "Key_Eff_M1_Arrow4"): (1, 0),
+    ("Mon_M1_StateDesperate3_Dead-0", "Key_Eff_M1_Arrow5"): (1, 0),
+    ("Mon_M1_StateDesperate3_Dead-0", "Key_Eff_M1_Arrow6"): (1, 0),
+    ("Mon_M1_StateDesperate3_Dead-0", "Key_Eff_M1_Arrow8"): (1, 0),
+    ("Mon_M1_StatePalor_Dead", "Key_Eff_M1_Arrow6"): (1, 0),
+    ("Mon_Crystal1_Dead", "Key_Eff_M1_Arrow9"): (1, 0),
+    ("Mon_Crystal2_Dead", "Key_Eff_M2_Arrow2"): (1, 0),
+    ("Mon_Crystal4_Dead", "Key_Eff_M4_Arrow1"): (1, 0),
+}
 # Devices the live re-entry burst re-spawns at t=159.678, restricted to
 # the ones the lab fixture also carries plus the M4-route arrows/bridges:
 # both cannons (live ids), the fountain pair, TU_Step, the two bridge
@@ -614,13 +726,13 @@ TUTORIAL_BG_LINK_TEMPLATE = 3004
 # (user correction 9 Des: a one-shot status on approach erupted once
 # and never again). The lab therefore re-sends S2C 0x3d (3, 0) for every
 # column on the TU_Step cadence (first tick 5.0 s after arming, then
-# every 4.7 s; the only measured motion-loop cadence in this codebase,
+# every 4.5 s; the only measured motion-loop cadence in this codebase,
 # tune TUTORIAL_FIRE_CYCLE_SECONDS from client feel if the erupt/pause
 # ratio is off). The gate warp needs no reset: the tick simply keeps
 # applying to the respawned devices.
 TUTORIAL_FIRE_STATUS_STATE = 3
 TUTORIAL_FIRE_FIRST_DELAY_SECONDS = 5.0
-TUTORIAL_FIRE_CYCLE_SECONDS = 4.7
+TUTORIAL_FIRE_CYCLE_SECONDS = 4.5
 TUTORIAL_GATE_DEVICES = (
     {"row": 527, "id": 5602, "fieldC": 0, "tail": 0,
      "x": 12779, "y": 6155, "z": 6500, "heading": 315},
@@ -690,9 +802,13 @@ TUTORIAL_EVENT_END_OPCODE = 0x01
 # map. TUTORIAL_WALK_SPAN is the span always accepted (the client's reports are
 # at most a few seconds apart); longer spans are accepted only if the elapsed
 # clock time keeps the implied speed below TUTORIAL_WALK_SPEED.
+# Walk speed measured from the live capture's position reports
+# (296 reports, 92 moving segments): sustained samples cluster at
+# 590-593 units/s with a hard ceiling of 598.5, i.e. a true walk
+# speed of 600 diluted by move start/stop reporting (9 Des).
 TUTORIAL_SAMPLE_STEP = 100.0
 TUTORIAL_WALK_SPAN = 1500.0
-TUTORIAL_WALK_SPEED = 700.0
+TUTORIAL_WALK_SPEED = 600.0
 TUTORIAL_WALK_RISE = 500.0
 
 # S2C 0x44 creates one ground item (opcode index 0x1b -> stub 0x4d1d5b ->
