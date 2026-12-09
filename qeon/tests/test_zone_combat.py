@@ -13,12 +13,10 @@ the first hit instead of the three-swing tutorial pacing.
 from pathlib import Path
 import json
 import math
-import os
 import random
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import interactive_server as lab  # noqa: E402
@@ -364,10 +362,11 @@ class ZoneRoamTest(unittest.TestCase):
         self.assertEqual(len(pairs), 1)
         frames = self.roam_frames()
         self.assertEqual(len(frames), 1)
-        self.assertEqual(frames[0]["proto"], 0x47)
+        self.assertEqual(frames[0]["proto"], 0x4d)
         body = bytes.fromhex(frames[0]["body_hex"])
         self.assertEqual(int.from_bytes(body[0:2], "little"), 2100)
         self.assertEqual(body[10:12], b"\x00\x00")
+        self.assertEqual(int.from_bytes(body[12:14], "little"), 0)  # wander: no target
         from labserver.proto import unpack_position
         x, z, _y, heading = unpack_position(body[2:10].hex())
         self.assertEqual(heading, 0)
@@ -396,6 +395,7 @@ class ZoneRoamTest(unittest.TestCase):
         from labserver.proto import unpack_position
         body = bytes.fromhex(frames[0]["body_hex"])
         self.assertEqual(unpack_position(body[2:10].hex()), (5600, 5000, 1000, 1))
+        self.assertEqual(int.from_bytes(body[12:14], "little"), 1)  # chase targets the player
         # No correction inside the 0.45 s chase cadence.
         self.now = 100.2
         combat._roam_tick()
@@ -436,10 +436,5 @@ class ZoneRoamTest(unittest.TestCase):
         mob = self.make_mob()
         combat = self.make_combat(mob)
         scheduled = []
-        with patch.dict(os.environ, {"QC_ROAM": "1"}):
-            combat.set_scheduler(lambda delay, step, reply: scheduled.append((delay, step)))
-        self.assertIn((ZONE_ROAM_TICK_SECONDS, "zone:roam"), scheduled)
-        # Without the opt-in the chain stays off (client crash gate).
-        scheduled.clear()
         combat.set_scheduler(lambda delay, step, reply: scheduled.append((delay, step)))
-        self.assertNotIn((ZONE_ROAM_TICK_SECONDS, "zone:roam"), scheduled)
+        self.assertIn((ZONE_ROAM_TICK_SECONDS, "zone:roam"), scheduled)

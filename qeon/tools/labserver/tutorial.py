@@ -1048,10 +1048,27 @@ class TutorialTriggers(PositionSamples):
     def _despawn(self, monster: dict) -> None:
         """Remove a dead creature's body with S2C 0x68 (live proof: Kasias1
         4042 switched off at t=62.574 and 4044 at t=65.279, BloodKnight repeated
-        during the fight, captures/sesi-referensi 0x68 list)."""
+        during the fight, captures/sesi-referensi 0x68 list).
+
+        The activation names the creature's CURRENT world id, not the
+        catalog placement id: lazy-spawned creatures live under fresh
+        lazy ids (Kasias 2100+, placement 2000), and _activate by key
+        resolved the placement id, so the 0x68 named a missing object
+        and the body stayed visible (leash respawns stacked copies).
+        """
         if monster.get("key") not in self.objects:
             return
-        self._activate(monster["key"], state=0)
+        object_id = monster.get("id")
+        if object_id is None:
+            return
+        try:
+            reply = self.worker.build({"kind": "object-activate",
+                                       "objectId": object_id, "state": 0})
+        except (OSError, RuntimeError, ValueError) as error:
+            self.record({"kind": "tutorial_despawn_failed",
+                         "target": monster["key"], "error": str(error)})
+            return
+        self.outbox.append((f"tutorial:object:{monster['key']}", reply["wire"]))
 
     def _counter_pacing(self, fallback_damage: int) -> tuple[int, int]:
         """Counter-hit damage and the floor that keeps the character alive.
@@ -1274,6 +1291,16 @@ class TutorialTriggers(PositionSamples):
                                float(placement.get("x", monster["roam_x"])))
             monster.setdefault("roam_anchor_z",
                                float(placement.get("z", monster["roam_z"])))
+            if monster.get("roam_leashed"):
+                # Respawning at the anchor is not enough: stay idle there
+                # while the player is still beyond the leash, or the
+                # next tick immediately re-chases and re-leashes in a
+                # respawn loop (812 respawns in one user session).
+                if math.hypot(px - monster["roam_anchor_x"],
+                              pz - monster["roam_anchor_z"]) > TUTORIAL_ROAM_LEASH_UNITS:
+                    monster["roam_last_tick"] = now
+                    continue
+                monster["roam_leashed"] = False
             dist0 = math.hypot(monster["roam_x"] - px, monster["roam_z"] - pz)
             if dist0 > TUTORIAL_ROAM_SIGHT_UNITS \
                     and monster["key"] not in self.lazy_keys:
@@ -1300,6 +1327,7 @@ class TutorialTriggers(PositionSamples):
                         monster["roam_x"] = monster["roam_anchor_x"]
                         monster["roam_z"] = monster["roam_anchor_z"]
                         monster["roam_chase_pos"] = None
+                        monster["roam_leashed"] = True
                         monster["roam_last_tick"] = now
                         self.record({"kind": "tutorial_roam_leash",
                                      "target": monster["key"],

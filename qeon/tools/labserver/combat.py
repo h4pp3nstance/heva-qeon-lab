@@ -962,14 +962,13 @@ class ZoneCombat(PositionSamples):
                 # for every fifth mob at once crashed the client in its
                 # MoveTo ground snap (roam-probe-06/09/10, first batch).
                 mob["next_wander"] = now + ((mob.get("id", 0) * 37) % 300) / 10.0 + 1.0
-            # QC_ROAM gates the tick: boot probes 06/09/10/11/13/14/15
-            # crashed the client nondeterministically inside MoveTo's
-            # ground snap after a handful of legs (control probe-16
-            # without legs survived). Keep it opt-in until the crash
-            # cause is pinned; see NATIVE-ROAMING.md.
-            if os.environ.get("QC_ROAM", "0") == "1":
-                schedule(ZONE_ROAM_TICK_SECONDS, "zone:roam",
-                         lambda: self._roam_tick_wire(generation))
+            # The tick rides 0x4d orders now (projection inside the
+            # client), the same transport the tutorial chase proved
+            # smooth and crash-free in manual sessions; the earlier
+            # QC_ROAM gate covered the 0x47 legs that crashed boot
+            # probes inside MoveTo's ground snap.
+            schedule(ZONE_ROAM_TICK_SECONDS, "zone:roam",
+                     lambda: self._roam_tick_wire(generation))
 
     def close(self) -> None:
         self.combat_log.close()
@@ -1234,19 +1233,25 @@ class ZoneCombat(PositionSamples):
 
     def _roam_send(self, mob: dict, x: float, z: float, run: bool,
                    now: float, wires: list) -> bool:
-        """One S2C 0x47 destination leg: [id][packed pos][u16 0].
+        """One S2C 0x4d move order: [id][packed pos][tail u16 0][target u16].
 
-        The client pathfinds and walks the leg itself at the row speed
-        (handler 0x4d9f1f -> AObjNPC vfunc+0x3c); packed heading bit0 is the
-        walk/run selector the handler derives the moving flag from.
+        The 0x4d handler projects the packed point onto the navmesh
+        itself (FUN_4964bf) before MoveTo, which is why this transport
+        passes the validation that silently rejected every lab 0x47 leg
+        (vec[2] is a mesh height-band index the server cannot guess;
+        REA on pathengine.dll, NATIVE-ROAMING.md). Chase legs target
+        the player entity (1) so the client derives the destination
+        from its live position and keeps following; wander legs target
+        0 and use the packed point as the destination.
         """
         body = (int(mob["id"]).to_bytes(2, "little")
                 + pack_position(int(round(x)), int(round(z)),
                                 int(mob.get("y") or 0), 1 if run else 0)
-                + b"\x00\x00")
+                + b"\x00\x00"
+                + int(LAB_PLAYER_WORLD_ID if run else 0).to_bytes(2, "little"))
         try:
             reply = self.worker.build({"kind": "encode", "frames": [
-                {"proto": 0x47, "body_hex": body.hex()}]})
+                {"proto": 0x4d, "body_hex": body.hex()}]})
         except (OSError, RuntimeError, ValueError) as error:
             self.record({"kind": "zone_roam_failed", "target": mob["key"],
                          "error": str(error)})

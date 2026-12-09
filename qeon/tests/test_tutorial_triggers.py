@@ -352,6 +352,17 @@ class TutorialTriggersTest(unittest.TestCase):
         self.assertTrue(any(r["kind"] == "entity-spawn"
                             and r.get("templateIndex") == 448
                             for r in self.worker.requests))
+        # Staying far away must not respawn-loop: further ticks while
+        # player is beyond the leash send nothing more for this mob.
+        spawns_before = len([r for r in self.worker.requests
+                             if r["kind"] == "entity-spawn"])
+        self.now = 102.0
+        roam_reply()
+        roam_reply()
+        self.assertEqual(len([r for r in self.worker.requests
+                              if r["kind"] == "entity-spawn"]), spawns_before)
+        self.assertEqual(len([e for e in self.events
+                              if e["kind"] == "tutorial_roam_leash"]), 1)
 
     def test_practice_dummy_never_chases_or_bites_from_the_tick(self):
         # The dummy borrows the Kasias row (positive speeds): without the
