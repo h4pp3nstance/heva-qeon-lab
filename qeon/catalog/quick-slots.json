@@ -16,6 +16,57 @@
       "range": 0
     }
   ],
+  "extraSkills": [
+    {
+      "id": 547,
+      "name": "SK_W_ACT_swordcrash_01",
+      "targetType": 2,
+      "range": 300,
+      "area": 500
+    },
+    {
+      "id": 521,
+      "name": "SK_W_ACT_swordblast_01",
+      "targetType": 2,
+      "range": 300,
+      "area": 300
+    },
+    {
+      "id": 534,
+      "name": "SK_W_act_earthquake_01",
+      "targetType": 2,
+      "range": 0,
+      "area": 500
+    },
+    {
+      "id": 267,
+      "name": "SK_W_ACT_SHADOWSTRIKE_01",
+      "targetType": 2,
+      "range": 500,
+      "area": 150
+    },
+    {
+      "id": 2331,
+      "name": "SK_W_ACT_SHADOWSTRIKE_TU",
+      "targetType": 2,
+      "range": 260,
+      "area": 300
+    },
+    {
+      "id": 2332,
+      "name": "SK_w_act_DRGON_SWORD_ATTACK_TU",
+      "targetType": 2,
+      "range": 260,
+      "area": 0
+    },
+    {
+      "id": 2333,
+      "name": "SK_W_ACT_POWERATTACK_TU",
+      "targetType": 2,
+      "range": 260,
+      "area": 300
+    }
+  ],
   "learned": [
     201,
     244,
@@ -28,7 +79,14 @@
   "owned": [
     2334,
     49,
-    13
+    13,
+    547,
+    521,
+    534,
+    267,
+    2331,
+    2332,
+    2333
   ],
   "skillInfo": {
     "2334": {
@@ -74,6 +132,55 @@
       "type": 21,
       "targetType": 1,
       "range": 0
+    },
+    "547": {
+      "name": "SK_W_ACT_swordcrash_01",
+      "type": 7,
+      "targetType": 2,
+      "range": 300,
+      "area": 500
+    },
+    "521": {
+      "name": "SK_W_ACT_swordblast_01",
+      "type": 8,
+      "targetType": 2,
+      "range": 300,
+      "area": 300
+    },
+    "534": {
+      "name": "SK_W_act_earthquake_01",
+      "type": 7,
+      "targetType": 2,
+      "range": 0,
+      "area": 500
+    },
+    "267": {
+      "name": "SK_W_ACT_SHADOWSTRIKE_01",
+      "type": 9,
+      "targetType": 2,
+      "range": 500,
+      "area": 150
+    },
+    "2331": {
+      "name": "SK_W_ACT_SHADOWSTRIKE_TU",
+      "type": 8,
+      "targetType": 2,
+      "range": 260,
+      "area": 300
+    },
+    "2332": {
+      "name": "SK_w_act_DRGON_SWORD_ATTACK_TU",
+      "type": 3,
+      "targetType": 2,
+      "range": 260,
+      "area": 0
+    },
+    "2333": {
+      "name": "SK_W_ACT_POWERATTACK_TU",
+      "type": 8,
+      "targetType": 2,
+      "range": 260,
+      "area": 300
     }
   },
   "items": [
