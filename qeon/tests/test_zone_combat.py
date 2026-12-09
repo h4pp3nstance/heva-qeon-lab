@@ -360,6 +360,8 @@ class ZoneRoamTest(unittest.TestCase):
         # current logical position with heading toward the dest.
         mob = self.make_mob(home_x=5600, home_z=5000)
         combat = self.make_combat(mob)
+        combat._roam_armed = True  # skip entry-grace re-stagger
+        combat._player_xz = (5000.0, 5000.0)
         mob["next_wander"] = 99.0
         pairs = combat._roam_tick()
         self.assertEqual(len(pairs), 1)
@@ -434,6 +436,7 @@ class ZoneRoamTest(unittest.TestCase):
                                   target=mob["id"]))
         self.assertTrue(mob["aggro"])
         combat._player_xz = (5900.0, 5000.0)
+        combat._first_player_at = 90.0  # past the entry grace
         self.now = 101.0
         combat._roam_tick()
         self.assertEqual(len(self.roam_frames()), 1)

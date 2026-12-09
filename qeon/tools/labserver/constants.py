@@ -561,6 +561,11 @@ ZONE_ROAM_TICK_SECONDS = 0.05
 # client within seconds (roam-probe-06..16 family); the recorded
 # server likewise only updates the player's area.
 ZONE_ROAM_STREAM_RANGE_UNITS = 3000.0
+# Grace after the first player position report before streaming
+# starts: the resume entry bundle (322 frames) loads assets async,
+# and position steps landing on not-yet-loaded models crashed the
+# client on the first legs (manual session 052742).
+ZONE_ROAM_ENTER_GRACE_SECONDS = 5.0
 # Cap on movement legs per tick: two legs in one flush crashed the
 # client inside MoveTo's ground snap while single legs survived
 # (roam-probe-06/07/08/09/10/11 vs 12). One per 0.5 s tick still gives

@@ -23,7 +23,8 @@ from .constants import (
     ZONE_ROAM_ATTACK_COOLDOWN_SECONDS, ZONE_ROAM_BODY_ALLOWANCE_UNITS,
     ZONE_ROAM_IDLE_MAX_SECONDS,
     ZONE_ROAM_IDLE_MIN_SECONDS, ZONE_ROAM_LEASH_UNITS,
-    ZONE_ROAM_RUN_FALLBACK, ZONE_ROAM_STREAM_RANGE_UNITS,
+    ZONE_ROAM_ENTER_GRACE_SECONDS, ZONE_ROAM_RUN_FALLBACK,
+    ZONE_ROAM_STREAM_RANGE_UNITS,
     ZONE_ROAM_SIGHT_UNITS, ZONE_ROAM_TICK_SECONDS, ZONE_ROAM_WALK_FALLBACK,
     ZONE_SCENES, ZONE_SPIRAL_ANGLE, ZONE_SPIRAL_MAX_REACH,
 )
@@ -918,6 +919,8 @@ class ZoneCombat(PositionSamples):
         # advanced by the scheduler tick. setdefault keeps hand-built mob
         # dicts (tests, clone fixtures) working without the catalog fields.
         self._player_xz: tuple[float, float] | None = None
+        self._first_player_at: float | None = None
+        self._roam_armed = False
         self._roam_generation = 0
         self.schedule = None
         for mob in self.mobs.values():
@@ -986,6 +989,8 @@ class ZoneCombat(PositionSamples):
             decoded = unpack_position(packed)
             if decoded is not None:
                 self._player_xz = (float(decoded[0]), float(decoded[1]))
+                if self._first_player_at is None:
+                    self._first_player_at = self.clock()
         opcode = frame.get("opcode")
         if opcode == RESPAWN_REQUEST_OPCODE:
             if self.dead:
@@ -1034,6 +1039,8 @@ class ZoneCombat(PositionSamples):
             return
         x, z, _y, _heading = decoded
         self._player_xz = (float(x), float(z))
+        if self._first_player_at is None:
+            self._first_player_at = self.clock()
         if len(payload) >= 13:
             world_id = int.from_bytes(payload[11:13], "little")
             monster = self.mobs.get(world_id)
@@ -1274,6 +1281,25 @@ class ZoneCombat(PositionSamples):
         move_wires: list[bytes] = []
         bite_wires: list[tuple[str, bytes]] = []
         player = self._player_xz
+        if player is None or (self._first_player_at is not None
+                              and now - self._first_player_at
+                              < ZONE_ROAM_ENTER_GRACE_SECONDS):
+            # Entry grace: stream nothing until the client reports a
+            # position and settles (async model loads after the resume
+            # bundle); freeze logical clocks meanwhile.
+            for mob in self.mobs.values():
+                if "roam_last_tick" in mob:
+                    mob["roam_last_tick"] = now
+            return []
+        if not self._roam_armed:
+            # First live tick: re-stagger first legs from NOW, not from
+            # connection accept (which predates the entry bundle), so
+            # they do not all fire in one burst after the grace.
+            self._roam_armed = True
+            for mob in self.mobs.values():
+                if mob.get("dest_x") is None:
+                    mob["next_wander"] = (now + ((mob.get("id", 0) * 37) % 300) / 10.0
+                                          + 1.0)
         for mob in self.mobs.values():
             if mob.get("hp", 1) <= 0 or mob.get("dead"):
                 continue
