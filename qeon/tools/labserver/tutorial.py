@@ -92,7 +92,12 @@ def load_tutorial_objects(catalog_path: Path) -> dict[str, dict]:
             objects[key] = {"name": entry.get("name", ""), "x": entry["x"], "z": entry["z"],
                             "y": entry.get("y", entry.get("height")),
                             "heading": entry.get("headingDegrees", 0), "id": world_id,
-                            "row": entry.get("templateIndex")}
+                            "row": entry.get("templateIndex"),
+                            # [DEVICE Info] rows carry their table row in
+                            # "row", not "templateIndex"; kept apart from
+                            # "row" because device rows share numbers with
+                            # heva_npc rows and must never read as creatures.
+                            "deviceRow": entry.get("row") if kind == "device" else None}
     return objects
 
 
@@ -298,11 +303,9 @@ class TutorialTriggers(PositionSamples):
             placement = objects.get(key)
             return placement.get("id") if placement else None
 
-        # Only creatures become lazy spawns: a device (collision box, gate,
-        # arrow) has no entity behind it, and the live run never spawned an
-        # InitZone-off device mid-scene -- its visuals ride the scene's own
-        # client script, and activation stays the plain 0x6a no-op for objects
-        # the client never carried.
+        self.init_off_keys = init_off
+        # Only creatures become lazy entity spawns; InitZone-off devices get
+        # a device spawn on first activation instead (see _activate).
         self.lazy_keys = {key for key in self.monsters
                           if key.lower() in init_off and placement_id(key) is not None}
         self.spawned = {placement["id"] for key, placement in objects.items()
@@ -645,8 +648,9 @@ class TutorialTriggers(PositionSamples):
                 or abs(y - gate["y"]) > TUTORIAL_GATE_WARP_RADIUS_UNITS):
             return
         npcs = [{"id": placement["id"], "templateIndex": placement["row"],
-                 "position": {"x": placement["x"], "y": placement["y"],
-                              "z": placement["z"],
+                 "position": {"x": round(placement["x"]),
+                              "y": round(placement["y"] or 0),
+                              "z": round(placement["z"]),
                               # Live writes the MIF heading number verbatim
                               # into the packed field (see cannons, (8));
                               # omitting it sent heading 0 for every NPC.
@@ -1446,10 +1450,17 @@ class TutorialTriggers(PositionSamples):
         body to activate: the recorded server answers that moment with a full S2C
         0x42 entity spawn instead (Kasias 4042..4044 arriving with the
         Z36_Event003 0x6c at t=44.825/6, BOSS 4048 with Z36_Event007 at
-        t=241.072/4), so a first activation becomes the spawn itself. Devices
-        keep the plain 0x6a: the live run never spawns an InitZone-off device
-        mid-scene (no 0x3f bursts after entry), the client-side scene scripts
-        carry those visuals.
+        t=241.072/4), so a first activation becomes the spawn itself.
+
+        Visual devices take the same path with a 0x3f device spawn (see
+        _device_spawn): the live entry burst carries the InitZone-off
+        arrows/portals/gates at 5600+seq (t=1.289, portal eid 5708 among
+        them) so the later 0x6a finds a client object, but the lab fixture
+        entry carries only its 17 device spawns, so a plain 0x6a named a
+        portal the client never received and nothing appeared (user
+        report, Stone Barriers gate, run 142919). Trigger volumes (BBox_*
+        and TU_STONEMAN_GATE_BOX rows) are the exception: live never
+        spawns those at all, so they keep the plain activation.
         """
         placement = self.objects.get(key)
         object_id = placement.get("id") if placement else None
@@ -1457,6 +1468,9 @@ class TutorialTriggers(PositionSamples):
             return False
         if state and key in self.lazy_keys and object_id not in self.spawned:
             return self._lazy_spawn(key, placement)
+        if state and self._device_needs_spawn(key, placement):
+            if not self._device_spawn(key, placement):
+                return False
         try:
             reply = self.worker.build({"kind": "object-activate", "objectId": object_id,
                                        "state": 1 if state else 0})
@@ -1465,6 +1479,52 @@ class TutorialTriggers(PositionSamples):
                          "object_id": object_id, "error": str(error)})
             return False
         self.outbox.append((f"tutorial:object:{key}", reply["wire"]))
+        return True
+
+    def _device_needs_spawn(self, key: str, placement: dict) -> bool:
+        """True for an InitZone-off visual device the client never received.
+
+        The lab entry set (self.spawned) holds every non-InitZone-off
+        placement, so an InitZone-off device reaching its first activation
+        still needs its 0x3f spawn. Trigger volumes stay out: the live
+        entry burst excludes every BBox_* and TU_STONEMAN_GATE_BOX row.
+        """
+        if placement.get("deviceRow") is None:
+            return False
+        if key.lower() not in self.init_off_keys:
+            return False
+        if placement.get("id") in self.spawned:
+            return False
+        name = str(placement.get("name") or "")
+        return not (name.startswith("BBox_") or name == "TU_STONEMAN_GATE_BOX")
+
+    def _device_spawn(self, key: str, placement: dict) -> bool:
+        """Spawn one visual device with a fresh S2C 0x3f before activating it.
+
+        Mirrors the lazy creature spawn: the recorded server carried these
+        devices in its entry burst (portal row 818 at (7207,6440,18058),
+        live eid 5708, t=1.289) and turned them on later; the lab fixture
+        entry omits them, so first activation delivers the spawn first and
+        the plain 0x6a that follows in _activate. The id is the placement's
+        own world id, the same id the activation names.
+        """
+        object_id = placement["id"]
+        row = placement["deviceRow"]
+        position = {"x": round(placement["x"]), "y": round(placement["y"] or 0),
+                    "z": round(placement["z"]),
+                    "heading": int(round(placement["heading"])) % 512}
+        try:
+            reply = self.worker.build({"kind": "device-spawn", "entityId": object_id,
+                                       "templateIndex": row, "position": position})
+        except (OSError, RuntimeError, ValueError) as error:
+            self.record({"kind": "tutorial_device_spawn_failed", "key": key,
+                         "object_id": object_id, "error": str(error)})
+            return False
+        self.spawned.add(object_id)
+        self.outbox.append((f"tutorial:device:{object_id}", reply["wire"]))
+        self.record({"kind": "tutorial_device_spawn", "key": key, "row": row,
+                     "id": object_id,
+                     "position": [position["x"], position["z"], position["y"]]})
         return True
 
     def _lazy_spawn(self, key: str, placement: dict, template_index: int | None = None,

@@ -1491,6 +1491,29 @@ test('reply worker answers the JSON protocol used by the interactive server', as
         assert.deepEqual(unpackPosition(unlock.body.subarray(2, 10)),
                          { x: 3918, y: 1674, z: 10894, heading: 0 });
         assert.equal(jump.size + unlock.size, linkWire.length);
+        // One 0x3f device spawn: the tutorial driver places the Stone
+        // Barriers portal (BG_gate_ff_01 row 818) when its crystal event
+        // switches Key_Eff_M3_Warp on for the first time.
+        child.stdin.write(`${JSON.stringify({ kind: 'device-spawn', entityId: 209,
+                                              templateIndex: 818,
+                                              position: { x: 7207, y: 6440, z: 18058,
+                                                          heading: 0 } })}\n`);
+        const deviceSpawn = JSON.parse(await nextLine());
+        assert.equal(deviceSpawn.ok, true);
+        assert.equal(deviceSpawn.kind, 'device-spawn');
+        assert.equal(deviceSpawn.proto, 0x3f);
+        assert.equal(deviceSpawn.frames, 1);
+        const spawnWire = Buffer.from(deviceSpawn.response_hex, 'hex');
+        const spawn = decodeServerPacket(spawnWire, 0, useSeed(null));
+        assert.equal(spawn.proto, 0x3f);
+        assert.equal(spawn.body.length, 15);
+        assert.equal(spawn.body.readUInt16LE(0), 818);
+        assert.deepEqual(unpackPosition(spawn.body.subarray(2, 10)),
+                         { x: 7207, y: 6440, z: 18058, heading: 0 });
+        assert.equal(spawn.body.readUInt16LE(10), 209);
+        assert.equal(spawn.body.readUInt16LE(12), 818);
+        assert.equal(spawn.body.readUInt8(14), 0);
+        assert.equal(spawn.size, spawnWire.length);
         // The tutorial driver's own kind: the recorded zone script's
         // RunClientScript reaches the client as S2C 0x6c, whose body is the
         // object id, a packed position and the scenario function name.

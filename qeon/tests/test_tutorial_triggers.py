@@ -76,7 +76,8 @@ class StubWorker:
                 "object-activate": b"activate-wire" if request.get("state", 1)
                 else b"deactivate-wire",
                 "entry": b"entry-wire", "message": b"message-wire",
-                "damage": b"damage-wire", "entity-spawn": b"entity-spawn"}.get(kind, b"script-wire")
+                "damage": b"damage-wire", "entity-spawn": b"entity-spawn",
+                "device-spawn": b"device-spawn"}.get(kind, b"script-wire")
         return {"ok": True, "kind": kind, "proto": 0x6C, "frames": 1, "wire": wire,
                 "scene": request.get("scene") or request.get("zone"),
                 "mapId": 4 if kind == "entry" else None}
@@ -374,6 +375,14 @@ class TutorialTriggersTest(unittest.TestCase):
         # not the old heading-0 default.
         bg2010 = next(npc for npc in request["npcs"] if npc["id"] == 2010)
         self.assertEqual(bg2010["position"]["heading"], 110)
+        # Catalog placements carry float MIF coordinates; the encoder only
+        # accepts integers, so the warp bundle must round them (run
+        # 142919: five tutorial_gate_warp_failed "y must be an integer").
+        for npc in request["npcs"]:
+            for axis in ("x", "y", "z"):
+                self.assertIsInstance(npc["position"][axis], int)
+        wyvern2004 = next(npc for npc in request["npcs"] if npc["id"] == 2004)
+        self.assertEqual(wyvern2004["position"]["y"], 6242)
         warp = [event for event in self.events
                 if event["kind"] == "tutorial_gate_warp"]
         self.assertEqual(len(warp), 1)
@@ -434,6 +443,7 @@ class TutorialTriggersTest(unittest.TestCase):
         self.assertEqual(triggers.answer(
             {"opcode": 0x4E, "logicalHex": position_frame(0x4E, SPAWN)}),
             [("tutorial:object:Key_Dev_M1_TipBox1", b"deactivate-wire"),
+             ("tutorial:device:155", b"device-spawn"),
              ("tutorial:object:Key_Eff_M1_Arrow2", b"activate-wire")])
         fire = self.fires()[0]
         self.assertEqual((fire["origin"], fire["handler"]),
@@ -471,6 +481,7 @@ class TutorialTriggersTest(unittest.TestCase):
         frame = {"opcode": 0x4E, "logicalHex": position_frame(0x4E, SPAWN)}
         self.assertEqual(triggers.answer(frame),
                          [("tutorial:object:Key_Dev_M1_TipBox1", b"deactivate-wire"),
+                          ("tutorial:device:155", b"device-spawn"),
                           ("tutorial:object:Key_Eff_M1_Arrow2", b"activate-wire")])
         now[0] = 100.0 + lab.TUTORIAL_ENTRY_SCENE_DELAY
         self.assertEqual(triggers.answer(frame),
@@ -478,9 +489,10 @@ class TutorialTriggersTest(unittest.TestCase):
                           ("tutorial:Z36_Event001", b"script-wire"),
                           ("tutorial:pause:on", b"pause-wire")])
         self.assertTrue(triggers.paused)
-        self.assertEqual(self.worker.requests[3],
-                         {"kind": "client-script", "name": "Z36_Event001",
-                          "position": {"x": 8032, "y": 5453, "z": 5383, "heading": 0}})
+        self.assertEqual([request for request in self.worker.requests
+                          if request["kind"] == "client-script"],
+                         [{"kind": "client-script", "name": "Z36_Event001",
+                           "position": {"x": 8032, "y": 5453, "z": 5383, "heading": 0}}])
         fire = [fire for fire in self.fires()
                 if fire["origin"] == f"timer:{lab.TUTORIAL_ENTRY_SCENE_HANDLER}"][0]
         self.assertEqual(fire["delivered"], ["script:Z36_Event001", "pause:on"])
@@ -500,6 +512,7 @@ class TutorialTriggersTest(unittest.TestCase):
         # and the client's tip window would be hidden behind the cutscene.
         self.assertEqual(reply, [("tutorial:object:Key_Dev_M1_SCEBox1", b"deactivate-wire"),
                                  ("tutorial:object:Key_Eff_M1_Arrow3", b"deactivate-wire"),
+                                 ("tutorial:device:153", b"device-spawn"),
                                  ("tutorial:object:Key_Eff_M1_Arrow1", b"activate-wire"),
                                  ("tutorial:Z36_Event002", b"script-wire"),
                                  ("tutorial:pause:on", b"pause-wire"),
@@ -509,9 +522,13 @@ class TutorialTriggersTest(unittest.TestCase):
         # hand-crafted frame that played the cutscene in tutorial-scene-01.
         self.assertEqual(self.worker.requests,
                          [{"kind": "object-activate", "objectId": 150, "state": 0},
+                          {"kind": "device-spawn", "entityId": 155, "templateIndex": 867,
+                           "position": {"x": 8041, "y": 4790, "z": 2507, "heading": 0}},
                           {"kind": "object-activate", "objectId": 155, "state": 1},
                           {"kind": "object-activate", "objectId": 152, "state": 0},
                           {"kind": "object-activate", "objectId": 156, "state": 0},
+                          {"kind": "device-spawn", "entityId": 153, "templateIndex": 867,
+                           "position": {"x": 8544, "y": 5598, "z": 4177, "heading": 5}},
                           {"kind": "object-activate", "objectId": 153, "state": 1},
                           {"kind": "client-script", "name": "Z36_Event002",
                            "position": {"x": 8032, "y": 5453, "z": 5383, "heading": 0}},
@@ -570,8 +587,11 @@ class TutorialTriggersTest(unittest.TestCase):
                           ("tutorial:entity:2096", b"entity-spawn"),
                           ("tutorial:entity:2097", b"entity-spawn"),
                           ("tutorial:entity:2098", b"entity-spawn"),
+                          ("tutorial:device:157", b"device-spawn"),
                           ("tutorial:object:Key_Eff_M1_Arrow4", b"activate-wire"),
+                          ("tutorial:device:158", b"device-spawn"),
                           ("tutorial:object:Key_Eff_M1_Arrow5", b"activate-wire"),
+                          ("tutorial:device:159", b"device-spawn"),
                           ("tutorial:object:Key_Eff_M1_Arrow6", b"activate-wire"),
                           ("tutorial:tip:TIP_Tutorial004", b"message-wire")])
         self.assertIn("CL_Tu_M1_Irise-2", triggers.conversation_used)

@@ -82,6 +82,7 @@ class StubWorker:
         kind = request["kind"]
         wire = {"zone-pause": b"pause-wire", "object-activate": b"activate-wire",
                 "entry": b"entry-wire", "message": b"message-wire",
+                "device-spawn": b"device-spawn",
                 "exp": b"exp-wire"}.get(kind, b"script-wire")
         return {"ok": True, "kind": kind, "proto": 0x6C, "frames": 1, "wire": wire,
                 "scene": request.get("scene") or request.get("zone"),
@@ -187,8 +188,18 @@ class EventExecutionTest(unittest.TestCase):
         triggers.fire_event("test", "Mon_Crystal1_Dead")
         requests = [request["kind"] for request in self.worker.requests]
         # The table switches the crystal box and the gate on, then the recorded
-        # handler plays scene Z36_Event005 and pauses the zone.
-        self.assertEqual(requests[:2], ["object-activate", "object-activate"])
+        # handler plays scene Z36_Event005 and pauses the zone. The gate is a
+        # visual device the lab entry never carried, so its first activation
+        # spawns it (0x3f) before the 0x6a that turns it on.
+        self.assertEqual(requests[:3],
+                         ["object-activate", "device-spawn", "object-activate"])
+        gate_spawn = [request for request in self.worker.requests
+                      if request["kind"] == "device-spawn"
+                      and request["entityId"] == 102]
+        self.assertEqual(gate_spawn, [{"kind": "device-spawn", "entityId": 102,
+                                       "templateIndex": 585,
+                                       "position": {"x": 10017, "y": 5493,
+                                                    "z": 5085, "heading": 345}}])
         self.assertIn("client-script", requests)
         self.assertIn("zone-pause", requests)
         scripts = [request["name"] for request in self.worker.requests
@@ -197,6 +208,32 @@ class EventExecutionTest(unittest.TestCase):
         event = self.delivered("tutorial_event")[0]
         self.assertEqual(event["event"], "Mon_Crystal1_Dead")
         self.assertIn("handler:On_Scene05", event["delivered"])
+
+    def test_the_third_crystal_death_spawns_the_stone_barriers_portal(self):
+        # Mon_Crystal3_Dead switches Key_Eff_M3_Warp on: the BG_gate_ff_01
+        # portal at (7207,6440,18058). The lab fixture entry never carried
+        # it, so the client saw no portal and walking in did nothing
+        # (user report + run 142919). First activation must spawn the
+        # device (0x3f, row 818) before the 0x6a that turns it on, once.
+        triggers = self.make_triggers()
+        triggers.fire_event("test", "Mon_Crystal3_Dead")
+        portal = [request for request in self.worker.requests
+                  if request["kind"] == "device-spawn"
+                  and request["entityId"] == 209]
+        self.assertEqual(portal, [{"kind": "device-spawn", "entityId": 209,
+                                   "templateIndex": 818,
+                                   "position": {"x": 7207, "y": 6440,
+                                                "z": 18058, "heading": 0}}])
+        kinds = [(request["kind"], request.get("entityId", request.get("objectId")))
+                 for request in self.worker.requests]
+        self.assertLess(kinds.index(("device-spawn", 209)),
+                        kinds.index(("object-activate", 209)))
+        event = self.delivered("tutorial_event")[-1]
+        self.assertIn("object on:Key_Eff_M3_Warp", event["delivered"])
+        triggers.fire_event("test", "Mon_Crystal3_Dead")
+        self.assertEqual(len([request for request in self.worker.requests
+                              if request["kind"] == "device-spawn"
+                              and request["entityId"] == 209]), 1)
 
     def test_the_iris_conversation_switches_the_crystal_on(self):
         triggers = self.make_triggers()

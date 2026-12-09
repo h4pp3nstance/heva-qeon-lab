@@ -2230,6 +2230,22 @@ async function replyWorker() {
                           frames: 1, response_hex: wire.toString('hex') });
                 continue;
             }
+            if (request.kind === 'device-spawn') {
+                // S2C 0x3f: one [DEVICE Info] object placed in the loaded zone.
+                // The tutorial driver uses it when an InitZone-off visual
+                // device (portal, arrow, gate) switches on for the first time
+                // and the lab entry burst never carried it, so the following
+                // 0x6a activation finds a client object to turn on.
+                const frame = buildDeviceSpawn({ templateIndex: request.templateIndex,
+                                                 entityId: request.entityId,
+                                                 position: request.position,
+                                                 fieldC: request.fieldC,
+                                                 tail: request.tail });
+                const wire = await encodePackets([frame]);
+                respond({ ok: true, kind: 'device-spawn', proto: frame.proto,
+                          frames: 1, response_hex: wire.toString('hex') });
+                continue;
+            }
             if (request.kind === 'entry') {
                 // Server-driven zone change for the interactive [Potal] warp and
                 // the warp-item (tutorial skip) use: destination entry core (0x15
