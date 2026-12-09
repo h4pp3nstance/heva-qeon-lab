@@ -17,7 +17,7 @@ venv/
 # Local config and credentials
 .env
 .env.*
-data/
+/data/
 credentials.json
 account.txt
 servers.txt
@@ -28,7 +28,8 @@ extracted/
 re-v483/
 qeon/work/
 qeon/artifacts/
-qeon/catalog/tables/
+# qeon/catalog/tables/ is tracked (pinned XTB data); see the nested
+# .gitignore inside it for the single excluded file.
 
 # Logs, raw captures, and local secrets
 *.log

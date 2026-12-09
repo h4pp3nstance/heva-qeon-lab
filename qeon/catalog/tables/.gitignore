@@ -1,0 +1,4 @@
+# Pinned XTB tables are tracked so a fresh clone can run the full
+# Python suite and golden fixture layer. This one file stays local:
+# it only carries stale event URLs, and no lab code or test reads it.
+/data/system_option.xtb
