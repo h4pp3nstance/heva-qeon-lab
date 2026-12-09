@@ -376,6 +376,12 @@ async function appendEntryFrames(fixture, packets) {
 // (id = AListSkill row index, i.e. the skill_list.xtb row) and kind 4 is an
 // item (the same packed handle the inventory records use).
 const QUICK_SLOT_SKILL_KIND = 7;
+// The 0xe2 frame carries two 60-slot pages (native 0x4dc9d7 memcpy per
+// block). Empirically on the SE client only the FIRST block draws on
+// the default bar page: entries at slots 60+ (letter page) showed
+// nowhere in the user run of 9 Des, while slots 0..3 drew on the
+// number row in every lab run before. So lab entries stay sequential
+// from slot 0 regardless of where another build puts its letter row.
 const LEARNED_SKILL_BYTES = 900;      // u16 skill id list
 // The character's own skill list in the 0x15 body (block 0x308 -> char+0x33f3):
 // 20 records of 30 bytes, AListSkill id at +0.
@@ -399,6 +405,12 @@ function readQuickSlots(file) {
         throw new TypeError('quick slot catalog needs skills[] and items[] arrays');
     }
     const skills = spec.skills.map((skill) => {
+        if (!Number.isInteger(skill.id) || skill.id < 0 || skill.id > 0x3ffe) {
+            throw new Error(`quick slot skill id must be 0..16382 (got ${skill.id})`);
+        }
+        return { id: skill.id, name: skill.name ?? null };
+    });
+    const extraSkills = (spec.extraSkills ?? []).map((skill) => {
         if (!Number.isInteger(skill.id) || skill.id < 0 || skill.id > 0x3ffe) {
             throw new Error(`quick slot skill id must be 0..16382 (got ${skill.id})`);
         }
@@ -432,10 +444,10 @@ function readQuickSlots(file) {
         }
         return id;
     });
-    if (skills.length + items.length > MALL_LIST_ENTRIES) {
+    if (skills.length + items.length + extraSkills.length > MALL_LIST_ENTRIES) {
         throw new RangeError(`quick slots hold ${MALL_LIST_ENTRIES} entries`);
     }
-    return { skills, items, learned, owned };
+    return { skills, items, extraSkills, learned, owned };
 }
 
 function quickSlotEntries(spec) {
@@ -445,6 +457,9 @@ function quickSlotEntries(spec) {
         ...spec.skills.map((skill) => ({ type: QUICK_SLOT_SKILL_KIND, content: skill.id })),
         ...spec.items.map((item) => ({ type: item.kind, content: item.index, count: item.count,
                                       value8: (item.count ?? 0) << 16 })),
+        // Extra skills ride after the potions so adding them never
+        // shifts the A/S/D/F arrangement the tutorial tips point at.
+        ...(spec.extraSkills ?? []).map((skill) => ({ type: QUICK_SLOT_SKILL_KIND, content: skill.id })),
     ];
 }
 
@@ -1443,6 +1458,32 @@ function buildSkillCastEnd({ actorId = LAB_PLAYER_WORLD_ID } = {}) {
     return { proto: SKILL_CAST_END_OPCODE, body };
 }
 
+const SKILL_TARGET_CAST_OPCODE = 0x63;
+const SKILL_TARGET_CAST_BODY_BYTES = 17;
+
+function buildSkillTargetCast({ skillId, actorId = LAB_PLAYER_WORLD_ID,
+                                targetId, hit = 0 } = {}) {
+    // S2C 0x63 (body 17 bytes): the recorded server's answer opening a
+    // targeted cast — [u16 skill][u16 actor][u16 target][10 zero bytes]
+    // [u8 hit]. Live ground truth (captures/sesi-referensi-20261020):
+    // t=28.762 `1b09 2000 c90f 00...00` (skill 2331, actor 32, target
+    // 4041, hit 0) immediately followed by `0x68 [actor]` and the 0x66
+    // hit; the t=30.324 answer for skill 2332 carries hit 1 in the last
+    // byte, echoing the C2S 0x63 request byte. The client sends that
+    // request ([u8 owned index][u16 target][u8 hit]) only for skills its
+    // row marks as needing a current target; without one it prints the
+    // need-a-target string and sends nothing.
+    if (!Number.isInteger(skillId) || skillId < 0 || skillId > 0xffff) {
+        throw new RangeError(`skillId must be an integer 0..65535 (got ${skillId})`);
+    }
+    const body = Buffer.alloc(SKILL_TARGET_CAST_BODY_BYTES);
+    body.writeUInt16LE(skillId, 0);
+    body.writeUInt16LE(integer(actorId, 'actorId', 0, 0xffff), 2);
+    body.writeUInt16LE(integer(targetId, 'targetId', 0, 0xffff), 4);
+    body.writeUInt8(integer(hit, 'hit', 0, 0xff), 16);
+    return { proto: SKILL_TARGET_CAST_OPCODE, body };
+}
+
 const PLAYER_STATS_OPCODE = 0x56;
 const PLAYER_STATS_BODY_BYTES = 6;
 
@@ -1615,7 +1656,7 @@ function buildDeviceSpawn({ templateIndex, entityId, position, fieldC = template
     return { proto: 0x3f, body };
 }
 
-function buildEntitySpawn({ entityId, templateIndex, position, level, hitPoints }) {
+function buildEntitySpawn({ entityId, templateIndex, position, level, hitPoints, stat }) {
     // Native 0x4ddda4 reads a 55-byte body: u16 world id, packed position,
     // interaction fields, a second packed position at +0x29 and the heva_NPC
     // row (u16) at +0x31. 0x48819e creates the entity when the id is free and
@@ -1664,7 +1705,9 @@ function buildEntitySpawn({ entityId, templateIndex, position, level, hitPoints 
     body.writeUInt8(creatureLevel, 0x17);        // level u8
     // Monsters carry the constant -2 here; NPC/non-creature rows keep 0
     // (live statue/Kasias bodies fe ff ff ff vs the priest body 00 00 00 00).
-    body.writeInt32LE(stats.monster ? -2 : 0, 0x18);
+    // Callers may override with `stat` (the lab practice dummy uses -1 so
+    // the client's relation check reads it as hostile — see tutorial.py).
+    body.writeInt32LE(stat !== undefined ? stat : (stats.monster ? -2 : 0), 0x18);
     packPosition(position).copy(body, 0x29);
     body.writeUInt16LE(integer(templateIndex, 'templateIndex', 1, 0xffff), 0x31);
     return { proto: 0x42, body };
@@ -2173,6 +2216,19 @@ async function replyWorker() {
                           frames: 1, response_hex: wire.toString('hex') });
                 continue;
             }
+            if (request.kind === 'skill-target-cast') {
+                // S2C 0x63: the opening frame of a targeted cast (see
+                // buildSkillTargetCast); the 0x68 [actor] flag and the
+                // 0x66 hit follow it in the same batch.
+                const frame = buildSkillTargetCast({ skillId: request.skillId,
+                                                     actorId: request.actorId,
+                                                     targetId: request.targetId,
+                                                     hit: request.hit ?? 0 });
+                const wire = await encodePackets([frame]);
+                respond({ ok: true, kind: 'skill-target-cast', proto: frame.proto,
+                          frames: 1, response_hex: wire.toString('hex') });
+                continue;
+            }
             if (request.kind === 'skill-cast-end') {
                 // S2C 0x6a: conclude the caster's action (~2.5 s after the
                 // impact in live; see buildSkillCastEnd).
@@ -2224,7 +2280,8 @@ async function replyWorker() {
                 // monster for; the client resolves the heva_NPC row itself.
                 const frame = buildEntitySpawn({ entityId: request.entityId,
                                                  templateIndex: request.templateIndex,
-                                                 position: request.position });
+                                                 position: request.position,
+                                                 stat: request.stat });
                 const wire = await encodePackets([frame]);
                 respond({ ok: true, kind: 'entity-spawn', proto: frame.proto,
                           frames: 1, response_hex: wire.toString('hex') });
@@ -2258,12 +2315,28 @@ async function replyWorker() {
                     ? sceneNameForMapId(request.mapId) : sceneNameForZone(request.zone));
                 const scene = sceneName ? SCENES[sceneName] : null;
                 if (!scene) throw new Error(`unknown scene ${request.scene ?? request.zone ?? request.mapId}`);
+                // stats:true opts into the live character head values and
+                // record blocks from the char template (level/job/hp/mp
+                // plus the skill/equipment tables), so a generated entry
+                // that makes the client rebuild its character object
+                // (same-map re-entry) does not reset it to the level-1
+                // defaults (user report 9 Des: Lv1 novice after Ignore).
+                const entryStats = request.stats === true
+                    ? { ...charStatsFor(CHAR_TEMPLATE_PATH, true), patches: [] }
+                    : (request.stats && typeof request.stats === 'object'
+                        ? request.stats : null);
+                const entryQuickSlots = request.quickSlots === true
+                    ? readQuickSlots(QUICK_SLOTS_PATH)
+                    : (request.quickSlots && typeof request.quickSlots === 'object'
+                        ? request.quickSlots : null);
                 const frames = buildZoneEntry({ scene, sceneName,
                                                 gold: request.gold, cash: request.cash,
                                                 items: request.items ?? [], headers: request.headers,
                                                 devices: request.devices, npcs: request.npcs,
                                                 mobs: request.mobs, position: request.position,
-                                                level: request.level });
+                                                level: request.level, stats: entryStats,
+                                                quickSlots: entryQuickSlots,
+                                                characterId: request.characterId });
                 const wire = await encodePackets(frames);
                 const entityFrames = frames.filter(frame => frame.proto === 0x42);
                 const mobCount = entityFrames.filter(frame => frame.body.readUInt16LE(0)
@@ -2345,19 +2418,7 @@ async function createFixture(base, sceneName = 'tutorial', options = {}) {
     // The character's own skill list travels in the 0x15 body block 0x308: the
     // client builds its command objects from those rows when the skill window
     // opens, and a hotbar key needs that command before it sends anything.
-    if (quickSlots && quickSlots.learned.length > 0) {
-        const learned = buildLearnedSkills(quickSlots.learned);
-        if (spawn.body.length < LEARNED_SKILL_BODY_OFFSET + learned.length) {
-            throw new RangeError('the character body has no room for the learned skill list');
-        }
-        learned.copy(spawn.body, LEARNED_SKILL_BODY_OFFSET);
-        for (const row of quickSlots.learned) {
-            if (row > LEARNED_BITMAP_MAX_ROW) continue;
-            const at = LEARNED_BITMAP_BODY_OFFSET + (row >> 3);
-            if (at >= spawn.body.length) break;
-            spawn.body[at] |= 1 << (row & 7);
-        }
-    }
+    applyLearnedSkills(spawn, quickSlots?.learned ?? []);
     // The 0x16 subtype-0 sync drives the same bag-window build/refresh
     // (0x4b02ec + 0x4b0934), but it also validates the pending mall-item lists
     // at manager+0x463/+0xa03 through tagBaseItem::IsCashItem (AItem.cpp:840
@@ -2444,9 +2505,25 @@ async function createFixture(base, sceneName = 'tutorial', options = {}) {
     }, ...useSteps];
 }
 
+function applyLearnedSkills(spawn, learnedIds) {
+    if (!learnedIds || learnedIds.length === 0) return;
+    const learned = buildLearnedSkills(learnedIds);
+    if (spawn.body.length < LEARNED_SKILL_BODY_OFFSET + learned.length) {
+        throw new RangeError('the character body has no room for the learned skill list');
+    }
+    learned.copy(spawn.body, LEARNED_SKILL_BODY_OFFSET);
+    for (const row of learnedIds) {
+        if (row > LEARNED_BITMAP_MAX_ROW) continue;
+        const at = LEARNED_BITMAP_BODY_OFFSET + (row >> 3);
+        if (at >= spawn.body.length) break;
+        spawn.body[at] |= 1 << (row & 7);
+    }
+}
+
 function buildZoneEntry({ scene, sceneName = null, gold = LAB_MAX_GOLD, cash = LAB_MAX_QASH,
                           items = [], headers, devices, npcs, mobs,
-                          position = null, level = null }) {
+                          position = null, level = null, stats = null, quickSlots = null,
+                          characterId = null }) {
     // Server-driven zone change (interactive [Potal] warp): the world-entry core
     // (0x15 spawn -> 0x16 subtype-3 storage -> 0x16 subtype-0xe2 mall list ->
     // 0x16 subtype-0 sync -> 0x23 ready -> 0x01 cash push). The client destroys
@@ -2462,7 +2539,19 @@ function buildZoneEntry({ scene, sceneName = null, gold = LAB_MAX_GOLD, cash = L
     const zone = sceneName ?? Object.keys(SCENES).find(name => SCENES[name] === scene) ?? null;
     const bagItems = items.map(item => ({ value8: (item.count ?? 1) << 16, ...item }));
     const [spawn, storage, ready] = buildEntry({ scene, gold, items: bagItems, headers,
-                                                position, level });
+                                                position, level, stats,
+                                                ...(characterId != null ? { characterId } : {}) });
+    // Mirror the fixture path (createFixture): the learned block and its
+    // bitmap ride in the spawn body, the bar entries in the 0xe2 mall
+    // list and the owned list in 0xe0, right after storage. Without
+    // them a generated entry that recreates the character object
+    // comes back with an empty action bar and no castable skills.
+    applyLearnedSkills(spawn, quickSlots?.learned ?? []);
+    const mallFrame = buildMallList({
+        entries: quickSlots ? quickSlotEntries(quickSlots) : [],
+    });
+    const ownedIds = quickSlots ? (quickSlots.owned ?? quickSlots.learned ?? []) : [];
+    const ownedFrames = ownedIds.length > 0 ? [buildOwnedSkillList(ownedIds)] : [];
     const deviceSpawns = devices === undefined
         ? buildSceneDeviceSpawns(zone)
         : devices.map(device => buildDeviceSpawn({
@@ -2487,7 +2576,8 @@ function buildZoneEntry({ scene, sceneName = null, gold = LAB_MAX_GOLD, cash = L
             templateIndex: mob.templateIndex,
             position: mob.position,
         }));
-    return [spawn, storage, buildMallList(), buildBagSync(), ready, buildCashInfo({ cash }),
+    return [spawn, storage, mallFrame, ...ownedFrames, buildBagSync(), ready,
+            buildCashInfo({ cash }),
             ...deviceSpawns, ...npcSpawns, ...mobSpawns];
 }
 
@@ -2658,6 +2748,7 @@ module.exports = { SCENES, SPAWN_NAME_OFFSET, READY_BODY_BYTES, DEVICE_SPAWN_BYT
                    LEARNED_SKILL_RECORDS, LEARNED_SKILL_RECORD_BYTES, LEARNED_SKILL_BODY_OFFSET,
                    buildEntitySpawn, buildEntityMove, buildDeviceLink,
                    buildSkillImpact, buildSkillDamage, buildSkillSettle, buildSkillCastEnd,
+                   buildSkillTargetCast, SKILL_TARGET_CAST_OPCODE, SKILL_TARGET_CAST_BODY_BYTES,
                    SKILL_IMPACT_OPCODE, SKILL_IMPACT_BODY_BYTES,
                    SKILL_DAMAGE_OPCODE, SKILL_DAMAGE_BODY_BYTES,
                    SKILL_SETTLE_OPCODE, SKILL_SETTLE_BODY_BYTES,

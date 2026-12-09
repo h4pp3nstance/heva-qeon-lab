@@ -60,6 +60,7 @@ const { SCENES, SPAWN_NAME_OFFSET, DEVICE_SPAWN_BYTES, ENTITY_SPAWN_BYTES, ENTIT
         buildSkillImpact, SKILL_IMPACT_BODY_BYTES,
         buildSkillSettle, SKILL_SETTLE_BODY_BYTES,
         buildSkillCastEnd, SKILL_CAST_END_BODY_BYTES,
+        buildSkillTargetCast, SKILL_TARGET_CAST_OPCODE, SKILL_TARGET_CAST_BODY_BYTES,
         buildSceneNpcSpawns, buildSceneMobSpawns, buildZoneEntry,
         logicalFrame, encodePackets, createFixture } = require('../tools/world_packets.cjs');
 
@@ -261,7 +262,7 @@ test('object status 0x3d matches the live TU_Step platform sync byte for byte', 
     // Handler 0x4da965 resolves the u16 id at body+0 (type-3 objects only)
     // and calls 0x486015(obj, u8 @body+10, u16 @body+11). The live capture
     // (sesi-referensi) sends this exact body for the TU_Step
-    // platform id 3502 at t=6.245 and then every ~4.7 s, 79 times total.
+    // platform id 3502 at t=6.245 and then every ~4.5 s, 79 times total.
     const frame = buildObjectStatus({ objectId: 3502, state: 3, flags: 0 });
     assert.equal(frame.proto, 0x3d);
     assert.equal(frame.body.toString('hex'), 'ae0d0000000000000000030000');
@@ -460,6 +461,27 @@ test('skill hit 0x66 follows the live layout: victim, attacker, skill id, hit in
                  '0100010031000000000041ecff000000000000');
     assert.throws(() => buildSkillDamage({ targetId: 2048, damage: 10 }),
                   /skillId/);
+});
+
+test('targeted cast confirm 0x63 follows the live layout byte for byte', () => {
+    // S2C 0x63 answers a C2S 0x63 targeted-skill request ([owned index]
+    // [target][hit]): [skill][actor][target][zeros...][hit at byte 16].
+    // Live 20261020 t=28.762 (2331 on 4041, hit 0) and t=30.324 (2332 on
+    // 4041, hit 1) — the lab builder must reproduce both exactly.
+    const live0 = buildSkillTargetCast({ skillId: 2331, actorId: 32,
+                                         targetId: 4041, hit: 0 });
+    assert.equal(live0.proto, SKILL_TARGET_CAST_OPCODE);
+    assert.equal(live0.body.length, SKILL_TARGET_CAST_BODY_BYTES);
+    assert.equal(live0.body.toString('hex'),
+                 '1b092000c90f0000000000000000000000');
+    const live1 = buildSkillTargetCast({ skillId: 2332, actorId: 32,
+                                         targetId: 4041, hit: 1 });
+    assert.equal(live1.body.toString('hex'),
+                 '1c092000c90f0000000000000000000001');
+    assert.throws(() => buildSkillTargetCast({ actorId: 1, targetId: 1 }),
+                  /skillId/);
+    assert.throws(() => buildSkillTargetCast({ skillId: 2331, targetId: 1,
+                                                hit: 0x100 }), /hit/);
 });
 
 test('skill settle 0x67 ends the swing: the caster resets to idle', () => {
@@ -844,6 +866,7 @@ test('quick slots fill the 0xe2 bar list and the 0xe0 owned-skill list', async (
     // not required -- an unlocked skill may be owned without a bar slot.
     const ownedIds = new Set(catalog.owned);
     assert.ok(catalog.skills.every((skill) => ownedIds.has(skill.id)));
+    assert.ok(catalog.extraSkills.every((skill) => ownedIds.has(skill.id)));
     assert.throws(() => readQuickSlots(path.join(__dirname, '../fixtures/game-transfer.json')), /quick slot/);
 
     // A use reply that consumed an item pushes the bar again (0x16 subtype
@@ -998,6 +1021,10 @@ test('entity spawn body matches the native 0x4ddda4 reader layout', () => {
     assert.equal(monster.body.readUInt32LE(0xf), 8834);
     assert.equal(monster.body.readUInt32LE(0x13), 8834);
     assert.equal(monster.body.readInt32LE(0x18), -2);
+    // Callers may override the stat word (lab tutorial monsters spawn with
+    // -1 so the client relation check reads them hostile; see tutorial.py).
+    const hostile = buildEntitySpawn({ entityId: 2048, templateIndex: 448, position, stat: -1 });
+    assert.equal(hostile.body.readInt32LE(0x18), -1);
     // BG scenery templates (3005) have no heva_npc stats row; live sends
     // them with the 0xff level byte (4005 body: 100000 hp, level 255,
     // flag 0), not the lab's old 0 fallback.
@@ -1589,6 +1616,55 @@ test('reply worker answers the JSON protocol used by the interactive server', as
         assert.equal(zoneSpawn.body.readUInt16LE(38), 4);
         assert.deepEqual(unpackPosition(zoneSpawn.body.subarray(40, 48)),
                          SCENES['chico-beach03'].position);
+        // stats:true opts into the live character template head values
+        // and record blocks, so a generated entry that makes the client
+        // rebuild its character object keeps level/job/hp instead of
+        // the level-1 defaults (user report 9 Des: Lv1 after warp).
+        child.stdin.write(`${JSON.stringify({ kind: 'entry', scene: 'tutorial',
+                                              stats: true, quickSlots: true, characterId: 32,
+                                              devices: [], npcs: [], mobs: [] })}\n`);
+        const statsEntry = JSON.parse(await nextLine());
+        assert.equal(statsEntry.ok, true);
+        const statsWire = Buffer.from(statsEntry.response_hex, 'hex');
+        const statsCandidates = useSeed(null);
+        const statsSpawn = decodeServerPacket(statsWire, 0, statsCandidates);
+        assert.equal(statsSpawn.proto, 0x15);
+        assert.equal(statsSpawn.body.readUInt32LE(0), 32);
+        assert.equal(statsSpawn.body.readUInt32LE(13), 9869);
+        assert.equal(statsSpawn.body.readUInt16LE(21), 70);
+        assert.equal(statsSpawn.body.readUInt16LE(23), 122);
+        // Learned block + bitmap ride in the spawn body (first learned
+        // record 201 at 0x308, its bitmap bit at 0x5ec), and the owned
+        // list frame (0x16 subtype 0xe0) follows the bar frame.
+        assert.equal(statsSpawn.body.readUInt16LE(0x308), 201);
+        assert.ok(statsSpawn.body[0x5ec + (201 >> 3)] & (1 << (201 & 7)));
+        const statsProtos = [];
+        let statsOffset = statsSpawn.size;
+        let ownedBody = null;
+        let barBody = null;
+        for (let index = 1; index < statsEntry.frames; index++) {
+            const decoded = decodeServerPacket(statsWire, statsOffset, statsCandidates);
+            assert.ok(decoded, `stats frame ${index} must decode`);
+            statsProtos.push(decoded.proto);
+            if (decoded.proto === 0x16 && decoded.body[0] === 0xe0) ownedBody = decoded.body;
+            if (decoded.proto === 0x16 && decoded.body[0] === 0xe2) barBody = decoded.body;
+            statsOffset += decoded.size;
+        }
+        // The bar entries run sequentially from slot 0 on the first
+        // block (the page the SE client draws by default): skills,
+        // potions, then the extra skills granted on request.
+        assert.ok(barBody, 'generated entry must carry the action bar frame');
+        const barKind = (slot) => barBody.readUInt32LE(1 + slot * 24) & 0x3f;
+        const barContent = (slot) => (barBody.readUInt32LE(1 + slot * 24) >> 6) & 0x3fff;
+        assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((s) => [barKind(s), barContent(s)]),
+                         [[7, 2334], [7, 49], [4, 8], [4, 28],
+                          [7, 547], [7, 521], [7, 534], [7, 267],
+                          [7, 2331], [7, 2332], [7, 2333]]);
+        assert.equal(barKind(60), 0);
+        assert.ok(ownedBody, 'generated entry must carry the owned-skill list');
+        assert.deepEqual(
+            [0, 1, 2].map((i) => ownedBody.readUInt16LE(1 + i * 2)),
+            [2334, 49, 13]);
         child.stdin.write(`${JSON.stringify({ kind: 'entry', zone: 'No_Such_Zone' })}\n`);
         const unknown = JSON.parse(await nextLine());
         assert.equal(unknown.ok, false);
