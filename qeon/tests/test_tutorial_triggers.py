@@ -469,8 +469,10 @@ class TutorialTriggersTest(unittest.TestCase):
         # BG_gate_ff_01 (7207,6440,18058): live t=159.645 report
         # (7238,18117,6452) draws the map-36 re-entry 8 ms later (0x15
         # spawn (3221,16291,6271) + spawn burst); the report ~204 units
-        # out at t=159.375 drew none. The lab answers with the generated
-        # entry bundle: live device subset + walkable entities, one-way.
+        # out at t=159.375 drew none. The lab cannot mirror that bundle:
+        # a second 0x15 inside loaded map 36 trips the client's
+        # AObjManager.cpp:415 assert, so the destination is delivered
+        # as an S2C 0x19 entity move (proven intra-zone lab pattern).
         triggers = self.make_triggers(clock=lambda: 100.0)
         near = pack_position(7377, 18171, 6424, 248)
         at_gate = pack_position(7238, 18117, 6452, 294)
@@ -491,49 +493,16 @@ class TutorialTriggersTest(unittest.TestCase):
                          ["tutorial:tip:TIP_Tutorial010",
                           "tutorial:Z36_Inform005", "tutorial:pause:on"])
         requests = [request for request in self.worker.requests
-                    if request["kind"] == "entry"]
+                    if request["kind"] == "entity-move"]
         self.assertEqual(len(requests), 1)
         request = requests[0]
-        self.assertEqual(request["scene"], "tutorial")
-        self.assertIs(request["stats"], True)
-        self.assertIs(request["quickSlots"], True)
-        self.assertEqual(request["characterId"], 32)
+        self.assertEqual(request["entityId"], lab.LAB_PLAYER_WORLD_ID)
         self.assertEqual(request["position"],
                          {"x": 3221, "y": 6271, "z": 16291, "heading": 0})
-        self.assertEqual(request["mobs"], [])
-        devices = {device["id"]: device for device in request["devices"]}
-        self.assertEqual(devices[2200],
-                         {"row": 799, "id": 2200, "fieldC": 0, "tail": 0,
-                          "x": 1900, "y": 6320, "z": 7840, "heading": 335})
-        self.assertEqual(devices[3502]["fieldC"], 3)
-        self.assertEqual(devices[3503]["tail"], 0x40)
-        # The floor-fire columns ride the re-entry burst too (live spawns
-        # ids 5602-5613 at both entries; no status frame ever names them).
-        self.assertEqual(devices[5602]["row"], 527)
-        self.assertEqual(devices[5613]["row"], 527)
-        npc_ids = {npc["id"] for npc in request["npcs"]}
-        self.assertTrue(npc_ids)
-        self.assertNotIn(2000, npc_ids)  # Kasias1 is scene-lazy, not entry set
-        # BG wyvern pair seq8/9: live never spawns it (entry or re-entry),
-        # so the arena keeps no second fire-breathing wyvern.
-        self.assertNotIn(2008, npc_ids)
-        self.assertNotIn(2009, npc_ids)
-        # BG LINK templates (3004) render as second wyverns in the lab
-        # client; the visible 3005 partners stay, the LINK rows go.
-        self.assertTrue(all(npc["templateIndex"] != 3004
-                            for npc in request["npcs"]))
-        # Headings ride along verbatim (live raw == MIF degrees number),
-        # not the old heading-0 default.
-        bg2010 = next(npc for npc in request["npcs"] if npc["id"] == 2010)
-        self.assertEqual(bg2010["position"]["heading"], 110)
-        # Catalog placements carry float MIF coordinates; the encoder only
-        # accepts integers, so the warp bundle must round them (run
-        # 142919: five tutorial_gate_warp_failed "y must be an integer").
-        for npc in request["npcs"]:
-            for axis in ("x", "y", "z"):
-                self.assertIsInstance(npc["position"][axis], int)
-        wyvern2004 = next(npc for npc in request["npcs"] if npc["id"] == 2004)
-        self.assertEqual(wyvern2004["position"]["y"], 6242)
+        # No entry bundle: a second 0x15 in the loaded map would trip
+        # AObjManager.cpp:415 (user-verified crash, 10 Des).
+        self.assertEqual([r for r in self.worker.requests
+                          if r["kind"] == "entry"], [])
         warp = [event for event in self.events
                 if event["kind"] == "tutorial_gate_warp"]
         self.assertEqual(len(warp), 1)

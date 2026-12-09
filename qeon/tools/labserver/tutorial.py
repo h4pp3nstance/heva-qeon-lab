@@ -35,10 +35,9 @@ from .constants import (
     TUTORIAL_DEVICE_USE_OPCODE, TUTORIAL_TARGET_OPCODE,
     TUTORIAL_VERTICAL_SLACK_UNITS,
     TUTORIAL_CANNONS, TUTORIAL_CANNON_RADIUS_UNITS,
-    TUTORIAL_BG_LINK_TEMPLATE, TUTORIAL_FIRE_CYCLE_SECONDS,
+    TUTORIAL_FIRE_CYCLE_SECONDS,
     TUTORIAL_FIRE_FIRST_DELAY_SECONDS, TUTORIAL_FIRE_STATUS_STATE,
     TUTORIAL_GATE_DEVICES,
-    TUTORIAL_GATE_EXCLUDED_ENTITY_IDS,
     TUTORIAL_GATE_SPAWN, TUTORIAL_GATE_WARP,
     TUTORIAL_GATE_WARP_RADIUS_UNITS,
     TUTORIAL_STONEMAN_GATE_ROWS, TUTORIAL_STONEMAN_GATE_SPAWN_FIELDC,
@@ -663,11 +662,18 @@ class TutorialTriggers(PositionSamples):
         8 ms later (t=159.653) with a full map-36 re-entry -- 0x15 at
         spawn (3221,16291,6271) plus the entry spawn burst -- which
         drops the player in the disconnected M4 area holding cannon_F.
-        The lab mirrors that with the generated-entry bundle (the proven
-        WarpTown path) restricted to the live device subset above and
-        the walkable entity set the fixture entry carried, under the
-        driver's own catalog ids so combat keeps resolving. One-way:
-        once fired, later reports never re-enter again.
+
+        The lab cannot mirror that bundle: a second 0x15 entry inside
+        the still-loaded map 36 trips the client assert
+        AObjManager.cpp:415 (m_kListObject.IsEmpty()) because the map
+        id did not change, so no zone cleanup runs first (user-verified
+        crash, 10 Des; the earlier characterId-32 attempt only fixed
+        the duplicate-player assert, not this one). The destination is
+        inside the same loaded map, so deliver it as an S2C 0x19
+        entity move — the proven lab pattern for intra-zone launchers
+        (warps.py mode "move") — which also preserves the character's
+        level/equipment instead of re-entering from a fresh template.
+        One-way: once fired, later reports never re-fire.
         """
         if self._gate_warped:
             return
@@ -679,32 +685,10 @@ class TutorialTriggers(PositionSamples):
                 > TUTORIAL_GATE_WARP_RADIUS_UNITS ** 2
                 or abs(y - gate["y"]) > TUTORIAL_GATE_WARP_RADIUS_UNITS):
             return
-        npcs = [{"id": placement["id"], "templateIndex": placement["row"],
-                 "position": {"x": round(placement["x"]),
-                              "y": round(placement["y"] or 0),
-                              "z": round(placement["z"]),
-                              # Live writes the MIF heading number verbatim
-                              # into the packed field (see cannons, (8));
-                              # omitting it sent heading 0 for every NPC.
-                              "heading": int(round(placement["heading"])) % 512}}
-                for key, placement in self.objects.items()
-                if placement.get("id") is not None
-                and placement["id"] >= TUTORIAL_ENTITY_ID_BASE
-                and placement["id"] not in TUTORIAL_GATE_EXCLUDED_ENTITY_IDS
-                and placement.get("row") != TUTORIAL_BG_LINK_TEMPLATE
-                and key not in self.lazy_keys]
         try:
-            # characterId 32 matches the fixture/live spawn id: this is a
-            # same-map re-entry, where the client skips its zone cleanup
-            # for a map change and a spawn under a second id (lab default
-            # 1) registers a duplicate player object -- the AObjManager
-            # cleanup assert + crash on Ignore (run 164944, 9 Des).
             reply = self.worker.build(
-                {"kind": "entry", **self.state(), "scene": "tutorial",
-                 "position": dict(TUTORIAL_GATE_SPAWN),
-                 "devices": [dict(device) for device in TUTORIAL_GATE_DEVICES],
-                 "npcs": npcs, "mobs": [], "stats": True, "quickSlots": True,
-                 "characterId": 32})
+                {"kind": "entity-move", "entityId": LAB_PLAYER_WORLD_ID,
+                 "position": dict(TUTORIAL_GATE_SPAWN)})
         except (OSError, RuntimeError, ValueError) as error:
             self.record({"kind": "tutorial_gate_warp_failed",
                          "position": [int(x), int(z), int(y)],
@@ -716,28 +700,18 @@ class TutorialTriggers(PositionSamples):
         # TIP_Tutorial010 + Z36_Inform005 + pause on, handler
         # EF_SceneInfo05: ColBox3 off, TIP_LEVER, script, pause).
         self._fire(None, "EF_SceneInfo05")
-        # The zone reload respawns the entry set (live's burst carries
-        # the same walkable entities again), so their hit points reset;
-        # scene-managed lazy creatures stay as the script left them.
-        for key, monster in self.monsters.items():
-            if key not in self.lazy_keys:
-                monster["hp"] = monster["max_hp"]
+        # No zone reload happens on an entity move: client objects stay
+        # alive, so entry-set hit points are NOT reset server-side
+        # either (the M4 creatures ahead were never fought yet).
         self._cannon_inside.clear()
-        # The zone reload destroys the client-side gate objects; forget
-        # their spawns so the next entry report re-spawns the pairs
-        # (live re-entry burst carries the M4 pair at fieldC 2 again).
-        # Entry-burst visual devices get the same reset for the same reason.
-        for key, placement in self.objects.items():
-            if self._is_stoneman_gate(key) or key in TUTORIAL_DEVICE_ENTRY_STATES:
-                self.spawned.discard(placement.get("id"))
-        self._entry_devices_spawned = False
         self.sampled = None
         self.sampled_at = None
         self.record({"kind": "tutorial_gate_warp",
                      "position": [int(x), int(z), int(y)],
                      "spawn": [TUTORIAL_GATE_SPAWN["x"], TUTORIAL_GATE_SPAWN["z"],
                                TUTORIAL_GATE_SPAWN["y"]],
-                     "frames": reply.get("frames"), "map_id": reply.get("mapId")})
+                     "frames": reply.get("frames"), "map_id": TUTORIAL_MAP_ID,
+                     "mode": "move"})
 
     def answer(self, frame: dict) -> list[tuple[str, bytes]]:
         packed = parse_position_frame(frame.get("logicalHex", ""))
