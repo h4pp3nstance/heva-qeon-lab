@@ -158,12 +158,14 @@ Beach03: 1200 unit) — rumah/leash alami untuk wander. NPC ramah dari
 - `ZoneCombat._roam_tick` (dipanggil `DeferredReplies` tiap 0,5 detik
   lewat `set_scheduler`, hanya di sesi interaktif):
   - posisi logis mob diinterpolasi dari kaki aktif memakai kecepatan baris;
-  - wander: ping-pong spawn↔pusat pool (destinasi acak dalam radius
-    terbukti mematikan client, lihat_gate crash di bawah), jeda idle
-    acak 1–4 detik antar kaki, satu frame `0x47` heading 0 per kaki;
+  - wander: ping-pong spawn↔pusat pool sebagai destinasi logis yang
+    digerakkan stream `0x49` terinterpolasi tiap tick (bukan leg
+    `0x47` — MoveTo-nya hang untuk destinasi luar navmesh, lihat
+    catatan freeze), jeda idle acak 1–4 detik antar kaki, stop
+    `0x46` saat tiba, hanya dalam AOI 3000 unit dari pemain;
   - hostile (AI mengandung `Attack`/`ARENA` atau awalan `AI_MON_FAST`):
-    aggro bila pemain dalam sight, koreksi lari `0x47` heading 1 ke posisi
-    pemain tiap ≥0,45 detik, gigitan berulang cooldown 2 detik memakai
+    aggro bila pemain dalam sight, mengejar lewat stream `0x49`
+    yang sama ke posisi pemain terkini, gigitan berulang cooldown 2 detik memakai
     pacing/floor `_bite` yang sama dengan counter;
   - defense AI: aggro hanya setelah terkena hit (`_counter` menyalakan
     flag aggro) — perilaku balasan yang sudah ada, kini dengan gerak nyata;
@@ -198,23 +200,26 @@ placement creature (bukan 0). Posisi logis creature tercermin ke
 `monster["x"/"z"]` supaya swing tanpa target tetap mengukur jarak ke
 creature yang bergerak.
 
-**Gate crash (9 Des malam, probe `roam-probe-03` s.d. `16`).** Boot
-scripted membuktikan tick mengirim leg dengan benar (frame `0x47`
-terverifikasi di stream S2C), tetapi client mati nondeterministik di
-dalam MoveTo sesudah beberapa leg: probe tanpa tick bertahan penuh
-(control 16, wiring scheduler aktif), probe satu leg tunggal bertahan
-(07/08/12), probe multi-leg mati di batch pertama (06/09/10/11/13/14)
-dan sesudah belasan leg pada varian `0x49` (15). Alamat crash selalu
-di `EHSvc.dll` HackShield (offset sama `0x?E1FA`, exception SEH
-tertangani di run yang selamat) — bukan alamat MoveTo itu sendiri,
-tetapi pemicunya selalu eksekusi MoveTo/snap saat gameplay. Destinasi
-acak dalam radius pool, titik spiral pool lain, dan pusat pool semua
-pernah memicu; titik spawn sendiri yang paling aman sejauh ini.
-Karena itu tick kini **opt-in `QC_ROAM=1`** (default mati) di kedua
-driver, dibatasi 1 leg per tick, destinasi wander zone hanya
-spawn↔pusat pool (ping-pong), dan chase tutorial memakai destinasi
-posisi pemain. Jangan nyalakan default-on sebelum penyebab crash di
-Wine+PhysX+HShield ini terpinpoint.
+**Freeze MoveTo `0x47` (probe `roam-probe-03` s.d. `18`, koreksi
+10 Des dari audit subagent + hash screenshot).** Boot scripted
+membuktikan tick mengirim leg dengan benar (frame terverifikasi di
+stream S2C), tetapi run dengan leg `0x47` burst ke destinasi
+map-wide membeku total di batch pertama (06/09/10/11/13/14):
+screenshot berhenti berubah, window hidup sampai harness membunuh
+di akhir durasi, tanpa exception. Pelakunya hang di dalam MoveTo
+`0x47` (vcall `+0x3c`) untuk destinasi di luar navmesh/terrain —
+bukan HackShield: exception `EHSvc.dll` offset `0x?E1FA` yang dulu
+disangka alamat crash ternyata muncul sekali di startup semua run
+(dan tertangani SEH internalnya), termasuk control tanpa leg.
+Probe `0x49` (15) bertahan penuh 113 leg map-wide; probe satu leg
+`0x47` (07/08/12) bertahan. Karena itu transport produksi sekarang
+bukan `0x47`: tutorial memakai satu order chase `0x4d` per
+aktivasi (upkeep client per-frame, manual-verified halus), zona
+memakai stream `0x49` posisi terinterpolasi yang dibatasi AOI
+3000 unit dari pemain (stream semua 217 mob pantai pada 20 Hz
+membekukan sesi manual resume; lihat HANDOFF). Freeze sesi resume
+pantai sendiri terbukti dari double-entry persistence, bukan
+stream (audit sesi 053313).
 
 Sisa yang sengaja belum dikerjakan: roaming NPC ramah. Mekanismenya sama
 (`0x42` spawn + leg `0x47`), tetapi hampir semua NPC kota adalah
