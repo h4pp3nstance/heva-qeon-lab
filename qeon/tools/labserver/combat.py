@@ -970,8 +970,11 @@ class ZoneCombat(PositionSamples):
             # smooth and crash-free in manual sessions; the earlier
             # QC_ROAM gate covered the 0x47 legs that crashed boot
             # probes inside MoveTo's ground snap.
-            schedule(ZONE_ROAM_TICK_SECONDS, "zone:roam",
-                     lambda: self._roam_tick_wire(generation))
+            # QC_ZONE_ROAM_OFF=1 is a diagnostic kill switch (crash
+            # bisection in manual beach sessions, 10 Des).
+            if os.environ.get("QC_ZONE_ROAM_OFF", "0") != "1":
+                schedule(ZONE_ROAM_TICK_SECONDS, "zone:roam",
+                         lambda: self._roam_tick_wire(generation))
 
     def close(self) -> None:
         self.combat_log.close()
