@@ -724,7 +724,10 @@ class Persistence:
             # and without stats:true it enters at profile level with no
             # template head values (user report 10 Des: jp Lv70 became
             # teste Lv1 after resume). stats:true copies the live
-            # template head/equipment blocks; quickSlots restores the
+            # template HEAD values only (level/job/hp/mp + head block);
+            # the full record blocks crash this client at render after
+            # resume (REA subagent, 10 Des), so worn-gear tables stay
+            # empty until bisected per entry. quickSlots restores the
             # action bar entries for the resumed character.
             "stats": True,
             "quickSlots": True,

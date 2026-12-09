@@ -2449,14 +2449,20 @@ async function replyWorker() {
                     ? sceneNameForMapId(request.mapId) : sceneNameForZone(request.zone));
                 const scene = sceneName ? SCENES[sceneName] : null;
                 if (!scene) throw new Error(`unknown scene ${request.scene ?? request.zone ?? request.mapId}`);
-                // stats:true opts into the live character head values and
-                // record blocks from the char template (level/job/hp/mp
-                // plus the skill/equipment tables), so a generated entry
-                // that makes the client rebuild its character object
-                // (same-map re-entry) does not reset it to the level-1
+                // stats:true opts into the live character head values from
+                // the char template (level/job/hp/mp plus the head block),
+                // so a generated entry that makes the client rebuild its
+                // character object does not reset it to the level-1
                 // defaults (user report 9 Des: Lv1 novice after Ignore).
+                // Head-only on purpose: copying the full template record
+                // blocks (Blok1 0x170.. / Blok2 0x620..) crashes the Qeon
+                // client at render after resume (REA: SetPart attaches
+                // type7 parts 2331-2334 from Blok1 fragments; the lab
+                // archive build itself crashed resolving skill 2334).
+                // Worn-gear/slot tables need a per-entry bisect via
+                // --char-tables, not a bulk clone (NATIVE-ROAMING.md).
                 const entryStats = request.stats === true
-                    ? { ...charStatsFor(CHAR_TEMPLATE_PATH, true), patches: [] }
+                    ? { ...charStatsFor(CHAR_TEMPLATE_PATH), patches: [] }
                     : (request.stats && typeof request.stats === 'object'
                         ? request.stats : null);
                 const entryQuickSlots = request.quickSlots === true
