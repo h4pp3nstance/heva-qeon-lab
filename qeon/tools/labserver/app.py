@@ -251,7 +251,7 @@ def resolve_start(start: str | None, profile: Path | None) -> str:
     return "pirke"
 
 
-def main() -> int:
+def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start", choices=tuple(START_FIXTURES), default=None,
                         help="World a new character enters: 'pirke' (map 97, Santiago "
@@ -299,12 +299,20 @@ def main() -> int:
                         help="Lab control: do not arm the tutorial box watcher (map 36), so "
                              "a fixture can walk the tutorial map without the recorded "
                              "EF_* handlers firing.")
-    parser.add_argument("--practice-dummy", action="store_true",
+    # Default on for interactive play: the tutorial's Statues of Despair
+    # are X-attack objects in the client (clicking one shows its info
+    # frame but never becomes the skill target, and Z skips it), so
+    # targeted skills need a real creature to aim at. Automated probes
+    # (boot_probe.py) pass their own flag and are unaffected.
+    parser.add_argument("--practice-dummy", action=argparse.BooleanOptionalAction,
+                        default=True,
                         help="Place one practice creature (the tutorial's own Kasias row) "
-                             "next to the character on map 36. The recorded tutorial map "
+                             "next to the character on map 36 (default: on; "
+                             "--no-practice-dummy disables). The recorded tutorial map "
                              "keeps every monster more than two thousand units away, so "
                              "without it a cast skill never has a target in range.")
-    args = parser.parse_args()
+                             "real TTY anyway (pipes/CI stay off); this flag plus "
+    args = parser.parse_args(argv)
 
     # SIGTERM (e.g. a shell `timeout`) must run the cleanup path so the summary
     # and digest are still written; single-shot to survive a second signal.

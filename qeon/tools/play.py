@@ -96,7 +96,13 @@ def main() -> int:
     sys.path.insert(0, str(ROOT / "qeon" / "tools"))
     from labserver.app import main as lab_main  # noqa: E402
 
-    return lab_main(["--executable", executable.name])
+    # The practice Kasias stands next to the character from the first move:
+    # the tutorial's Statues of Despair are X-attack objects in the client
+    # (clicking one shows its info frame but never becomes the skill
+    # target, and Z skips it), so targeted skills (521/267/2331) need a
+    # real creature to aim at. Launching labserver/app.py directly keeps
+    # the dummy off.
+    return lab_main(["--executable", executable.name, "--practice-dummy"])
 
 
 if __name__ == "__main__":
