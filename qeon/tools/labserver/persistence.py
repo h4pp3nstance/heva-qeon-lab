@@ -645,6 +645,26 @@ class Persistence:
         if world.get("position") and not restore_position:
             self.log_event({"kind": "persist_position_foreign_map",
                             "saved_map": saved_map, "entry_map": entry_map})
+        if saved_map is not None and entry_map is not None and saved_map != entry_map:
+            # Resume into a different map than the startup entry: send
+            # ONLY the resume bundle. Stacking both entries in one
+            # flush (recorded Pirke entry, then generated beach entry)
+            # crashed the client during the second zone load
+            # (manual session 053313: both loads in one recv buffer,
+            # client echoed the beach position then died; the zone-97
+            # load never settled). The resume bundle is a complete
+            # generated entry (spawn/containers/devices/spawns), so
+            # nothing from the startup entry is needed.
+            resumed = self._resume_entry(saved_map)
+            if resumed is not None:
+                if self.map_state is not None:
+                    self.map_state["map_id"] = saved_map
+                replies = [("persist-map-resume", resumed)]
+                if self.shop is not None and (getattr(self.shop, "clone_worn", None)
+                                              or getattr(self.shop, "clone_storage", None)):
+                    replies.extend(self.shop.clone_entry_replies(
+                        world.get("position")))
+                return replies
         patched = []
         for proto, body in frames:
             if proto == 0x15:
@@ -682,12 +702,6 @@ class Persistence:
                                if proto == 0x15 and len(body) >= 48), None)
             entry_position = spawn_body[40:48].hex() if spawn_body else None
             replies.extend(self.shop.clone_entry_replies(entry_position))
-        if saved_map is not None and entry_map is not None and saved_map != entry_map:
-            resumed = self._resume_entry(saved_map)
-            if resumed is not None:
-                replies.append(("persist-map-resume", resumed))
-                if self.map_state is not None:
-                    self.map_state["map_id"] = saved_map
         return replies
 
     def _resume_entry(self, map_id: int) -> bytes | None:

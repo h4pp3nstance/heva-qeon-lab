@@ -603,8 +603,9 @@ class WorldRestoreTest(unittest.TestCase):
     def test_position_is_not_restored_into_a_different_map(self):
         # Run 1 ended in Chico Beach (map 4) after a warp scroll; the Pirke
         # entry (map 97) must not place the character at those coordinates.
-        # Instead the recorded entry initializes the character and a resume
-        # entry warps it into map 4 at the saved position.
+        # Only the generated resume entry is sent: stacking the recorded
+        # entry and the resume entry in one flush crashed the client
+        # during the second zone load (manual session 053313).
         shop = SimpleNamespace(gold=1234, cash=5678, headers=[], slots={},
                                cash_slots={})
         self.persistence.handle({"opcode": 0x48, "bodyHex": POSITION_PACKED + "4e02",
@@ -614,15 +615,7 @@ class WorldRestoreTest(unittest.TestCase):
             self.persistence.world["map_id"] = 4
         replies = self.persistence.handle({"opcode": 0x0b, "bodyHex": "00" * 38})
         self.assertEqual([name for name, _ in replies],
-                         ["persist-world-entry", "persist-map-resume"])
-        encode_request = next(r for r in reversed(self.requests)
-                              if r.get("kind") == "encode")
-        sent = [(frame["proto"], bytes.fromhex(frame["body_hex"]))
-                for frame in encode_request["frames"]]
-        recorded = self.recorded_frames()
-        spawn = next(body for proto, body in sent if proto == 0x15)
-        recorded_spawn = next(body for proto, body in recorded if proto == 0x15)
-        self.assertEqual(spawn, recorded_spawn)
+                         ["persist-map-resume"])
         entry_request = next(r for r in self.requests if r.get("kind") == "entry")
         self.assertEqual(entry_request["mapId"], 4)
         self.assertEqual(entry_request["level"], 1)
