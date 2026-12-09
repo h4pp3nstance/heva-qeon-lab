@@ -699,11 +699,22 @@ class Persistence:
         (keeping the recorded entry) when the map has no lab scene.
         """
         world = self.world
+        character = self.selected_character()
         request = {
             "kind": "entry", "mapId": int(map_id),
             "gold": int(world.get("gold", 0)),
             "cash": int(world.get("cash", 0)),
             "level": self.character_level(),
+            # The generated entry must rebuild THIS character, not the
+            # builder defaults: without the name it enters as "teste",
+            # and without stats:true it enters at profile level with no
+            # template head values (user report 10 Des: jp Lv70 became
+            # teste Lv1 after resume). stats:true copies the live
+            # template head/equipment blocks; quickSlots restores the
+            # action bar entries for the resumed character.
+            "stats": True,
+            "quickSlots": True,
+            **({"name": character["name"]} if character else {}),
             "headers": [dict(header) for header in world.get("headers", [])],
             "items": [dict(entry, slot=int(slot))
                       for slot, entry in sorted(world.get("slots", {}).items(),

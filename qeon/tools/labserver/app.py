@@ -86,7 +86,7 @@ from assets import sha256
 from fixture_peer import FrameLog, load_steps
 from lab_startup import apply_startup
 
-from .constants import DELIVERIES, ROOT, START_FIXTURES
+from .constants import DELIVERIES, ROOT, START_FIXTURES, TUTORIAL_MAP_ID
 from .console import (SessionHandle, SessionRegistry, TerminalContext,
                       build_dispatcher, socket_kick, start_terminal_console)
 from .gm import GmConsole
@@ -106,6 +106,23 @@ def _zone_respawn(fixture: list[dict], shop):
     spawn = entry_spawn(fixture)
     return (scene_name_for_map(spawn[1]) if spawn is not None else None,
             (lambda: portal_state(shop)) if shop is not None else None)
+
+
+def _resume_combat_map(persistence) -> int | None:
+    """Map to arm zone combat for when the startup fixture has none.
+
+    A profile character resumes in its saved map regardless of the
+    startup fixture's entry map (Pirke), so combat must arm for the
+    saved monster zone (e.g. Chico Beach after the tutorial) or that
+    zone silently has no combat driver for the whole session.
+    """
+    if persistence is None:
+        return None
+    for character in persistence.characters:
+        map_id = (character.get("world") or {}).get("map_id")
+        if map_id and int(map_id) != TUTORIAL_MAP_ID:
+            return int(map_id)
+    return None
 
 
 def run_replay(args, fixture: list[dict], out: Path, events: list, lock: threading.Lock) -> int:
@@ -137,6 +154,14 @@ def run_replay(args, fixture: list[dict], out: Path, events: list, lock: threadi
     persistence = open_persistence(None if args.no_profile else args.profile, worker,
                                     lambda event: log(events, lock, event), fixture,
                                     map_state=map_state, shop=shop)
+    if combat is None and (resume_map := _resume_combat_map(persistence)) is not None:
+        combat = open_zone_combat(fixture, worker, out, events, lock,
+                                  vitals=shop.vitals if shop is not None else None,
+                                  respawn_scene=respawn_scene, entry_state=entry_state,
+                                  map_state=map_state,
+                                  clone_provider=(shop.clone_cast_info
+                                                  if shop is not None else None),
+                                  map_id_override=resume_map)
     if persistence is not None:
         fixture = persistence.filter_steps(fixture)
         if persistence.world is not None and shop is not None:
@@ -418,6 +443,14 @@ def main(argv=None) -> int:
                                     lambda event: log(events, lock, event), fixture,
                                     map_state=map_state, shop=shop,
                                     tutorial_fixture=tutorial_fixture)
+    if combat is None and (resume_map := _resume_combat_map(persistence)) is not None:
+        combat = open_zone_combat(fixture, worker, out, events, lock,
+                                  vitals=shop.vitals if shop is not None else None,
+                                  respawn_scene=respawn_scene, entry_state=entry_state,
+                                  map_state=map_state,
+                                  clone_provider=(shop.clone_cast_info
+                                                  if shop is not None else None),
+                                  map_id_override=resume_map)
     if persistence is not None:
         fixture = persistence.filter_steps(fixture)
         if persistence.world is not None and shop is not None:

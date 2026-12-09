@@ -1504,11 +1504,20 @@ def open_zone_combat(fixture: list[dict], worker, out: Path, events: list,
                      vitals: dict | None = None, rng=None,
                      clock=None, respawn_scene: str | None = None,
                      entry_state=None, counter_damage: int | None = None,
-                     map_state: dict | None = None, clone_provider=None) -> ZoneCombat | None:
-    """Arm combat for a fixture that enters any zone except the tutorial."""
+                     map_state: dict | None = None, clone_provider=None,
+                     map_id_override: int | None = None) -> ZoneCombat | None:
+    """Arm combat for a fixture that enters any zone except the tutorial.
+
+    map_id_override arms combat for a profile-resume map instead of the
+    startup fixture's entry map (the startup fixture may be Pirke while
+    the selected character resumes in a monster zone like Chico Beach;
+    without it that zone has no combat driver for the whole session).
+    """
     if worker is None:
         return None
     spawn = entry_spawn(fixture)
+    if spawn is not None and map_id_override is not None:
+        spawn = (spawn[0], map_id_override)
     if spawn is None:
         log(events, lock, {"kind": "zone_combat_idle", "reason": "no entry frame"})
         return None

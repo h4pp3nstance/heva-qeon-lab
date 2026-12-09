@@ -2469,7 +2469,7 @@ async function replyWorker() {
                                                 devices: request.devices, npcs: request.npcs,
                                                 mobs: request.mobs, position: request.position,
                                                 level: request.level, stats: entryStats,
-                                                quickSlots: entryQuickSlots,
+                                                quickSlots: entryQuickSlots, name: request.name,
                                                 characterId: request.characterId });
                 const wire = await encodePackets(frames);
                 const entityFrames = frames.filter(frame => frame.proto === 0x42);
@@ -2657,7 +2657,7 @@ function applyLearnedSkills(spawn, learnedIds) {
 function buildZoneEntry({ scene, sceneName = null, gold = LAB_MAX_GOLD, cash = LAB_MAX_QASH,
                           items = [], headers, devices, npcs, mobs,
                           position = null, level = null, stats = null, quickSlots = null,
-                          characterId = null }) {
+                          name = null, characterId = null }) {
     // Server-driven zone change (interactive [Potal] warp): the world-entry core
     // (0x15 spawn -> 0x16 subtype-3 storage -> 0x16 subtype-0xe2 mall list ->
     // 0x16 subtype-0 sync -> 0x23 ready -> 0x01 cash push). The client destroys
@@ -2674,6 +2674,7 @@ function buildZoneEntry({ scene, sceneName = null, gold = LAB_MAX_GOLD, cash = L
     const bagItems = items.map(item => ({ value8: (item.count ?? 1) << 16, ...item }));
     const [spawn, storage, ready] = buildEntry({ scene, gold, items: bagItems, headers,
                                                 position, level, stats,
+                                                ...(name != null ? { name } : {}),
                                                 ...(characterId != null ? { characterId } : {}) });
     // Mirror the fixture path (createFixture): the learned block and its
     // bitmap ride in the spawn body, the bar entries in the 0xe2 mall
