@@ -14,7 +14,11 @@ from item_container import BAG, CASH, ItemContainers
 from .constants import (
     BAG_ITEM_SLOTS, BAG_PAGE_HEADERS, BAG_PAGE_HEADER_VALUE8,
     BAG_PAGE_ITEM_FAMILY, BAG_PAGE_SLOTS_COLUMN, BAG_SYNC_SUBTYPE,
-    CASH_ITEM_SLOTS, CASH_PREFIX_BYTES, CASH_SUBTYPE, CONTAINER_NAMES,
+    CASH_ITEM_SLOTS, CASH_PREFIX_BYTES, CASH_SUBTYPE,
+    CLONE_CAST_COOLDOWN_SECONDS, CLONE_CONTAINER_STORAGE, CLONE_CONTAINER_WORN,
+    CLONE_EQUIP_CMD, CLONE_MODE_AUTO, CLONE_MODE_DEFAULT, CLONE_MODE_PASSIVE,
+    CLONE_MODE_RETURN, CLONE_MODE_STANDBY, CLONE_SLOT_BY_ITEMTYPE,
+    CLONE_STATE_KIND, CLONE_UNEQUIP_CMD, CLONE_WORLD_ID, CONTAINER_NAMES,
     COSTUME_PART_BITS, DEFAULT_COSTUME_PART_BIT, DELIVERIES,
     DROP_OPERATION_ARG4, DROP_OPERATION_CMD, EMPTY_BAG_PAGE, FALLBACK_ITEM,
     GAMBLE_COUNT_COLUMN, GAMBLE_END_COLUMN, GAMBLE_ID_COLUMN,
@@ -33,8 +37,9 @@ from .constants import (
 )
 from .fixture_data import load_quick_slots
 from .proto import (
-    parse_loot_frame, parse_operation_frame, parse_position_frame,
-    parse_purchase_frame, parse_use_frame, unpack_position,
+    parse_clone_order_frame, parse_loot_frame, parse_operation_frame,
+    parse_position_frame, parse_purchase_frame, parse_use_frame,
+    unpack_position,
 )
 from .session import log
 from .tables import decode_item_entry, read_xtb
@@ -51,6 +56,21 @@ def costume_part_bit(name: str | None) -> int:
 def slot_entries(slots: dict) -> list:
     """Slot-tagged entries for the Node builders (explicit slot, dense order)."""
     return [{**entry, "slot": slot} for slot, entry in sorted(slots.items())]
+
+
+def make_clone_entry(content: int, seq: int = 1, level: int = 1) -> dict:
+    """A fresh clone instance entry (type 5) in the capture's wire shape.
+
+    Live clone keys pack a unique id above the type/content bits:
+    base 0x01fdffc000000000 | seq<<20 | content<<6 | 5 (verified against
+    the storage entries of capture sesi 2026-10-25). The +8
+    dword (grade) stays 0 for a fresh grant and the +12 dword carries
+    the level-group value the live storage entries show.
+    """
+    key = 0x01fdffc000000000 | (int(seq) << 20) | (int(content) << 6) | 5
+    return {"type": 5, "content": int(content), "count": 1, "value8": 0,
+            "unique": 0, "payload": int(level),
+            "keyHex": key.to_bytes(8, "little").hex()}
 
 
 def roll_gamble(block: dict, rng) -> tuple:
@@ -389,17 +409,33 @@ class ShopCatalog:
         if not name:
             return None
         if self._by_name is None:
-            index: dict = {}
-            for item_type, table_name in ITEM_TABLES:
-                try:
-                    table = self._item_table(table_name)
-                except (OSError, ValueError, struct.error):
-                    continue
-                for content, entry in enumerate(table["rows"]):
-                    if entry and entry[0] and entry[0] not in index:
-                        index[entry[0]] = (item_type, content)
-            self._by_name = index
-        return self._by_name.get(name)
+            self._build_name_index()
+        found = self._by_name.get(name)
+        if found is None and getattr(self, "_by_name_errors", 0):
+            # A table failed during the one-time build (a wrong QEON_TABLES
+            # directory is the usual cause) and the partial index would
+            # otherwise poison every later miss for the whole session.
+            # Rebuild once; _item_table only caches successes, so the
+            # failed tables get a fresh read attempt.
+            self._by_name = None
+            self._build_name_index()
+            found = self._by_name.get(name)
+        return found
+
+    def _build_name_index(self) -> None:
+        index: dict = {}
+        errors = 0
+        for item_type, table_name in ITEM_TABLES:
+            try:
+                table = self._item_table(table_name)
+            except (OSError, ValueError, struct.error):
+                errors += 1
+                continue
+            for content, entry in enumerate(table["rows"]):
+                if entry and entry[0] and entry[0] not in index:
+                    index[entry[0]] = (item_type, content)
+        self._by_name_errors = errors
+        self._by_name = index
 
     def _gamble_table(self) -> dict:
         if self._gamble is None:
@@ -505,7 +541,105 @@ class ShopCatalog:
         if item_type == 4 and name and any(marker in name.upper()
                                            for marker in PET_NAME_MARKERS):
             return {"kind": "pet", "name": name, "part_bit": None}
+        if item_type == 5:
+            # Clone combat item (NATIVE-CLONE.md): worn slot comes from the
+            # clone_list 아이템타입 (600 creature, 611 pendant, 612 ring,
+            # 613 bead), the same map the client's required-type table uses.
+            slot = self.clone_slot(content)
+            if slot is not None:
+                return {"kind": "clone", "name": name, "part_bit": None, "slot": slot}
         return {"kind": None, "name": name, "part_bit": None}
+
+    def _clone_table(self):
+        return self._item_table(dict(ITEM_TABLES)[5])
+
+    def clone_row(self, content: int) -> dict | None:
+        """One clone_list row as ints: itemtype, job, physical/magic attack."""
+        try:
+            table = self._clone_table()
+        except (OSError, ValueError, struct.error):
+            return None
+        if not 0 <= content < len(table["rows"]):
+            return None
+        row = table["rows"][content]
+        if not row or not row[0]:
+            return None
+        columns = table["columns"]
+        def number(name, default=0):
+            if name not in columns:
+                return default
+            value = row[columns.index(name)] if columns.index(name) < len(row) else ""
+            try:
+                return int(value)
+            except (TypeError, ValueError):
+                return default
+        return {"name": row[0], "itemtype": number("아이템타입"),
+                "job": number("직업번호"), "atk": number("물리공격력"),
+                "matk": number("마법공격력"), "hp": number("최대HP")}
+
+    def clone_slot(self, content: int) -> int | None:
+        """Worn clone slot (0..3) for a clone_list row, else None."""
+        row = self.clone_row(content)
+        if row is None:
+            return None
+        return CLONE_SLOT_BY_ITEMTYPE.get(row["itemtype"])
+
+    def clone_cast_info(self, content: int, rng) -> dict | None:
+        """Pick one clone skill for a creature row (weighted by the tree).
+
+        clone_skilltree.xtb keys six skills per clone job with a frequency
+        column each; the pick is weighted by those frequencies. Skill ids
+        are skill_list.xtb row indices (the wire uses the index, the tree
+        names the skill). Returns {"skill_id", "skill", "atk"} or None.
+        """
+        row = self.clone_row(content)
+        if row is None:
+            return None
+        try:
+            tree = self._item_table("clone_skilltree.xtb")
+            skills = self._item_table("skill_list.xtb")
+        except (OSError, ValueError, struct.error):
+            return None
+        columns = tree["columns"]
+        job_index = columns.index("직업번호") if "직업번호" in columns else None
+        if job_index is None:
+            return None
+        weights = []
+        for entry in tree["rows"]:
+            if not entry or job_index >= len(entry) or entry[job_index] != str(row["job"]):
+                continue
+            for index in range(6):
+                name_index = 4 + index * 2
+                freq_index = name_index + 1
+                if freq_index >= len(entry) or not entry[name_index]:
+                    continue
+                try:
+                    weights.append((entry[name_index], max(0, int(entry[freq_index]))))
+                except ValueError:
+                    continue
+            break
+        if not weights:
+            return None
+        total = sum(weight for _name, weight in weights)
+        if total <= 0:
+            return None
+        roll = rng.random() * total
+        picked = weights[-1][0]
+        acc = 0.0
+        for name, weight in weights:
+            acc += weight
+            if roll < acc:
+                picked = name
+                break
+        skill_ids = getattr(self, "_skill_ids", None)
+        if skill_ids is None:
+            skill_ids = {entry[0]: index for index, entry in enumerate(skills["rows"])
+                         if entry}
+            self._skill_ids = skill_ids
+        skill_id = skill_ids.get(picked)
+        if skill_id is None:
+            return None
+        return {"skill_id": skill_id, "skill": picked, "atk": row["atk"]}
 
     def stack_limit(self, item_type: int, content: int) -> int | None:
         """Max stack of one identity from the extracted item tables.
@@ -591,7 +725,7 @@ class QashShop:
                  appearance_updates: bool = True, spawn_body: str | None = None,
                  gamble=None, resolve_name=None, classify=None, random_source=None,
                  stack_limit=None, warp_item=None, loot_radius=LOOT_RADIUS_UNITS,
-                 map_state: dict | None = None):
+                 map_state: dict | None = None, clone_info=None):
         if delivery not in DELIVERIES:
             raise ValueError(f"delivery must be one of {DELIVERIES}")
         self.cash = int(state["cash"])
@@ -665,6 +799,23 @@ class QashShop:
         self.next_ground_id = GROUND_ITEM_FIRST_ID
         self.appearance = 0
         self.worn: dict = {}
+        # Clone combat state (NATIVE-CLONE.md): worn slots 0..3 in container
+        # 11 and owned clones in container 0x0d, both {slot: entry}. The
+        # creature in worn slot 0 is spawned into the zone with S2C 0x7a;
+        # clone_spawned tracks whether the client holds that object.
+        # clone_info(content, rng) -> {"skill_id", ...} is the catalog's
+        # clone cast picker (only the real ShopCatalog supplies it).
+        self.clone_info = clone_info
+        self.clone_worn: dict = {}
+        self.clone_storage: dict = {}
+        self.clone_spawned = False
+        self.clone_last_position: str | None = None
+        self.clone_ready_at = 0.0
+        self._clone_seq = 0
+        # Stance bits from C2S 0x87 orders (1 passive, 2 return, 4 auto,
+        # 8 standby); default passive so a fresh spawn follows and casts
+        # like the live entry bundle shows.
+        self.clone_mode = CLONE_MODE_DEFAULT
         # Burst guard for C2S 0x51: key -> (monotonic time, reply or None).
         # The clock is injectable so tests can move past the window.
         self.clock = clock or time.monotonic
@@ -727,6 +878,8 @@ class QashShop:
             "spawn_body": self.spawn_body,
             "sync_body": self.sync_body,
             "mall_ready": self.sync_ready,
+            "clone_worn": {},
+            "clone_storage": {},
         }
 
     def register_ground_item(self, object_id: int, position: str, item: dict,
@@ -823,7 +976,25 @@ class QashShop:
     def answer(self, frame: dict) -> tuple[str, bytes] | None:
         position = parse_position_frame(frame.get("logicalHex", ""))
         if position is not None:
+            previous = self.position
             self.position = position
+            # Clone follow correction (NATIVE-CLONE.md section 5): live sends
+            # only a handful of 0x47 syncs per session, so the lab answers a
+            # position report with one only after the player has moved well
+            # away from the clone's last synced spot. Body is the captured
+            # 12 bytes [id u16][packed pos 8][u16]: the handler (0x4d9f1f)
+            # unpacks the position at body+2 and reads the moving flag from
+            # its heading bits, so there is no separator byte.
+            if self.clone_spawned and previous and self.clone_last_position:
+                before = unpack_position(self.clone_last_position)
+                after = unpack_position(position)
+                if before and after:
+                    moved = max(abs(after[0] - before[0]), abs(after[1] - before[1]))
+                    if moved > 800 and not (self.clone_mode & CLONE_MODE_STANDBY):
+                        wire = self._clone_follow_wire(position)
+                        if wire:
+                            self.clone_last_position = position
+                            return "clone-follow", wire
             return None
         request = parse_purchase_frame(frame.get("logicalHex", ""))
         if request is not None:
@@ -841,6 +1012,9 @@ class QashShop:
             # lab never falls back to the same-index bag copy here (a cash slot
             # frame names the container it acts on).
             return self.answer_operation(operation)
+        order = parse_clone_order_frame(frame.get("logicalHex", ""))
+        if order is not None:
+            return self.answer_clone_order(order)
         return None
 
     def answer_operation(self, request: dict) -> tuple[str, bytes] | None:
@@ -867,6 +1041,13 @@ class QashShop:
             return None
         if key in WEAR_OPERATIONS:
             return self.answer_wear(request, extra)
+        if request["container"] == CLONE_CONTAINER_WORN and request["cmd"] == CLONE_UNEQUIP_CMD:
+            return self.answer_clone_unequip(request, extra)
+        if request["container"] == CLONE_CONTAINER_WORN and request["cmd"] == CLONE_EQUIP_CMD:
+            return self.answer_clone_start(request, extra)
+        if request["cmd"] == CLONE_EQUIP_CMD and request["container"] in (
+                USE_CONTAINER_BAG, USE_CONTAINER_CASH):
+            return self.answer_clone_equip(request, extra)
         if request["cmd"] in OPERATION_USE_CMDS:
             return self.answer_use(request)
         self.record_move({"kind": "operation_ignored", "container": request["container"],
@@ -892,6 +1073,345 @@ class QashShop:
         self.record_move({"kind": "equip_rejected", "container": container, "slot": slot,
                           "reason": "no equip identity at the slot", **extra})
         return None
+
+    @staticmethod
+    def _clone_dest(arg4) -> int | None:
+        """Worn destination slot from a clone equip frame's arg4.
+
+        The explicit UI path sends dest+4 (0x570f6e adds 4), the auto-dest
+        path sends the type index 0..3 (0x570148); both forms are accepted
+        and anything else is rejected (NATIVE-CLONE.md section 2).
+        """
+        value = int(arg4)
+        dest = value - 4 if value >= 4 else value
+        return dest if 0 <= dest <= 3 else None
+
+    @staticmethod
+    def _clone_record(container: int, slot: int, entry: dict | None) -> dict:
+        return {"container": container, "slot": slot,
+                "entry": dict(entry) if entry else None}
+
+    def _clone_follow_wire(self, position: str) -> bytes | None:
+        """One 0x47 correction placing the clone at `position` (packed hex).
+
+        Body is the captured 12 bytes [id u16][packed pos][u16 0]: the
+        handler (0x4d9f1f) unpacks the position at body+2 and derives the
+        moving flag from its heading bits.
+        """
+        body = (CLONE_WORLD_ID.to_bytes(2, "little")
+                + bytes.fromhex(position) + b"\x00\x00")
+        reply = self.build_reply(
+            {"kind": "encode",
+             "frames": [{"proto": 0x47, "body_hex": body.hex()}]})
+        return reply["wire"] if reply else None
+
+    def _clone_stance_wire(self) -> bytes | None:
+        """S2C 0x87 stance sync (kind 0x81): [0x81][stance][u16 0][u32 0].
+
+        The client handler (0x4de858) stores the stance byte on the clone
+        container object and refreshes the HUD state buttons from it.
+        """
+        body = (bytes([CLONE_STATE_KIND, self.clone_mode & 0xFF])
+                + b"\x00\x00" + b"\x00\x00\x00\x00")
+        reply = self.build_reply(
+            {"kind": "encode",
+             "frames": [{"proto": 0x87, "body_hex": body.hex()}]})
+        return reply["wire"] if reply else None
+
+    def answer_clone_order(self, request: dict):
+        """C2S 0x87 clone order (F1-F4 / HUD state buttons, sender 0x4f151e).
+
+        Bits: 1 passive, 2 return (momentary), 4 auto toggle, 8 standby
+        toggle; toggle-off arrives as mode 0 and clears the stance. The
+        word is the passive target word (0 when the client had none);
+        the lab answers every stance change with the S2C 0x81 sync and
+        applies return as an immediate follow correction to the owner.
+        Other modes (0x80 heartbeat etc.) are logged and ignored.
+        """
+        mode = request["mode"]
+        if 0 not in self.clone_worn:
+            self.record_move({"kind": "clone_order_ignored", "mode": mode,
+                              "word": request["word"], "reason": "no creature worn"})
+            return None
+        if mode == CLONE_MODE_RETURN:
+            if self.clone_mode == 0:
+                self.clone_mode = CLONE_MODE_DEFAULT
+            parts = []
+            stance = self._clone_stance_wire()
+            if stance:
+                parts.append(stance)
+            if self.position:
+                follow = self._clone_follow_wire(self.position)
+                if follow:
+                    parts.append(follow)
+                    self.clone_last_position = self.position
+            self.record_move({"kind": "clone_order", "mode": mode,
+                              "word": request["word"], "stance": self.clone_mode,
+                              "action": "return"})
+            return ("clone-order", b"".join(parts)) if parts else None
+        if mode >= 0x10:
+            self.record_move({"kind": "clone_order_ignored", "mode": mode,
+                              "word": request["word"], "reason": "unhandled mode"})
+            return None
+        self.clone_mode = mode
+        wire = self._clone_stance_wire()
+        self.record_move({"kind": "clone_order", "mode": mode,
+                          "word": request["word"], "stance": self.clone_mode})
+        return ("clone-order", wire) if wire else None
+
+    def _clone_spawn_wire(self) -> bytes | None:
+        creature = self.clone_worn.get(0)
+        if creature is None or not self.position:
+            return None
+        reply = self.build_reply({"kind": "clone-spawn",
+                                  "cloneId": CLONE_WORLD_ID,
+                                  "ownerId": LAB_PLAYER_WORLD_ID,
+                                  "position": self.position,
+                                  "entry": dict(creature)})
+        return reply["wire"] if reply else None
+
+    def _clone_reply(self, kind: str, records: list, spawn: bool = False,
+                     despawn: bool = False):
+        sync = self.build_reply({"kind": "container-sync", "records": records})
+        if sync is None:
+            return None
+        parts = [sync["wire"]]
+        if despawn and self.clone_spawned:
+            gone = self.build_reply({"kind": "object-remove",
+                                     "objectIds": [CLONE_WORLD_ID]})
+            if gone:
+                parts.append(gone["wire"])
+                self.clone_spawned = False
+        if spawn:
+            spawned = self._clone_spawn_wire()
+            if spawned:
+                parts.append(spawned)
+                self.clone_spawned = True
+                self.clone_last_position = self.position
+        return kind, b"".join(parts)
+
+    def clone_entry_replies(self, position: str | None = None) -> list:
+        """World-entry clone bundle: worn+storage sync and the 0x7a spawn.
+
+        Sent right after the entry bag sync (live order, NATIVE-CLONE.md
+        section 3). Returns [] when nothing is worn or stored. The spawn
+        uses the entry position when given (a fresh zone entry), else the
+        last reported player position.
+        """
+        records = [self._clone_record(CLONE_CONTAINER_WORN, slot, entry)
+                   for slot, entry in sorted(self.clone_worn.items())]
+        records += [self._clone_record(CLONE_CONTAINER_STORAGE, slot, entry)
+                    for slot, entry in sorted(self.clone_storage.items())]
+        if not records:
+            return []
+        replies = []
+        sync = self.build_reply({"kind": "container-sync", "records": records})
+        if sync is None:
+            return []
+        replies.append(("clone-sync", sync["wire"]))
+        if 0 in self.clone_worn:
+            # Live order in the entry bundle: syncs, then the S2C 0x87
+            # stance frame, then the 0x7a spawn after the zone burst.
+            stance = self._clone_stance_wire()
+            if stance:
+                replies.append(("clone-stance", stance))
+        creature = self.clone_worn.get(0)
+        spawn_position = position or self.position
+        if creature is not None and spawn_position:
+            saved = self.position
+            self.position = spawn_position
+            wire = self._clone_spawn_wire()
+            self.position = saved
+            if wire:
+                replies.append(("clone-spawn", wire))
+                self.clone_spawned = True
+                self.clone_last_position = spawn_position
+        return replies
+
+    def _clone_reject(self, request: dict, extra: dict, reason: str) -> None:
+        self.record_move({"kind": "clone_rejected", "container": request["container"],
+                          "slot": request["slot"], "reason": reason, **extra})
+        return None
+
+    def answer_clone_equip(self, request: dict, extra: dict):
+        """Bag/cash -> worn clone slot (0x51 cmd 0x0b, NATIVE-CLONE.md s2).
+
+        The client's own writer proves the shape: source container 3/4,
+        cmd 11, slot = source slot, arg4 = dest (or dest+4). The lab swaps
+        with whatever the worn slot held and answers with the 0x51 records
+        for both containers, plus the 0x7a spawn when the creature slot
+        (0) gains a creature.
+        """
+        container, slot = request["container"], request["slot"]
+        dest = self._clone_dest(request.get("arg4", 0))
+        entry = self.candidate_entry(container, slot)
+        info = self.equip_info(entry["type"], entry["content"]) if entry else None
+        if dest is None:
+            return self._clone_reject(request, extra, "invalid destination")
+        if entry is None or not info or info.get("kind") != "clone":
+            return self._clone_reject(request, extra, "no clone identity at the slot")
+        if info.get("slot") != dest:
+            return self._clone_reject(
+                request, extra,
+                f"clone type for slot {dest} required, got slot {info.get('slot')}")
+        source = self.cash_slots if container == USE_CONTAINER_CASH else self.slots
+        old = self.clone_worn.get(dest)
+        moved = dict(entry)
+        if old is None:
+            source.pop(slot, None)
+        else:
+            source[slot] = dict(old)
+        self.clone_worn[dest] = moved
+        records = [self._clone_record(CLONE_CONTAINER_WORN, dest, moved),
+                   self._clone_record(container, slot, old)]
+        reply = self._clone_reply("clone-equip", records, spawn=dest == 0,
+                                  despawn=dest == 0 and old is not None)
+        self.record_move({"kind": "clone_equip", "container": container,
+                          "slot": slot, "dest": dest,
+                          "item": {"type": moved["type"], "content": moved["content"]},
+                          "spawned": self.clone_spawned, **extra})
+        return reply
+
+    def answer_clone_unequip(self, request: dict, extra: dict):
+        """Worn clone slot -> bag (0x51 container 11 cmd 3; capture-proven).
+
+        arg4 names the bag slot. An occupied bag slot swaps only when its
+        item is itself a valid clone for that worn slot; anything else is
+        rejected without touching state. Despawns the creature when slot 0
+        is emptied (live answers with the sync records + 0x45).
+        """
+        slot = request["slot"]
+        bag_slot = int(request.get("arg4", 0))
+        entry = self.clone_worn.get(slot)
+        if entry is None or not 0 <= slot <= 3:
+            return self._clone_reject(request, extra, "nothing worn at the slot")
+        old_bag = self.slots.get(bag_slot)
+        if old_bag is not None:
+            info = self.equip_info(old_bag["type"], old_bag["content"])
+            if not info or info.get("kind") != "clone" or info.get("slot") != slot:
+                return self._clone_reject(request, extra, "bag slot occupied")
+        moved = dict(entry)
+        self.clone_worn.pop(slot, None)
+        if old_bag is not None:
+            self.clone_worn[slot] = dict(old_bag)
+        self.slots[bag_slot] = moved
+        records = [self._clone_record(CLONE_CONTAINER_WORN, slot, old_bag),
+                   self._clone_record(USE_CONTAINER_BAG, bag_slot, moved)]
+        reply = self._clone_reply("clone-unequip", records,
+                                  despawn=slot == 0 and self.clone_spawned)
+        self.record_move({"kind": "clone_unequip", "slot": slot,
+                          "bag_slot": bag_slot,
+                          "item": {"type": moved["type"], "content": moved["content"]},
+                          **extra})
+        return reply
+
+    def answer_clone_start(self, request: dict, extra: dict):
+        """Clone-window storage -> worn (0x51 container 11 cmd 0x0b).
+
+        Static shape from 0x570299: entry read at container-11 slot+4,
+        type checked against required[mode], sent as [11][0x0b][slot+4]
+        [mode+4][0]. The lab reads storage by (slot or slot−4) and treats
+        it as a storage→worn swap; this mapping is a hypothesis
+        (NATIVE-CLONE.md section 8), so rejects are logged, never fatal.
+        """
+        raw_slot = request["slot"]
+        index = raw_slot - 4 if raw_slot >= 4 else raw_slot
+        dest = self._clone_dest(request.get("arg4", 0))
+        entry = self.clone_storage.get(index)
+        info = self.equip_info(entry["type"], entry["content"]) if entry else None
+        if dest is None or entry is None or not info or info.get("kind") != "clone" \
+                or info.get("slot") != dest:
+            return self._clone_reject(request, extra, "no matching clone in storage")
+        old = self.clone_worn.get(dest)
+        moved = dict(entry)
+        if old is None:
+            self.clone_storage.pop(index, None)
+        else:
+            self.clone_storage[index] = dict(old)
+        self.clone_worn[dest] = moved
+        records = [self._clone_record(CLONE_CONTAINER_STORAGE, index, old),
+                   self._clone_record(CLONE_CONTAINER_WORN, dest, moved)]
+        reply = self._clone_reply("clone-start", records, spawn=dest == 0,
+                                  despawn=dest == 0 and old is not None)
+        self.record_move({"kind": "clone_start", "storage_slot": index,
+                          "dest": dest,
+                          "item": {"type": moved["type"], "content": moved["content"]},
+                          "spawned": self.clone_spawned, **extra})
+        return reply
+
+    def clone_cast_info(self) -> dict | None:
+        """Next clone cast for the combat drivers, or None when not ready.
+
+        The creature in worn slot 0 casts on its own cooldown; the skill
+        pick comes from the catalog's weighted skilltree roll. Combat
+        drivers call this once per player swing and answer `0x63`+`0x68`
+        +`0x66` with actor = the clone (the live shape).
+        """
+        creature = self.clone_worn.get(0)
+        if creature is None or not self.clone_spawned or self.clone_info is None:
+            return None
+        if self.clone_mode & CLONE_MODE_STANDBY:
+            return None
+        if not (self.clone_mode & (CLONE_MODE_PASSIVE | CLONE_MODE_AUTO)):
+            return None
+        now = self.clock()
+        if now < self.clone_ready_at:
+            return None
+        info = self.clone_info(creature["content"], self.rng)
+        if info is None:
+            return None
+        self.clone_ready_at = now + CLONE_CAST_COOLDOWN_SECONDS
+        return {"clone_id": CLONE_WORLD_ID, "skill_id": info["skill_id"],
+                "skill": info.get("skill"), "content": creature["content"]}
+
+    def equip_clone_by_name(self, name: str):
+        """Console/GM direct equip: grant a fresh clone instance into its worn slot.
+
+        Same state transition and reply shape as answer_clone_equip, minus
+        the bag: the instance is minted here (make_clone_entry) straight
+        into the worn slot its clone_list type dictates, and a creature
+        spawns at once. Returns (kind, wire) or None when the name does
+        not resolve to a clone identity.
+        """
+        identity = self.resolve_name(name) if self.resolve_name is not None else None
+        if identity is None:
+            return None
+        info = self.equip_info(identity[0], identity[1])
+        if not info or info.get("kind") != "clone":
+            return None
+        dest = info["slot"]
+        self._clone_seq += 1
+        entry = make_clone_entry(identity[1], seq=self._clone_seq)
+        old = self.clone_worn.get(dest)
+        self.clone_worn[dest] = entry
+        records = [self._clone_record(CLONE_CONTAINER_WORN, dest, entry)]
+        reply = self._clone_reply("console-clone-equip", records,
+                                  spawn=dest == 0, despawn=dest == 0 and old is not None)
+        self.record_move({"kind": "clone_equip_console", "via": "console",
+                          "name": name, "dest": dest,
+                          "item": {"type": entry["type"], "content": entry["content"]},
+                          "spawned": self.clone_spawned})
+        return reply
+
+    def unequip_clone_console(self):
+        """Console unequip of the worn creature into the first free bag slot."""
+        entry = self.clone_worn.get(0)
+        if entry is None:
+            return None
+        bag_slot = self.next_slot()
+        if bag_slot is None:
+            return None
+        moved = dict(entry)
+        self.clone_worn.pop(0, None)
+        self.slots[bag_slot] = moved
+        records = [self._clone_record(CLONE_CONTAINER_WORN, 0, None),
+                   self._clone_record(USE_CONTAINER_BAG, bag_slot, moved)]
+        reply = self._clone_reply("console-clone-unequip", records,
+                                  despawn=self.clone_spawned)
+        self.record_move({"kind": "clone_unequip_console", "via": "console",
+                          "bag_slot": bag_slot,
+                          "item": {"type": moved["type"], "content": moved["content"]}})
+        return reply
 
     @staticmethod
     def burst_key(request: dict):
@@ -1408,6 +1928,13 @@ class QashShop:
             self.sync_body = base["sync_body"]
         if "mall_ready" in base:
             self.sync_ready = base["mall_ready"]
+        self.clone_worn = {int(slot): dict(entry)
+                           for slot, entry in base.get("clone_worn", {}).items()}
+        self.clone_storage = {int(slot): dict(entry)
+                              for slot, entry in base.get("clone_storage", {}).items()}
+        self.clone_spawned = False
+        self.clone_last_position = None
+        self.clone_mode = CLONE_MODE_DEFAULT
         if not world:
             return
         if "gold" in world:
@@ -1422,6 +1949,15 @@ class QashShop:
         if "cash_slots" in world:
             self.cash_slots = {int(slot): dict(entry)
                                for slot, entry in world["cash_slots"].items()}
+        self.clone_worn = {int(slot): dict(entry)
+                           for slot, entry in world.get("clone_worn", {}).items()}
+        self.clone_storage = {int(slot): dict(entry)
+                              for slot, entry in world.get("clone_storage", {}).items()}
+        # A restored world re-sends the clone spawn with its entry bundle
+        # (persistence), so nothing is spawned client-side yet.
+        self.clone_spawned = False
+        self.clone_last_position = None
+        self.clone_mode = CLONE_MODE_DEFAULT
 
     def answer_warp_item(self, warp: dict, entry: dict, wire: bytes, extra: dict) -> bytes:
         """Append the destination zone entry to a warp item's use reply.
@@ -1915,7 +2451,8 @@ def open_shop(fixture: list[dict], delivery: str, out: Path, events: list,
                     equip_info=catalog.equip_info, appearance_updates=appearance_updates,
                     gamble=catalog.gamble_block, resolve_name=catalog.find_item_by_name,
                     classify=catalog.classify, stack_limit=catalog.stack_limit,
-                    warp_item=catalog.warp_item, clock=clock, map_state=map_state)
+                    warp_item=catalog.warp_item, clock=clock, map_state=map_state,
+                    clone_info=catalog.clone_cast_info)
     log(events, lock, {"kind": "shop_ready", "cash": shop.cash, "gold": shop.gold,
                        "cash_known": state["cash_known"], "delivery": delivery,
                        "bag_items": len(shop.slots), "cash_items": len(shop.cash_slots),

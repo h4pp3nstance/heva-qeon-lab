@@ -375,6 +375,77 @@ class TerminalContext:
                    "character": who, "item": name, "qty": qty})
         reply(f"additem {name} x{qty} -> {who} (conn {session.conn_id}) terkirim.")
 
+    def cmd_cloneequip(self, args, reply) -> None:
+        session, rest = self.target(args, reply)
+        if session is None:
+            return
+        name = " ".join(rest).strip()
+        if not name:
+            reply("pakai: cloneequip [charName] <namaClone>")
+            return
+        if self.shop is None or not hasattr(self.shop, "equip_clone_by_name"):
+            reply("cloneequip: shop tidak aktif.")
+            return
+
+        def equip():
+            return self.shop.equip_clone_by_name(name)
+
+        granted = session.call(equip, timeout=15.0)
+        if granted is None:
+            # Name the failing check so a live miss is diagnosable from the
+            # console alone: unknown item name vs resolved-but-not-a-clone.
+            resolve = getattr(self.shop, "resolve_name", None)
+            info_of = getattr(self.shop, "equip_info", None)
+            identity = resolve(name) if resolve is not None else None
+            if identity is None:
+                catalog = getattr(resolve, "__self__", None)
+                detail = ""
+                if catalog is not None:
+                    index = getattr(catalog, "_by_name", None) or {}
+                    detail = (f" [tables_dir={getattr(catalog, 'tables_dir', '?')} "
+                              f"index={len(index)} "
+                              f"errors={getattr(catalog, '_by_name_errors', '?')} "
+                              f"clone_list_loaded="
+                              f"{'clone_list.xtb' in getattr(catalog, '_items', {})}]")
+                reply(f"cloneequip {name}: tidak ditemukan di tabel item{detail} "
+                      "(pakai nama persis clone_list, mis. P_CI_bird_02_01).")
+            else:
+                info = info_of(identity[0], identity[1]) if info_of else None
+                reply(f"cloneequip {name}: bukan clone (type {identity[0]}, "
+                      f"kind {(info or {}).get('kind')}).")
+            self._log({"kind": "console_cloneequip_failed", "connection": session.conn_id,
+                        "character": session.character_name(), "item": name,
+                        "identity": list(identity) if identity else None})
+            return
+        _step, wire = granted
+        session.send_wire("console:cloneequip", wire)
+        who = session.character_name() or self._selected_name() or "?"
+        self._log({"kind": "console_cloneequip", "connection": session.conn_id,
+                    "character": who, "item": name})
+        reply(f"clone {name} terpasang -> {who} (conn {session.conn_id}) terkirim.")
+
+    def cmd_cloneunequip(self, args, reply) -> None:
+        session, _rest = self.target(args, reply)
+        if session is None:
+            return
+        if self.shop is None or not hasattr(self.shop, "unequip_clone_console"):
+            reply("cloneunequip: shop tidak aktif.")
+            return
+
+        def unequip():
+            return self.shop.unequip_clone_console()
+
+        granted = session.call(unequip, timeout=15.0)
+        if granted is None:
+            reply("cloneunequip: tidak ada clone creature yang terpasang.")
+            return
+        _step, wire = granted
+        session.send_wire("console:cloneunequip", wire)
+        who = session.character_name() or self._selected_name() or "?"
+        self._log({"kind": "console_cloneunequip", "connection": session.conn_id,
+                    "character": who})
+        reply(f"clone dilepas -> {who} (conn {session.conn_id}) terkirim.")
+
     def cmd_warp(self, args, reply) -> None:
         session, rest = self.target(args, reply)
         if session is None:
@@ -468,6 +539,11 @@ def build_dispatcher(context: TerminalContext) -> Dispatcher:
                         "pesan S2C 0x33 subtype 0 ke semua sesi online")
     dispatcher.register("additem", context.cmd_additem, "[charName] <namaItem> [qty]",
                         "beri item lewat jalur AddItem shop yang sama dengan !item")
+    dispatcher.register("cloneequip", context.cmd_cloneequip, "[charName] <namaClone>",
+                        "pasang clone dari nama (equip slot worn + spawn 0x7a langsung)",
+                        aliases=("spawnclone",))
+    dispatcher.register("cloneunequip", context.cmd_cloneunequip, "[charName]",
+                        "lepas clone creature slot 0 ke tas + despawn")
     dispatcher.register("warp", context.cmd_warp, "[charName] <mapId|scene|portal>",
                         "muat map (scene catalog) atau tembak portal map saat ini")
     dispatcher.register("quit", context.cmd_quit, "", "tutup console terminal saja",

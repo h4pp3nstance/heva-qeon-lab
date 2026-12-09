@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 from .constants import (
+    CLONE_CONTAINER_STORAGE,
+    CLONE_CONTAINER_WORN,
+    CLONE_ORDER_OPCODE,
     ITEM_PACKET_OPCODE,
     POSITION_REPORTS,
     PURCHASE_REQUEST_BYTES,
@@ -95,7 +98,9 @@ def parse_operation_frame(logical_hex: str) -> dict | None:
     grid means to the user, and logs the cmd/arg4 bytes for the mapping that is
     still unknown. Containers other than the bag (3) and the cash wrapper (4)
     are left alone: 0x51 also carries page/drag operations for the other UI
-    containers (0, 1, 7, 0x13, 0x16 ...).
+    containers (0, 1, 7, 0x13, 0x16 ...). The clone containers (11 worn,
+    0x0d storage; NATIVE-CLONE.md) are accepted too so the shop can route
+    equip/unequip operations; every other container stays ignored.
     """
     try:
         frame = bytes.fromhex(logical_hex)
@@ -106,11 +111,30 @@ def parse_operation_frame(logical_hex: str) -> dict | None:
     if int.from_bytes(frame[2:4], "little") != USE_OPERATION_OPCODE:
         return None
     body = frame[6:]
-    if body[0] not in (USE_CONTAINER_BAG, USE_CONTAINER_CASH):
+    if body[0] not in (USE_CONTAINER_BAG, USE_CONTAINER_CASH,
+                       CLONE_CONTAINER_WORN, CLONE_CONTAINER_STORAGE):
         return None
     return {"container": body[0], "slot": body[2], "opcode": USE_OPERATION_OPCODE,
             "cmd": body[1], "arg4": body[3],
             "arg5": int.from_bytes(body[4:8], "little")}
+
+
+def parse_clone_order_frame(logical_hex: str) -> dict | None:
+    """Return {"mode", "word"} for a C2S clone-order frame (opcode 0x87).
+
+    Sender 0x4f151e writes body [mode u8][word u16] (9-byte logical frame):
+    the bits are the HUD/F-key stance toggles (1 passive, 2 return,
+    4 auto, 8 standby; see labserver.constants). 0x80-heartbeat and other
+    modes parse too; the shop decides which to act on.
+    """
+    try:
+        frame = bytes.fromhex(logical_hex)
+    except ValueError:
+        return None
+    if len(frame) < 9 or int.from_bytes(frame[2:4], "little") != CLONE_ORDER_OPCODE:
+        return None
+    body = frame[6:]
+    return {"mode": body[0], "word": int.from_bytes(body[1:3], "little")}
 
 
 def unpack_position(packed_hex: str) -> tuple | None:

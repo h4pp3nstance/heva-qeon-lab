@@ -31,6 +31,9 @@ from labserver.constants import (
     APPEARANCE_OPCODE, BAG_ITEM_SLOTS, BAG_PAGE_HEADERS, BAG_PAGE_HEADER_VALUE8,  # noqa: F401
     BAG_PAGE_ITEM_FAMILY, BAG_PAGE_SLOTS_COLUMN, BAG_SYNC_SUBTYPE, BUFF_PROBE_MODES,  # noqa: F401
     CASH_ITEM_SLOTS, CASH_PREFIX_BYTES, CASH_SUBTYPE, CONNECTION_TICK,  # noqa: F401
+    CLONE_CONTAINER_STORAGE, CLONE_CONTAINER_WORN, CLONE_MODE_AUTO,  # noqa: F401
+    CLONE_MODE_DEFAULT, CLONE_MODE_PASSIVE, CLONE_MODE_RETURN,  # noqa: F401
+    CLONE_MODE_STANDBY, CLONE_WORLD_ID,  # noqa: F401
     CONTAINER_NAMES, COSTUME_PART_BITS, DEFAULT_COSTUME_PART_BIT, DELIVERIES,  # noqa: F401
     DROP_OPERATION_ARG4, DROP_OPERATION_CMD, EMPTY_BAG_PAGE, ENHANCING_SKILL_TYPE,  # noqa: F401
     EVENT_PARENT, FALLBACK_ITEM, GAMBLE_COUNT_COLUMN, GAMBLE_END_COLUMN,  # noqa: F401
@@ -98,7 +101,7 @@ from labserver.tables import decode_item_entry, read_xtb  # noqa: F401
 from labserver.session import DeferredReplies, T0, handle, log, write_run_digest  # noqa: F401
 from labserver.worker import PurchaseReplyWorker, open_reply_worker  # noqa: F401
 from labserver.shop import (  # noqa: F401
-    QashShop, ShopCatalog, consume_bag_item, costume_part_bit,  # noqa: F401
+    QashShop, ShopCatalog, consume_bag_item, costume_part_bit, make_clone_entry,  # noqa: F401
     initial_shopping_state, move_item, open_shop, portal_state, roll_gamble,  # noqa: F401
     slot_entries,  # noqa: F401
 )

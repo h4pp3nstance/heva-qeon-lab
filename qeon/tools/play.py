@@ -50,6 +50,18 @@ def find_wine() -> str | None:
     return None
 
 
+def default_tables_dir() -> Path:
+    # The lab reads loose .xtb tables from QEON_TABLES (frozen at import in
+    # labserver.constants). The extracted tables live in
+    # qeon/catalog/tables/data in this repo; pointing at the raw client
+    # folder (packed archives only, no loose .xtb) silently empties every
+    # catalog lookup. Prefer the catalog extraction when present.
+    catalog_tables = ROOT / "qeon" / "catalog" / "tables" / "data"
+    if (catalog_tables / "cash_store_id.xtb").is_file():
+        return catalog_tables
+    return CLIENT / "data"
+
+
 def find_executable() -> Path | None:
     for name in ("HevaID.exe", "Hevaid-Dual.exe"):
         path = CLIENT / name
@@ -83,7 +95,7 @@ def main() -> int:
             "Install Wine (or Lutris' Wine build) and set QEON_WINE to its path.")
 
     os.environ.setdefault("QEON_WINE", wine)
-    os.environ.setdefault("QEON_TABLES", str(CLIENT / "data"))
+    os.environ.setdefault("QEON_TABLES", str(default_tables_dir()))
 
     say(f"  Client : {executable.name}")
     say(f"  Wine   : {wine}")

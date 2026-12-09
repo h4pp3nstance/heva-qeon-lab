@@ -42,6 +42,7 @@ const { SCENES, SPAWN_NAME_OFFSET, DEVICE_SPAWN_BYTES, ENTITY_SPAWN_BYTES, ENTIT
         buildGroundItem, buildDropReply, buildDropReplyWire, rewriteTransferPort,
         buildGroundRemove, buildDeleteReply, buildDeleteReplyWire,
         buildLootReply, buildLootReplyWire, buildMoneySync, GROUND_ITEM_SERIAL,
+        buildContainerSync, buildCloneSpawn, CLONE_SPAWN_OPCODE, CLONE_SPAWN_BODY_BYTES,
         GROUND_ITEM_OPCODE, GROUND_ITEM_REMOVE_OPCODE, GROUND_ITEM_BODY_BYTES, GROUND_ITEM_FLAG,
         MONEY_SYNC_OPCODE, MONEY_SYNC_BODY_BYTES,
         STORAGE_SUBTYPE_BAG,
@@ -1997,6 +1998,43 @@ test('a money loot replies like live: 0x45 plus the 28-byte gold sync', () => {
     // The live frames only ever carried 4/8/12/16 in that u32 field.
     assert.equal(buildMoneySync({ gold: 4 }).body.toString('hex'),
                  '00010a0004000000' + '0'.repeat(40));
+});
+
+test('clone spawn body is byte-exact against the live 0x7a frame', () => {
+    // capture sesi 2026-10-25 t=2.619: clone id 2400, owner 17,
+    // worn slot-0 entry for content 26 (P_CI_bird_02_01).
+    const frame = buildCloneSpawn({
+        cloneId: 2400, ownerId: 17, position: '0411518009836804',
+        entryHex: '850660e1c5fffd055b000000000000000000000000000000',
+    });
+    assert.equal(frame.proto, CLONE_SPAWN_OPCODE);
+    assert.equal(frame.body.length, CLONE_SPAWN_BODY_BYTES);
+    assert.equal(frame.body.toString('hex'),
+        '600904115180098368040000dc0000a7180000a718000016000000000000000000000000000000000004115180098368041a00000000001100850660e1c5fffd055b00000000000000000000000000000000');
+    assert.throws(() => buildCloneSpawn({ cloneId: 2400, ownerId: 17,
+                                          position: '00', entryHex: '00' }), RangeError);
+});
+
+test('container sync writes 26-byte records and splits at 127', () => {
+    // The live cont11 sync frame (capture sesi 2026-10-25):
+    // body [00][count] then [container][slot][entry] records.
+    const frames = buildContainerSync({ records: [
+        { container: 11, slot: 1, entryHex: '458d1000c0fffd0100000000000000000000000000000000' },
+        { container: 11, slot: 0, entry: null },
+    ] });
+    assert.equal(frames.length, 1);
+    assert.equal(frames[0].proto, 0x51);
+    assert.equal(frames[0].body.toString('hex'),
+        '0002'
+        + '0b01' + '458d1000c0fffd0100000000000000000000000000000000'
+        + '0b00' + '0'.repeat(48));
+    const packed = encodeItemEntry({ type: 5, content: 26, count: 1 });
+    const keyed = encodeItemEntry({ type: 5, content: 1, keyHex: '45001000c0fffd01' });
+    assert.equal(decodeItemEntry(packed).content, 26);
+    assert.equal(keyed.toString('hex'), '45001000c0fffd01' + '0'.repeat(32));
+    const many = buildContainerSync({ records: Array.from({ length: 130 },
+        (_, i) => ({ container: 3, slot: i, entry: null })) });
+    assert.deepEqual(many.map(frame => frame.body[1]), [127, 3]);
 });
 
 test('ground item owner id mirrors the lab player id', () => {

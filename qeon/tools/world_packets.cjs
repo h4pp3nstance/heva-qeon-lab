@@ -561,17 +561,27 @@ function buildReady({ objectHandle = 1, hp = 80, mp = 60 } = {}) {
     return { proto: 0x23, body };
 }
 
-function encodeItemEntry({ type, content, count = 1, value8 = 0, unique = 0, payload = 0 }) {
+function encodeItemEntry({ type, content, count = 1, value8 = 0, unique = 0, payload = 0, keyHex = null }) {
     // 0x4f3dd8 unpacks type (bits 0..5) and contentNum (bits 6..19); 0x4f8e7f
     // returns the 32-bit count at bits 20..51 only for stackable items, else 1.
     // 0x4f4755 treats a non-zero +0xc dword as a non-mergeable unique instance.
     // The live capture referensi also fills the dword at +8 (e.g. page-header 0x40000
     // for bg_ShabbyBag, count<<16 for potions), so the lab mirrors that too.
-    const key = BigInt(integer(type, 'type', 0, (1 << ITEM_TYPE_BITS) - 1))
-        | (BigInt(integer(content, 'content', 0, (1 << ITEM_CONTENT_BITS) - 1)) << BigInt(ITEM_TYPE_BITS))
-        | (BigInt(integer(count, 'count', 0, 0xffffffff)) << 20n);
+    // Clone instances (type 5) carry a 64-bit unique id above bit 20 that does
+    // not fit the 32-bit count field (capture hi ~= 0x1fdffc0001); callers that
+    // own such an entry pass its exact key bytes as keyHex (16 hex chars, the
+    // u64 in wire order) and the type/content/count packing is skipped.
     const entry = Buffer.alloc(ITEM_ENTRY_BYTES);
-    entry.writeBigUInt64LE(key, 0);
+    if (keyHex !== null && keyHex !== undefined) {
+        const key = Buffer.from(String(keyHex), 'hex');
+        if (key.length !== 8) throw new RangeError('keyHex must be 8 bytes (16 hex chars)');
+        key.copy(entry, 0);
+    } else {
+        const key = BigInt(integer(type, 'type', 0, (1 << ITEM_TYPE_BITS) - 1))
+            | (BigInt(integer(content, 'content', 0, (1 << ITEM_CONTENT_BITS) - 1)) << BigInt(ITEM_TYPE_BITS))
+            | (BigInt(integer(count, 'count', 0, 0xffffffff)) << 20n);
+        entry.writeBigUInt64LE(key, 0);
+    }
     entry.writeUInt32LE(integer(value8, 'value8', 0, 0xffffffff), 8);
     entry.writeUInt32LE(integer(unique, 'unique', 0, 0xffffffff), 0xc);
     entry.writeUInt32LE(integer(payload, 'payload', 0, 0xffffffff), 0x10);
@@ -1036,6 +1046,92 @@ function buildMoneySync({ gold = 0 } = {}) {
     body.copy(frame, 0);
     frame.writeUInt32LE(Number(amount), 4);
     return { proto: MONEY_SYNC_OPCODE, body: frame };
+}
+
+const CONTAINER_SYNC_OPCODE = 0x51;
+const CONTAINER_SYNC_RECORD_BYTES = 2 + ITEM_ENTRY_BYTES;
+const CONTAINER_SYNC_MAX_RECORDS = 0x7f;
+
+function buildContainerSync({ records = [] } = {}) {
+    // S2C 0x51 multi-record container sync (handler 0x4dfbaa): body is
+    // [0x00][count u8 & 0x7f] then count records of 26 bytes
+    // [container u8][slot u8][24-byte entry]. The count byte caps a frame at
+    // 127 records, so longer lists split into consecutive frames. Live sends
+    // full-container bundles this way at world entry (captures
+    // sesi 2026-10-25: containers 2, 3, 4, 11 worn clone, 0x0d
+    // clone storage, 10 wallet) and single records as equip/move answers.
+    // A record may carry a plain item ({type, content, count, ...}) or a
+    // verbatim 24-byte `entryHex` (48 hex chars) for clone instances whose
+    // key does not fit the packed form.
+    if (!Array.isArray(records)) throw new TypeError('records must be an array');
+    const frames = [];
+    for (let start = 0; start < records.length; start += CONTAINER_SYNC_MAX_RECORDS) {
+        const chunk = records.slice(start, start + CONTAINER_SYNC_MAX_RECORDS);
+        const body = Buffer.alloc(2 + chunk.length * CONTAINER_SYNC_RECORD_BYTES);
+        body[0] = 0;
+        body[1] = chunk.length;
+        chunk.forEach((record, index) => {
+            const offset = 2 + index * CONTAINER_SYNC_RECORD_BYTES;
+            body.writeUInt8(integer(record.container, 'container', 0, 0xff), offset);
+            body.writeUInt8(integer(record.slot, 'slot', 0, 0xff), offset + 1);
+            if (record.entryHex !== undefined && record.entryHex !== null) {
+                const entry = Buffer.from(String(record.entryHex), 'hex');
+                if (entry.length !== ITEM_ENTRY_BYTES) {
+                    throw new RangeError('record entryHex must be 24 bytes (48 hex chars)');
+                }
+                entry.copy(body, offset + 2);
+            } else if (record.entry) {
+                encodeItemEntry(record.entry).copy(body, offset + 2);
+            } else {
+                // No entry: an all-zero slot (unequip/deleted).
+                if (record.entry !== null && record.entry !== undefined) {
+                    throw new TypeError('container record needs an entry or entryHex');
+                }
+            }
+        });
+        frames.push({ proto: CONTAINER_SYNC_OPCODE, body });
+    }
+    return frames;
+}
+
+const CLONE_SPAWN_OPCODE = 0x7a;
+const CLONE_SPAWN_BODY_BYTES = 82;
+// Template bytes between the packed position and the second position copy,
+// from capture sesi 2026-10-25 t=2.619 (clone spawn id 2400):
+// offset +10..+39 and the tail word at +49..+54. The handler (0x4de0c2)
+// reads the world id at body+0, the packed position at body+2, a second
+// packed position at body+41, the owner id at body+0x37 and the clone
+// entry (24 B) at body+0x39; everything else is carried verbatim.
+const CLONE_SPAWN_MID_HEX = '0000dc0000a7180000a71800001600000000000000000000000000000000';
+const CLONE_SPAWN_TAIL_HEX = '1a0000000000';
+
+function buildCloneSpawn({ cloneId, ownerId, position, entry = null, entryHex = null } = {}) {
+    // S2C 0x7a: spawn one clone creature into the zone (see NATIVE-CLONE.md
+    // section 4). `position` is the 8-byte packed hex the client reports;
+    // `entry` is the worn-slot entry object (type 5) or `entryHex` its
+    // verbatim 24 bytes -- the same entry the container-11 sync carried.
+    const packed = Buffer.from(String(position ?? ''), 'hex');
+    if (packed.length !== 8) throw new RangeError('clone spawn needs an 8-byte packed position');
+    let entryBytes;
+    if (entryHex !== null && entryHex !== undefined) {
+        entryBytes = Buffer.from(String(entryHex), 'hex');
+        if (entryBytes.length !== ITEM_ENTRY_BYTES) {
+            throw new RangeError('clone entryHex must be 24 bytes (48 hex chars)');
+        }
+    } else if (entry) {
+        entryBytes = encodeItemEntry(entry);
+    } else {
+        throw new TypeError('clone spawn needs an entry or entryHex');
+    }
+    const body = Buffer.alloc(CLONE_SPAWN_BODY_BYTES);
+    body.writeUInt16LE(integer(cloneId, 'cloneId', 0, 0xffff), 0);
+    packed.copy(body, 2);
+    Buffer.from(CLONE_SPAWN_MID_HEX, 'hex').copy(body, 10);
+    packed.copy(body, 41);
+    Buffer.from(CLONE_SPAWN_TAIL_HEX, 'hex').copy(body, 49);
+    body.writeUInt16LE(integer(ownerId, 'ownerId', 0, 0xffff), 0x37);
+    entryBytes.copy(body, 0x39);
+    return { proto: CLONE_SPAWN_OPCODE, body };
 }
 
 function buildLootReply({ objectIds = [], additems = [], items = null, cashItems = null,
@@ -2155,6 +2251,31 @@ async function replyWorker() {
                           response_hex: wire.toString('hex') });
                 continue;
             }
+            if (request.kind === 'container-sync') {
+                // S2C 0x51 records: [container][slot][entry] -- the clone
+                // worn (11) / storage (0x0d) sync and equip answers (see
+                // buildContainerSync). Records may be plain items or
+                // verbatim entryHex for clone unique instances.
+                const frames = buildContainerSync({ records: request.records ?? [] });
+                const wire = await encodePackets(frames);
+                respond({ ok: true, kind: 'container-sync', proto: CONTAINER_SYNC_OPCODE,
+                          frames: frames.length, response_hex: wire.toString('hex') });
+                continue;
+            }
+            if (request.kind === 'clone-spawn') {
+                // S2C 0x7a: one clone creature placed in the zone (see
+                // buildCloneSpawn). Position is the packed 8-byte hex the
+                // client reports; the entry is the worn slot-0 entry.
+                const frame = buildCloneSpawn({ cloneId: request.cloneId,
+                                                ownerId: request.ownerId,
+                                                position: request.position,
+                                                entry: request.entry ?? null,
+                                                entryHex: request.entryHex ?? null });
+                const wire = await encodePackets([frame]);
+                respond({ ok: true, kind: 'clone-spawn', proto: frame.proto,
+                          frames: 1, response_hex: wire.toString('hex') });
+                continue;
+            }
             if (request.kind === 'exp') {
                 // Kill reward: 0x5a carries the character's new total EXP.
                 const frame = buildExpGain({ total: request.total });
@@ -2738,6 +2859,9 @@ module.exports = { SCENES, SPAWN_NAME_OFFSET, READY_BODY_BYTES, DEVICE_SPAWN_BYT
                    buildGroundRemove, buildDeleteReply, buildDeleteReplyWire,
                    buildLootReply, buildLootReplyWire, buildMoneySync,
                    MONEY_SYNC_OPCODE, MONEY_SYNC_BODY_BYTES,
+                   buildContainerSync, CONTAINER_SYNC_OPCODE, CONTAINER_SYNC_RECORD_BYTES,
+                   CONTAINER_SYNC_MAX_RECORDS, buildCloneSpawn, CLONE_SPAWN_OPCODE,
+                   CLONE_SPAWN_BODY_BYTES,
                    GROUND_ITEM_OPCODE, GROUND_ITEM_REMOVE_OPCODE, GROUND_ITEM_BODY_BYTES,
                    GROUND_ITEM_FLAG, GROUND_ITEM_SERIAL,
                    buildUseStep, buildAbsorbStep, rewriteTransferPort, buildUseRefusal,

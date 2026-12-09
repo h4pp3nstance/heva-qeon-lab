@@ -595,6 +595,10 @@ class Persistence:
                                   for slot, entry in shop.slots.items()}
                 world["cash_slots"] = {str(slot): dict(entry)
                                        for slot, entry in shop.cash_slots.items()}
+                world["clone_worn"] = {str(slot): dict(entry)
+                                       for slot, entry in getattr(shop, "clone_worn", {}).items()}
+                world["clone_storage"] = {str(slot): dict(entry)
+                                          for slot, entry in getattr(shop, "clone_storage", {}).items()}
             if world.get("owned_skills") is None:
                 owned = self._entry_owned_skills()
                 if owned:
@@ -669,6 +673,15 @@ class Persistence:
         })
         replies = [("persist-world-entry" if world else "persist-tutorial-entry",
                     result["wire"])]
+        if self.shop is not None and (getattr(self.shop, "clone_worn", None)
+                                      or getattr(self.shop, "clone_storage", None)):
+            # Clone bundle after the main entry (NATIVE-CLONE.md section 3):
+            # the 0x51 worn/storage sync and, when a creature is worn, its
+            # 0x7a spawn at the (possibly restored) entry position.
+            spawn_body = next((body for proto, body in patched
+                               if proto == 0x15 and len(body) >= 48), None)
+            entry_position = spawn_body[40:48].hex() if spawn_body else None
+            replies.extend(self.shop.clone_entry_replies(entry_position))
         if saved_map is not None and entry_map is not None and saved_map != entry_map:
             resumed = self._resume_entry(saved_map)
             if resumed is not None:

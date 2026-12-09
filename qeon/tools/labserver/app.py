@@ -131,7 +131,9 @@ def run_replay(args, fixture: list[dict], out: Path, events: list, lock: threadi
     combat = open_zone_combat(fixture, worker, out, events, lock,
                               vitals=shop.vitals if shop is not None else None,
                               respawn_scene=respawn_scene, entry_state=entry_state,
-                              map_state=map_state)
+                              map_state=map_state,
+                              clone_provider=(shop.clone_cast_info
+                                              if shop is not None else None))
     persistence = open_persistence(None if args.no_profile else args.profile, worker,
                                     lambda event: log(events, lock, event), fixture,
                                     map_state=map_state, shop=shop)
@@ -409,7 +411,9 @@ def main(argv=None) -> int:
     combat = open_zone_combat(fixture, worker, out, events, lock,
                               vitals=shop.vitals if shop is not None else None,
                               respawn_scene=respawn_scene, entry_state=entry_state,
-                              map_state=map_state)
+                              map_state=map_state,
+                              clone_provider=(shop.clone_cast_info
+                                              if shop is not None else None))
     persistence = open_persistence(profile, worker,
                                     lambda event: log(events, lock, event), fixture,
                                     map_state=map_state, shop=shop,

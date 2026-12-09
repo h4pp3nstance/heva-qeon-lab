@@ -44,12 +44,24 @@ class InlineSession(SessionHandle):
 class StubShop:
     def __init__(self):
         self.granted = []
+        self.clones = []
+        self.unequip_calls = 0
 
     def grant_by_name(self, name, count=1):
         self.granted.append((name, count))
         if name == "tidak-ada":
             return None
         return ("gm:item", b"item-wire")
+
+    def equip_clone_by_name(self, name):
+        self.clones.append(name)
+        if name == "tidak-ada":
+            return None
+        return ("console-clone-equip", b"clone-wire")
+
+    def unequip_clone_console(self):
+        self.unequip_calls += 1
+        return ("console-clone-unequip", b"clone-wire")
 
 
 class StubWarps:
@@ -255,6 +267,27 @@ class CommandTest(unittest.TestCase):
         replies = self.run_command("additem cu_MPPotion_Lower")
         self.assertEqual(self.shop.granted, [("cu_MPPotion_Lower", 1)])
         self.assertIn("terkirim", replies[0])
+
+    def test_cloneequip_with_character_and_spawnclone_alias(self):
+        replies = self.run_command("cloneequip teste P_CI_bird_02_01")
+        self.assertEqual(self.shop.clones, ["P_CI_bird_02_01"])
+        self.assertEqual(self.session.sent, [("console:cloneequip", b"clone-wire")])
+        self.assertIn("terpasang", replies[0])
+        replies = self.run_command("spawnclone P_CI_echinoid_01")
+        self.assertEqual(self.shop.clones[-1], "P_CI_echinoid_01")
+        self.assertIn("terpasang", replies[0])
+
+    def test_cloneequip_unknown_clone_is_reported(self):
+        replies = self.run_command("cloneequip teste tidak-ada")
+        self.assertIn("tidak ditemukan", replies[0])
+        self.assertEqual(self.session.sent, [])
+
+    def test_cloneunequip_sends_the_despawn_wire(self):
+        replies = self.run_command("cloneunequip teste")
+        self.assertEqual(self.shop.unequip_calls, 1)
+        self.assertEqual(self.session.sent,
+                         [("console:cloneunequip", b"clone-wire")])
+        self.assertIn("dilepas", replies[0])
 
     def test_additem_unknown_item_is_reported(self):
         replies = self.run_command("additem teste tidak-ada")

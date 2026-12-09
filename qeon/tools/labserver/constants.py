@@ -24,7 +24,7 @@ STORE_PRICE_COLUMN = "가격"
 # content index is a best-effort mapping - see NATIVE-WORLD).
 ITEM_TABLES = ((0, "heva_weapon_new.xtb"), (1, "heva_armor_new.xtb"),
                (2, "heva_accessory.xtb"), (3, "heva_costume_id.xtb"),
-               (4, "heva_itemetc.xtb"))
+               (4, "heva_itemetc.xtb"), (5, "clone_list.xtb"))
 BAG_PAGE_HEADERS = 5
 BAG_ITEM_SLOTS = 125
 ITEM_ENTRY_BYTES = 24
@@ -117,6 +117,42 @@ HOTBAR_OPERATIONS = {(USE_CONTAINER_BAG, 7)}
 # 0x51 cmds the lab answers through the use path: bag-page items (2) and the
 # pet/equip path (0xe, routed to answer_equip by the catalog classification).
 OPERATION_USE_CMDS = (2, 0x0E)
+# Clone combat (type-5 clone_list items) -- see NATIVE-CLONE.md. The clone
+# window is its own pair of S2C 0x51 containers: 11 = worn slots
+# (0 creature type 600, 1 pendant 611, 2 ring 612, 3 bead 613; required-type
+# table [0x7726f4] in the client) and 0x0d = owned-clone storage.
+# Client requests (sender 0x4f0f76, static + capture 20261025-190213):
+#   equip bag/cash -> worn: [3|4][0x0b][bagSlot][dest+4][0], dest 0..3 (the
+#     auto-dest UI path sends dest 0..3 instead; the lab accepts both);
+#   unequip worn -> bag:    [11][0x03][wornSlot][bagSlot][0];
+#   storage -> worn:        [11][0x0b][storageSlot+4][dest+4][0]
+#     (0x570299; semantics are the best-supported hypothesis, not captured).
+# Spawn/despawn ride S2C 0x7a / 0x45; movement corrections ride 0x47.
+CLONE_CONTAINER_WORN = 11
+CLONE_CONTAINER_STORAGE = 0x0D
+CLONE_SLOT_BY_ITEMTYPE = {600: 0, 611: 1, 612: 2, 613: 3}
+CLONE_ITEMTYPE_BY_SLOT = {slot: itemtype for itemtype, slot in CLONE_SLOT_BY_ITEMTYPE.items()}
+CLONE_EQUIP_CMD = 0x0B
+CLONE_UNEQUIP_CMD = 0x03
+# World id of the lab's clone creature. Live captures use 2400 for the
+# owner's clone and 0x9c4c+ for other players'; 40000 stays clear of every
+# lab allocation (tutorial/NPC spawns start at 2000, zone mobs stay below).
+CLONE_WORLD_ID = 40000
+CLONE_CAST_COOLDOWN_SECONDS = 1.5
+# Clone order modes (C2S 0x87, sender 0x4f151e; HUD buttons btnPet*State and
+# F1-F4 share it): body [mode byte][word]. Bits: 1 passive (attack the
+# owner's target), 2 return (momentary recall), 4 auto-attack toggle,
+# 8 standby toggle. The toggle-off form of 4/8 is mode 0. Default stance
+# at spawn is passive (1), matching the live entry bundle (S2C 0x87
+# stance byte) and the clone following/casting without any order frame.
+CLONE_ORDER_OPCODE = 0x87
+CLONE_MODE_PASSIVE = 0x01
+CLONE_MODE_RETURN = 0x02
+CLONE_MODE_AUTO = 0x04
+CLONE_MODE_STANDBY = 0x08
+CLONE_MODE_DEFAULT = CLONE_MODE_PASSIVE
+CLONE_STATE_OPCODE = 0x87
+CLONE_STATE_KIND = 0x81
 # Drop-to-ground request (18 Oct 2026, static finding). Two client functions
 # send the exact same operation before zeroing their local slot:
 #   * bag window 0x4b06e4: tagBaseItem at [char+0x12b4 + slot*0x18], then

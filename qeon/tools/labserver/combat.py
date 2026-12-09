@@ -848,7 +848,7 @@ class ZoneCombat(PositionSamples):
                  log_path: Path, log_event, vitals: dict | None = None,
                  rng=None, clock=time.monotonic, respawn_scene: str | None = None,
                  entry_state=None, counter_damage: int | None = None,
-                 map_state: dict | None = None):
+                 map_state: dict | None = None, clone_provider=None):
         self.worker = worker
         self.connection = connection
         self.scene = scene
@@ -892,6 +892,10 @@ class ZoneCombat(PositionSamples):
         # attaches its progression: transcript replays (and the golden
         # baseline) must keep their exact frame stream.
         self.progression: dict | None = None
+        # Clone companion (NATIVE-CLONE.md): callable -> {"clone_id",
+        # "skill_id"} | None, supplied by the shop so combat stays free of
+        # shop state. The provider owns the clone's cast cooldown.
+        self.clone_provider = clone_provider
 
     def set_scheduler(self, schedule) -> None:
         """Give the skill responder the connection's deferred send slot (the
@@ -1002,7 +1006,60 @@ class ZoneCombat(PositionSamples):
         if killing:
             self._reward(monster)
             return
+        self._clone_cast(monster)
+        if monster["hp"] <= 0:
+            return
         self._counter(monster)
+
+    def _clone_cast(self, monster: dict) -> None:
+        """Let the spawned clone strike the same creature (live shape).
+
+        The capture answers a clone cast with the targeted-cast cluster
+        0x63 [skill][clone][target], the 0x68 act marker and one 0x66 hit
+        (NATIVE-CLONE.md section 6); the clone never basic-attacks. Damage
+        pacing reuses the zone roll, exactly like the player's swing.
+        """
+        if self.clone_provider is None or monster["hp"] <= 0:
+            return
+        info = self.clone_provider()
+        if not info:
+            return
+        clone_id = int(info["clone_id"])
+        skill_id = int(info["skill_id"])
+        frames = [
+            ({"kind": "skill-target-cast", "skillId": skill_id,
+              "actorId": clone_id, "targetId": monster["id"], "hit": 0},
+             f"clone:cast:{monster['id']}"),
+            ({"kind": "object-activate", "objectId": clone_id, "state": 0},
+             f"clone:flag:{clone_id}"),
+        ]
+        for options, label in frames:
+            try:
+                reply = self.worker.build(options)
+            except (OSError, RuntimeError, ValueError) as error:
+                self.record({"kind": "clone_reply_failed", "error": str(error),
+                             **options})
+                return
+            self.outbox.append((label, reply["wire"]))
+        damage, killing = zone_damage_roll(monster, self.rng)
+        try:
+            tick = self.worker.build(
+                {"kind": "skill-damage", "attackerId": clone_id,
+                 "targetId": monster["id"], "skillId": skill_id,
+                 "damage": damage, "flags": 1 if killing else 0})
+        except (OSError, RuntimeError, ValueError) as error:
+            self.record({"kind": "clone_reply_failed", "error": str(error),
+                         "kind_request": "skill-damage"})
+            return
+        self.outbox.append((f"clone:damage:{monster['id']}", tick["wire"]))
+        self.record({"kind": "clone_cast", "scene": self.scene,
+                     "target": monster["key"], "world_id": monster["id"],
+                     "skill_id": skill_id, "skill": info.get("skill"),
+                     "damage": damage, "killing": killing,
+                     "hp": monster["hp"]})
+        if killing:
+            monster["dead"] = True
+            self._reward(monster)
 
     def _counter(self, monster: dict) -> None:
         """Let the creature answer its first landed hit on the player.
@@ -1200,7 +1257,7 @@ def open_zone_combat(fixture: list[dict], worker, out: Path, events: list,
                      vitals: dict | None = None, rng=None,
                      clock=None, respawn_scene: str | None = None,
                      entry_state=None, counter_damage: int | None = None,
-                     map_state: dict | None = None) -> ZoneCombat | None:
+                     map_state: dict | None = None, clone_provider=None) -> ZoneCombat | None:
     """Arm combat for a fixture that enters any zone except the tutorial."""
     if worker is None:
         return None
@@ -1239,7 +1296,8 @@ def open_zone_combat(fixture: list[dict], worker, out: Path, events: list,
                         out / "combat.jsonl", lambda event: log(events, lock, event),
                         vitals=vitals, rng=rng, clock=clock or time.monotonic,
                         respawn_scene=respawn_scene, entry_state=entry_state,
-                        counter_damage=counter_damage, map_state=map_state)
+                        counter_damage=counter_damage, map_state=map_state,
+                        clone_provider=clone_provider)
     log(events, lock, {"kind": "zone_combat_ready", "scene": scene_name,
                        "map_id": map_id, "mobs": len(mobs)})
     return combat
