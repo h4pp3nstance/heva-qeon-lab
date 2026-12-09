@@ -438,6 +438,17 @@ class ZoneRoamTest(unittest.TestCase):
         combat._roam_tick()
         self.assertEqual(len(self.roam_frames()), 1)
 
+    def test_far_mobs_are_not_streamed(self):
+        # AOI cap: a mob far from the player gets no position steps and
+        # its logical clock freezes instead of jumping on re-entry.
+        mob = self.make_mob(home_x=5600, home_z=5000)
+        combat = self.make_combat(mob)
+        mob["next_wander"] = 99.0
+        combat._player_xz = (20000.0, 20000.0)
+        self.assertEqual(combat._roam_tick(), [])
+        self.assertEqual(self.roam_frames(), [])
+        self.assertEqual(mob.get("roam_last_tick"), 100.0)
+
     def test_the_scheduler_starts_the_roam_loop(self):
         mob = self.make_mob()
         combat = self.make_combat(mob)

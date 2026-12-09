@@ -23,7 +23,7 @@ from .constants import (
     ZONE_ROAM_ATTACK_COOLDOWN_SECONDS, ZONE_ROAM_BODY_ALLOWANCE_UNITS,
     ZONE_ROAM_IDLE_MAX_SECONDS,
     ZONE_ROAM_IDLE_MIN_SECONDS, ZONE_ROAM_LEASH_UNITS,
-    ZONE_ROAM_RUN_FALLBACK,
+    ZONE_ROAM_RUN_FALLBACK, ZONE_ROAM_STREAM_RANGE_UNITS,
     ZONE_ROAM_SIGHT_UNITS, ZONE_ROAM_TICK_SECONDS, ZONE_ROAM_WALK_FALLBACK,
     ZONE_SCENES, ZONE_SPIRAL_ANGLE, ZONE_SPIRAL_MAX_REACH,
 )
@@ -1276,6 +1276,13 @@ class ZoneCombat(PositionSamples):
         player = self._player_xz
         for mob in self.mobs.values():
             if mob.get("hp", 1) <= 0 or mob.get("dead"):
+                continue
+            if (player is not None
+                    and math.hypot(mob["rx"] - player[0], mob["rz"] - player[1])
+                    > ZONE_ROAM_STREAM_RANGE_UNITS):
+                # Outside the streamed area: freeze the logical clock
+                # so re-entry does not jump by the whole absence.
+                mob["roam_last_tick"] = now
                 continue
             x, z = float(mob["rx"]), float(mob["rz"])
             home_x, home_z = float(mob["home_x"]), float(mob["home_z"])
