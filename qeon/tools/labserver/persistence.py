@@ -667,6 +667,16 @@ class Persistence:
                 return replies
         patched = []
         for proto, body in frames:
+            if proto == 0x52:
+                # Quest slot registrations from the recorded template
+                # carry Clonia-capture row indexes; the Qeon client's
+                # quest table rows differ, so its window renders wrong
+                # quests, shows "[LV004_02_1] not found", and crashes
+                # when a detail with unresolvable rewards is clicked
+                # (user-verified 10 Des). Profile quests are restored
+                # separately by QuestHandler._on_entry with lab table
+                # indexes; drop the template's 0x52 frames here.
+                continue
             if proto == 0x15:
                 body = self._patch_spawn(body, restore_position)
             elif (world and proto == 0x16
