@@ -43,6 +43,7 @@ import os
 from pathlib import Path
 import struct
 import threading
+import time
 from typing import Callable
 
 from .constants import (
@@ -287,6 +288,15 @@ class Persistence:
         self.tutorial_entry_frames: list[tuple[int, bytes]] | None = None
         self.select_frame: tuple[int, bytes] | None = None
         self.close_requested = False
+        # Return-to-character-selection (live flow, 10 Des): C2S 0x1c
+        # (+ following C2S 0x01) on the WORLD connection gets NO reply
+        # there; the server FINs that socket and pushes 0x1c + the
+        # char list on the LOGIN connection. pending_leave_push holds
+        # the encoded wire until a login-role session loop drains it.
+        self.pending_leave_push: bytes | None = None
+        self.close_for: int | None = None
+        self.leave_at = 0.0
+        self._leave_pending = False
         self._selected_id: int | None = None
         self._in_world = False
         self._position: str | None = None
@@ -534,18 +544,30 @@ class Persistence:
             # Recorded create reply: 00 + the same 0x12 record + name NUL.
             return [("persist-char-create", self._encode_frames(
                 [(CHAR_CREATE_OPCODE, b"\0" + build_record(character))]))]
-        if opcode == SESSION_OPCODE:
-            # Live sequence (capture 152331): C2S 0x1c 0000000000 is answered
-            # by S2C 0x1c with the same body, then the character list.
+        if opcode == SESSION_OPCODE and self._in_world:
+            # "Back to select" pressed on the world connection. Live
+            # flow (6 Clonia captures): the client sends 0x1c, then a
+            # 0x01 ~200 ms later; the server FINs the world socket
+            # with NO application reply and pushes 0x1c + the char
+            # list on the LOGIN connection. Swallow both here; the
+            # 0x01 branch below arms the close + pending push.
+            if not self._leave_pending:
+                self._leave_pending = True
+                self.leave_at = time.monotonic()
+                self.log_event({"kind": "persist_leave_world"})
+            return []
+        if opcode == 0x01 and self._leave_pending:
+            self._leave_pending = False
+            self.close_requested = True
             with self.lock:
                 listing = build_char_list_body(self.characters)
-            if self._in_world:
-                # "Back to select" pressed on the world connection: the
-                # character connection stays open, so the game session has to
-                # end (socket close) or the client UI waits forever. There is
-                # no recorded server exchange for leaving the world.
-                self.close_requested = True
-                self.log_event({"kind": "persist_leave_world"})
+            self.pending_leave_push = self._encode_frames(
+                [(SESSION_OPCODE, b"\0" * 5), (CHAR_LIST_OPCODE, listing)])
+            return []
+        if opcode == SESSION_OPCODE:
+            # On the login connection (not in world): answer in place.
+            with self.lock:
+                listing = build_char_list_body(self.characters)
             return [("persist-session", self._encode_frames(
                 [(SESSION_OPCODE, b"\0" * 5), (CHAR_LIST_OPCODE, listing)]))]
         if opcode == CHAR_DELETE_OPCODE:
@@ -881,6 +903,14 @@ class Persistence:
                             "id": existing["id"], "name": name})
             return existing
 
+    def take_pending_leave_push(self) -> bytes | None:
+        """Pop the queued return-to-select wire (0x1c + char list) for
+        delivery on a login-role connection, or None if not pending."""
+        with self.lock:
+            wire = self.pending_leave_push
+            self.pending_leave_push = None
+            return wire
+
     def _on_select(self, body: bytes) -> None:
         character_id = parse_select_id(body)
         with self.lock:
@@ -890,6 +920,14 @@ class Persistence:
                 # The last position belongs to the previous character.
                 self._position = None
                 self._in_world = False
+                # A fresh select ends any leave cycle: the sticky
+                # close flag used to slam every later connection shut
+                # on its first frame (its check ran in every session
+                # loop sharing this object).
+                self.close_requested = False
+                self.close_for = None
+                self._leave_pending = False
+                self.pending_leave_push = None
         if known and self.shop is not None:
             # Switch the live shop to this character's world; None restores
             # the fixture state (a character that never entered: tutorial).

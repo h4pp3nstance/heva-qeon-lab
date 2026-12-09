@@ -196,6 +196,7 @@ def run_replay(args, fixture: list[dict], out: Path, events: list, lock: threadi
                         persistence,
                         quest if quest is not None
                         and quest.connection == args.replay_connection else None,
+                        connection_id=args.replay_connection,
                         gm=gm)
     deferred = DeferredReplies()
     for driver in (tutorial, combat):
@@ -488,6 +489,12 @@ def main(argv=None) -> int:
 
     def accept_loop() -> None:
         conn_id = 0
+        # Connection roles alternate per epoch (login, world, return
+        # login, world, ...): after a world conn closes, the next
+        # accept is a login conn again (return-to-select reconnects
+        # there), not a driverless connN. Drivers/steps key off the
+        # role, with driver.connection rebound per epoch.
+        epoch = {"expect_world": False}
         while not stop.is_set():
             try:
                 conn, addr = server.accept()
@@ -501,22 +508,33 @@ def main(argv=None) -> int:
                     return
                 raise
             conn_id += 1
-            steps = [s for s in fixture if s.get("connection", 1) == conn_id]
+            is_world_role = epoch["expect_world"]
+            epoch["expect_world"] = not is_world_role
+            if is_world_role:
+                for driver in (tutorial, warps, combat, quest):
+                    if driver is not None:
+                        driver.connection = conn_id
+            steps_conn = 2 if is_world_role else 1
+            steps = [s for s in fixture if s.get("connection", 1) == steps_conn]
             log(events, lock, {"kind": "connected", "connection": conn_id,
                                "peer": addr, "reply_steps": len(steps)})
             print(f"[conn {conn_id}] connected from {addr} "
                   f"({len(steps)} scripted replies)", flush=True)
             conn_tutorial = (tutorial if tutorial is not None
-                             and tutorial.connection == conn_id else None)
+                             and is_world_role else None)
             if (conn_tutorial is not None and persistence is not None
                     and persistence.world is not None):
                 # A character with its own saved world enters it; the map-36
                 # tutorial scripts must not fire for that session.
                 conn_tutorial = None
             conn_warps = (warps if warps is not None
-                          and warps.connection == conn_id else None)
-            conn_combat = (combat if combat is not None
-                           and combat.connection == conn_id else None)
+                          and is_world_role else None)
+            # Combat answers are frame-driven and conn-agnostic; attach
+            # it on login-role conns too so a return-to-select reuse of
+            # the login connection (second session entry there) still
+            # has a combat driver. The tutorial-entry detach below
+            # still suppresses it inside map 36.
+            conn_combat = combat
             if (conn_tutorial is not None and persistence is not None
                     and persistence.world is None
                     and persistence.selected_character() is not None
@@ -534,15 +552,18 @@ def main(argv=None) -> int:
 
             def run_conn(session_handle=session_handle, conn_id=conn_id, steps=steps,
                          conn_warps=conn_warps, conn_tutorial=conn_tutorial,
-                         conn_combat=conn_combat):
+                         conn_combat=conn_combat, is_world_role=is_world_role):
                 try:
                     handle(conn, conn_id, steps, out, events, lock, stop, shop,
                            conn_warps, conn_tutorial, conn_combat, persistence,
-                           quest if quest is not None
-                           and quest.connection == conn_id else None,
-                           gm, inbox=session_handle.inbox)
+                           quest, gm, inbox=session_handle.inbox,
+                           is_login_conn=not is_world_role)
                 finally:
                     sessions.unregister(conn_id)
+                    if is_world_role:
+                        # Next accept starts a new epoch at the login role
+                        # (return-to-select reconnect or fresh relogin).
+                        epoch["expect_world"] = False
 
             threading.Thread(target=run_conn, daemon=True).start()
 

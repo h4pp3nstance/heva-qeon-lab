@@ -30,8 +30,10 @@ class PurchasePeer(DecodedPeer):
     def __init__(self, steps: list[dict], log_path: Path, on_frame, shop: QashShop | None,
                  warps: PortalWarps | None = None, tutorial: TutorialTriggers | None = None,
                  combat: ZoneCombat | None = None, persistence: Persistence | None = None,
-                 quest: QuestHandler | None = None, gm: GmConsole | None = None):
+                 quest: QuestHandler | None = None, gm: GmConsole | None = None,
+                 connection_id: int = 0):
         super().__init__(steps, log_path, on_frame)
+        self.connection_id = connection_id
         self.shop = shop
         self.warps = warps
         self.tutorial = tutorial
@@ -67,6 +69,12 @@ class PurchasePeer(DecodedPeer):
         for frame in frames:
             if self.persistence is not None:
                 replies.extend(self.persistence.handle(frame))
+                if (self.persistence.close_requested
+                        and self.persistence.close_for is None):
+                    # Scope the leave-close to THIS connection: the
+                    # shared Persistence object must not slam every
+                    # other session loop shut on its next frame.
+                    self.persistence.close_for = self.connection_id or None
             if self.shop is not None:
                 generated = self.shop.answer(frame)
                 if generated is not None:

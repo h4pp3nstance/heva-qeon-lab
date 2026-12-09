@@ -99,7 +99,8 @@ def handle(conn: socket.socket, conn_id: int, steps: list[dict], out: Path,
            tutorial: TutorialTriggers | None = None,
            combat: ZoneCombat | None = None,
            persistence: Persistence | None = None,
-           quest=None, gm: GmConsole | None = None, inbox=None) -> None:
+           quest=None, gm: GmConsole | None = None, inbox=None,
+           is_login_conn: bool = False) -> None:
     frame_log = FrameLog(out / f"frames-{conn_id}.jsonl")
 
     def on_frame(frame, cid=conn_id):
@@ -110,7 +111,8 @@ def handle(conn: socket.socket, conn_id: int, steps: list[dict], out: Path,
                   f"body={frame.get('bodyHex', '')}", flush=True)
 
     peer = PurchasePeer(steps, out / f"codec-{conn_id}.log", on_frame, shop, warps, tutorial,
-                        combat, persistence, quest=quest, gm=gm)
+                        combat, persistence, quest=quest, gm=gm,
+                        connection_id=conn_id)
     c2s = (out / f"connection-{conn_id}.c2s.bin").open("ab")
     s2c = (out / f"connection-{conn_id}.s2c.bin").open("ab")
     deferred = DeferredReplies()
@@ -132,6 +134,16 @@ def handle(conn: socket.socket, conn_id: int, steps: list[dict], out: Path,
             from .console import drain_inbox
             drain_inbox(inbox, send)
 
+    def drain_leave_push() -> None:
+        # Return-to-character-selection push (0x1c + char list) queued
+        # by Persistence when the world connection asked to leave.
+        # Delivered only on a login-role connection, on this thread.
+        if not is_login_conn or persistence is None:
+            return
+        wire = persistence.take_pending_leave_push()
+        if wire:
+            send("persist-leave-push", wire)
+
     try:
         conn.settimeout(CONNECTION_TICK)
         while not stop.is_set():
@@ -139,8 +151,17 @@ def handle(conn: socket.socket, conn_id: int, steps: list[dict], out: Path,
                 data = conn.recv(65536)
             except socket.timeout:
                 drain_console_inbox()
+                drain_leave_push()
                 for step, reply in deferred.flush_due():
                     send(step, reply)
+                if (persistence is not None
+                        and persistence.close_for == conn_id
+                        and persistence.leave_at
+                        and time.monotonic() - persistence.leave_at > 1.0):
+                    # The client's trailing 0x01 never arrived; close
+                    # the world socket anyway (live server FINs do not
+                    # wait forever either).
+                    break
                 continue
             except (ConnectionResetError, OSError):
                 break
@@ -162,11 +183,13 @@ def handle(conn: socket.socket, conn_id: int, steps: list[dict], out: Path,
             for step, reply in replies:
                 send(step, reply)
             drain_console_inbox()
+            drain_leave_push()
             for step, reply in deferred.flush_due():
                 send(step, reply)
-            if persistence is not None and persistence.close_requested:
-                # "Back to select" from the world: end this game session so
-                # the client returns to the character screen.
+            if persistence is not None and persistence.close_for == conn_id:
+                # "Back to select" from THIS world connection: end it
+                # (no app reply on the world socket; the leave push
+                # goes to the login connection instead).
                 break
     finally:
         if persistence is not None:

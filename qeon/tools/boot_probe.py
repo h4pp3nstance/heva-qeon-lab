@@ -425,7 +425,8 @@ def run(args: argparse.Namespace) -> dict:
                                         and combat.connection == connection_id else None,
                                         persistence,
                                         quest=quest if quest is not None
-                                        and quest.connection == connection_id else None)
+                                        and quest.connection == connection_id else None,
+                                        connection_id=connection_id)
                                     # Deferred replies (skill second ticks,
                                     # tutorial periodic syncs, roaming tick)
                                     # ride the same slot session.handle arms;

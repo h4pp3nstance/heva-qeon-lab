@@ -521,9 +521,18 @@ class WorldRestoreTest(unittest.TestCase):
         self.persistence.snapshot()
         self.assertFalse(self.persistence.close_requested)
         self.persistence.handle({"opcode": 0x0b, "bodyHex": "00" * 38})
+        # Live flow: 0x1c on the world conn is swallowed (no reply
+        # there); the following 0x01 arms the close and queues the
+        # 0x1c+char-list push for the LOGIN connection.
         replies = self.persistence.handle({"opcode": 0x1C, "bodyHex": "0000000000"})
-        self.assertEqual([name for name, _ in replies], ["persist-session"])
+        self.assertEqual(replies, [])
+        self.assertFalse(self.persistence.close_requested)
+        replies = self.persistence.handle({"opcode": 0x01, "bodyHex": "00000000"})
+        self.assertEqual(replies, [])
         self.assertTrue(self.persistence.close_requested)
+        wire = self.persistence.take_pending_leave_push()
+        self.assertIsNotNone(wire)
+        self.assertIsNone(self.persistence.take_pending_leave_push())
 
     def test_return_to_select_before_world_keeps_the_session(self):
         replies = self.persistence.handle({"opcode": 0x1C, "bodyHex": "0000000000"})
