@@ -1,6 +1,6 @@
 # Tutorial gap map — pemetaan mekanis sumber vs lab vs live
 
-Dibangun 9 Des 2026 dari katalog `tutorial-driver.json`/`tutorial-events.json`/`tutorial-spawns.json`, distil capture live `heva-live-20261020-061441`, dan jalur delivery di `labserver/tutorial.py`. Klasifikasi per aksi: `gate-0x3d` (pasangan patung), `entry-0x3d-*` (device entry-burst), `creature/other-0x6a`, `box-wire-cosmetic` (frame lab untuk box yang tidak pernah di-spawn client; live tidak mengirim frame — divergensi kosmetik tanpa efek visual), `DEAD-KEY` (key tidak ada di katalog spawn maupun entry live), `BLOCKED-*` (encoding belum diketahui). Kolom bukti live adalah cluster `0x3d` pada milidetik script/tip terkait (state 3=on, 1=off, flags 32768=0x8000).
+Dibangun 9 Des 2026 dari katalog `tutorial-driver.json`/`tutorial-events.json`/`tutorial-spawns.json`, distil capture live 20 Okt 2026, dan jalur delivery di `labserver/tutorial.py`. Klasifikasi per aksi: `gate-0x3d` (pasangan patung), `entry-0x3d-*` (device entry-burst), `creature/other-0x6a`, `box-wire-cosmetic` (frame lab untuk box yang tidak pernah di-spawn client; live tidak mengirim frame — divergensi kosmetik tanpa efek visual), `DEAD-KEY` (key tidak ada di katalog spawn maupun entry live), `BLOCKED-*` (encoding belum diketahui). Kolom bukti live adalah cluster `0x3d` pada milidetik script/tip terkait (state 3=on, 1=off, flags 32768=0x8000).
 
 ## Handler zone-script (36)
 
@@ -115,7 +115,7 @@ Dibangun 9 Des 2026 dari katalog `tutorial-driver.json`/`tutorial-events.json`/`
 - DEAD-KEY: `Key_Eff_M3_Arrow5` (Mon_Crystal3_Dead), `Key_Eff_M3_Arrow1/2/3` (Mon_HeadStone3_Dead-0). Tidak ada placement di katalog spawn Qeon maupun entry burst live; lab `pending` dan live tidak mengirim frame — berperilaku sama, bukan bug yang terlihat.
 - `box-wire-cosmetic`: aksi object pada binding BBox (TipBox/ColBox/HUGEBox) lab kirim `0x6a`/`0x68` untuk object yang tidak pernah di-spawn ke client; live hanya memakai state server. Tanpa efek visual karena lookup client gagal diam-diam (terbukti di run lab). Kandidat fix batch wire-fidelity terpisah, bukan sekarang.
 - `unknown ach03` (WarpTown_01): dikecualikan dengan sengaja, varian KR di luar client ini.
-- Aksi entry-device tanpa frame di capture (Arrow11 on di EF_SceneInfo02, M3 Arrow4/5, M4 Arrow4/5): lab mengirim default `0x3d` on; capture Clonia tidak punya frame-nya. Divergensi mungkin ada di server Clonia, bukan di sumber Qeon; efek visualnya kecil karena device-nya sudah entry-spawn terlihat.
+- Aksi entry-device tanpa frame di capture (Arrow11 on di EF_SceneInfo02, M3 Arrow4/5, M4 Arrow4/5): lab mengirim default `0x3d` on; capture pembanding tidak punya frame-nya. Divergensi mungkin ada di server pembanding, bukan di sumber Qeon; efek visualnya kecil karena device-nya sudah entry-spawn terlihat.
 
 ## Konstanta: terukur langsung vs bracket
 
