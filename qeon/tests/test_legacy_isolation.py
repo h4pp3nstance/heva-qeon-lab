@@ -23,6 +23,7 @@ By design and therefore allowlisted:
 """
 
 import re
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -50,6 +51,19 @@ ALLOWLISTED = {
 
 SCAN_SUFFIXES = {".py", ".cjs", ".js", ".mjs", ".ts"}
 
+# Foreign-server identifiers must never enter the tracked tree. Patterns
+# are written with bracket character classes so this file does not match
+# itself. The scan covers tracked files only (git ls-files); local
+# ignored lab material outside the tracked tree is out of scope.
+STRICT_PATTERNS = re.compile(
+    r"aur[o]ra|alpha[t]ester|167\.99\.67\.233|ogpl[a]net|hev[a]us|cl[o]nia|hev[a]-live",
+    re.IGNORECASE,
+)
+STRICT_SCAN_SUFFIXES = {
+    ".py", ".cjs", ".js", ".mjs", ".ts", ".md", ".json", ".txt",
+    ".sh", ".bat", ".as", ".html", "",
+}
+
 
 class LegacyIsolationTest(unittest.TestCase):
     def test_qeon_runtime_never_imports_legacy_src(self):
@@ -69,6 +83,30 @@ class LegacyIsolationTest(unittest.TestCase):
             if FORBIDDEN.search(text):
                 offenders[str(relative)] = FORBIDDEN.pattern[:40]
         self.assertEqual(offenders, {}, "legacy src/ imports crept back into the lab")
+
+    def test_tracked_tree_has_no_foreign_server_references(self):
+        try:
+            tracked = subprocess.check_output(
+                ["git", "ls-files"], cwd=ROOT, text=True,
+                stderr=subprocess.DEVNULL).splitlines()
+        except (OSError, subprocess.CalledProcessError):
+            self.skipTest("not a git checkout")
+        offenders = {}
+        for name in tracked:
+            relative = Path(name)
+            if relative == Path("qeon", "tests", "test_legacy_isolation.py"):
+                continue
+            if relative.suffix.lower() not in STRICT_SCAN_SUFFIXES:
+                continue
+            path = ROOT / name
+            try:
+                text = path.read_text(encoding="utf8")
+            except (OSError, UnicodeDecodeError):
+                continue
+            match = STRICT_PATTERNS.search(text)
+            if match:
+                offenders[name] = match.group(0)
+        self.assertEqual(offenders, {}, "foreign-server references in tracked tree")
 
 
 if __name__ == "__main__":

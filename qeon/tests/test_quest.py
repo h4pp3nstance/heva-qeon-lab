@@ -14,7 +14,10 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import interactive_server as lab  # noqa: E402
+from labserver.constants import TABLES as _TABLES_DIR  # noqa: E402
 from labserver.persistence import _validate_world  # noqa: E402
+
+LEVEL_TABLE = _TABLES_DIR / "list_level.xtb"
 
 
 class StubWorker:
@@ -268,6 +271,9 @@ class QuestTest(unittest.TestCase):
         self.assertIn(b"82:010290080000", replies[0][1])
         self.assertIn("quest_entry_restore", [event["kind"] for event in events])
 
+    @unittest.skipUnless(
+        LEVEL_TABLE.is_file(),
+        "level table not present in this checkout (provision qeon/catalog/tables)")
     def test_complete_exp_crosses_level_threshold(self):
         persistence = StubPersistence(level=1, exp=0)
         handler, _events = make_handler(persistence, exp_2192=10_000_000)
