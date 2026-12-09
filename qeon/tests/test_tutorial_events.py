@@ -188,18 +188,37 @@ class EventExecutionTest(unittest.TestCase):
         triggers.fire_event("test", "Mon_Crystal1_Dead")
         requests = [request["kind"] for request in self.worker.requests]
         # The table switches the crystal box and the gate on, then the recorded
-        # handler plays scene Z36_Event005 and pauses the zone. The gate is a
-        # visual device the lab entry never carried, so its first activation
-        # spawns it (0x3f) before the 0x6a that turns it on.
-        self.assertEqual(requests[:3],
-                         ["object-activate", "device-spawn", "object-activate"])
+        # handler plays scene Z36_Event005 and pauses the zone. Live spawns
+        # the stone-man pair in its entry burst (fieldC 2, t=1.282) and
+        # answers this death with S2C 0x3d status state 3 for both (t=80.686:
+        # ids 5614/5601) -- spawning+0x6a-ing the gate here instead put the
+        # statue up exactly when the live run breaks it open (user report:
+        # path east open before the marble, closed after).
+        self.assertEqual(requests[:4],
+                         ["device-spawn", "object-status",
+                          "device-spawn", "object-status"])
+        statuses = [(request["objectId"], request["state"], request["flags"])
+                    for request in self.worker.requests
+                    if request["kind"] == "object-status"]
+        self.assertEqual(statuses[:2], [(115, 3, 0), (102, 3, 0)])
+        # The same record's arrows and break piece ride the same 0x3d
+        # carrier (t=80.687 cluster): Arrow10/16 on state 3, Arrow9 off
+        # state 1 (its plain Key_ action is an off in the live run), and
+        # DemonGateLeft state 1 with flags 0x8000 (break effect).
+        self.assertEqual(statuses[2:6], [(162, 3, 0), (216, 3, 0),
+                                         (161, 1, 0), (165, 1, 32768)])
+        activated = [request["objectId"] for request in self.worker.requests
+                     if request["kind"] == "object-activate"]
+        self.assertNotIn(102, activated)
+        self.assertNotIn(115, activated)
         gate_spawn = [request for request in self.worker.requests
                       if request["kind"] == "device-spawn"
                       and request["entityId"] == 102]
         self.assertEqual(gate_spawn, [{"kind": "device-spawn", "entityId": 102,
                                        "templateIndex": 585,
                                        "position": {"x": 10017, "y": 5493,
-                                                    "z": 5085, "heading": 345}}])
+                                                    "z": 5085, "heading": 345},
+                                       "fieldC": 2}])
         self.assertIn("client-script", requests)
         self.assertIn("zone-pause", requests)
         scripts = [request["name"] for request in self.worker.requests
@@ -211,10 +230,11 @@ class EventExecutionTest(unittest.TestCase):
 
     def test_the_third_crystal_death_spawns_the_stone_barriers_portal(self):
         # Mon_Crystal3_Dead switches Key_Eff_M3_Warp on: the BG_gate_ff_01
-        # portal at (7207,6440,18058). The lab fixture entry never carried
-        # it, so the client saw no portal and walking in did nothing
-        # (user report + run 142919). First activation must spawn the
-        # device (0x3f, row 818) before the 0x6a that turns it on, once.
+        # portal at (7207,6440,18058). Live carries it in the entry burst
+        # (fieldC 2, tail 0x80) and answers this death with 0x3d state 3
+        # (t=156.012). The lab entry-spawns it at first entry; fired here
+        # without an entry report, the status path spawns it once with
+        # the live fieldC/tail before the status frame.
         triggers = self.make_triggers()
         triggers.fire_event("test", "Mon_Crystal3_Dead")
         portal = [request for request in self.worker.requests
@@ -223,11 +243,17 @@ class EventExecutionTest(unittest.TestCase):
         self.assertEqual(portal, [{"kind": "device-spawn", "entityId": 209,
                                    "templateIndex": 818,
                                    "position": {"x": 7207, "y": 6440,
-                                                "z": 18058, "heading": 0}}])
+                                                "z": 18058, "heading": 0},
+                                   "fieldC": 2, "tail": 128}])
         kinds = [(request["kind"], request.get("entityId", request.get("objectId")))
                  for request in self.worker.requests]
         self.assertLess(kinds.index(("device-spawn", 209)),
-                        kinds.index(("object-activate", 209)))
+                        kinds.index(("object-status", 209)))
+        statuses = [request for request in self.worker.requests
+                    if request["kind"] == "object-status"
+                    and request["objectId"] == 209]
+        self.assertEqual(statuses, [{"kind": "object-status", "objectId": 209,
+                                     "state": 3, "flags": 0}])
         event = self.delivered("tutorial_event")[-1]
         self.assertIn("object on:Key_Eff_M3_Warp", event["delivered"])
         triggers.fire_event("test", "Mon_Crystal3_Dead")
@@ -243,10 +269,11 @@ class EventExecutionTest(unittest.TestCase):
         self.assertEqual(scripts, ["Z36_Event004"])
         activated = [request["objectId"] for request in self.worker.requests
                      if request["kind"] == "object-activate"]
-        # Key_Mon_M1_Crystal (the NPC crystal) and Key_Dev_M1_TipBox5.
+        # Key_Mon_M1_Crystal (the NPC crystal) is activated on the wire;
+        # Key_Dev_M1_TipBox5 is a trigger volume, armed server-side only
+        # (no frame, live never spawns BBox volumes).
         self.assertIn(2000 + 22, activated)
-        self.assertIn(lab.load_tutorial_objects(CATALOG)["Key_Dev_M1_TipBox5"]["id"],
-                      activated)
+        self.assertIn("Key_Dev_M1_TipBox5", triggers.armed)
 
     def test_the_killable_crystal_replaces_the_baked_npc_vessel(self):
         # live 76.717/18: the fresh MON crystal 0x42 takes the NPC vessel's

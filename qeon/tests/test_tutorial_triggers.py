@@ -58,6 +58,18 @@ TIPBOX5 = pack_position(8539, 4191, 5498)      # Key_Dev_M1_TipBox5, off at init
 COLBOX8 = pack_position(5956, 4550, 5486)      # Key_Dev_M1_ColBox8 -> EF_Scene07
 PORTAL_SOUTH = pack_position(8010, 5371, 5470)  # south of the 500-unit Portal box
 PORTAL_NORTH = pack_position(8010, 6644, 5470)  # north of it, one report later
+# Lab world ids of the TU_STONEMAN_GATE pairs (M1/M2/M4 Gate+ColBox1),
+# spawned once at first entry with fieldC 2. Tests that assert exact
+# first-report replies filter these out; entry spawning itself is
+# pinned by test_stoneman_gates_spawn_at_entry_not_at_crystal_death.
+STONEMAN_GATE_IDS = (102, 115, 117, 118, 129, 130)
+# Every entry-burst visual device (stone-man pairs plus the stage-2
+# entry states), spawned once at first entry with a live fieldC/tail.
+# Exact-reply tests filter these spawns out the same way.
+_ENTRY_OBJECTS = lab.load_tutorial_objects(CATALOG)
+ENTRY_DEVICE_IDS = frozenset(
+    [_ENTRY_OBJECTS[key]["id"] for key in lab.TUTORIAL_DEVICE_ENTRY_STATES
+     if key in _ENTRY_OBJECTS] + list(STONEMAN_GATE_IDS))
 
 
 class StubWorker:
@@ -105,10 +117,13 @@ class BoxGeometryTest(unittest.TestCase):
         self.assertFalse(lab.inside_tutorial_box(box, 1200, 0, 1000))
 
     def test_huge_rows_fall_back_to_a_radius(self):
+        # The MIF placement bounds are +/-10000 on both horizontal axes
+        # (20,000 cube); the radius fallback uses that half-extent.
         box = {"x": 0, "z": 0, "y": 1000, "heading": 0, "dx": 0, "dy": 0, "dz": 0,
                "radius": lab.TUTORIAL_HUGE_RADIUS_UNITS}
+        self.assertEqual(lab.TUTORIAL_HUGE_RADIUS_UNITS, 10000)
         self.assertTrue(lab.inside_tutorial_box(box, 400, 0, 1000))
-        self.assertFalse(lab.inside_tutorial_box(box, 600, 0, 1000))
+        self.assertFalse(lab.inside_tutorial_box(box, 20000, 0, 1000))
 
     def test_catalog_geometry_matches_the_mif_rows(self):
         spec = json.loads(SPEC.read_text())
@@ -128,7 +143,8 @@ class BoxGeometryTest(unittest.TestCase):
 
 
 class TutorialTriggersTest(unittest.TestCase):
-    def make_triggers(self, worker=None, clock=None, events=None):
+    def make_triggers(self, worker=None, clock=None, events=None,
+                      practice_dummy=False):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.events = []
@@ -145,18 +161,48 @@ class TutorialTriggersTest(unittest.TestCase):
                                         events=events if events is not None else
                                         json.loads(EVENTS.read_text()),
                                         stats=json.loads(lab.TUTORIAL_NPC_STATS.read_text()),
+                                        practice_dummy=practice_dummy,
                                         state=lambda: {"gold": 7, "cash": 9, "items": [],
                                                        "headers": []})
         self.addCleanup(triggers.trigger_log.close)
         return triggers
 
+    def test_practice_dummy_spawns_once_next_to_first_position(self):
+        triggers = self.make_triggers(practice_dummy=True)
+        frame = {"opcode": 0x48, "logicalHex": position_frame(0x48, SPAWN)}
+        replies = triggers.answer(frame)
+        dummy_steps = [step for step, _wire in replies
+                       if step.startswith("tutorial:practice-dummy:")]
+        self.assertEqual(dummy_steps, ["tutorial:practice-dummy:2048"])
+        requests = [request for request in self.worker.requests
+                    if request.get("kind") == "entity-spawn"
+                    and request.get("entityId") == 2048]
+        self.assertEqual(len(requests), 1)
+        self.assertEqual(requests[0]["templateIndex"], 448)
+        # Lab-only hostility stat so the client's relation check accepts
+        # the dummy as a target (live monsters carry -2; see tutorial.py).
+        self.assertEqual(requests[0].get("stat"), -1)
+        replies = triggers.answer(frame)
+        self.assertEqual([step for step, _wire in replies
+                          if "practice-dummy" in step], [])
+
     def fires(self):
         return [event for event in self.events if event["kind"] == "tutorial_trigger"]
+
+    def replies_without_gate_spawns(self, replies):
+        steps = {f"tutorial:device:{object_id}" for object_id in ENTRY_DEVICE_IDS}
+        return [reply for reply in replies if reply[0] not in steps]
+
+    def requests_without_gate_spawns(self):
+        return [request for request in self.worker.requests
+                if not (request["kind"] == "device-spawn"
+                        and request.get("entityId") in ENTRY_DEVICE_IDS
+                        and "fieldC" in request)]
 
     def test_platform_status_syncs_periodically_via_the_scheduler(self):
         # The TU_Step platform (id 3502) only moves while the server keeps
         # sending its S2C 0x3d status (3, 0): the live capture repeats it
-        # every ~4.7 s. set_scheduler arms the chain on the deferred slot,
+        # every ~4.5 s. set_scheduler arms the chain on the deferred slot,
         # each tick re-arms the next one, and a newer scheduler or a warp
         # out of the tutorial map ends/skips the send without killing it.
         triggers = self.make_triggers()
@@ -259,7 +305,7 @@ class TutorialTriggersTest(unittest.TestCase):
         pit = pack_position(14179, 14848, 5161, 276)
         triggers.answer({"opcode": 0x48,
                          "logicalHex": position_frame(0x48, pit)})
-        self.assertEqual(len(self.worker.requests), 2)
+        self.assertEqual(len(self.requests_without_gate_spawns()), 2)
         scheduled = []
         triggers.set_scheduler(
             lambda delay, step, reply: scheduled.append((delay, step, reply)))
@@ -269,7 +315,7 @@ class TutorialTriggersTest(unittest.TestCase):
         self.assertIsNone(tick())
         now[0] += lab.TUTORIAL_WATER_COOLDOWN_SECONDS + 0.1
         self.assertEqual(tick(), b"script-wirescript-wire")
-        self.assertEqual([request["kind"] for request in self.worker.requests],
+        self.assertEqual([request["kind"] for request in self.requests_without_gate_spawns()],
                          ["device-link", "object-status",
                           "device-link", "object-status"])
         # The tick re-armed itself with the water tick interval.
@@ -342,11 +388,21 @@ class TutorialTriggersTest(unittest.TestCase):
         self.assertEqual([step for step, _wire in out
                           if step == "tutorial:gate-warp"],
                          ["tutorial:gate-warp"])
+        # Live follows the burst with the info scene at the same ms
+        # (t=159.692): TIP_Tutorial010, Z36_Inform005, pause on.
+        steps = [step for step, _wire in out]
+        warp_i = steps.index("tutorial:gate-warp")
+        self.assertEqual(steps[warp_i + 1:warp_i + 4],
+                         ["tutorial:tip:TIP_Tutorial010",
+                          "tutorial:Z36_Inform005", "tutorial:pause:on"])
         requests = [request for request in self.worker.requests
                     if request["kind"] == "entry"]
         self.assertEqual(len(requests), 1)
         request = requests[0]
         self.assertEqual(request["scene"], "tutorial")
+        self.assertIs(request["stats"], True)
+        self.assertIs(request["quickSlots"], True)
+        self.assertEqual(request["characterId"], 32)
         self.assertEqual(request["position"],
                          {"x": 3221, "y": 6271, "z": 16291, "heading": 0})
         self.assertEqual(request["mobs"], [])
@@ -420,7 +476,7 @@ class TutorialTriggersTest(unittest.TestCase):
                      "state": lab.TUTORIAL_FIRE_STATUS_STATE, "flags": 0}
                     for object_id in range(5602, 5614)]
         self.assertEqual(fire(), b"script-wire" * 12)
-        self.assertEqual(self.worker.requests, expected)
+        self.assertEqual(self.requests_without_gate_spawns(), expected)
         self.assertIn({"kind": "tutorial_fire_status",
                        "object_ids": list(range(5602, 5614))}, self.events)
         # Each tick re-arms itself with the cycle interval, and the next
@@ -429,7 +485,7 @@ class TutorialTriggersTest(unittest.TestCase):
                    if entry[1] == "tutorial:fire-columns"]
         self.assertEqual(rearmed[-1][0], lab.TUTORIAL_FIRE_CYCLE_SECONDS)
         self.assertEqual(fire(), b"script-wire" * 12)
-        self.assertEqual(self.worker.requests, expected * 2)
+        self.assertEqual(self.requests_without_gate_spawns(), expected * 2)
         # Outside map 36 the tick sends nothing but stays armed, and a
         # superseded scheduler's chain is dead.
         triggers.map_state = {"map_id": 97}
@@ -440,11 +496,9 @@ class TutorialTriggersTest(unittest.TestCase):
     def test_spawn_fires_the_first_tip_box_and_its_timer(self):
         now = [100.0]
         triggers = self.make_triggers(clock=lambda: now[0])
-        self.assertEqual(triggers.answer(
-            {"opcode": 0x4E, "logicalHex": position_frame(0x4E, SPAWN)}),
-            [("tutorial:object:Key_Dev_M1_TipBox1", b"deactivate-wire"),
-             ("tutorial:device:155", b"device-spawn"),
-             ("tutorial:object:Key_Eff_M1_Arrow2", b"activate-wire")])
+        self.assertEqual(self.replies_without_gate_spawns(triggers.answer(
+            {"opcode": 0x4E, "logicalHex": position_frame(0x4E, SPAWN)})),
+            [("tutorial:object-status:155", b"script-wire")])
         fire = self.fires()[0]
         self.assertEqual((fire["origin"], fire["handler"]),
                          ("Key_Dev_M1_TipBox1", "EF_TIP_CONTROL"))
@@ -479,10 +533,8 @@ class TutorialTriggersTest(unittest.TestCase):
         now = [100.0]
         triggers = self.make_triggers(clock=lambda: now[0])
         frame = {"opcode": 0x4E, "logicalHex": position_frame(0x4E, SPAWN)}
-        self.assertEqual(triggers.answer(frame),
-                         [("tutorial:object:Key_Dev_M1_TipBox1", b"deactivate-wire"),
-                          ("tutorial:device:155", b"device-spawn"),
-                          ("tutorial:object:Key_Eff_M1_Arrow2", b"activate-wire")])
+        self.assertEqual(self.replies_without_gate_spawns(triggers.answer(frame)),
+                         [("tutorial:object-status:155", b"script-wire")])
         now[0] = 100.0 + lab.TUTORIAL_ENTRY_SCENE_DELAY
         self.assertEqual(triggers.answer(frame),
                          [("tutorial:tip:TIP_Tutorial001", b"message-wire"),
@@ -510,31 +562,24 @@ class TutorialTriggersTest(unittest.TestCase):
         # Walking from the spawn to the scene box crosses the conversation tip
         # box. Its tip waits, because the scene that starts here holds the zone
         # and the client's tip window would be hidden behind the cutscene.
-        self.assertEqual(reply, [("tutorial:object:Key_Dev_M1_SCEBox1", b"deactivate-wire"),
-                                 ("tutorial:object:Key_Eff_M1_Arrow3", b"deactivate-wire"),
-                                 ("tutorial:device:153", b"device-spawn"),
-                                 ("tutorial:object:Key_Eff_M1_Arrow1", b"activate-wire"),
+        self.assertEqual(reply, [("tutorial:object-status:156", b"script-wire"),
+                                 ("tutorial:object-status:153", b"script-wire"),
                                  ("tutorial:Z36_Event002", b"script-wire"),
-                                 ("tutorial:pause:on", b"pause-wire"),
-                                 ("tutorial:object:Key_Dev_M1_TipBox2", b"deactivate-wire")])
+                                 ("tutorial:pause:on", b"pause-wire")])
         self.assertTrue(triggers.paused)
         # The scene runs at the object the script named, exactly like the
         # hand-crafted frame that played the cutscene in tutorial-scene-01.
-        self.assertEqual(self.worker.requests,
-                         [{"kind": "object-activate", "objectId": 150, "state": 0},
-                          {"kind": "device-spawn", "entityId": 155, "templateIndex": 867,
-                           "position": {"x": 8041, "y": 4790, "z": 2507, "heading": 0}},
-                          {"kind": "object-activate", "objectId": 155, "state": 1},
-                          {"kind": "object-activate", "objectId": 152, "state": 0},
-                          {"kind": "object-activate", "objectId": 156, "state": 0},
-                          {"kind": "device-spawn", "entityId": 153, "templateIndex": 867,
-                           "position": {"x": 8544, "y": 5598, "z": 4177, "heading": 5}},
-                          {"kind": "object-activate", "objectId": 153, "state": 1},
+        self.assertEqual(self.requests_without_gate_spawns(),
+                         [{"kind": "object-status", "objectId": 155,
+                           "state": 3, "flags": 0},
+                          {"kind": "object-status", "objectId": 156,
+                           "state": 1, "flags": 0},
+                          {"kind": "object-status", "objectId": 153,
+                           "state": 3, "flags": 0},
                           {"kind": "client-script", "name": "Z36_Event002",
                            "position": {"x": 8032, "y": 5453, "z": 5383, "heading": 0}},
                           {"kind": "zone-pause", "mode": lab.TUTORIAL_PAUSE_MODE,
-                           "flag": lab.TUTORIAL_PAUSE_FLAG},
-                          {"kind": "object-activate", "objectId": 192, "state": 0}])
+                           "flag": lab.TUTORIAL_PAUSE_FLAG}])
         fire = [fire for fire in self.fires()
                 if fire["origin"] == "Key_Dev_M1_SCEBox1"][-1]
         self.assertEqual((fire["origin"], fire["handler"]),
@@ -583,16 +628,13 @@ class TutorialTriggersTest(unittest.TestCase):
         self.assertEqual(triggers.answer(end),
                          [("tutorial:pause:off", b"pause-wire"),
                           ("tutorial:tip:TIP_Tutorial003", b"message-wire"),
-                          ("tutorial:object:Key_Eff_M1_Arrow1", b"activate-wire"),
+                          ("tutorial:object-status:153", b"script-wire"),
                           ("tutorial:entity:2096", b"entity-spawn"),
                           ("tutorial:entity:2097", b"entity-spawn"),
                           ("tutorial:entity:2098", b"entity-spawn"),
-                          ("tutorial:device:157", b"device-spawn"),
-                          ("tutorial:object:Key_Eff_M1_Arrow4", b"activate-wire"),
-                          ("tutorial:device:158", b"device-spawn"),
-                          ("tutorial:object:Key_Eff_M1_Arrow5", b"activate-wire"),
-                          ("tutorial:device:159", b"device-spawn"),
-                          ("tutorial:object:Key_Eff_M1_Arrow6", b"activate-wire"),
+                          ("tutorial:object-status:157", b"script-wire"),
+                          ("tutorial:object-status:158", b"script-wire"),
+                          ("tutorial:object-status:159", b"script-wire"),
                           ("tutorial:tip:TIP_Tutorial004", b"message-wire")])
         self.assertIn("CL_Tu_M1_Irise-2", triggers.conversation_used)
         released = [event for event in self.events
@@ -606,18 +648,102 @@ class TutorialTriggersTest(unittest.TestCase):
         triggers = self.make_triggers()
         self.assertEqual(len(triggers.armed), 20)
         self.assertNotIn("Key_Dev_M1_TipBox5", triggers.armed)
-        self.assertEqual(triggers.answer(
-            {"opcode": 0x4E, "logicalHex": position_frame(0x4E, TIPBOX5)}), [])
+        self.assertEqual(self.replies_without_gate_spawns(triggers.answer(
+            {"opcode": 0x4E, "logicalHex": position_frame(0x4E, TIPBOX5)})), [])
         self.assertEqual(self.fires(), [])
-        self.assertEqual(self.worker.requests, [])
+        self.assertEqual(self.requests_without_gate_spawns(), [])
+
+    def test_crystal_death_record_arms_its_huge_box(self):
+        # Mon_Crystal1_Dead is a zone event record, not a zone-script
+        # handler: its object-on for Key_Dev_M1_HUGEBox1 must still arm the
+        # box, or EF_M1_HUGEBOX1 (and its TIP_CONRTOL -> TIP_Tutorial021,
+        # live right after Z36_Event005) can never fire. Run 144454: the
+        # player stood inside the 500-unit radius after the crystal died
+        # and no tip ever came.
+        triggers = self.make_triggers()
+        self.assertNotIn("Key_Dev_M1_HUGEBox1", triggers.armed)
+        self.assertTrue(triggers.fire_event("attack:MON_TU_CRYSTAL_N_1",
+                                            "Mon_Crystal1_Dead"))
+        self.assertIn("Key_Dev_M1_HUGEBox1", triggers.armed)
+        # The centre of the HUGE radius is inside no other armed box.
+        triggers.answer({"opcode": 0x4E, "logicalHex": position_frame(
+            0x4E, pack_position(8037, 4296, 5513))})
+        fires = [fire for fire in self.fires()
+                 if fire["handler"] == "EF_M1_HUGEBOX1"]
+        self.assertEqual(len(fires), 1)
+        self.assertIn("object off:Key_Dev_M1_HUGEBox1", fires[0]["delivered"])
+        self.assertIn("event:TIP_CONRTOL", fires[0]["delivered"])
+        self.assertNotIn("Key_Dev_M1_HUGEBox1", triggers.armed)
+        # The crystal death left the zone paused for Z36_Event005, so the
+        # tip waits in the deferred queue until the client's own
+        # end-of-scene release (C2S 0x01), exactly as in the live run.
+        self.assertEqual(triggers.deferred_tips,
+                         [("Key_Dev_M1_HUGEBox1", "TIP_CONRTOL",
+                           "TIP_Tutorial021")])
+        triggers.answer({"opcode": 0x01, "logicalHex": logical_frame(0x01, "74")})
+        tips = [event for event in self.events
+                if event["kind"] == "tutorial_tip"
+                and event.get("tip") == "TIP_Tutorial021"]
+        self.assertEqual(len(tips), 1)
+
+    def test_stoneman_gates_spawn_at_entry_not_at_crystal_death(self):
+        # Live carries the TU_STONEMAN_GATE pairs in its entry burst
+        # (fieldC 2, t=1.282: statue + collision box stand from the
+        # start), so the lab spawns them on the first position report,
+        # once -- not when the crystal dies (that inverted the east
+        # path: open before the marble, blocked after, user report).
+        triggers = self.make_triggers()
+        triggers.answer({"opcode": 0x4E, "logicalHex": position_frame(0x4E, SPAWN)})
+        spawns = [request for request in self.worker.requests
+                  if request["kind"] == "device-spawn"
+                  and request["entityId"] in (102, 115)]
+        self.assertEqual(sorted(request["entityId"] for request in spawns),
+                         [102, 115])
+        self.assertTrue(all(request["fieldC"] == 2 for request in spawns))
+        # Stage-2 entry devices spawn the same way, once, with their
+        # live fieldC/tail (Arrow2: fieldC 2, tail 0 at t=1.289).
+        arrow_spawns = [request for request in self.worker.requests
+                        if request["kind"] == "device-spawn"
+                        and request["entityId"] == 155]
+        self.assertEqual(len(arrow_spawns), 1)
+        self.assertEqual(arrow_spawns[0]["fieldC"], 2)
+        self.assertEqual(arrow_spawns[0]["tail"], 0)
+        triggers.answer({"opcode": 0x4E, "logicalHex": position_frame(0x4E, SPAWN)})
+        again = [request for request in self.worker.requests
+                 if request["kind"] == "device-spawn"
+                 and request["entityId"] in (102, 115)]
+        self.assertEqual(len(again), 2)
+
+    def test_lever_spawns_at_entry_and_use_answers_status_state_1(self):
+        # The M3 lever (Switch_lever_01, lab id 146) rides the live
+        # entry burst with fieldC 0/tail 0; pressing X sends C2S 0x3d
+        # with its world id and live answers S2C 0x3d state 1 for it
+        # (t=162.998/162.999). Without the entry spawn the lever is
+        # invisible and unusable in the lab client (user report).
+        triggers = self.make_triggers()
+        triggers.answer({"opcode": 0x4E, "logicalHex": position_frame(0x4E, SPAWN)})
+        lever_spawns = [request for request in self.worker.requests
+                        if request["kind"] == "device-spawn"
+                        and request["entityId"] == 146]
+        self.assertEqual(len(lever_spawns), 1)
+        self.assertEqual(lever_spawns[0]["fieldC"], 0)
+        self.assertEqual(lever_spawns[0]["tail"], 0)
+        body = (146).to_bytes(2, "little").hex() + "00"
+        replies = triggers.answer({"opcode": 0x3D, "bodyHex": body,
+                                   "logicalHex": logical_frame(0x3D, body)})
+        self.assertEqual(replies, [("tutorial:object-status:146", b"script-wire")])
+        statuses = [request for request in self.worker.requests
+                    if request["kind"] == "object-status"
+                    and request["objectId"] == 146]
+        self.assertEqual(statuses, [{"kind": "object-status", "objectId": 146,
+                                     "state": 1, "flags": 0}])
 
     def test_scene_seven_re_arms_the_boxes_it_owns(self):
         triggers = self.make_triggers()
         reply = triggers.answer(
             {"opcode": 0x4E, "logicalHex": position_frame(0x4E, COLBOX8)})
-        self.assertEqual(reply, [("tutorial:object:Key_Dev_M1_ColBox8", b"deactivate-wire"),
-                                 ("tutorial:object:Key_Dev_M1_ColBox7", b"activate-wire"),
-                                 ("tutorial:object:Key_Dev_M1_TipBox3", b"activate-wire"),
+        self.assertEqual(self.replies_without_gate_spawns(reply),
+                         [("tutorial:object-status:140", b"script-wire"),
                                  ("tutorial:Z36_Event007", b"script-wire"),
                                  ("tutorial:pause:on", b"pause-wire"),
                                  # BOSS is an InitZone-off creature: the live run
@@ -628,30 +754,35 @@ class TutorialTriggersTest(unittest.TestCase):
                  if request["kind"] == "entity-spawn"]
         self.assertEqual([request["entityId"] for request in spawn], [2096])
         self.assertEqual([request["templateIndex"] for request in spawn], [456])
+        self.assertEqual([request.get("stat") for request in spawn], [-1])
         fire = self.fires()[-1]
         self.assertEqual(fire["origin"], "Key_Dev_M1_ColBox8")
         self.assertIn("object on:Key_Dev_M1_TipBox3", fire["delivered"])
         self.assertIn("object on:Key_Dev_M1_ColBox7", fire["delivered"])
         self.assertIn("object on:BOSS", fire["delivered"])
-        # The handler disables its own box; the client hears about it, because
-        # the recorded script's SetObjectActivate(hZone, key, 0) is S2C 0x68.
+        # The handler disables its own box server-side only: trigger
+        # volumes are never spawned to the client and live sends no
+        # activation frame for them, so only the armed state changes.
         self.assertIn("object off:Key_Dev_M1_ColBox8", fire["delivered"])
         self.assertEqual(fire["pending"], [])
         self.assertIn("Key_Dev_M1_TipBox3", triggers.armed)
         self.assertNotIn("Key_Dev_M1_ColBox8", triggers.armed)
 
     def test_object_activation_names_the_objects_world_id(self):
-        # SetObjectActivate(hZone, "Key_Eff_M1_Arrow2", 1) is S2C 0x6a with the
-        # object's world id (the client looks it up and activates it), while the
-        # box the handler disables in the same breath is S2C 0x68.
+        # SetObjectActivate on the trigger box the handler disables is
+        # server-side state only (no wire frame: live never spawns the
+        # BBox volumes), while the arrow it switches on is an
+        # entry-burst visual device answered with S2C 0x3d status
+        # state 3 (handler 0x4da965 -> 0x486015), not 0x6a.
         triggers = self.make_triggers()
         triggers.answer({"opcode": 0x4E, "logicalHex": position_frame(0x4E, SPAWN)})
         activate = [request for request in self.worker.requests
                     if request["kind"] == "object-activate"]
-        self.assertEqual(activate, [{"kind": "object-activate", "objectId": 150,
-                                     "state": 0},
-                                    {"kind": "object-activate", "objectId": 155,
-                                     "state": 1}])
+        self.assertEqual(activate, [])
+        statuses = [request for request in self.worker.requests
+                    if request["kind"] == "object-status"]
+        self.assertEqual(statuses, [{"kind": "object-status", "objectId": 155,
+                                     "state": 3, "flags": 0}])
         objects = lab.load_tutorial_objects(CATALOG)
         self.assertEqual(objects["Key_Eff_M1_Arrow2"]["id"], 155)
         self.assertEqual(objects["Key_Dev_M1_TipBox1"]["id"], 150)
@@ -731,12 +862,16 @@ class TutorialTriggersTest(unittest.TestCase):
         triggers = self.make_triggers(worker=StubWorker(ok=False))
         self.assertEqual(triggers.answer(
             {"opcode": 0x4E, "logicalHex": position_frame(0x4E, SCENE_BOX)}), [])
-        failed = [event for event in self.events
-                  if event["kind"] == "tutorial_trigger_failed"]
-        # The first request of that handler is the object it disables, so the
-        # failure is recorded for it and the watcher stays alive.
-        self.assertEqual(failed[0]["object"], "Key_Dev_M1_SCEBox1")
-        self.assertIn("stub rejected", failed[0]["error"])
+        # Entry spawns fail first and are recorded per device; the scene
+        # handler's own box needs no wire frame, and the watcher stays
+        # alive for later frames instead of dying on the first failure.
+        failed_spawns = [event for event in self.events
+                         if event["kind"] == "tutorial_device_spawn_failed"]
+        self.assertTrue(any(event["key"] == "Key_Eff_M1_Arrow3"
+                            for event in failed_spawns))
+        self.assertIn("stub rejected", failed_spawns[0]["error"])
+        self.assertEqual(triggers.answer(
+            {"opcode": 0x4E, "logicalHex": position_frame(0x4E, SCENE_BOX)}), [])
 
     def swing_frame(self, target_id, x=8030, z=4956, y=5498):
         # C2S 0x4d: [u8 combo][8-byte packed position][u16 attack id][u16 target]
