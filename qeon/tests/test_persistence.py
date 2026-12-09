@@ -369,6 +369,19 @@ class WorldRestoreTest(unittest.TestCase):
         self.persistence.set_entry_frames(self.frames)
         self.persistence.handle({"opcode": 0x13, "bodyHex": CREATE_BODY.hex()})
 
+    def test_spawn_quest_slots_are_zeroed(self):
+        # The recorded template spawn carries live quest rows in Blok2
+        # (body+776); the Qeon client renders them as stale slots and
+        # crashes on detail click. _patch_spawn must zero the 20-slot
+        # table (600 B) while leaving the rest of Blok2 intact.
+        spawn = next(body for proto, body in self.recorded_frames()
+                     if proto == 0x15)
+        body = bytearray(spawn)
+        body[776:776 + 600] = b"\x34\x08" + bytes(598)  # stale row 2100 in slot 0
+        patched = self.persistence._patch_spawn(bytes(body), False)
+        self.assertEqual(patched[776:776 + 600], bytes(600))
+        self.assertEqual(patched[776 + 600:1800], bytes(body)[776 + 600:1800])
+
     def recorded_frames(self) -> list[tuple[int, bytes]]:
         frames = []
         for frame_hex in self.frames:
@@ -383,8 +396,16 @@ class WorldRestoreTest(unittest.TestCase):
         sent = [(frame["proto"], bytes.fromhex(frame["body_hex"]))
                 for frame in self.requests[-1]["frames"]]
         # No saved world: the tutorial template (level 70, position) is kept;
-        # only the identity fields are rewritten (same character 1 here).
-        self.assertEqual(sent, self.recorded_frames())
+        # only the identity fields are rewritten (same character 1 here),
+        # and the template's quest slots are zeroed (Blok2 table).
+        expected = []
+        for proto, body in self.recorded_frames():
+            if proto == 0x15 and len(body) > 776:
+                body = bytearray(body)
+                body[776:min(len(body), 1376)] = bytes(
+                    min(len(body), 1376) - 776)
+            expected.append((proto, bytes(body)))
+        self.assertEqual(sent, expected)
         entry_step = {"request_logical_hex": "2a000b000000" + "00" * 37}
         self.assertTrue(self.persistence.owns(entry_step))
 
@@ -465,6 +486,7 @@ class WorldRestoreTest(unittest.TestCase):
         expected = bytearray(recorded[spawn_diff][1])
         expected[40:48] = bytes.fromhex(POSITION_PACKED)
         expected[21:23] = (1).to_bytes(2, "little")  # profile level
+        expected[776:1376] = bytes(600)  # template quest slots zeroed
         self.assertEqual(body, bytes(expected))
         proto, body = sent[owned_diff]
         self.assertEqual((proto, body[0]), (0x16, OWNED_SKILL_SUBTYPE))

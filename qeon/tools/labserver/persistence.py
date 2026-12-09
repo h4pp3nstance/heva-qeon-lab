@@ -780,6 +780,17 @@ class Persistence:
                 while start > 0 and 0x20 <= patched[start - 1] <= 0x7E:
                     start -= 1
                 patched = patched[:start] + name + b"\0"
+        # Quest slots ride in Blok2 (spawn body+776 copied to
+        # char+0x33f3 by handler 0x4df197 after its slot clear).
+        # The recorded template carries the live character's Clonia
+        # quest rows there; on the Qeon client they render as a
+        # stale list (one entry even shows "[LV004_02_1] not found")
+        # and clicking a detail crashes in an unchecked quest
+        # lookup (REA, 10 Des). Zero the 20-slot table (600 B);
+        # QuestHandler restores profile quests with lab indexes.
+        if len(patched) > 776:
+            patched[776:min(len(patched), 776 + 600)] = bytes(
+                min(len(patched), 776 + 600) - 776)
         if restore_position:
             position = bytes.fromhex(self.world["position"])
             end = SPAWN_POSITION_OFFSET + SPAWN_POSITION_BYTES
