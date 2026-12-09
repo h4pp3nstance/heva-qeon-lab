@@ -53,6 +53,7 @@ const { SCENES, SPAWN_NAME_OFFSET, DEVICE_SPAWN_BYTES, ENTITY_SPAWN_BYTES, ENTIT
         buildEntityMove, buildDeviceLink, buildClientScriptCall, buildZonePause,
         readQuickSlots, quickSlotEntries, buildLearnedSkills, buildOwnedSkillList,
         buildQuickSlotBar, LEARNED_SKILL_BODY_OFFSET, LEARNED_SKILL_RECORD_BYTES,
+        LEARNED_BITMAP_BODY_OFFSET,
         parseSpawn, buildObjectActivate, buildObjectStatus, buildServerMessage, buildDamage,
         DAMAGE_BODY_BYTES, DAMAGE_FLAG_KILL, buildExpGain, EXP_BODY_BYTES,
         buildLevelUp, LEVELUP_BODY_BYTES, buildLearnSkill, LEARN_SKILL_BODY_BYTES,
@@ -849,14 +850,21 @@ test('quick slots fill the 0xe2 bar list and the 0xe0 owned-skill list', async (
                      { type: 4, content: 8, count: 30, value8: 30 << 16, unique: 0, payload: 0 });
     assert.match(fixture.at(-1).description, /Action bar: 2 skill\(s\) and 1 item\(s\)/);
 
-    // The 0x15 body carries the learned list: 20 records of 30 bytes with the
-    // skill id at +0 (the client looks the id up with 0x48d610).
+    // The 0x15 body must NOT carry learned records at the old 0x308
+    // offset: that region is the quest slot table source (Blok2), and
+    // skill ids written there rendered as phantom quests that crashed
+    // the quest window on click (10 Des). Learned state rides the
+    // bitmap at 0x5ec instead; the slot table stays zero.
     const spawn = frames[0].subarray(6);
-    const learnedIds = [];
+    const slotWords = [];
     for (let index = 0; index < 6; index += 1) {
-        learnedIds.push(spawn.readUInt16LE(LEARNED_SKILL_BODY_OFFSET + index * LEARNED_SKILL_RECORD_BYTES));
+        slotWords.push(spawn.readUInt16LE(LEARNED_SKILL_BODY_OFFSET + index * LEARNED_SKILL_RECORD_BYTES));
     }
-    assert.deepEqual(learnedIds, [201, 244, 246, 0, 0, 0]);
+    assert.deepEqual(slotWords, [0, 0, 0, 0, 0, 0]);
+    for (const id of [201, 244, 246]) {
+        const at = LEARNED_BITMAP_BODY_OFFSET + (id >> 3);
+        assert.equal((spawn[at] >> (id & 7)) & 1, 1, `learned bitmap bit for ${id}`);
+    }
 
     // The shipped catalog is the default bar of the lab fixtures.
     const catalog = readQuickSlots(path.join(__dirname, '../catalog/quick-slots.json'));
@@ -1618,9 +1626,11 @@ test('reply worker answers the JSON protocol used by the interactive server', as
         assert.deepEqual(unpackPosition(zoneSpawn.body.subarray(40, 48)),
                          SCENES['chico-beach03'].position);
         // stats:true opts into the live character template head values
-        // and record blocks, so a generated entry that makes the client
-        // rebuild its character object keeps level/job/hp instead of
-        // the level-1 defaults (user report 9 Des: Lv1 after warp).
+        // (level/job/hp + head block only — the full record blocks
+        // crash this client at render after resume, 10 Des), so a
+        // generated entry that makes the client rebuild its character
+        // object keeps level/job/hp instead of the level-1 defaults
+        // (user report 9 Des: Lv1 after warp).
         child.stdin.write(`${JSON.stringify({ kind: 'entry', scene: 'tutorial',
                                               stats: true, quickSlots: true, characterId: 32,
                                               devices: [], npcs: [], mobs: [] })}\n`);
@@ -1634,10 +1644,12 @@ test('reply worker answers the JSON protocol used by the interactive server', as
         assert.equal(statsSpawn.body.readUInt32LE(13), 9869);
         assert.equal(statsSpawn.body.readUInt16LE(21), 70);
         assert.equal(statsSpawn.body.readUInt16LE(23), 122);
-        // Learned block + bitmap ride in the spawn body (first learned
-        // record 201 at 0x308, its bitmap bit at 0x5ec), and the owned
-        // list frame (0x16 subtype 0xe0) follows the bar frame.
-        assert.equal(statsSpawn.body.readUInt16LE(0x308), 201);
+        // The learned bitmap rides in the spawn body (bit for 201 at
+        // 0x5ec); records at 0x308 would land in the quest slot table
+        // (Blok2 -> char+0x33f3) and crash the quest window, so that
+        // area stays zero. The owned list frame (0x16 subtype 0xe0)
+        // follows the bar frame.
+        assert.equal(statsSpawn.body.readUInt16LE(0x308), 0);
         assert.ok(statsSpawn.body[0x5ec + (201 >> 3)] & (1 << (201 & 7)));
         const statsProtos = [];
         let statsOffset = statsSpawn.size;

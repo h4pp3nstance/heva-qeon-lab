@@ -383,8 +383,9 @@ const QUICK_SLOT_SKILL_KIND = 7;
 // number row in every lab run before. So lab entries stay sequential
 // from slot 0 regardless of where another build puts its letter row.
 const LEARNED_SKILL_BYTES = 900;      // u16 skill id list
-// The character's own skill list in the 0x15 body (block 0x308 -> char+0x33f3):
-// 20 records of 30 bytes, AListSkill id at +0.
+// Historical offset: body 0x308 is where the spawn handler copies the
+// QUEST slot table from (Blok2 -> char+0x33f3), not a skill list — see
+// applyLearnedSkills. Kept exported for the test-compat readback only.
 const LEARNED_SKILL_RECORDS = 20;
 const LEARNED_SKILL_RECORD_BYTES = 30;
 const LEARNED_SKILL_BODY_OFFSET = 0x308;
@@ -431,13 +432,11 @@ function readQuickSlots(file) {
         return id;
     });
     // The owned-skill list (0x16 subtype-0xe0) is what the client draws the
-    // hotbar from and what its cast frame (C2S 0x62) indexes into. It is not
-    // the same list as the character's own skill records in the 0x15 body
-    // block 0x308: the client builds its skill-window command objects from
-    // those records, and the archived 2013 build crashes while loading a
-    // record whose skill id it cannot resolve (skill 2334, the windspin the
-    // live tutorial casts). So the two lists are separate: `owned` decides
-    // which bar entry may cast, `learned` fills the skill window.
+    // hotbar from and what its cast frame (C2S 0x62) indexes into. The
+    // spawn body's earlier "learned records at 0x308" write was a mistake
+    // (that offset is the quest slot table source; skill ids there showed
+    // up as phantom quests — 10 Des). `learned` now only sets the learned
+    // bitmap in applyLearnedSkills; `owned` decides castability.
     const owned = (spec.owned ?? spec.learned ?? spec.skills.map((skill) => skill.id)).map((id) => {
         if (!Number.isInteger(id) || id < 0 || id > 0xffff) {
             throw new Error(`owned skill id must be 0..65535 (got ${id})`);
@@ -498,11 +497,13 @@ function buildOwnedSkillList(ids = []) {
 }
 
 function buildLearnedSkills(ids = []) {
-    // The 0x15 body block 0x308 lands at char+0x33f3: the character's own
-    // skill list, 20 records of 30 bytes with the AListSkill id at +0 (and the
-    // skill's own value at +2). The client turns these rows into command
-    // objects when it builds the skill window, which is what a hotbar key
-    // needs before it can send the skill request (C2S 0x6a).
+    // 20 records of 30 bytes with the AListSkill id at +0 (and the
+    // skill's own value at +2). NOTE: do not write these into the spawn
+    // body at 0x308 — that offset is the quest slot table source
+    // (Blok2 -> char+0x33f3); doing so rendered skill ids as phantom
+    // quests that crashed the quest window on click (10 Des). The
+    // learned list travels in the 0x16 owned-skill block instead;
+    // this builder survives only for format reference/tests.
     const block = Buffer.alloc(LEARNED_SKILL_RECORDS * LEARNED_SKILL_RECORD_BYTES);
     ids.slice(0, LEARNED_SKILL_RECORDS).forEach((id, index) => {
         block.writeUInt16LE(id, index * LEARNED_SKILL_RECORD_BYTES);
@@ -2647,11 +2648,14 @@ async function createFixture(base, sceneName = 'tutorial', options = {}) {
 
 function applyLearnedSkills(spawn, learnedIds) {
     if (!learnedIds || learnedIds.length === 0) return;
-    const learned = buildLearnedSkills(learnedIds);
-    if (spawn.body.length < LEARNED_SKILL_BODY_OFFSET + learned.length) {
-        throw new RangeError('the character body has no room for the learned skill list');
-    }
-    learned.copy(spawn.body, LEARNED_SKILL_BODY_OFFSET);
+    // NOTE (10 Des): the 30-byte learned records were written at
+    // LEARNED_SKILL_BODY_OFFSET (0x308), but that offset is the quest
+    // slot table the 0x15 handler copies from Blok2 to char+0x33f3 —
+    // skill ids there rendered as phantom quests and crashed the
+    // quest window on click (user-verified). The live spawn body
+    // carries no learned records anywhere (ids absent); the learned
+    // list travels in the 0x16 owned-skill block instead. Only the
+    // learned bitmap (body 0x5ec, Blok2 rel740) is written here.
     for (const row of learnedIds) {
         if (row > LEARNED_BITMAP_MAX_ROW) continue;
         const at = LEARNED_BITMAP_BODY_OFFSET + (row >> 3);
@@ -2892,6 +2896,7 @@ module.exports = { SCENES, SPAWN_NAME_OFFSET, READY_BODY_BYTES, DEVICE_SPAWN_BYT
                    readQuickSlots, quickSlotEntries, buildLearnedSkills, buildOwnedSkillList,
                    buildQuickSlotBar,
                    LEARNED_SKILL_RECORDS, LEARNED_SKILL_RECORD_BYTES, LEARNED_SKILL_BODY_OFFSET,
+                   LEARNED_BITMAP_BODY_OFFSET,
                    buildEntitySpawn, buildEntityMove, buildDeviceLink,
                    buildSkillImpact, buildSkillDamage, buildSkillSettle, buildSkillCastEnd,
                    buildSkillTargetCast, SKILL_TARGET_CAST_OPCODE, SKILL_TARGET_CAST_BODY_BYTES,
