@@ -512,6 +512,10 @@ TUTORIAL_ROAM_TICK_SECONDS = 0.05
 # (heva-live-20261021-131634): each Kasias lands a 59-damage hit every
 # ~2.70 s while engaged (statues: 32 every ~2.73 s).
 TUTORIAL_ROAM_ATTACK_COOLDOWN_SECONDS = 2.7
+# Leash radius from a mover's anchor (its spawn placement): beyond this
+# the chase drops, the creature respawns at the anchor at full HP
+# (user report 10 Des: Kasias followed forever with no aggro break).
+TUTORIAL_ROAM_LEASH_UNITS = 2500.0
 # World id base of the entity spawns (world_packets.cjs ENTITY_ID_BASE): the
 # tutorial's NPC/MOB rows are entities 2000 + seq.
 TUTORIAL_ENTITY_ID_BASE = 2000

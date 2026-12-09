@@ -26,7 +26,8 @@ from .constants import (
     TUTORIAL_PLATFORM_OBJECT_ID, TUTORIAL_PLATFORM_STATUS_STATE,
     TUTORIAL_PLATFORM_SYNC_FIRST_DELAY, TUTORIAL_PLATFORM_SYNC_INTERVAL,
     TUTORIAL_PRACTICE_DUMMY_ROW, TUTORIAL_PRACTICE_DUMMY_SEQ,
-    TUTORIAL_ROAM_SIGHT_UNITS, TUTORIAL_ROAM_TICK_SECONDS,
+    TUTORIAL_ROAM_LEASH_UNITS, TUTORIAL_ROAM_SIGHT_UNITS,
+    TUTORIAL_ROAM_TICK_SECONDS,
     TUTORIAL_SAMPLE_STEP,
     TUTORIAL_SWING_LEGACY_OPCODE, TUTORIAL_SWING_OPCODE,
     TUTORIAL_SCENE_RELEASE_PAGES, TUTORIAL_TALK_KILLS, TUTORIAL_TALK_OPCODE,
@@ -296,6 +297,13 @@ class TutorialTriggers(PositionSamples):
             # the intro scene's 0x6c (t=2.938 -> t=2.939).
             {"type": "pause", "level": 1}]
         self.spec = {**spec, "handlers": handlers}
+        # LinkToDevice pairs from the .gm InitZone (spec "links"): using
+        # the target device also activates the linked device (the M3
+        # lever raises the bridge and its collision box).
+        self.device_links: dict[str, list[str]] = {}
+        for link in spec.get("links", []):
+            self.device_links.setdefault(str(link["target"]), []).append(
+                str(link["device"]))
         self.clock = clock
         self.armed = set(boxes) - set(spec["initOff"])
         # The scene-managed creatures InitZone switches off: the recorded server
@@ -796,6 +804,10 @@ class TutorialTriggers(PositionSamples):
         if decoded is None:
             return
         x, z, _y, _heading = decoded
+        # A swing frame carries the freshest player position; keep the
+        # roam tick's chase/bite geometry aligned with it instead of
+        # waiting for the next move-start/stop report.
+        self.position = payload[1:9].hex()
         if len(payload) >= 13:
             world_id = int.from_bytes(payload[11:13], "little")
             placement = self.objects_by_id.get(world_id)
@@ -1231,6 +1243,7 @@ class TutorialTriggers(PositionSamples):
         px, pz = float(decoded[0]), float(decoded[1])
         now = self.clock()
         wires: list[bytes] = []
+        outbox_start = len(self.outbox)
         for monster in list(self.monsters.values()):
             if monster["hp"] <= 0 or monster.get("dead") or monster.get("id") is None:
                 continue
@@ -1257,13 +1270,41 @@ class TutorialTriggers(PositionSamples):
             # The streamed position carries the placement height, never 0.
             placement = self.objects.get(monster["key"]) or {}
             monster.setdefault("y", placement.get("y", 0))
+            monster.setdefault("roam_anchor_x",
+                               float(placement.get("x", monster["roam_x"])))
+            monster.setdefault("roam_anchor_z",
+                               float(placement.get("z", monster["roam_z"])))
             dist0 = math.hypot(monster["roam_x"] - px, monster["roam_z"] - pz)
             if dist0 > TUTORIAL_ROAM_SIGHT_UNITS \
-                    and monster["key"].lower() not in self.lazy_keys:
+                    and monster["key"] not in self.lazy_keys:
                 # Later-room movers stay put until the player is in sight.
                 # Scene-spawned creatures (Kasias, BOSS) were switched on
                 # by the script to fight now, at any distance in the room.
                 monster["roam_last_tick"] = now
+                continue
+            if monster.get("roam_chase_pos") is not None and (
+                    math.hypot(px - monster["roam_anchor_x"],
+                               pz - monster["roam_anchor_z"]) > TUTORIAL_ROAM_LEASH_UNITS
+                    or math.hypot(monster["roam_x"] - monster["roam_anchor_x"],
+                                  monster["roam_z"] - monster["roam_anchor_z"])
+                    > TUTORIAL_ROAM_LEASH_UNITS):
+                # Leash break: the player escaped the anchor area. Drop
+                # the chase and respawn the creature at its anchor at
+                # full HP (despawn + fresh spawn, so the client HP bar
+                # resets too) instead of following forever.
+                if monster["key"] in self.objects:
+                    self._despawn(monster)
+                    if self._lazy_spawn(monster["key"],
+                                        self.objects[monster["key"]]):
+                        monster["hp"] = monster["max_hp"]
+                        monster["roam_x"] = monster["roam_anchor_x"]
+                        monster["roam_z"] = monster["roam_anchor_z"]
+                        monster["roam_chase_pos"] = None
+                        monster["roam_last_tick"] = now
+                        self.record({"kind": "tutorial_roam_leash",
+                                     "target": monster["key"],
+                                     "anchor": [round(monster["roam_anchor_x"]),
+                                                round(monster["roam_anchor_z"])]})
                 continue
             x, z = self._roam_advance(monster, now, px, pz, run or walk)
             dist = math.hypot(x - px, z - pz)
@@ -1279,6 +1320,11 @@ class TutorialTriggers(PositionSamples):
                 wire = self._roam_bite(monster)
                 if wire:
                     wires.append(wire)
+        # Frames queued by helpers during this tick (leash respawn
+        # despawn/spawn) ride the same flush instead of waiting for the
+        # next client frame to drain the outbox.
+        wires.extend(wire for _step, wire in self.outbox[outbox_start:])
+        del self.outbox[outbox_start:]
         return b"".join(wires) if wires else None
 
     def _talk(self, frame: dict) -> None:
@@ -1751,6 +1797,12 @@ class TutorialTriggers(PositionSamples):
             delivered = self._device_status(key, placement, False, "device-use")
         self.record({"kind": "tutorial_device_use", "object": key,
                      "object_id": object_id, "delivered": delivered})
+        # LinkToDevice: using this device also activates its linked
+        # devices (lever -> bridge + its collision box).
+        for linked_key in self.device_links.get(key, []):
+            if self._activate(linked_key, 1, trigger="device-use"):
+                self.record({"kind": "tutorial_device_link", "object": key,
+                             "linked": linked_key})
 
     def _device_status(self, key: str, placement: dict, on: bool,
                        trigger: str | None) -> bool:

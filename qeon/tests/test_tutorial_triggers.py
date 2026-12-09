@@ -310,6 +310,49 @@ class TutorialTriggersTest(unittest.TestCase):
         self.assertEqual(len([r for r in self.worker.requests
                               if r.get("kind") == "encode"]), enc_before)
 
+    def test_lever_use_raises_the_linked_bridge(self):
+        # LinkToDevice in the .gm InitZone: using the M3 lever also
+        # activates the linked bridge (and its collision box).
+        triggers = self.make_triggers(clock=lambda: 100.0)
+        triggers.answer({"opcode": 0x3D,
+                         "bodyHex": (146).to_bytes(2, "little").hex()})
+        spawns = [r for r in self.worker.requests
+                  if r["kind"] == "device-spawn" and r.get("entityId") == 135]
+        self.assertEqual(len(spawns), 1)
+        activates = [r for r in self.worker.requests
+                     if r["kind"] == "object-activate" and r.get("objectId") == 135]
+        self.assertEqual(len(activates), 1)
+        self.assertEqual(activates[0]["state"], 1)
+        links = [e for e in self.events if e["kind"] == "tutorial_device_link"]
+        self.assertEqual({e["linked"] for e in links},
+                         {"Key_Dev_M3_Bridge", "Key_Dev_M3_ColBox4"})
+
+    def test_chase_leashes_home_and_resets_hp(self):
+        self.now = 100.0
+        triggers = self.make_triggers(clock=lambda: self.now)
+        scheduled = []
+        triggers.set_scheduler(
+            lambda delay, step, reply: scheduled.append((delay, step, reply)))
+        roam_reply = next(reply for _delay, step, reply in scheduled
+                          if step == "tutorial:roam-tick")
+        kasia = triggers.monsters["Key_Mon_M1_Kasias1"]
+        triggers.spawned.add(kasia["id"])
+        kasia["hp"] = 100
+        triggers.position = pack_position(7500, 4956, 5498)
+        roam_reply()
+        self.assertIsNotNone(kasia.get("roam_chase_pos"))
+        # Fleeing far from the anchor breaks the chase: respawn full HP.
+        triggers.position = pack_position(8030, 1500, 5498)
+        self.now = 101.0
+        roam_reply()
+        leashes = [e for e in self.events if e["kind"] == "tutorial_roam_leash"]
+        self.assertEqual(len(leashes), 1)
+        self.assertEqual(kasia["hp"], kasia["max_hp"])
+        self.assertIsNone(kasia.get("roam_chase_pos"))
+        self.assertTrue(any(r["kind"] == "entity-spawn"
+                            and r.get("templateIndex") == 448
+                            for r in self.worker.requests))
+
     def test_practice_dummy_never_chases_or_bites_from_the_tick(self):
         # The dummy borrows the Kasias row (positive speeds): without the
         # exclusion the tick made it chase and bite the player every 2 s.
@@ -795,7 +838,14 @@ class TutorialTriggersTest(unittest.TestCase):
         body = (146).to_bytes(2, "little").hex() + "00"
         replies = triggers.answer({"opcode": 0x3D, "bodyHex": body,
                                    "logicalHex": logical_frame(0x3D, body)})
-        self.assertEqual(replies, [("tutorial:object-status:146", b"script-wire")])
+        # The lever status comes first, then its LinkToDevice partners:
+        # the bridge spawns + activates, the linked ColBox4 answers its
+        # entry-state status (see test_lever_use_raises_the_linked_bridge).
+        self.assertEqual(replies, [("tutorial:object-status:146", b"script-wire"),
+                                   ("tutorial:device:135", b"device-spawn"),
+                                   ("tutorial:object:Key_Dev_M3_Bridge",
+                                    b"activate-wire"),
+                                   ("tutorial:object-status:147", b"script-wire")])
         statuses = [request for request in self.worker.requests
                     if request["kind"] == "object-status"
                     and request["objectId"] == 146]
