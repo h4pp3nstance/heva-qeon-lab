@@ -21,9 +21,9 @@ from .constants import (
     ZONE_ATTACK_MAX_EXCLUSIVE, ZONE_ATTACK_MIN, ZONE_COMBAT_RANGE_UNITS,
     ZONE_COUNTER_DAMAGE, ZONE_MOB_ID_BASE,
     ZONE_ROAM_ATTACK_COOLDOWN_SECONDS, ZONE_ROAM_BODY_ALLOWANCE_UNITS,
-    ZONE_ROAM_CHASE_CORRECT_SECONDS, ZONE_ROAM_IDLE_MAX_SECONDS,
+    ZONE_ROAM_IDLE_MAX_SECONDS,
     ZONE_ROAM_IDLE_MIN_SECONDS, ZONE_ROAM_LEASH_UNITS,
-    ZONE_ROAM_MAX_LEGS_PER_TICK, ZONE_ROAM_RUN_FALLBACK,
+    ZONE_ROAM_RUN_FALLBACK,
     ZONE_ROAM_SIGHT_UNITS, ZONE_ROAM_TICK_SECONDS, ZONE_ROAM_WALK_FALLBACK,
     ZONE_SCENES, ZONE_SPIRAL_ANGLE, ZONE_SPIRAL_MAX_REACH,
 )
@@ -1215,43 +1215,45 @@ class ZoneCombat(PositionSamples):
             speed = ZONE_ROAM_RUN_FALLBACK if run else ZONE_ROAM_WALK_FALLBACK
         return speed
 
-    def _mob_advance(self, mob: dict, now: float) -> tuple[float, float]:
-        """Logical position at `now` along the active leg; settles arrival."""
-        if mob.get("dest_x") is None:
-            return mob["rx"], mob["rz"]
-        duration = mob.get("leg_duration") or 0.0
-        if duration <= 0 or now >= mob["leg_started"] + duration:
-            mob["rx"], mob["rz"] = mob["dest_x"], mob["dest_z"]
-            mob["dest_x"] = mob["dest_z"] = None
-            mob["next_wander"] = now + self.rng.uniform(
-                ZONE_ROAM_IDLE_MIN_SECONDS, ZONE_ROAM_IDLE_MAX_SECONDS)
-            return mob["rx"], mob["rz"]
-        frac = (now - mob["leg_started"]) / duration
-        mob["rx"] = mob["leg_from_x"] + (mob["dest_x"] - mob["leg_from_x"]) * frac
-        mob["rz"] = mob["leg_from_z"] + (mob["dest_z"] - mob["leg_from_z"]) * frac
-        return mob["rx"], mob["rz"]
+    def _mob_advance(self, mob: dict, now: float, tx: float, tz: float,
+                     speed: float) -> tuple[float, float, bool]:
+        """Step the logical position toward (tx, tz) at `speed` for the
+        elapsed tick interval. Returns (x, z, arrived)."""
+        last = mob.setdefault("roam_last_tick", now)
+        mob["roam_last_tick"] = now
+        dt = max(0.0, now - last)
+        dx, dz = tx - mob["rx"], tz - mob["rz"]
+        dist = math.hypot(dx, dz)
+        if dist <= 0:
+            return mob["rx"], mob["rz"], True
+        step = speed * dt
+        if step >= dist:
+            mob["rx"], mob["rz"] = float(tx), float(tz)
+            return mob["rx"], mob["rz"], True
+        if step > 0:
+            mob["rx"] += dx / dist * step
+            mob["rz"] += dz / dist * step
+        return mob["rx"], mob["rz"], False
 
-    def _roam_send(self, mob: dict, x: float, z: float, run: bool,
-                   now: float, wires: list) -> bool:
-        """One S2C 0x4d move order: [id][packed pos][tail u16 0][target u16].
+    def _roam_send(self, mob: dict, heading: int, wires: list,
+                   final: bool = False) -> bool:
+        """One S2C 0x49 position step at the mob's current logical
+        position (0x46 stop frame when final).
 
-        The 0x4d handler projects the packed point onto the navmesh
-        itself (FUN_4964bf) before MoveTo, which is why this transport
-        passes the validation that silently rejected every lab 0x47 leg
-        (vec[2] is a mesh height-band index the server cannot guess;
-        REA on pathengine.dll, NATIVE-ROAMING.md). Chase legs target
-        the player entity (1) so the client derives the destination
-        from its live position and keeps following; wander legs target
-        0 and use the packed point as the destination.
+        Zone roam moved off MoveTo transports (0x47 legs rejected by
+        nav validation, 0x4d orders crashing boot probes inside
+        MoveTo's ground snap): 0x49 snaps + walk anim with no nav
+        validation in between, the broadcast shape other players use.
+        The server interpolates at row speed and streams every tick,
+        so smoothness is cadence x speed (0.05 s ticks now).
         """
         body = (int(mob["id"]).to_bytes(2, "little")
-                + pack_position(int(round(x)), int(round(z)),
-                                int(mob.get("y") or 0), 1 if run else 0)
-                + b"\x00\x00"
-                + int(LAB_PLAYER_WORLD_ID if run else 0).to_bytes(2, "little"))
+                + pack_position(int(round(mob["rx"])), int(round(mob["rz"])),
+                                int(mob.get("y") or 0), heading)
+                + b"\x00\x00")
         try:
             reply = self.worker.build({"kind": "encode", "frames": [
-                {"proto": 0x4d, "body_hex": body.hex()}]})
+                {"proto": 0x46 if final else 0x49, "body_hex": body.hex()}]})
         except (OSError, RuntimeError, ValueError) as error:
             self.record({"kind": "zone_roam_failed", "target": mob["key"],
                          "error": str(error)})
@@ -1262,17 +1264,7 @@ class ZoneCombat(PositionSamples):
         if wire is None:
             return False
         wires.append(wire)
-        dist = math.hypot(x - mob["rx"], z - mob["rz"])
-        mob["leg_from_x"], mob["leg_from_z"] = mob["rx"], mob["rz"]
-        mob["dest_x"], mob["dest_z"] = float(x), float(z)
-        mob["leg_started"] = now
-        speed = self._mob_speed(mob, run)
-        mob["leg_duration"] = dist / speed if speed > 0 else 0.0
-        mob["last_corr"] = now
-        self.record({"kind": "zone_roam_chase" if run else "zone_roam",
-                     "scene": self.scene, "target": mob["key"],
-                     "world_id": mob["id"], "dest": [round(x), round(z)],
-                     "run": run})
+        mob["roam_heading"] = heading
         return True
 
     def _roam_tick(self, now: float | None = None) -> list[tuple[str, bytes]]:
@@ -1281,20 +1273,21 @@ class ZoneCombat(PositionSamples):
             now = self.clock()
         move_wires: list[bytes] = []
         bite_wires: list[tuple[str, bytes]] = []
-        wander_sent = 0
         player = self._player_xz
         for mob in self.mobs.values():
             if mob.get("hp", 1) <= 0 or mob.get("dead"):
                 continue
-            x, z = self._mob_advance(mob, now)
+            x, z = float(mob["rx"]), float(mob["rz"])
             home_x, home_z = float(mob["home_x"]), float(mob["home_z"])
             if self.dead:
                 mob["aggro"] = False
             if (mob.get("aggro")
                     and math.hypot(x - home_x, z - home_z) > ZONE_ROAM_LEASH_UNITS):
+                # Leash break: walk home as a wander leg (below), HP
+                # resets on arrival via the boot-death style respawn
+                # paths elsewhere; aggro simply drops here.
                 mob["aggro"] = False
-                self._roam_send(mob, home_x, home_z, False, now, move_wires)
-                continue
+                mob["dest_x"], mob["dest_z"] = home_x, home_z
             if (not mob.get("aggro") and player is not None and not self.dead
                     and self._hostile_ai(str(mob.get("ai") or ""))
                     and math.hypot(x - player[0], z - player[1])
@@ -1306,39 +1299,56 @@ class ZoneCombat(PositionSamples):
             if mob.get("aggro") and player is not None and not self.dead:
                 reach = (float(mob.get("range") or 0)
                          + ZONE_ROAM_BODY_ALLOWANCE_UNITS)
+                speed = self._mob_speed(mob, True)
+                x, z, _arrived = self._mob_advance(
+                    mob, now, player[0], player[1], speed)
+                mob["dest_x"], mob["dest_z"] = float(player[0]), float(player[1])
                 if math.hypot(x - player[0], z - player[1]) > reach:
-                    if now - mob.get("last_corr", 0.0) >= ZONE_ROAM_CHASE_CORRECT_SECONDS:
-                        self._roam_send(mob, player[0], player[1], True,
-                                        now, move_wires)
+                    heading = int(round(math.degrees(
+                        math.atan2(player[0] - x, player[1] - z)))) % 360
+                    self._roam_send(mob, heading, move_wires)
                     continue
                 if now - mob.get("last_attack", 0.0) >= ZONE_ROAM_ATTACK_COOLDOWN_SECONDS:
                     mob["last_attack"] = now
                     self._bite(mob, "zone_roam_attack", sink=bite_wires)
+                mob["roam_last_tick"] = now
                 continue
-            if mob.get("dest_x") is None and now >= mob.get("next_wander", 0.0):
-                if wander_sent >= ZONE_ROAM_MAX_LEGS_PER_TICK:
-                    # Stay due; a later tick in this flush's rotation
-                    # serves this mob once the early legs are walking.
+            # Wander: ping-pong between pool centre and own spiral spawn
+            # (the two proven-land points; random in-radius points and
+            # other mobs' spiral points crashed MoveTo ground snaps).
+            if mob.get("dest_x") is None:
+                if now < mob.get("next_wander", 0.0):
+                    mob["roam_last_tick"] = now
                     continue
-                radius = float(mob.get("radius") or 0)
-                if radius > 0:
-                    # Destinations alternate between the pool centre and
-                    # this mob's own spiral spawn — the two points proven
-                    # to be on land. Random in-radius points and other
-                    # mobs' spiral points crashed the client in MoveTo's
-                    # ground snap (roam-probe-06/07/09/10/11/13: the
-                    # (4820,16631) spiral point is fatal every time,
-                    # centre and own-spawn points are not).
+                if float(mob.get("radius") or 0) > 0:
                     if math.hypot(x - home_x, z - home_z) > 1.0:
                         dx, dz = home_x, home_z
                     else:
                         dx, dz = float(mob["x"]), float(mob["z"])
                 else:
                     dx, dz = x, z
+                if math.hypot(dx - x, dz - z) <= 1.0:
                     mob["next_wander"] = now + self.rng.uniform(
                         ZONE_ROAM_IDLE_MIN_SECONDS, ZONE_ROAM_IDLE_MAX_SECONDS)
-                if self._roam_send(mob, dx, dz, False, now, move_wires):
-                    wander_sent += 1
+                    mob["roam_last_tick"] = now
+                    continue
+                mob["dest_x"], mob["dest_z"] = dx, dz
+                self.record({"kind": "zone_roam", "scene": self.scene,
+                             "target": mob["key"], "world_id": mob["id"],
+                             "dest": [round(dx), round(dz)], "run": False})
+            speed = self._mob_speed(mob, False)
+            x, z, arrived = self._mob_advance(
+                mob, now, float(mob["dest_x"]), float(mob["dest_z"]), speed)
+            if arrived:
+                mob["dest_x"] = mob["dest_z"] = None
+                mob["next_wander"] = now + self.rng.uniform(
+                    ZONE_ROAM_IDLE_MIN_SECONDS, ZONE_ROAM_IDLE_MAX_SECONDS)
+                self._roam_send(mob, int(mob.get("roam_heading", 0)),
+                                move_wires, final=True)
+            else:
+                heading = int(round(math.degrees(math.atan2(
+                    float(mob["dest_x"]) - x, float(mob["dest_z"]) - z)))) % 360
+                self._roam_send(mob, heading, move_wires)
         moves = [(f"zone:roam:{index}", wire)
                  for index, wire in enumerate(move_wires)]
         return moves + bite_wires

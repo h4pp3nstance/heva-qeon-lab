@@ -354,31 +354,36 @@ class ZoneRoamTest(unittest.TestCase):
         packed = pack_position(12345, -6789, 321, 511)
         self.assertEqual(unpack_position(packed.hex()), (12345, -6789, 321, 511))
 
-    def test_wander_sends_one_walk_leg_inside_the_pool_radius(self):
-        mob = self.make_mob()
+    def test_wander_streams_steps_toward_the_pool_centre(self):
+        # Spawn at (5000,5000), pool centre 600 east: the ping-pong
+        # destination is the centre, streamed as 0x49 steps at the
+        # current logical position with heading toward the dest.
+        mob = self.make_mob(home_x=5600, home_z=5000)
         combat = self.make_combat(mob)
         mob["next_wander"] = 99.0
         pairs = combat._roam_tick()
         self.assertEqual(len(pairs), 1)
         frames = self.roam_frames()
         self.assertEqual(len(frames), 1)
-        self.assertEqual(frames[0]["proto"], 0x4d)
+        self.assertEqual(frames[0]["proto"], 0x49)
         body = bytes.fromhex(frames[0]["body_hex"])
         self.assertEqual(int.from_bytes(body[0:2], "little"), 2100)
         self.assertEqual(body[10:12], b"\x00\x00")
-        self.assertEqual(int.from_bytes(body[12:14], "little"), 0)  # wander: no target
         from labserver.proto import unpack_position
-        x, z, _y, heading = unpack_position(body[2:10].hex())
-        self.assertEqual(heading, 0)
-        self.assertLessEqual(math.hypot(x - 5000, z - 5000), 1200.0 * 0.9 + 1)
-        # The leg is running: an immediate second tick sends nothing.
-        self.assertEqual(combat._roam_tick(), [])
-        self.assertEqual(len(self.roam_frames()), 1)
-        # The zero-length leg settles on the second tick and arms the
-        # idle pause; a tick after the pause sends the next leg.
-        self.now = 110.0
+        self.assertEqual(unpack_position(body[2:10].hex()), (5000, 5000, 1000, 90))
+        # Streaming: another tick at the same instant re-sends the step.
         self.assertEqual(len(combat._roam_tick()), 1)
         self.assertEqual(len(self.roam_frames()), 2)
+        # A long jump arrives at the centre and stops with one 0x46.
+        self.now = 110.0
+        pairs = combat._roam_tick()
+        self.assertEqual(len(pairs), 1)
+        frames = self.roam_frames()
+        self.assertEqual(len(frames), 3)
+        self.assertEqual(frames[-1]["proto"], 0x46)
+        self.assertEqual(unpack_position(
+            bytes.fromhex(frames[-1]["body_hex"])[2:10].hex()),
+            (5600, 5000, 1000, 90))
 
     def test_hostile_ai_chases_in_run_and_bites_in_range(self):
         mob = self.make_mob(ai="AI_MON_Attack2")
@@ -392,14 +397,15 @@ class ZoneRoamTest(unittest.TestCase):
         self.assertIn("zone_roam_aggro", [e["kind"] for e in self.events])
         frames = self.roam_frames()
         self.assertEqual(len(frames), 1)
+        self.assertEqual(frames[0]["proto"], 0x49)
         from labserver.proto import unpack_position
         body = bytes.fromhex(frames[0]["body_hex"])
-        self.assertEqual(unpack_position(body[2:10].hex()), (5600, 5000, 1000, 1))
-        self.assertEqual(int.from_bytes(body[12:14], "little"), 1)  # chase targets the player
-        # No correction inside the 0.45 s chase cadence.
+        # First stream step: still at spawn (dt=0), heading east.
+        self.assertEqual(unpack_position(body[2:10].hex()), (5000, 5000, 1000, 90))
+        # Streaming continues every tick while chasing (step = run*dt).
         self.now = 100.2
         combat._roam_tick()
-        self.assertEqual(len(self.roam_frames()), 1)
+        self.assertEqual(len(self.roam_frames()), 2)
         # Player steps into reach: the tick bites, then respects cooldown.
         combat._player_xz = (5150.0, 5000.0)
         combat._roam_tick()

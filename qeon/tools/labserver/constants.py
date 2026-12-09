@@ -555,7 +555,7 @@ ZONE_COUNTER_DAMAGE = 24
 # ~0.45 s apart while a creature chases (20261021-131634.txt). Sight/leash
 # numbers are lab choices: the .aip server scripts are not in the client
 # data, only the guard pattern in list_newai.xtb (sight 10 m, leash 15 m).
-ZONE_ROAM_TICK_SECONDS = 0.5
+ZONE_ROAM_TICK_SECONDS = 0.05
 # Cap on movement legs per tick: two legs in one flush crashed the
 # client inside MoveTo's ground snap while single legs survived
 # (roam-probe-06/07/08/09/10/11 vs 12). One per 0.5 s tick still gives
