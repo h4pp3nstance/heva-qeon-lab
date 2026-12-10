@@ -236,7 +236,7 @@ class Persistence:
         # its absolute conn_id — after a return-to-select the re-entry
         # connection is conn3+, and a plain login/world toggle put it
         # on the login role with no tutorial/warp drivers.
-        self.awaiting_world = False
+        self._handoff: dict | None = None
         self._position: str | None = None
         self._skill_rows: list | None = None
         self._level_rows: list | None = None
@@ -267,6 +267,33 @@ class Persistence:
 
     def apply_world_snapshot(self, snapshot: WorldSnapshot | None) -> None:
         self._set_world(snapshot.to_dict() if snapshot is not None else None)
+
+    @property
+    def awaiting_world(self) -> bool:
+        """True while a character select is pending its world entry.
+
+        Backed by the one-shot handoff record (character id minted at
+        select time) instead of a bare bool: the accept loop peeks it
+        to role the next connection, and the world entry that follows
+        clears it through the setter, exactly as the bool behaved.
+        """
+        return self._handoff is not None
+
+    @awaiting_world.setter
+    def awaiting_world(self, value: bool) -> None:
+        if value:
+            self._handoff = {"character_id": self._selected_id}
+        else:
+            self._handoff = None
+
+    def peek_handoff(self) -> dict | None:
+        """The pending world handoff record, without consuming it."""
+        return dict(self._handoff) if self._handoff is not None else None
+
+    def take_handoff(self) -> dict | None:
+        """Consume and return the pending world handoff record."""
+        handoff, self._handoff = self._handoff, None
+        return handoff
 
     def has_characters(self) -> bool:
         return bool(self.characters)
@@ -542,7 +569,7 @@ class Persistence:
         if (opcode == WORLD_ENTRY_OPCODE and self._active_entry_frames() is not None
                 and (self.has_world() or self.selected_character() is not None)):
             self._in_world = True
-            self.awaiting_world = False
+            self._handoff: dict | None = None
             return self._entry_replies()
         elif opcode == LEARN_SKILL_OPCODE:
             return self._on_learn(body)

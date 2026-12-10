@@ -32,6 +32,7 @@ from pathlib import Path
 from .combat import open_zone_combat, scene_name_for_map
 from .fixture_data import entry_spawn
 from .gm import GmConsole
+from .map_state import CurrentMap
 from .paths import assert_required
 from .persistence import open_persistence
 from .quest import open_quest
@@ -123,7 +124,7 @@ def build_server(fixture: list[dict], out: Path, events: list, lock: threading.L
     """
     assert_required()
     if map_state is None:
-        map_state = {"map_id": None}
+        map_state = CurrentMap()
     if enable_shop:
         worker, shop = open_shop(fixture, item_delivery, out, events, lock,
                                  appearance_updates=appearance_updates,

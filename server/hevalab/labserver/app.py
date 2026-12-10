@@ -408,7 +408,7 @@ def main(argv=None) -> int:
                 raise
             conn_id += 1
             if persistence is not None:
-                is_world_role = bool(persistence.awaiting_world)
+                is_world_role = persistence.peek_handoff() is not None
             else:
                 is_world_role = epoch["expect_world"]
                 epoch["expect_world"] = not is_world_role

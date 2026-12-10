@@ -22,6 +22,7 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "server" / "hevalab"))
 from labserver.common.assets import new_directory, sha256
+from labserver.map_state import CurrentMap
 from labserver.common.codec_peer import DecodedPeer
 from labserver.common.fixture_peer import FixturePeer, FrameLog, load_steps
 from interactive_server import (DeferredReplies, PurchasePeer, entry_spawn, open_quest,
@@ -178,7 +179,7 @@ def run(args: argparse.Namespace) -> dict:
     lock = threading.Lock()
     shop = None
     reply_worker = None
-    map_state = {"map_id": None}
+    map_state = CurrentMap()
     if args.shop:
         if not args.decoded_replies:
             raise RuntimeError("--shop requires --decoded-replies to seed lab state")
