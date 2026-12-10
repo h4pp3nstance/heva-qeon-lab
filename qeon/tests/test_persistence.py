@@ -517,6 +517,28 @@ class WorldRestoreTest(unittest.TestCase):
         self.assertEqual(int.from_bytes(spawn[:4], "little"), 2)
         self.assertTrue(spawn.endswith(b"dua\0"))
 
+    def test_resume_entry_carries_the_selected_character_id(self):
+        # Run 20261210-065143: character "fyp" (id 2) returned to select
+        # and re-entered its saved map 4, but the generated resume entry
+        # carried the builder-default characterId 1. The client stayed
+        # on the selection screen (spawn identity != selected character)
+        # while the zone scene and its mobs loaded behind it. The resume
+        # request must name the selected character, and awaiting_world
+        # must bracket select -> entry for the accept-loop role choice.
+        self.persistence.handle({"opcode": 0x13, "bodyHex": CREATE_2_BODY.hex()})
+        self.persistence.handle({"opcode": 0x15, "bodyHex": "0200000000"})
+        self.assertTrue(self.persistence.awaiting_world)
+        self.persistence.characters[1]["world"] = {
+            "map_id": 4, "position": POSITION_PACKED}
+        replies = self.persistence.handle({"opcode": 0x0b, "bodyHex": "00" * 38})
+        self.assertEqual([name for name, _ in replies], ["persist-map-resume"])
+        self.assertFalse(self.persistence.awaiting_world)
+        request = self.requests[-1]
+        self.assertEqual(request["kind"], "entry")
+        self.assertEqual(request["mapId"], 4)
+        self.assertEqual(request["characterId"], 2)
+        self.assertEqual(request["name"], "dua")
+
     def test_leave_world_request_closes_the_session(self):
         self.persistence.snapshot()
         self.assertFalse(self.persistence.close_requested)

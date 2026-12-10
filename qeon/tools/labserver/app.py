@@ -108,6 +108,16 @@ def _zone_respawn(fixture: list[dict], shop):
             (lambda: portal_state(shop)) if shop is not None else None)
 
 
+def _bind_shop_identity(persistence, shop) -> None:
+    """Point generated zone entries at the currently selected character."""
+    if persistence is None or shop is None:
+        return
+    character = persistence.selected_character()
+    if character is not None:
+        shop.character_id = int(character["id"])
+        shop.character_name = character["name"]
+
+
 def _resume_combat_map(persistence) -> int | None:
     """Map to arm zone combat for when the startup fixture has none.
 
@@ -166,6 +176,7 @@ def run_replay(args, fixture: list[dict], out: Path, events: list, lock: threadi
         fixture = persistence.filter_steps(fixture)
         if persistence.world is not None and shop is not None:
             shop.apply_world(persistence.world)
+            _bind_shop_identity(persistence, shop)
         if combat is not None:
             combat.attach_progression(persistence.character_level(),
                                       persistence.world_exp(),
@@ -456,6 +467,7 @@ def main(argv=None) -> int:
         fixture = persistence.filter_steps(fixture)
         if persistence.world is not None and shop is not None:
             shop.apply_world(persistence.world)
+            _bind_shop_identity(persistence, shop)
         if combat is not None:
             combat.attach_progression(persistence.character_level(),
                                       persistence.world_exp(),
@@ -489,11 +501,17 @@ def main(argv=None) -> int:
 
     def accept_loop() -> None:
         conn_id = 0
-        # Connection roles alternate per epoch (login, world, return
-        # login, world, ...): after a world conn closes, the next
-        # accept is a login conn again (return-to-select reconnects
-        # there), not a driverless connN. Drivers/steps key off the
-        # role, with driver.connection rebound per epoch.
+        # Connection roles follow the client flow, not an absolute
+        # toggle: a connection is a WORLD connection once a character
+        # select is pending (persistence.awaiting_world), a LOGIN
+        # connection otherwise — including the fresh connection some
+        # clients open after return-to-select, and the re-entry
+        # connection after re-selecting on the long-lived login socket
+        # (conn3+ in run 20261210-065143, which a toggle mislabeled as
+        # login, stripping its tutorial/warp drivers and world steps).
+        # Without a profile (fixture-only mode) fall back to strict
+        # login/world alternation. Drivers key off the role, with
+        # driver.connection rebound per world connection.
         epoch = {"expect_world": False}
         while not stop.is_set():
             try:
@@ -508,8 +526,11 @@ def main(argv=None) -> int:
                     return
                 raise
             conn_id += 1
-            is_world_role = epoch["expect_world"]
-            epoch["expect_world"] = not is_world_role
+            if persistence is not None:
+                is_world_role = bool(persistence.awaiting_world)
+            else:
+                is_world_role = epoch["expect_world"]
+                epoch["expect_world"] = not is_world_role
             if is_world_role:
                 for driver in (tutorial, warps, combat, quest):
                     if driver is not None:
@@ -560,10 +581,6 @@ def main(argv=None) -> int:
                            is_login_conn=not is_world_role)
                 finally:
                     sessions.unregister(conn_id)
-                    if is_world_role:
-                        # Next accept starts a new epoch at the login role
-                        # (return-to-select reconnect or fresh relogin).
-                        epoch["expect_world"] = False
 
             threading.Thread(target=run_conn, daemon=True).start()
 

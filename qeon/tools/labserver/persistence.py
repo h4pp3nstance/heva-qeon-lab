@@ -299,6 +299,13 @@ class Persistence:
         self._leave_pending = False
         self._selected_id: int | None = None
         self._in_world = False
+        # Set by a character select, cleared by the world entry that
+        # follows it. The accept loop reads it to give the NEXT
+        # connection the world role (drivers + world steps), whatever
+        # its absolute conn_id — after a return-to-select the re-entry
+        # connection is conn3+, and a plain login/world toggle put it
+        # on the login role with no tutorial/warp drivers.
+        self.awaiting_world = False
         self._position: str | None = None
         self._skill_rows: list | None = None
         self._level_rows: list | None = None
@@ -588,6 +595,7 @@ class Persistence:
         if (opcode == WORLD_ENTRY_OPCODE and self._active_entry_frames() is not None
                 and (self.has_world() or self.selected_character() is not None)):
             self._in_world = True
+            self.awaiting_world = False
             return self._entry_replies()
         elif opcode == LEARN_SKILL_OPCODE:
             return self._on_learn(body)
@@ -757,6 +765,12 @@ class Persistence:
             "gold": int(world.get("gold", 0)),
             "cash": int(world.get("cash", 0)),
             "level": self.character_level(),
+            # The builder defaults characterId to 1. Resuming any other
+            # character with id 1 in the spawn left the client on the
+            # selection screen (spawn identity != selected character)
+            # while the resumed zone and its mobs loaded behind it
+            # (user run 20261210-065143, character fyp id 2).
+            "characterId": int(character["id"]) if character else 1,
             # The generated entry must rebuild THIS character, not the
             # builder defaults: without the name it enters as "teste",
             # and without stats:true it enters at profile level with no
@@ -926,6 +940,9 @@ class Persistence:
                 # The last position belongs to the previous character.
                 self._position = None
                 self._in_world = False
+                # The next accepted connection is this character's
+                # world entry (see awaiting_world in __init__).
+                self.awaiting_world = True
                 # A fresh select ends any leave cycle: the sticky
                 # close flag used to slam every later connection shut
                 # on its first frame (its check ran in every session
@@ -939,6 +956,14 @@ class Persistence:
             # Switch the live shop to this character's world; None restores
             # the fixture state (a character that never entered: tutorial).
             self.shop.apply_world(self.world)
+            # Generated zone entries (portal warps, death respawn) read
+            # their spawn identity from the shop via portal_state; keep
+            # it pointed at the selected character or they rebuild the
+            # builder-default character 1.
+            character = self.selected_character()
+            if character is not None:
+                self.shop.character_id = int(character["id"])
+                self.shop.character_name = character["name"]
         self.log_event({"kind": "persist_select", "id": character_id, "known": known})
 
     def _on_delete(self, body: bytes) -> list[tuple[str, bytes]]:

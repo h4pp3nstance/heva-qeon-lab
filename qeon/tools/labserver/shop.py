@@ -738,6 +738,12 @@ class QashShop:
         self.vitals = {"hp": int(state.get("hp", 0)), "mp": int(state.get("mp", 0)),
                        "max_hp": int(state.get("max_hp", state.get("hp", 0))),
                        "max_mp": int(state.get("max_mp", state.get("mp", 0)))}
+        # Identity of the character this shop state belongs to, bound by
+        # Persistence on select. portal_state forwards it into generated
+        # zone entries (warps/respawn), whose builder otherwise defaults
+        # the spawn to characterId 1 / name "teste".
+        self.character_id: int | None = None
+        self.character_name: str | None = None
         # The subtype-0 sync body of the fixture: the frame that makes the
         # client redraw the action bar after the bar state changed.
         self.sync_body = state.get("sync_body")
@@ -2425,10 +2431,17 @@ def portal_state(shop) -> dict:
     """Live wallet/bag copy a zone-entry warp re-asserts (empty without a shop)."""
     if shop is None:
         return {}
-    return {"gold": shop.gold, "cash": shop.cash,
-            "items": [dict(entry, slot=slot) for slot, entry in sorted(shop.slots.items())],
-            "headers": [dict(header) for header in shop.headers],
-            "vitals": shop.vitals}
+    state = {"gold": shop.gold, "cash": shop.cash,
+             "items": [dict(entry, slot=slot) for slot, entry in sorted(shop.slots.items())],
+             "headers": [dict(header) for header in shop.headers],
+             "vitals": shop.vitals}
+    character_id = getattr(shop, "character_id", None)
+    if character_id is not None:
+        state["characterId"] = int(character_id)
+    character_name = getattr(shop, "character_name", None)
+    if character_name:
+        state["name"] = character_name
+    return state
 
 
 def open_shop(fixture: list[dict], delivery: str, out: Path, events: list,
