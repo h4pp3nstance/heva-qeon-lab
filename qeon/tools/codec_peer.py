@@ -7,9 +7,26 @@ checks. This adapter owns TCP buffering and replies only to known logical bytes.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import select
 import subprocess
+
+
+def _repo_root() -> Path:
+    """Marker walk-up (kept local until this module joins the package)."""
+    env = os.environ.get("HEVALAB_REPO")
+    if env:
+        return Path(env).expanduser().resolve()
+    cur = Path(__file__).resolve().parent
+    for cand in (cur, *cur.parents):
+        if not (cand / "package.json").is_file():
+            continue
+        if ((cand / "qeon" / "catalog").is_dir()
+                or (cand / "data" / "catalog").is_dir()
+                or (cand / "server" / "hevalab").is_dir()):
+            return cand
+    return cur.parents[1]
 
 
 class DecodedPeer:
@@ -30,11 +47,16 @@ class DecodedPeer:
             if not step.get("request_logical_hex"):
                 raise ValueError("Decoded transcript steps require request_logical_hex")
         self.log = log_path.open("xb")
-        root = Path(__file__).resolve().parents[2]
+        root = _repo_root()
+        script = next((c for c in (root / "qeon" / "tools" / "wire_codec.cjs",
+                                   root / "server" / "hevalab" / "common" / "wire_codec.cjs",
+                                   root / "server" / "hevalab" / "game" / "wire_codec.cjs")
+                       if c.is_file()), root / "qeon" / "tools" / "wire_codec.cjs")
+        env = {**os.environ, "HEVALAB_REPO": str(root)}
         self.worker = subprocess.Popen(
-            ["node", str(root / "qeon/tools/wire_codec.cjs")],
+            ["node", str(script)],
             cwd=root, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=self.log, text=True, bufsize=1,
+            stderr=self.log, text=True, bufsize=1, env=env,
         )
 
     def step_opcode(self) -> int | None:

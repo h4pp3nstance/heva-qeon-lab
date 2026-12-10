@@ -26,7 +26,36 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const CATALOG = path.resolve(__dirname, '../catalog');
+function findRepoRoot(start) {
+    let cur = start;
+    for (;;) {
+        if (fs.existsSync(path.join(cur, 'package.json'))
+            && (fs.existsSync(path.join(cur, 'qeon', 'catalog'))
+                || fs.existsSync(path.join(cur, 'data', 'catalog'))
+                || fs.existsSync(path.join(cur, 'server', 'hevalab')))) {
+            return cur;
+        }
+        const parent = path.dirname(cur);
+        if (parent === cur) return path.resolve(start, '..');
+        cur = parent;
+    }
+}
+
+function catalogDir() {
+    if (process.env.HEVALAB_DATA) {
+        return path.join(path.resolve(process.env.HEVALAB_DATA), 'catalog');
+    }
+    const repo = process.env.HEVALAB_REPO
+        ? path.resolve(process.env.HEVALAB_REPO)
+        : findRepoRoot(__dirname);
+    const postMove = path.join(repo, 'data', 'catalog');
+    if (fs.existsSync(path.join(postMove, 'codec-lookup-tables.bin'))) {
+        return postMove;
+    }
+    return path.resolve(__dirname, '../catalog');
+}
+
+const CATALOG = catalogDir();
 const LOOKUP_ROWS = 16;
 const LOOKUP_ROW_BYTES = 8192;
 const VALIDATION_BYTES = 1024;

@@ -3,13 +3,27 @@
 from __future__ import annotations
 
 import json
+import os
 import select
 import subprocess
 import threading
 from pathlib import Path
 
 from .constants import ROOT, WORKER_TIMEOUT
+from .paths import resolve_paths
 from .session import log
+
+
+def _worker_script(root: Path) -> Path:
+    """world_packets.cjs location across the pre/post-move layouts."""
+    repo = resolve_paths().repo
+    for cand in (repo / "qeon" / "tools" / "world_packets.cjs",
+                 repo / "server" / "hevalab" / "common" / "world_packets.cjs",
+                 repo / "server" / "hevalab" / "game" / "world_packets.cjs",
+                 root / "tools" / "world_packets.cjs"):
+        if cand.is_file():
+            return cand
+    return root / "tools" / "world_packets.cjs"
 
 class PurchaseReplyWorker:
     """Persistent Node encoder for generated S2C replies (world_packets.cjs).
@@ -21,10 +35,11 @@ class PurchaseReplyWorker:
     def __init__(self, root: Path, log_path: Path):
         self.log = log_path.open("xb")
         self.lock = threading.Lock()
+        env = {**os.environ, "HEVALAB_REPO": str(resolve_paths().repo)}
         self.worker = subprocess.Popen(
-            ["node", str(root / "tools" / "world_packets.cjs"), "--reply-worker"],
+            ["node", str(_worker_script(root)), "--reply-worker"],
             cwd=root, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=self.log, text=True, bufsize=1,
+            stderr=self.log, text=True, bufsize=1, env=env,
         )
 
     def _request(self, payload: dict) -> dict:

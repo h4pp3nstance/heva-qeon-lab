@@ -1,20 +1,24 @@
 """Module-level lab-server constants (moved verbatim)."""
 
 import json
-import os
 import re
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+from .paths import resolve_paths as _resolve_paths
+
+_PATHS = _resolve_paths()
+# Content root (qeon/ before the Fase 1 move, data/ after it). Kept under
+# the historical name ROOT for import compatibility during the transition;
+# new code should call labserver.paths.resolve_paths() instead.
+ROOT = _PATHS.data
+REPO_ROOT = _PATHS.repo
 # Client data tables. They are game content and are not shipped with the public
-# tree; extract them from your own client into qeon/catalog/tables/data or point
-# QEON_TABLES at the extraction directory. QOEN_TABLES is kept as an alias.
-TABLES = Path(os.environ.get("QEON_TABLES")
-              or os.environ.get("QOEN_TABLES")
-              or ROOT / "catalog" / "tables" / "data")
-# The action-bar catalog (qeon/catalog/quick-slots.json): the same file the
-# fixture builder fills the 0x16 subtype-0xe2 bar list from.
-QUICK_SLOTS_PATH = ROOT / "catalog" / "quick-slots.json"
+# tree; extract them from your own client into the tables directory under the
+# content root or point QEON_TABLES at the extraction directory.
+# QOEN_TABLES is kept as an alias.
+TABLES = _PATHS.tables
+# The action-bar catalog (quick-slots.json under the content catalog): the
+# same file the fixture builder fills the 0x16 subtype-0xe2 bar list from.
+QUICK_SLOTS_PATH = _PATHS.catalog / "quick-slots.json"
 STORE_TABLE = "cash_store_id.xtb"
 STORE_NAME_COLUMN = "아이템 ID"
 STORE_PRICE_COLUMN = "가격"
@@ -299,8 +303,12 @@ def _load_portals_by_map_id() -> dict[int, tuple[dict, ...]]:
         scenes: dict[str, dict] = {}
         for name in ("scenes.json", "scenes-generated.json"):
             scenes.update(json.loads((ROOT / "catalog" / name).read_text()))
-    except (OSError, ValueError):
-        return {map_id: tuple(entries) for map_id, entries in merged.items()}
+    except (OSError, ValueError) as exc:
+        # Fail loud (Fase 1 step 3): a wrong content path must surface at
+        # server build, not degrade to hand specials only.
+        raise FileNotFoundError(
+            f"portal catalog unreadable under resolved content root {ROOT} "
+            f"(portals.json/scenes at {ROOT / 'catalog'}): {exc}") from exc
     # First scene per mapId (hand scenes first, so defaults are unchanged).
     scene_by_map_id: dict[int, str] = {}
     for scene_name, scene in scenes.items():
@@ -326,7 +334,22 @@ def _load_portals_by_map_id() -> dict[int, tuple[dict, ...]]:
     return {map_id: tuple(entries) for map_id, entries in merged.items()}
 
 
-PORTALS_BY_MAP_ID = _load_portals_by_map_id()
+_PORTALS_BY_MAP_ID_CACHE: dict[int, tuple[dict, ...]] | None = None
+
+
+def _portals_by_map_id() -> dict[int, tuple[dict, ...]]:
+    global _PORTALS_BY_MAP_ID_CACHE
+    if _PORTALS_BY_MAP_ID_CACHE is None:
+        _PORTALS_BY_MAP_ID_CACHE = _load_portals_by_map_id()
+    return _PORTALS_BY_MAP_ID_CACHE
+
+
+def __getattr__(name: str):
+    # Lazy portal catalog (PEP 562): importing constants no longer reads
+    # catalog files at import time. First attribute access loads once.
+    if name == "PORTALS_BY_MAP_ID":
+        return _portals_by_map_id()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 # Tutorial mechanism (map 36, the new-character start). The recorded server
 # zone script script/zone/tutorial_map.gm drives the whole tutorial: InitZone

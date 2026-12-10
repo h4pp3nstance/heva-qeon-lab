@@ -46,7 +46,7 @@ from labserver.constants import (
     ITEM_PACKET_OPCODE, ITEM_PACKET_SUBTYPE_ACQUIRED, ITEM_TABLES,  # noqa: F401
     LAB_MAX_GOLD, LAB_PLAYER_WORLD_ID, LOOT_RADIUS_UNITS, MALL_LIST_SUBTYPE,  # noqa: F401
     MOVE_OPERATIONS,  # noqa: F401
-    NOTABLE_OPCODES, OPERATION_USE_CMDS, PET_NAME_MARKERS, PORTALS_BY_MAP_ID,  # noqa: F401
+    NOTABLE_OPCODES, OPERATION_USE_CMDS, PET_NAME_MARKERS,  # noqa: F401
     PORTAL_RADIUS_UNITS, POSITION_OPCODE, POSITION_REPORTS, POSITION_RETRY_DELAY,  # noqa: F401
     POSITION_RETRY_LIMIT, POSITION_SAMPLE_WINDOW, PURCHASE_REQUEST_BYTES,  # noqa: F401
     PURCHASE_SUBTYPE, PURCHASE_TYPE, QUICK_SLOTS_PATH, ROOT, SKILL_CAST_BODY_BYTES,  # noqa: F401
@@ -132,6 +132,17 @@ from labserver.console import (  # noqa: F401
 )
 from labserver.gm import GmConsole, parse_chat  # noqa: F401
 from labserver.app import main, run_replay  # noqa: F401
+
+
+def __getattr__(name: str):
+    # Lazy re-export: the portal catalog loads on first access only
+    # (constants gained a lazy PORTALS_BY_MAP_ID in Fase 1 step 3).
+    if name == "PORTALS_BY_MAP_ID":
+        from labserver import constants as _constants
+
+        return _constants.PORTALS_BY_MAP_ID
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -7,7 +7,8 @@ import threading
 import time
 from pathlib import Path
 
-from .constants import PORTAL_RADIUS_UNITS, PORTALS_BY_MAP_ID
+from . import constants as _constants
+from .constants import PORTAL_RADIUS_UNITS
 from .fixture_data import entry_spawn
 from .proto import parse_position_frame, unpack_position
 from .session import log
@@ -66,7 +67,7 @@ class PortalWarps:
             delay = float(seconds)
         except ValueError:
             raise ValueError(f"--self-warp wants PORTAL@SECONDS, got {value!r}") from None
-        for portal in PORTALS_BY_MAP_ID.get(map_id, ()):
+        for portal in _constants.PORTALS_BY_MAP_ID.get(map_id, ()):
             if portal["name"] == name:
                 return portal, delay
         raise ValueError(f"--self-warp: no portal {name!r} for mapId {map_id}")
@@ -86,7 +87,7 @@ class PortalWarps:
     def warp_to(self, name: str) -> tuple[str, bytes] | None:
         """GM `!warp <name>`: fire a portal of the current map on demand."""
         self._sync_map()
-        for portal in PORTALS_BY_MAP_ID.get(self.map_id, ()):
+        for portal in _constants.PORTALS_BY_MAP_ID.get(self.map_id, ()):
             if portal["name"] == name:
                 return self._warp(portal)
         return None
@@ -117,7 +118,7 @@ class PortalWarps:
         if decoded is None:
             return None
         x, z, y, _heading = decoded
-        for index, portal in enumerate(PORTALS_BY_MAP_ID.get(self.map_id, ())):
+        for index, portal in enumerate(_constants.PORTALS_BY_MAP_ID.get(self.map_id, ())):
             dx = x - portal["x"]
             dz = z - portal["z"]
             # 3D region, not an x/z cylinder: vertical-lift gates
@@ -194,7 +195,7 @@ class PortalWarps:
             # Landing on the linked cannon must not fire it again until the
             # player walks out of its region (edge trigger re-arms on exit).
             for index, other in enumerate(
-                    PORTALS_BY_MAP_ID.get(self.map_id, ())):
+                    _constants.PORTALS_BY_MAP_ID.get(self.map_id, ())):
                 if other["name"] == portal["dest_portal"]:
                     self.inside.add((self.map_id, index))
                     break
@@ -223,7 +224,7 @@ def open_warps(fixture: list[dict], worker, shop, out: Path, events: list,
         log(events, lock, {"kind": "warps_idle", "reason": "fixture has no 0x15 entry frame"})
         return None
     connection, map_id = spawn
-    if map_id not in PORTALS_BY_MAP_ID:
+    if map_id not in _constants.PORTALS_BY_MAP_ID:
         log(events, lock, {"kind": "warps_idle", "map_id": map_id,
                            "reason": "no [Potal] table for this mapId"})
         return None
@@ -237,8 +238,8 @@ def open_warps(fixture: list[dict], worker, shop, out: Path, events: list,
         print(f"Portal warps disabled ({error})", flush=True)
         return None
     log(events, lock, {"kind": "warps_ready", "map_id": map_id, "connection": connection,
-                       "portals": [portal["name"] for portal in PORTALS_BY_MAP_ID[map_id]],
+                       "portals": [portal["name"] for portal in _constants.PORTALS_BY_MAP_ID[map_id]],
                        "self_warp": self_warp})
     print(f"Portal warps armed for mapId {map_id} (conn {connection}): "
-          + ", ".join(portal["name"] for portal in PORTALS_BY_MAP_ID[map_id]), flush=True)
+          + ", ".join(portal["name"] for portal in _constants.PORTALS_BY_MAP_ID[map_id]), flush=True)
     return warps

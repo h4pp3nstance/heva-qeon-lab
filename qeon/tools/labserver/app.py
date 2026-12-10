@@ -99,6 +99,7 @@ from .tutorial import open_tutorial
 from .combat import open_zone_combat, scene_name_for_map
 from .quest import open_quest
 from .fixture_data import entry_spawn
+from .paths import assert_required as _assert_required_paths
 
 
 def _zone_respawn(fixture: list[dict], shop):
@@ -143,6 +144,7 @@ def run_replay(args, fixture: list[dict], out: Path, events: list, lock: threadi
     recorded server would send it. Unknown transcript frames are logged as
     ``unanswered`` and consumed, mirroring handle().
     """
+    _assert_required_paths()
     map_state = {"map_id": None}
     worker, shop = open_shop(fixture, args.item_delivery, out, events, lock,
                              appearance_updates=args.equip_appearance,
@@ -357,6 +359,7 @@ def main(argv=None) -> int:
                              "real TTY anyway (pipes/CI stay off); this flag plus "
                              "HEVA_NO_CONSOLE=1 force it off in a terminal.")
     args = parser.parse_args(argv)
+    _assert_required_paths()
 
     # SIGTERM (e.g. a shell `timeout`) must run the cleanup path so the summary
     # and digest are still written; single-shot to survive a second signal.
