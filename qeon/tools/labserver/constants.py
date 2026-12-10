@@ -509,7 +509,7 @@ TUTORIAL_ROAM_SIGHT_UNITS = 1500.0
 # shape other players use in captures). See NATIVE-ROAMING.md.
 TUTORIAL_ROAM_TICK_SECONDS = 0.05
 # Kasias bite cadence from the live tutorial capture
-# (heva-live-20261021-131634): each Kasias lands a 59-damage hit every
+# (20261021-131634): each Kasias lands a 59-damage hit every
 # ~2.70 s while engaged (statues: 32 every ~2.73 s).
 TUTORIAL_ROAM_ATTACK_COOLDOWN_SECONDS = 2.7
 # Leash radius from a mover's anchor (its spawn placement): beyond this
@@ -551,7 +551,7 @@ ZONE_COUNTER_DAMAGE = 24
 # walks there at the row speeds (heva_npc c26/c27); the packed heading bits
 # read 0 = walk, 1 = run, and the trailing word is 0 in every live capture.
 # The recorded server sends one 0x47 per destination leg (town NPC legs
-# 5-9 s apart in captures/heva-live-20261025-190213.txt) and run corrections
+# 5-9 s apart in captures/20261025-190213.txt) and run corrections
 # ~0.45 s apart while a creature chases (20261021-131634.txt). Sight/leash
 # numbers are lab choices: the .aip server scripts are not in the client
 # data, only the guard pattern in list_newai.xtb (sight 10 m, leash 15 m).

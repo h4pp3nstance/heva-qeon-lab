@@ -1083,7 +1083,7 @@ class TutorialTriggers(PositionSamples):
     def _counter_pacing(self, fallback_damage: int) -> tuple[int, int]:
         """Counter-hit damage and the floor that keeps the character alive.
 
-        Sized from the live tutorial capture (heva-live-20261021-131634):
+        Sized from the live tutorial capture (20261021-131634):
         a Kasias basic hit lands 59 damage on the 9869 HP live character
         (statues: 32), i.e. ~0.6% of the pool — the previous tenth-of-pool
         pacing (986) both looked wrong and hit the survival floor after

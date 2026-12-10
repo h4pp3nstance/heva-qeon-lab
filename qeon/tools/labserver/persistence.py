@@ -553,7 +553,7 @@ class Persistence:
                 [(CHAR_CREATE_OPCODE, b"\0" + build_record(character))]))]
         if opcode == SESSION_OPCODE and self._in_world:
             # "Back to select" pressed on the world connection. Live
-            # flow (6 Clonia captures): the client sends 0x1c, then a
+            # flow (6 comparison captures): the client sends 0x1c, then a
             # 0x01 ~200 ms later; the server FINs the world socket
             # with NO application reply and pushes 0x1c + the char
             # list on the LOGIN connection. The Qeon client sends NO
@@ -574,7 +574,7 @@ class Persistence:
             return []
         if opcode == 0x01 and self._leave_pending:
             # Trailing frame some clients send ~200 ms after the 0x1c
-            # leave request (Clonia captures). Swallow it; the close
+            # leave request (comparison captures). Swallow it; the close
             # is already armed and the push already queued.
             return []
         if opcode == SESSION_OPCODE:
@@ -705,7 +705,7 @@ class Persistence:
         for proto, body in frames:
             if proto == 0x52:
                 # Quest slot registrations from the recorded template
-                # carry Clonia-capture row indexes; the Qeon client's
+                # carry comparison-capture row indexes; the Qeon client's
                 # quest table rows differ, so its window renders wrong
                 # quests, shows "[LV004_02_1] not found", and crashes
                 # when a detail with unresolvable rewards is clicked
@@ -824,7 +824,7 @@ class Persistence:
                 patched = patched[:start] + name + b"\0"
         # Quest slots ride in Blok2 (spawn body+776 copied to
         # char+0x33f3 by handler 0x4df197 after its slot clear).
-        # The recorded template carries the live character's Clonia
+        # The recorded template carries the live character's comparison
         # quest rows there; on the Qeon client they render as a
         # stale list (one entry even shows "[LV004_02_1] not found")
         # and clicking a detail crashes in an unchecked quest

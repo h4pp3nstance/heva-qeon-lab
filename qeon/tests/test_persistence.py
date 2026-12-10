@@ -551,7 +551,7 @@ class WorldRestoreTest(unittest.TestCase):
         replies = self.persistence.handle({"opcode": 0x1C, "bodyHex": "0000000000"})
         self.assertEqual(replies, [])
         self.assertTrue(self.persistence.close_requested)
-        # A trailing 0x01 (Clonia clients send one ~200 ms later) is
+        # A trailing 0x01 (comparison clients send one ~200 ms later) is
         # swallowed and leaves the queued push untouched.
         replies = self.persistence.handle({"opcode": 0x01, "bodyHex": "00000000"})
         self.assertEqual(replies, [])

@@ -5,7 +5,7 @@ hanya membalas bila diserang. Riset langsung ke binary client Qeon lewat REA
 (Ghidra 12.2, program `image-patched.bin` sha256
 `0ece6c7916b0f7ae275cd5e9e627f22ff084087f7389ba1cb0fbad544d55837d`, dump memori
 client yang sama dengan `image_query.py`) plus tabel client dan capture
-Clonia-ref yang sudah terdistilasi di `captures/`.
+pembanding-ref yang sudah terdistilasi di `captures/`.
 
 ## Jawaban singkat
 
@@ -15,7 +15,7 @@ satu frame **S2C `0x47` per kaki jalan** (satu destinasi); client lalu
 pathfind dan berjalan sendiri ke sana pada kecepatan baris tabelnya, berhenti
 saat tiba. Aggro/chase versi client ada lewat **S2C `0x4d`** (server memberi
 target sekali, client mengejar dan repath sendiri), tetapi tidak ada satu pun
-frame `0x4d` di capture Clonia yang diperiksa, jadi lab meniru pola capture:
+frame `0x4d` di capture pembanding yang diperiksa, jadi lab meniru pola capture:
 koreksi lari `0x47` berkala ke posisi pemain. Lab sebelumnya tidak mengirim
 keduanya sama sekali: `ZoneCombat` murni reaktif terhadap frame C2S, dan
 balasan hanya keluar dari `_counter` setelah pemain memukul, sekali per mob.
@@ -84,9 +84,9 @@ bila perlu (`FUN_49305a`/`FUN_492984`), berhenti bila target hilang/mati.
 `FUN_487c5c`). Handler `0x4d` juga memainkan suara `MON_SURPRISE01` saat
 target baru adalah pemain lokal — suara aggro yang bisa didengar pemain.
 
-## 3. Bukti capture server asli (Clonia-ref, `captures/`)
+## 3. Bukti capture server asli (pembanding-ref, `captures/`)
 
-Frame terdistilasi di `heva-live-20261025-190213.txt` (sesi 454 detik):
+Frame terdistilasi di `20261025-190213.txt` (sesi 454 detik):
 
 - S2C `0x47`: **389 frame**, 29 id creature, semua body 12 B
   `[id][packed][0000]`, heading hanya nilai **0 atau 1** (301× nol,
@@ -96,9 +96,9 @@ Frame terdistilasi di `heva-live-20261025-190213.txt` (sesi 454 detik):
   ±500 unit dari titik (±16300, ±13400) — satu frame per kaki jalan,
   persis rantai MoveTo di §2. Frame tiba (heading 0) datang sebagai
   koreksi posisi sesekali, bukan penanda berhenti.
-- `heva-live-20261021-131634.txt`: mob 4042–4044 menerima koreksi `0x47`
+- `20261021-131634.txt`: mob 4042–4044 menerima koreksi `0x47`
   heading 1 tiap ~0,45 detik selama combat — pola server yang mengejar
-  dengan koreksi posisi, karena server Clonia tidak memakai `0x4d`:
+  dengan koreksi posisi, karena server pembanding tidak memakai `0x4d`:
   **nol** frame S2C `0x4d` di ketiga capture yang dihitung
   (`20261025-190213`, `20261021-131634`, `20261020-061441`).
 - Pemain lain teramati bergerak lewat `0x49` berkala + `0x46`/`0x48` —
