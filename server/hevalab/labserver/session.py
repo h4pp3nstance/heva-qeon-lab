@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 from .common.fixture_peer import FrameLog
 
 from .constants import CONNECTION_TICK, NOTABLE_OPCODES
+from .dispatch import Dispatcher, FrameContext
 from .paths import resolve_paths
 from .peer import PurchasePeer
 
@@ -126,15 +127,34 @@ def handle(conn: socket.socket, conn_id: int, steps: list[dict], out: Path,
             print(f"[conn {cid}] c2s frame 0x{frame['opcode']:02x} "
                   f"body={frame.get('bodyHex', '')}", flush=True)
 
-    peer = PurchasePeer(steps, out / f"codec-{conn_id}.log", on_frame, shop, warps, tutorial,
-                        combat, persistence, quest=quest, gm=gm,
-                        connection_id=conn_id)
-    c2s = (out / f"connection-{conn_id}.c2s.bin").open("ab")
-    s2c = (out / f"connection-{conn_id}.s2c.bin").open("ab")
     deferred = DeferredReplies()
     for driver in (tutorial, combat):
         if driver is not None:
             driver.set_scheduler(deferred.schedule)
+    # Per-connection dispatch context, frozen at session start: the
+    # accept loop already filtered which drivers attach to this conn,
+    # and has_world is the accept-time snapshot (a world born later by
+    # record_* must not detach the tutorial mid-session).
+    _current_map = None
+    for _driver in (tutorial, warps, combat):
+        _current_map = getattr(_driver, "map_state", None)
+        if _current_map is not None:
+            break
+    frame_context = FrameContext(
+        connection_id=conn_id,
+        role="login" if is_login_conn else "world",
+        current_map=_current_map,
+        has_world=persistence is not None and persistence.world is not None,
+        scheduler=deferred.schedule)
+    dispatcher = Dispatcher.from_drivers(
+        persistence=persistence, shop=shop, warps=warps, tutorial=tutorial,
+        combat=combat, quest=quest, gm=gm)
+    peer = PurchasePeer(steps, out / f"codec-{conn_id}.log", on_frame, shop, warps, tutorial,
+                        combat, persistence, quest=quest, gm=gm,
+                        connection_id=conn_id, dispatcher=dispatcher,
+                        frame_context=frame_context)
+    c2s = (out / f"connection-{conn_id}.c2s.bin").open("ab")
+    s2c = (out / f"connection-{conn_id}.s2c.bin").open("ab")
 
     def send(step: str, reply: bytes) -> None:
         conn.sendall(reply)
