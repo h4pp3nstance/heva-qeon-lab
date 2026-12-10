@@ -1573,6 +1573,49 @@ class ZoneCombat(PositionSamples):
             "on_xp_loss": on_xp_loss,
         }
 
+    def set_vitals(self, hp=None, mp=None) -> None:
+        """Sync the shared vitals dict and the player_hp shadow (GM fix, 5a).
+
+        The GM console writes shop.vitals (the same dict object this
+        driver holds in the app wiring) and then calls this so the
+        combat driver's scalar ``player_hp`` shadow cannot keep a
+        stale pre-heal value and overwrite the heal on the next bite.
+        Max-stat raising stays with the GM caller, as it always was.
+        """
+        if hp is not None:
+            self.vitals["hp"] = int(hp)
+            self.player_hp = int(hp)
+        if mp is not None:
+            self.vitals["mp"] = int(mp)
+
+    def gain_exp(self, amount: int) -> None:
+        """Grant session EXP like a kill reward, without a monster (GM !exp).
+
+        Mirrors _reward's failure semantics: the session total grows,
+        the exp frame build failure records and returns without
+        advancing progression, and success feeds _maybe_level_up.
+        Frames land in the outbox for take_outbox() to drain.
+        """
+        amount = int(amount)
+        if amount <= 0:
+            return
+        self.exp += amount
+        try:
+            reply = self.worker.build({"kind": "exp", "total": self.exp})
+        except (OSError, RuntimeError, ValueError) as error:
+            self.record({"kind": "zone_gain_exp_failed", "error": str(error)})
+            return
+        self.outbox.append((f"zone:exp:{self.exp}", reply["wire"]))
+        self.record({"kind": "zone_gain_exp", "exp": amount, "total": self.exp})
+        if self.progression is not None:
+            self.progression["exp"] += amount
+            self._maybe_level_up()
+
+    def take_outbox(self) -> list[tuple[str, bytes]]:
+        """Drain pending outbox frames (GM !exp answers from these)."""
+        drained, self.outbox = self.outbox, []
+        return drained
+
     def _maybe_level_up(self) -> None:
         progression = self.progression
         thresholds = progression["thresholds"]

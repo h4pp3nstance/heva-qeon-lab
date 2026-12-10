@@ -83,7 +83,10 @@ class GmConsole:
         handler = getattr(self, f"_cmd_{name}", self._cmd_unknown)
         try:
             return handler(args)
-        except (OSError, RuntimeError, TypeError, ValueError) as error:
+        except (AttributeError, OSError, RuntimeError, TypeError, ValueError) as error:
+            # AttributeError included (5a): a missing domain method must
+            # answer gagal, never escape answer() and kill the session
+            # thread (the pre-fix !heal/!hp crash path).
             return self._replies(f"{command}: gagal ({error})")
 
     def owns(self, frame: dict) -> bool:

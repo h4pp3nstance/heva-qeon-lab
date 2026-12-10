@@ -378,5 +378,53 @@ class LiveChatLayoutTest(unittest.TestCase):
         self.assertEqual(shop.granted, [("cu_HPPotion_Lower", 3)])
 
 
+class _FakeWorker:
+    def build(self, options):
+        return {"wire": b"exp-wire"}
+
+
+class RealCombatGmTest(unittest.TestCase):
+    """Regression (Fase 5a): !heal/!hp/!exp against a real ZoneCombat.
+
+    Before the fix these called methods that did not exist on
+    ZoneCombat; the AttributeError escaped GmConsole.answer and the
+    session thread. The stub-based tests above cannot see that.
+    """
+
+    def _combat(self):
+        from labserver.combat import ZoneCombat
+
+        combat = ZoneCombat.__new__(ZoneCombat)
+        combat.vitals = {"hp": 10, "mp": 5, "max_hp": 100, "max_mp": 50}
+        combat.player_hp = 10
+        combat.exp = 0
+        combat.outbox = []
+        combat.progression = None
+        combat.worker = _FakeWorker()
+        combat.record = lambda event: None
+        return combat
+
+    def test_heal_syncs_combat_shadow(self):
+        shop = StubShop()
+        combat = self._combat()
+        shop.vitals = combat.vitals  # the app wiring shares one dict
+        console = lab.GmConsole(shop=shop, combat=combat, build=None,
+                                log_event=lambda event: None)
+        replies = console.answer(chat_frame("!heal"))
+        self.assertTrue(replies)
+        self.assertEqual(combat.vitals["hp"], 100)
+        self.assertEqual(combat.player_hp, 100)
+
+    def test_exp_drains_real_outbox(self):
+        shop = StubShop()
+        combat = self._combat()
+        console = lab.GmConsole(shop=shop, combat=combat, build=None,
+                                log_event=lambda event: None)
+        replies = console.answer(chat_frame("!exp 40"))
+        self.assertEqual(combat.exp, 40)
+        self.assertIn(b"exp-wire", [wire for _step, wire in replies])
+        self.assertEqual(combat.take_outbox(), [])
+
+
 if __name__ == "__main__":
     unittest.main()
