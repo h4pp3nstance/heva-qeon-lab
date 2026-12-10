@@ -91,7 +91,8 @@ from .console import (SessionHandle, SessionRegistry, TerminalContext,
                       build_dispatcher, socket_kick, start_terminal_console)
 from .gm import GmConsole
 from .peer import PurchasePeer
-from .persistence import load_state, open_persistence
+from .database.profile_store import JsonProfileStore
+from .persistence import open_persistence
 from .session import DeferredReplies, handle, log, write_run_digest
 from .shop import initial_shopping_state, open_shop, portal_state
 from .warps import open_warps
@@ -287,7 +288,7 @@ def resolve_start(start: str | None, profile: Path | None) -> str:
     # to this startup-time check.
     if profile is not None:
         try:
-            state = load_state(profile / "state.json")
+            state = JsonProfileStore(profile / "state.json").load()
         except (OSError, ValueError, json.JSONDecodeError):
             state = None
         if state is not None and (not state["characters"]

@@ -39,7 +39,6 @@ default), never a fixture.
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
 import struct
 import threading
@@ -50,6 +49,13 @@ from .constants import (
     BAG_ITEM_SLOTS, BAG_PAGE_HEADERS, CASH_ITEM_SLOTS, CASH_PREFIX_BYTES,
     CASH_SUBTYPE, ITEM_ENTRY_BYTES, STORAGE_SUBTYPE, TABLES, TUTORIAL_MAP_ID,
 )
+from .database.profile_store import (
+    HEADER_BYTES, RECORD_ITEM_BYTES, SPAWN_POSITION_BYTES,
+    STATE_VERSION,  # noqa: F401  (re-exported for facade/tests)
+    JsonProfileStore, load_state,  # noqa: F401  (load_state re-exported for facade/tests)
+    _validate_world,  # noqa: F401  (re-exported for tests)
+)
+from .database.snapshot import WorldSnapshot
 from .proto import parse_position_frame, unpack_position
 from .tables import encode_item_entry, read_xtb
 
@@ -65,15 +71,11 @@ LEARN_REQUEST_PREFIX = 0x96
 LEARN_SP_COLUMN = 15  # skill_list.xtb 소모스킬포인트 (skill_wiki C_SP)
 LEARN_FEE_FACTOR = 30  # fee = 30 * level^2 (capture 1 Nov + dialog client)
 
-STATE_VERSION = 3
-HEADER_BYTES = 0x10
-RECORD_ITEM_BYTES = 0x6C
 RECORD_ITEM_ENTRY_BYTES = 9
 LEVEL_OFFSET = 5
 ID_OFFSET = 0
 
 SPAWN_POSITION_OFFSET = 40
-SPAWN_POSITION_BYTES = 8
 SPAWN_LEVEL_OFFSET = 21  # buildSpawn writes the level here (Qeon layout)
 STORAGE_HEADER_BYTES = 9
 OWNED_SKILL_SUBTYPE = 0xE0
@@ -190,80 +192,8 @@ def encode_u16_list(ids: list[int], size: int) -> bytes:
     return bytes(block)
 
 
-def default_state() -> dict:
-    return {"version": STATE_VERSION, "characters": []}
-
-
-def _validate_character(character: object) -> dict:
-    if not isinstance(character, dict):
-        raise ValueError("profile character must be an object")
-    for key in ("id", "name", "level", "header", "items"):
-        if key not in character:
-            raise ValueError(f"profile character misses {key!r}")
-    if not isinstance(character["name"], str) or not character["name"]:
-        raise ValueError("profile character name must be non-empty")
-    if len(bytes.fromhex(character["header"])) != HEADER_BYTES:
-        raise ValueError("profile header must be 16 bytes")
-    if len(bytes.fromhex(character["items"])) != RECORD_ITEM_BYTES:
-        raise ValueError("profile items must be 108 bytes")
-    character["world"] = _validate_world(character.get("world"))
-    return character
-
-
-def _validate_world(world: object) -> dict | None:
-    if world is None:
-        return None
-    if not isinstance(world, dict):
-        raise ValueError("profile world must be an object or null")
-    if world.get("position") is not None:
-        if len(bytes.fromhex(world["position"])) != SPAWN_POSITION_BYTES:
-            raise ValueError("profile position must be 8 bytes")
-    for key in ("slots", "cash_slots"):
-        if not isinstance(world.get(key, {}), dict):
-            raise ValueError(f"profile world {key} must be an object")
-    if not isinstance(world.get("headers", []), list):
-        raise ValueError("profile world headers must be a list")
-    if not isinstance(world.get("owned_skills", []), list):
-        raise ValueError("profile world owned_skills must be a list")
-    quests = world.get("quests")
-    if quests is not None:
-        if not isinstance(quests, dict):
-            raise ValueError("profile world quests must be an object")
-        active = quests.get("active", [])
-        completed = quests.get("completed", [])
-        if not isinstance(active, list) or not isinstance(completed, list):
-            raise ValueError("profile world quests active/completed must be lists")
-        for item in active:
-            if not isinstance(item, dict) or "slot" not in item or "row" not in item:
-                raise ValueError("profile world quests active entries need slot/row")
-    return world
-
-
-def load_state(path: Path) -> dict:
-    if not path.is_file():
-        return default_state()
-    raw = json.loads(path.read_text())
-    version = raw.get("version")
-    characters = raw.get("characters")
-    if not isinstance(characters, list):
-        raise ValueError("profile characters must be a list")
-    characters = [dict(character) if isinstance(character, dict) else character
-                  for character in characters]
-    if version == 1:
-        # v1 stored only the character list; world restore arrived in v2.
-        version = STATE_VERSION
-    elif version == 2:
-        # v2 kept one shared world for the whole profile. It belonged to the
-        # character that was played, which the file cannot tell; the first
-        # character gets it and the others start fresh (tutorial).
-        world = raw.get("world")
-        if characters and world is not None:
-            characters[0].setdefault("world", world)
-        version = STATE_VERSION
-    if version != STATE_VERSION:
-        raise ValueError(f"unsupported profile version: {version!r}")
-    return {"version": STATE_VERSION,
-            "characters": [_validate_character(c) for c in characters]}
+# Profile format (validation, migration, atomic save) lives in
+# labserver/database/profile_store.py; names are re-exported above.
 
 
 class Persistence:
@@ -276,13 +206,14 @@ class Persistence:
 
     def __init__(self, state_path: Path, build_reply: Callable[[dict], dict],
                  log_event: Callable[[dict], None],
-                 map_state: dict | None = None, shop=None):
+                 map_state: dict | None = None, shop=None, store=None):
         self.state_path = state_path
         self.build_reply = build_reply
         self.log_event = log_event
         self.map_state = map_state
         self.shop = shop
-        self.state = load_state(state_path)
+        self.store = store if store is not None else JsonProfileStore(state_path)
+        self.state = self.store.load()
         self.lock = threading.Lock()
         self.entry_frames: list[tuple[int, bytes]] | None = None
         self.tutorial_entry_frames: list[tuple[int, bytes]] | None = None
@@ -324,6 +255,19 @@ class Persistence:
         if character is not None:
             character["world"] = world
 
+    def world_snapshot(self) -> WorldSnapshot | None:
+        """Typed view of the selected character's world (None = no world).
+
+        Absent keys stay absent: only fields in ``present`` round-trip
+        through ``to_dict``, preserving the fixture-fallback semantics
+        entry patching depends on. The live-dict ``world`` property
+        remains the compatibility shim until the Fase 7b cutover.
+        """
+        return WorldSnapshot.from_dict(self.world)
+
+    def apply_world_snapshot(self, snapshot: WorldSnapshot | None) -> None:
+        self._set_world(snapshot.to_dict() if snapshot is not None else None)
+
     def has_characters(self) -> bool:
         return bool(self.characters)
 
@@ -359,14 +303,17 @@ class Persistence:
         sp_gain = self._level_sp(level)
         with self.lock:
             if self.characters:
+                # BUG preserved until Fase 5a (decision 2026-12-10 #9):
+                # level lands on characters[0], not the selected one.
                 self.characters[0]["level"] = int(level)
-            world = dict(self.world or {})
-            world["exp"] = int(exp)
+            snapshot = WorldSnapshot.from_dict(self.world) or WorldSnapshot()
+            snapshot.set(exp=int(exp))
             if sp_gain:
-                world["sp"] = int(world.get("sp", self._entry_field(0x3A) or 0)) + sp_gain
-            self._set_world(world)
+                current_sp = snapshot.sp if snapshot.sp is not None else (self._entry_field(0x3A) or 0)
+                snapshot.set(sp=int(current_sp) + sp_gain)
+            self.apply_world_snapshot(snapshot)
             self._save_locked()
-            new_sp = int(world["sp"]) if sp_gain else None
+            new_sp = int(snapshot.sp) if sp_gain else None
         self.log_event({"kind": "persist_level_up", "level": level, "exp": exp,
                         "sp_gain": sp_gain})
         return new_sp
@@ -387,12 +334,12 @@ class Persistence:
     def record_quests(self, active: list[dict], completed: list[int]) -> None:
         """Store quest slots/completed rows produced by the quest driver."""
         with self.lock:
-            world = dict(self.world or {})
-            world["quests"] = {
+            snapshot = WorldSnapshot.from_dict(self.world) or WorldSnapshot()
+            snapshot.set(quests={
                 "active": [dict(item) for item in active],
                 "completed": [int(row) for row in completed],
-            }
-            self._set_world(world)
+            })
+            self.apply_world_snapshot(snapshot)
             self._save_locked()
         self.log_event({"kind": "persist_quests", "active": len(active),
                         "completed": len(completed)})
@@ -400,9 +347,9 @@ class Persistence:
     def record_exp(self, exp: int) -> None:
         """Store per-level EXP gained outside combat (quest rewards)."""
         with self.lock:
-            world = dict(self.world or {})
-            world["exp"] = int(exp)
-            self._set_world(world)
+            snapshot = WorldSnapshot.from_dict(self.world) or WorldSnapshot()
+            snapshot.set(exp=int(exp))
+            self.apply_world_snapshot(snapshot)
             self._save_locked()
         self.log_event({"kind": "persist_exp", "exp": int(exp)})
 
@@ -412,10 +359,10 @@ class Persistence:
         if amount <= 0:
             return
         with self.lock:
-            world = dict(self.world or {})
-            exp = max(0, int(world.get("exp", 0)) - amount)
-            world["exp"] = exp
-            self._set_world(world)
+            snapshot = WorldSnapshot.from_dict(self.world) or WorldSnapshot()
+            exp = max(0, int(snapshot.exp or 0) - amount)
+            snapshot.set(exp=exp)
+            self.apply_world_snapshot(snapshot)
             self._save_locked()
         self.log_event({"kind": "persist_xp_loss", "amount": amount, "exp": exp})
 
@@ -618,29 +565,31 @@ class Persistence:
                 # Still inside the tutorial: the character has no world yet, so
                 # a relog restarts it instead of restoring a half state.
                 return
-            world = dict(self.world or {})
+            snapshot = WorldSnapshot.from_dict(self.world) or WorldSnapshot()
             if self._position is not None:
-                world["position"] = self._position
+                snapshot.set(position=self._position)
             if self.map_state is not None and self.map_state.get("map_id") is not None:
-                world["map_id"] = int(self.map_state["map_id"])
+                snapshot.set(map_id=int(self.map_state["map_id"]))
             if shop is not None:
-                world["gold"] = int(shop.gold)
-                world["cash"] = int(shop.cash)
-                world["headers"] = [dict(header) for header in shop.headers]
-                world["slots"] = {str(slot): dict(entry)
-                                  for slot, entry in shop.slots.items()}
-                world["cash_slots"] = {str(slot): dict(entry)
-                                       for slot, entry in shop.cash_slots.items()}
-                world["clone_worn"] = {str(slot): dict(entry)
-                                       for slot, entry in getattr(shop, "clone_worn", {}).items()}
-                world["clone_storage"] = {str(slot): dict(entry)
-                                          for slot, entry in getattr(shop, "clone_storage", {}).items()}
-            if world.get("owned_skills") is None:
+                snapshot.set(
+                    gold=int(shop.gold),
+                    cash=int(shop.cash),
+                    headers=[dict(header) for header in shop.headers],
+                    slots={str(slot): dict(entry)
+                           for slot, entry in shop.slots.items()},
+                    cash_slots={str(slot): dict(entry)
+                                for slot, entry in shop.cash_slots.items()},
+                    clone_worn={str(slot): dict(entry)
+                                for slot, entry in getattr(shop, "clone_worn", {}).items()},
+                    clone_storage={str(slot): dict(entry)
+                                   for slot, entry in getattr(shop, "clone_storage", {}).items()},
+                )
+            if snapshot.owned_skills is None:
                 owned = self._entry_owned_skills()
                 if owned:
-                    world["owned_skills"] = owned
-            if world:
-                self._set_world(world)
+                    snapshot.set(owned_skills=owned)
+            if snapshot:
+                self.apply_world_snapshot(snapshot)
                 self._save_locked()
 
     def _char_list_reply(self) -> bytes:
@@ -1090,10 +1039,9 @@ class Persistence:
         return reply["wire"]
 
     def _save_locked(self) -> None:
-        self.state_path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = self.state_path.with_suffix(".tmp")
-        temporary.write_text(json.dumps(self.state, indent=2) + "\n")
-        os.replace(temporary, self.state_path)
+        # Storage delegated to the profile store (Fase 2 Gate A seam);
+        # the JSON backend keeps the historical atomic whole-file bytes.
+        self.store.save(self.state)
 
 
 def open_persistence(profile: Path | None, worker,
