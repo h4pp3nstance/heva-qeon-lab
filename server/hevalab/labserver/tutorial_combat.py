@@ -107,12 +107,28 @@ class CombatMixin:
             self._counter(monster)
             return damage, killing
         monster["dead"] = True
-        self._kill_chain(monster, "skill:")
+        # Defer the kill chain until the 0x66 tick is on the wire (live
+        # order damage -> script at t=275.827/8); answer() flushes via
+        # _flush_pending_kill_chains right after the responder returns.
+        self._pending_kill_chains.append(monster)
+        return damage, killing
+
+    def _finish_kill(self, monster: dict, kind: str) -> None:
+        self._kill_chain(monster, kind)
         self._loot_ground(monster)
         self._restore_npc_sibling(monster)
         self._reward(monster)
-        self._despawn(monster)
-        return damage, killing
+        # The boss body stays for the whole ON_SCENE08 scene in live
+        # (no 0x68 anywhere in t=275.8..378.8); despawning it in the
+        # same flush as the script call is a prime suspect for the
+        # client ending the scene after ~1 s instead of ~103 s.
+        if monster.get("death_event") != "Mon_M1_BloodKnight_Dead":
+            self._despawn(monster)
+
+    def _flush_pending_kill_chains(self) -> None:
+        pending, self._pending_kill_chains = self._pending_kill_chains, []
+        for monster in pending:
+            self._finish_kill(monster, "skill:")
 
     def _hit(self, monster: dict) -> None:
         """Take the hit off a creature, show it, and raise its death event.
@@ -138,11 +154,7 @@ class CombatMixin:
             self._counter(monster)
             return
         monster["dead"] = True
-        self._kill_chain(monster, "attack:")
-        self._loot_ground(monster)
-        self._restore_npc_sibling(monster)
-        self._reward(monster)
-        self._despawn(monster)
+        self._finish_kill(monster, "attack:")
 
     def _spawn_event_row(self, origin: str | None, action: dict) -> bool:
         """Run one event-table `spawn` row (live crystal chain, t=77/129/226).

@@ -222,6 +222,9 @@ class TutorialTriggers(HazardMixin, CombatMixin, EventMixin, DeviceMixin, Positi
         self.inside: set[str] = set()
         self.queue: list[tuple[str | None, str]] = []
         self.outbox: list[tuple[str, bytes]] = []
+        # Skill kills queue here until the 0x66 tick is on the wire:
+        # live answers damage first, script second (capture t=275.827/8).
+        self._pending_kill_chains: list[dict] = []
         self.paused = False
         self.sampled: tuple[float, float, float] | None = None
         self.sampled_at: float | None = None
@@ -308,8 +311,10 @@ class TutorialTriggers(HazardMixin, CombatMixin, EventMixin, DeviceMixin, Positi
             self._swing(frame)
         elif frame.get("opcode") == SKILL_CAST_OPCODE:
             self.outbox.extend(self.skills.answer(frame))
+            self._flush_pending_kill_chains()
         elif frame.get("opcode") == SKILL_TARGET_CAST_OPCODE:
             self.outbox.extend(self.skills.answer_target(frame))
+            self._flush_pending_kill_chains()
         elif frame.get("opcode") == TUTORIAL_TALK_OPCODE:
             self._talk(frame)
         elif frame.get("opcode") == TUTORIAL_DEVICE_USE_OPCODE:

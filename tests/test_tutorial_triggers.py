@@ -662,7 +662,8 @@ class TutorialTriggersTest(unittest.TestCase):
         self.assertEqual([request for request in self.worker.requests
                           if request["kind"] == "client-script"],
                          [{"kind": "client-script", "name": "Z36_Event001",
-                           "position": {"x": 8032, "y": 5453, "z": 5383, "heading": 0}}])
+                           "objectId": 101,
+                           "position": {"x": 8032, "y": 5453, "z": 5384, "heading": 0}}])
         fire = [fire for fire in self.fires()
                 if fire["origin"] == f"timer:{lab.TUTORIAL_ENTRY_SCENE_HANDLER}"][0]
         self.assertEqual(fire["delivered"], ["script:Z36_Event001", "pause:on"])
@@ -695,7 +696,8 @@ class TutorialTriggersTest(unittest.TestCase):
                           {"kind": "object-status", "objectId": 153,
                            "state": 3, "flags": 0},
                           {"kind": "client-script", "name": "Z36_Event002",
-                           "position": {"x": 8032, "y": 5453, "z": 5383, "heading": 0}},
+                           "objectId": 101,
+                           "position": {"x": 8032, "y": 5453, "z": 5384, "heading": 0}},
                           {"kind": "zone-pause", "mode": lab.TUTORIAL_PAUSE_MODE,
                            "flag": lab.TUTORIAL_PAUSE_FLAG}])
         fire = [fire for fire in self.fires()

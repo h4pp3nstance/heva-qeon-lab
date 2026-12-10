@@ -149,6 +149,12 @@ class DeviceMixin:
             state = 1
         else:
             state = 3 if on else 1
+        sent_key = (state, flags)
+        if getattr(self, "_device_status_sent", {}).get(key) == sent_key:
+            # Already applied at that exact state (e.g. Arrow10 was
+            # switched on at the first crystal and the boss record
+            # turns it on again): live does not resend the frame.
+            return True
         try:
             reply = self.worker.build({"kind": "object-status",
                                         "objectId": object_id,
@@ -158,6 +164,8 @@ class DeviceMixin:
                          "object_id": object_id, "error": str(error)})
             return False
         self.outbox.append((f"tutorial:object-status:{object_id}", reply["wire"]))
+        self._device_status_sent = getattr(self, "_device_status_sent", {})
+        self._device_status_sent[key] = sent_key
         return True
 
     def _activate(self, key: str, state: int = 1, trigger: str | None = None) -> bool:
@@ -421,10 +429,16 @@ class DeviceMixin:
         if placement is None or placement["y"] is None:
             return False
         try:
+            # Live passes the script object's own world id (DemonGate
+            # 5600 at the boss scene, capture t=275.828); the 0xffff
+            # fallback made this client build end the scene in ~1 s
+            # instead of playing it (live: 103 s to TF_WARP). Coordinates
+            # round rather than truncate (live packed z differs by 1).
             reply = self.worker.build({
                 "kind": "client-script", "name": action["name"],
-                "position": {"x": int(placement["x"]), "y": int(placement["y"]),
-                             "z": int(placement["z"]), "heading": 0}})
+                "objectId": placement.get("id"),
+                "position": {"x": round(placement["x"]), "y": round(placement["y"]),
+                             "z": round(placement["z"]), "heading": 0}})
         except (OSError, RuntimeError, ValueError) as error:
             self.record({"kind": "tutorial_trigger_failed", "script": action["name"],
                          "error": str(error)})
