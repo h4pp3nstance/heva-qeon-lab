@@ -168,7 +168,8 @@ Beach03: 1200 unit) — rumah/leash alami untuk wander. NPC ramah dari
     yang sama ke posisi pemain terkini, gigitan berulang cooldown 2 detik memakai
     pacing/floor `_bite` yang sama dengan counter;
   - defense AI: aggro hanya setelah terkena hit (`_counter` menyalakan
-    flag aggro) — perilaku balasan yang sudah ada, kini dengan gerak nyata;
+    flag aggro) — perilaku balasan yang sudah ada, kini dengan gerak nyata
+    (diubah 10 Des oleh deviasi lab di bawah);
   - leash: lewat 2500 unit dari pusat pool, aggro gugur dan mob berjalan
     pulang (satu leg `0x47` ke pusat);
   - pemain mati / tidak ada laporan posisi: aggro gugur, wander lanjut.
@@ -220,6 +221,49 @@ memakai stream `0x49` posisi terinterpolasi yang dibatasi AOI
 membekukan sesi manual resume; lihat HANDOFF). Freeze sesi resume
 pantai sendiri terbukti dari double-entry persistence, bukan
 stream (audit sesi 053313).
+
+**Deviasi lab zona (10 Des 2026, keputusan pengguna).** Di pantai semua
+mob katalog adalah AI Defense, dan sesi manual 10 Des (run `062630`)
+membuktikan tick zona mengirim stream `0x49` dengan benar (677 frame,
+XZ bergerak di wire) tetapi pengguna melihat mob diam dan tidak pernah
+menyerang. Tiga deviasi lab diterapkan di `ZoneCombat`, semuanya
+berlabel lab dan tidak mengubah kontrak wire:
+
+- Defense AI meng-aggro dalam sight pendek `ZONE_ROAM_DEFENSE_SIGHT_UNITS`
+  = 400 unit (4 m); hostile tetap 1000. Tanpa ini tidak ada mob pantai
+  yang memulai pertarungan, karena tabelnya memang non-agresif.
+- Geometri jarak serang diukur ke posisi logis `rx/rz`, bukan titik
+  spawn spiral: `_mob_advance` mencerminkan posisi ke `x/z` tiap
+  langkah (pola driver tutorial), swing bertarget ditolak di luar
+  `ZONE_COMBAT_RANGE_UNITS` dari posisi logis, dan `_bite` menolak
+  gigitan di luar jangkauan baris + allowance. Audit run `100323`
+  menemukan hit masuk dari 952 unit karena pengukuran lama memakai
+  `x/z` statis.
+- Cap damage per hit masuk = sepertiga pool (`_hit_cap`, diteruskan ke
+  `zone_damage_roll(max_damage=...)`): roll fitted (attack 189+) terhadap
+  echinoid 81 HP sebelumnya selalu one-shot, sehingga cabang `_counter`
+  tidak pernah tercapai (nol event `zone_counter` di semua run pagi itu).
+  Baris kuat yang roll-nya di bawah cap tidak berubah angkanya.
+- Wander dari pusat pool pergi ke titik ring dalam radius pool
+  (`radius*0.75`, maks `ZONE_ROAM_WANDER_MAX_UNITS` = 900), bukan lagi
+  ping-pong rumah<->titik spiral spawn (<=240 unit); stagger leg pertama
+  dipersempit dari ~31 detik menjadi 1-6 detik.
+- Re-arm saat pindah map: `ZoneCombat` memeriksa `map_state` bersama
+  pada `answer()` dan tiap tick; berubahnya map memuat ulang tabel mob
+  scene tujuan lewat `_load_scene_mobs` dan memulai ulang grace masuk.
+  Map tanpa katalog monster kini meng-arm placeholder inert (bukan
+  None), supaya warp portal di tengah sesi tetap punya driver yang
+  me-rearm. Map tutorial (36) selalu membersihkan tabel. Titik
+  respawn mengikuti scene hasil re-arm terakhir: mati di zona hasil
+  resume/warp me-reenter zona itu (dan snapshot profil menyimpan
+  peta yang sama), bukan kembali ke scene fixture startup (run
+  `100323`: mati di pantai, respawn Pirke, titik simpan Kai Bird's
+  Nest tertimpa di snapshot disconnect).
+
+Verifikasi visual di client untuk stream zona `0x49` (amplitudo ring
+baru terlihat bergerak atau tidak) tetap menunggu sesi manual pengguna
+sesudah restart lab; bukti yang ada baru wire benar dan boot probe
+tanpa crash.
 
 Sisa yang sengaja belum dikerjakan: roaming NPC ramah. Mekanismenya sama
 (`0x42` spawn + leg `0x47`), tetapi hampir semua NPC kota adalah

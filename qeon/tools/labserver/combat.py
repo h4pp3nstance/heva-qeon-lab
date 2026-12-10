@@ -22,10 +22,11 @@ from .constants import (
     ZONE_COUNTER_DAMAGE, ZONE_MOB_ID_BASE,
     ZONE_ROAM_ATTACK_COOLDOWN_SECONDS, ZONE_ROAM_BODY_ALLOWANCE_UNITS,
     ZONE_ROAM_IDLE_MAX_SECONDS,
-    ZONE_ROAM_IDLE_MIN_SECONDS, ZONE_ROAM_LEASH_UNITS,
-    ZONE_ROAM_ENTER_GRACE_SECONDS, ZONE_ROAM_RUN_FALLBACK,
-    ZONE_ROAM_STREAM_RANGE_UNITS,
-    ZONE_ROAM_SIGHT_UNITS, ZONE_ROAM_TICK_SECONDS, ZONE_ROAM_WALK_FALLBACK,
+    ZONE_ROAM_DEFENSE_SIGHT_UNITS, ZONE_ROAM_IDLE_MIN_SECONDS,
+    ZONE_ROAM_LEASH_UNITS, ZONE_ROAM_ENTER_GRACE_SECONDS,
+    ZONE_ROAM_RUN_FALLBACK, ZONE_ROAM_STREAM_RANGE_UNITS,
+    ZONE_ROAM_SIGHT_UNITS, ZONE_ROAM_TICK_SECONDS,
+    ZONE_ROAM_WANDER_MAX_UNITS, ZONE_ROAM_WALK_FALLBACK,
     ZONE_SCENES, ZONE_SPIRAL_ANGLE, ZONE_SPIRAL_MAX_REACH,
 )
 from .fixture_data import entry_spawn, load_quick_slots, skill_for_slot
@@ -197,7 +198,7 @@ def damage_roll(monster: dict) -> tuple[int, bool]:
     return damage, killing
 
 
-def zone_damage_roll(monster: dict, rng) -> tuple[int, bool]:
+def zone_damage_roll(monster: dict, rng, max_damage: int | None = None) -> tuple[int, bool]:
     """The one zone hit, from the client's own Cal_Damage (see formula.py).
 
     Rolls the fitted attacker power (ZONE_ATTACK_MIN..MAX), subtracts half the
@@ -205,10 +206,18 @@ def zone_damage_roll(monster: dict, rng) -> tuple[int, bool]:
     floor, and clamps to the remaining pool so a hit exactly equal to it
     still kills — the same bookkeeping ``damage_roll`` does. ``rng`` is the
     driver's injected Random, so replays stay deterministic like shop.rng.
+
+    ``max_damage`` is the lab pacing cap ZoneCombat passes (a third of the
+    pool): the fitted roll against the beach's weakest rows (echinoid
+    81 HP vs a 189+ attack span) otherwise one-shots every first hit, so no
+    creature ever survives to chase or counter in a manual session. Strong
+    rows whose fitted roll sits under the cap are unchanged.
     """
     atk = attack_total(rng, ZONE_ATTACK_MIN, ZONE_ATTACK_MAX_EXCLUSIVE)
-    damage = min(basic_attack_damage(atk, monster.get("def") or 0),
-                 monster["hp"])
+    damage = basic_attack_damage(atk, monster.get("def") or 0)
+    if max_damage is not None:
+        damage = min(damage, max_damage)
+    damage = min(damage, monster["hp"])
     killing = damage >= monster["hp"]
     monster["hp"] -= damage
     return damage, killing
@@ -867,7 +876,10 @@ class ZoneCombat(PositionSamples):
                  log_path: Path, log_event, vitals: dict | None = None,
                  rng=None, clock=time.monotonic, respawn_scene: str | None = None,
                  entry_state=None, counter_damage: int | None = None,
-                 map_state: dict | None = None, clone_provider=None):
+                 map_state: dict | None = None, clone_provider=None,
+                 armed_map_id: int | None = None,
+                 scenes_path: Path = ZONE_SCENES,
+                 stats_path: Path = TUTORIAL_NPC_STATS):
         self.worker = worker
         self.connection = connection
         self.scene = scene
@@ -875,6 +887,12 @@ class ZoneCombat(PositionSamples):
         # Test hook: a fixed counter hit (the live pacing is a tenth of the pool).
         self.counter_damage = counter_damage
         self.map_state = map_state
+        # Warp re-arm (10 Des): the map this driver is armed for. None means
+        # the caller built the mob table by hand (tests), and the first
+        # map_state value is adopted without swapping mobs.
+        self._armed_map_id = armed_map_id
+        self._scenes_path = scenes_path
+        self._stats_path = stats_path
         # Death/respawn wiring: the scene to re-enter and the live wallet/bag
         # copy the entry re-asserts (None keeps the flow to the XP notice).
         self.respawn_scene = respawn_scene
@@ -924,26 +942,32 @@ class ZoneCombat(PositionSamples):
         self._roam_generation = 0
         self.schedule = None
         for mob in self.mobs.values():
-            mob.setdefault("home_x", mob.get("x", 0))
-            mob.setdefault("home_z", mob.get("z", 0))
-            mob.setdefault("y", 0)
-            mob.setdefault("radius", 0.0)
-            mob.setdefault("range", 0.0)
-            mob.setdefault("walk", 0.0)
-            mob.setdefault("run", 0.0)
-            mob.setdefault("ai", "")
-            mob.setdefault("rx", float(mob.get("x", 0)))
-            mob.setdefault("rz", float(mob.get("z", 0)))
-            mob.setdefault("dest_x", None)
-            mob.setdefault("dest_z", None)
-            mob.setdefault("leg_from_x", mob["rx"])
-            mob.setdefault("leg_from_z", mob["rz"])
-            mob.setdefault("leg_started", 0.0)
-            mob.setdefault("leg_duration", 0.0)
-            mob.setdefault("next_wander", (mob.get("id", 0) % 7) * 0.9)
-            mob.setdefault("aggro", False)
-            mob.setdefault("last_attack", 0.0)
-            mob.setdefault("last_corr", 0.0)
+            self._init_roam_fields(mob)
+
+    @staticmethod
+    def _init_roam_fields(mob: dict) -> None:
+        """Roaming state defaults for one mob dict (construction + re-arm)."""
+        mob.setdefault("home_x", mob.get("x", 0))
+        mob.setdefault("home_z", mob.get("z", 0))
+        mob.setdefault("y", 0)
+        mob.setdefault("radius", 0.0)
+        mob.setdefault("range", 0.0)
+        mob.setdefault("walk", 0.0)
+        mob.setdefault("run", 0.0)
+        mob.setdefault("ai", "")
+        mob.setdefault("rx", float(mob.get("x", 0)))
+        mob.setdefault("rz", float(mob.get("z", 0)))
+        mob.setdefault("dest_x", None)
+        mob.setdefault("dest_z", None)
+        mob.setdefault("leg_from_x", mob["rx"])
+        mob.setdefault("leg_from_z", mob["rz"])
+        mob.setdefault("leg_started", 0.0)
+        mob.setdefault("leg_duration", 0.0)
+        mob.setdefault("next_wander", (mob.get("id", 0) % 7) * 0.9)
+        mob.setdefault("aggro", False)
+        mob.setdefault("last_attack", 0.0)
+        mob.setdefault("last_corr", 0.0)
+
     def set_scheduler(self, schedule) -> None:
         """Give the skill responder the connection's deferred send slot (the
         second hit tick and the settle go out about a second after the cast).
@@ -961,10 +985,12 @@ class ZoneCombat(PositionSamples):
             generation = self._roam_generation
             now = self.clock()
             for mob in self.mobs.values():
-                # Spread first legs over ~30 s: one flush carrying a leg
+                # Spread first legs over ~6 s: one flush carrying a leg
                 # for every fifth mob at once crashed the client in its
                 # MoveTo ground snap (roam-probe-06/09/10, first batch).
-                mob["next_wander"] = now + ((mob.get("id", 0) * 37) % 300) / 10.0 + 1.0
+                # The old ~30 s spread read as "mobs never move" in short
+                # manual sessions, so it is tightened to 1-6 s here.
+                mob["next_wander"] = now + ((mob.get("id", 0) * 37) % 50) / 10.0 + 1.0
             # The tick rides 0x4d orders now (projection inside the
             # client), the same transport the tutorial chase proved
             # smooth and crash-free in manual sessions; the earlier
@@ -985,6 +1011,7 @@ class ZoneCombat(PositionSamples):
         self.log_event(event)
 
     def answer(self, frame: dict) -> list[tuple[str, bytes]]:
+        self._rearm_if_map_changed()
         packed = parse_position_frame(frame.get("logicalHex", ""))
         if packed is not None:
             self.position = packed
@@ -994,6 +1021,11 @@ class ZoneCombat(PositionSamples):
                 self._player_xz = (float(decoded[0]), float(decoded[1]))
                 if self._first_player_at is None:
                     self._first_player_at = self.clock()
+        if not self.mobs:
+            # Placeholder or a monster-less map: position tracking above
+            # still feeds the entry grace, but nothing is answered until
+            # a warp re-arm loads a monster table.
+            return []
         opcode = frame.get("opcode")
         if opcode == RESPAWN_REQUEST_OPCODE:
             if self.dead:
@@ -1025,7 +1057,8 @@ class ZoneCombat(PositionSamples):
 
     def _skill_damage(self, monster: dict, skill: dict) -> tuple[int, bool]:
         """The hit a skill takes off a creature (the frame itself is the 0x66)."""
-        damage, killing = zone_damage_roll(monster, self.rng)
+        damage, killing = zone_damage_roll(monster, self.rng,
+                                           max_damage=self._hit_cap(monster))
         if killing:
             monster["dead"] = True
             self._reward(monster)
@@ -1048,6 +1081,17 @@ class ZoneCombat(PositionSamples):
             world_id = int.from_bytes(payload[11:13], "little")
             monster = self.mobs.get(world_id)
             if monster is not None and monster["hp"] > 0:
+                # The client gates its own swing animation, but the server
+                # still bounds the hit to the melee envelope around the
+                # creature's logical position (a frame naming a far
+                # creature must not connect from across the pool).
+                if math.hypot(float(monster.get("rx", monster["x"])) - x,
+                              float(monster.get("rz", monster["z"])) - z) \
+                        > ZONE_COMBAT_RANGE_UNITS:
+                    self.record({"kind": "zone_attack", "scene": self.scene,
+                                 "position": [x, z], "target": world_id,
+                                 "reason": "target out of reach"})
+                    return
                 self._hit(monster)
                 return
             if world_id:
@@ -1076,7 +1120,8 @@ class ZoneCombat(PositionSamples):
     def _hit(self, monster: dict) -> None:
         if monster["hp"] <= 0:
             return
-        damage, killing = zone_damage_roll(monster, self.rng)
+        damage, killing = zone_damage_roll(monster, self.rng,
+                                           max_damage=self._hit_cap(monster))
         sent = self._damage(LAB_PLAYER_WORLD_ID, monster["id"], damage,
                             flags=1 if killing else 0)
         self.record({"kind": "zone_attack", "scene": self.scene,
@@ -1122,7 +1167,8 @@ class ZoneCombat(PositionSamples):
                              **options})
                 return
             self.outbox.append((label, reply["wire"]))
-        damage, killing = zone_damage_roll(monster, self.rng)
+        damage, killing = zone_damage_roll(monster, self.rng,
+                                           max_damage=self._hit_cap(monster))
         try:
             tick = self.worker.build(
                 {"kind": "skill-damage", "attackerId": clone_id,
@@ -1168,6 +1214,17 @@ class ZoneCombat(PositionSamples):
         creature) and the roaming tick's repeat attacks ("zone_roam_attack",
         cooldown-gated by the caller). Returns True when a frame went out.
         """
+        if self._player_xz is not None:
+            reach = (float(monster.get("range") or 0)
+                     + ZONE_ROAM_BODY_ALLOWANCE_UNITS)
+            if math.hypot(float(monster.get("rx", monster["x"])) - self._player_xz[0],
+                          float(monster.get("rz", monster["z"])) - self._player_xz[1]) > reach:
+                # A counter only lands inside bite reach of the creature's
+                # logical position; a skill-aggroed creature first has to
+                # chase into range (the tick bites from there).
+                self.record({"kind": f"{kind}_skipped", "scene": self.scene,
+                             "target": monster["key"], "reason": "out of bite reach"})
+                return False
         damage, floor = self._counter_pacing(ZONE_COUNTER_DAMAGE)
         can_die = self.progression is not None
         if not can_die and self.player_hp - damage < floor:
@@ -1191,6 +1248,17 @@ class ZoneCombat(PositionSamples):
             self.record({"kind": "zone_player_death", "scene": self.scene,
                          "attacker": monster["id"]})
         return True
+
+    @staticmethod
+    def _hit_cap(monster: dict) -> int:
+        """Lab pacing cap per landed hit: a third of the creature's pool.
+
+        Mirrors the tutorial's damage_roll pacing so a zone creature always
+        survives its first hit and gets to chase/counter, instead of the
+        fitted roll (189+ attack) one-shotting weak beach rows outright.
+        """
+        pool = int(monster.get("max_hp") or monster.get("hp") or 1)
+        return max(1, (pool + 2) // 3)
 
     def _counter_pacing(self, fallback_damage: int) -> tuple[int, int]:
         """Counter-hit damage and the floor that keeps the character alive.
@@ -1239,11 +1307,20 @@ class ZoneCombat(PositionSamples):
         step = speed * dt
         if step >= dist:
             mob["rx"], mob["rz"] = float(tx), float(tz)
-            return mob["rx"], mob["rz"], True
-        if step > 0:
+            arrived = True
+        elif step > 0:
             mob["rx"] += dx / dist * step
             mob["rz"] += dz / dist * step
-        return mob["rx"], mob["rz"], False
+            arrived = False
+        else:
+            arrived = False
+        # Mirror the logical position into x/z (the tutorial driver does
+        # the same): swing fallback and skill targeting measure distance
+        # to x/z, so a mob that wandered/chased away from its spiral
+        # spawn point must not stay hittable at the spawn point
+        # (run 100323: hits landed from 952 units).
+        mob["x"], mob["z"] = int(round(mob["rx"])), int(round(mob["rz"]))
+        return mob["rx"], mob["rz"], arrived
 
     def _roam_send(self, mob: dict, heading: int, wires: list,
                    final: bool = False) -> bool:
@@ -1277,10 +1354,58 @@ class ZoneCombat(PositionSamples):
         mob["roam_heading"] = heading
         return True
 
+    def _rearm_if_map_changed(self) -> None:
+        """Swap the mob table when the shared map_state moved to a new map.
+
+        Combat used to arm once at startup for the fixture/resume map, so a
+        portal warp into a monster zone (or a resume under a character
+        other than the startup heuristic's first pick) left the new zone
+        with no ticking driver at all. map_state is updated by the entry,
+        warp and persistence paths before the client plays in the new map;
+        the next answer/tick adopts that map's table and restarts the
+        entry grace. The tutorial map always clears the table (its own
+        driver owns map 36).
+        """
+        if self.map_state is None:
+            return
+        map_id = self.map_state.get("map_id")
+        if map_id is None:
+            return
+        map_id = int(map_id)
+        if self._armed_map_id is None:
+            self._armed_map_id = map_id  # hand-built drivers keep their mobs
+            return
+        if map_id == self._armed_map_id:
+            return
+        if map_id == TUTORIAL_MAP_ID:
+            scene_name, mobs = None, {}
+        else:
+            scene_name, mobs = _load_scene_mobs(map_id, self._scenes_path,
+                                                self._stats_path)
+        self._armed_map_id = map_id
+        self.scene = scene_name
+        if scene_name is not None:
+            # The respawn point follows the last entered scene: dying in
+            # the resumed/warped zone re-enters that zone (and snapshot
+            # keeps its map), instead of the startup fixture's town
+            # (run 100323: beach death respawned Pirke and overwrote the
+            # saved Kai Bird's Nest point at disconnect).
+            self.respawn_scene = scene_name
+        self.mobs = mobs
+        for mob in mobs.values():
+            self._init_roam_fields(mob)
+        self.countered = set()
+        self._roam_armed = False
+        self._player_xz = None
+        self._first_player_at = None
+        self.record({"kind": "zone_combat_rearm", "map_id": map_id,
+                     "scene": scene_name, "mobs": len(mobs)})
+
     def _roam_tick(self, now: float | None = None) -> list[tuple[str, bytes]]:
         """One roaming step over every living creature; (label, wire) pairs."""
         if now is None:
             now = self.clock()
+        self._rearm_if_map_changed()
         move_wires: list[bytes] = []
         bite_wires: list[tuple[str, bytes]] = []
         player = self._player_xz
@@ -1301,7 +1426,7 @@ class ZoneCombat(PositionSamples):
             self._roam_armed = True
             for mob in self.mobs.values():
                 if mob.get("dest_x") is None:
-                    mob["next_wander"] = (now + ((mob.get("id", 0) * 37) % 300) / 10.0
+                    mob["next_wander"] = (now + ((mob.get("id", 0) * 37) % 50) / 10.0
                                           + 1.0)
         for mob in self.mobs.values():
             if mob.get("hp", 1) <= 0 or mob.get("dead"):
@@ -1324,14 +1449,23 @@ class ZoneCombat(PositionSamples):
                 # paths elsewhere; aggro simply drops here.
                 mob["aggro"] = False
                 mob["dest_x"], mob["dest_z"] = home_x, home_z
-            if (not mob.get("aggro") and player is not None and not self.dead
-                    and self._hostile_ai(str(mob.get("ai") or ""))
-                    and math.hypot(x - player[0], z - player[1])
-                    <= ZONE_ROAM_SIGHT_UNITS):
-                mob["aggro"] = True
-                self.record({"kind": "zone_roam_aggro", "scene": self.scene,
-                             "target": mob["key"], "world_id": mob["id"],
-                             "ai": mob.get("ai")})
+            if not mob.get("aggro") and player is not None and not self.dead:
+                # Hostile AI aggros at full sight; Defense AI only inside
+                # the short lab sight (ZONE_ROAM_DEFENSE_SIGHT_UNITS) —
+                # beach pools are all Defense, so without it no zone mob
+                # ever starts a fight.
+                ai_name = str(mob.get("ai") or "")
+                sight = None
+                if self._hostile_ai(ai_name):
+                    sight = ZONE_ROAM_SIGHT_UNITS
+                elif "Defense" in ai_name:
+                    sight = ZONE_ROAM_DEFENSE_SIGHT_UNITS
+                if (sight is not None
+                        and math.hypot(x - player[0], z - player[1]) <= sight):
+                    mob["aggro"] = True
+                    self.record({"kind": "zone_roam_aggro", "scene": self.scene,
+                                 "target": mob["key"], "world_id": mob["id"],
+                                 "ai": mob.get("ai")})
             if mob.get("aggro") and player is not None and not self.dead:
                 reach = (float(mob.get("range") or 0)
                          + ZONE_ROAM_BODY_ALLOWANCE_UNITS)
@@ -1349,9 +1483,11 @@ class ZoneCombat(PositionSamples):
                     self._bite(mob, "zone_roam_attack", sink=bite_wires)
                 mob["roam_last_tick"] = now
                 continue
-            # Wander: ping-pong between pool centre and own spiral spawn
-            # (the two proven-land points; random in-radius points and
-            # other mobs' spiral points crashed MoveTo ground snaps).
+            # Wander: ping-pong between pool centre and a ring point inside
+            # the pool (golden-angle rotation per leg). The old destination
+            # was the mob's own spiral spawn point, <=240 units from home,
+            # which read as standing still; ring points stay inside the
+            # MIF pool radius the server itself declares walkable.
             if mob.get("dest_x") is None:
                 if now < mob.get("next_wander", 0.0):
                     mob["roam_last_tick"] = now
@@ -1360,7 +1496,13 @@ class ZoneCombat(PositionSamples):
                     if math.hypot(x - home_x, z - home_z) > 1.0:
                         dx, dz = home_x, home_z
                     else:
-                        dx, dz = float(mob["x"]), float(mob["z"])
+                        steps = int(mob.get("wander_steps", 0)) + 1
+                        mob["wander_steps"] = steps
+                        ring = min(float(mob.get("radius") or 0) * 0.75,
+                                   ZONE_ROAM_WANDER_MAX_UNITS)
+                        angle = (int(mob.get("id", 0)) + steps) * ZONE_SPIRAL_ANGLE
+                        dx = home_x + ring * math.cos(angle)
+                        dz = home_z + ring * math.sin(angle)
                 else:
                     dx, dz = x, z
                 if math.hypot(dx - x, dz - z) <= 1.0:
@@ -1493,7 +1635,8 @@ class ZoneCombat(PositionSamples):
         Sends the 0x33 subtype-0x8a XP-loss notice and, when the caller gave a
         respawn scene and live entry state, a fresh zone entry. The live
         session arrived in map 2 (a town with no lab scene); the lab re-enters
-        the scene the caller names, by default the session's start zone.
+        the last entered scene (respawn_scene follows every re-arm), by
+        default the session's start zone.
         """
         loss = self._death_loss()
         if self.progression is not None:
@@ -1544,6 +1687,23 @@ class ZoneCombat(PositionSamples):
         return min(exp, max(1, need // 10))
 
 
+def _load_scene_mobs(map_id: int, scenes_path: Path = ZONE_SCENES,
+                     stats_path: Path = TUTORIAL_NPC_STATS) -> tuple[str | None, dict]:
+    """(scene name, mobs) for a map id; (None, {}) when the map has no
+    monster catalog. Shared by open_zone_combat and the warp re-arm."""
+    try:
+        scenes = json.loads(scenes_path.read_text())
+        stats = json.loads(stats_path.read_text())
+    except (OSError, ValueError):
+        return None, {}
+    for name, record in scenes.items():
+        if record.get("mapId") == map_id:
+            if not record.get("spawnCatalog"):
+                return name, {}
+            return name, load_zone_mobs(record, scenes_path.parent, stats)
+    return None, {}
+
+
 def open_zone_combat(fixture: list[dict], worker, out: Path, events: list,
                      lock: threading.Lock, stats_path: Path = TUTORIAL_NPC_STATS,
                      scenes_path: Path = ZONE_SCENES,
@@ -1558,6 +1718,11 @@ def open_zone_combat(fixture: list[dict], worker, out: Path, events: list,
     startup fixture's entry map (the startup fixture may be Pirke while
     the selected character resumes in a monster zone like Chico Beach;
     without it that zone has no combat driver for the whole session).
+
+    A fixture map with no monster rows (a town) now returns a placeholder
+    driver with an empty table instead of None: it answers nothing, but
+    the warp re-arm in ZoneCombat loads the right table the moment
+    map_state moves to a monster zone mid-session.
     """
     if worker is None:
         return None
@@ -1573,33 +1738,14 @@ def open_zone_combat(fixture: list[dict], worker, out: Path, events: list,
         # are richer than a plain spawn table, so two responders must not both
         # take the same swing.
         return None
-    try:
-        scenes = json.loads(scenes_path.read_text())
-        stats = json.loads(stats_path.read_text())
-    except (OSError, ValueError) as error:
-        log(events, lock, {"kind": "zone_combat_idle", "map_id": map_id,
-                           "error": str(error)})
-        return None
-    scene_name, scene = None, None
-    for name, record in scenes.items():
-        if record.get("mapId") == map_id:
-            scene_name, scene = name, record
-            break
-    if scene is None or not scene.get("spawnCatalog"):
-        log(events, lock, {"kind": "zone_combat_idle", "map_id": map_id,
-                           "reason": "zone has no spawn catalog"})
-        return None
-    mobs = load_zone_mobs(scene, scenes_path.parent, stats)
-    if not mobs:
-        log(events, lock, {"kind": "zone_combat_idle", "map_id": map_id,
-                           "reason": "spawn catalog has no monster rows"})
-        return None
+    scene_name, mobs = _load_scene_mobs(map_id, scenes_path, stats_path)
     combat = ZoneCombat(worker, connection, scene_name, mobs,
                         out / "combat.jsonl", lambda event: log(events, lock, event),
                         vitals=vitals, rng=rng, clock=clock or time.monotonic,
                         respawn_scene=respawn_scene, entry_state=entry_state,
                         counter_damage=counter_damage, map_state=map_state,
-                        clone_provider=clone_provider)
+                        clone_provider=clone_provider, armed_map_id=map_id,
+                        scenes_path=scenes_path, stats_path=stats_path)
     log(events, lock, {"kind": "zone_combat_ready", "scene": scene_name,
                        "map_id": map_id, "mobs": len(mobs)})
     return combat

@@ -5,9 +5,10 @@ driver is silent because it only arms for map 36. These tests pin the
 replacement responder: the world id the client was given maps back to the
 catalog row, a swing rolls the client's own Cal_Damage fit (formula.py:
 attack total minus half the row's defence), the killing hit is flagged and
-the kill pays the row's experience as S2C 0x5a. The beach's first pool row
-(echinoid, 81 HP) dies to a single fitted swing, so the kill path here rides
-the first hit instead of the three-swing tutorial pacing.
+the kill pays the row's experience as S2C 0x5a. Lab pacing (10 Des 2026)
+caps each landed hit at a third of the pool, so even the beach's weakest
+row (echinoid, 81 HP) takes three swings and gets to counter before it
+dies; rolls under the cap (stronger rows) keep the fitted numbers.
 """
 
 from pathlib import Path
@@ -91,28 +92,41 @@ class ZoneCombatTest(unittest.TestCase):
         self.addCleanup(combat.close)
         return combat, mobs
 
-    def test_the_first_fitted_swing_kills_a_weak_pool_member(self):
+    def test_a_weak_pool_member_takes_three_capped_swings(self):
         combat, mobs = self.make_combat(rng=random.Random(0))
         monster = mobs[lab.ZONE_MOB_ID_BASE]
         self.assertEqual(monster["max_hp"], 81)
         self.assertEqual(monster["def"], 13)
         # Random(0).randrange(17) rolls 12 first -> attack 201 ->
-        # floor(201 - 6.5) = 194, clipped to the remaining pool of 81, and a
-        # hit equal to the pool kills.
+        # floor(201 - 6.5) = 194 fitted, but the lab cap (a third of 81)
+        # holds each hit at 27 so the creature survives to counter.
         frame = swing_frame(pack_position(monster["x"], monster["z"] - 100, 1000),
                             target=monster["id"])
+        combat.answer(frame)
+        self.assertEqual(monster["hp"], 81 - 27)
+        hits = [request for request in self.worker.requests if request["kind"] == "damage"]
+        self.assertEqual([hit["damage"] for hit in hits if hit["attackerId"] == 1],
+                         [27])
+        self.assertEqual([hit["flags"] for hit in hits if hit["attackerId"] == 1], [0])
+        self.assertEqual({hit["targetId"] for hit in hits if hit["attackerId"] == 1},
+                         {monster["id"]})
+        # The surviving creature bites back once.
+        self.assertEqual([hit["damage"] for hit in hits
+                          if hit["attackerId"] == monster["id"]],
+                         [lab.ZONE_COUNTER_DAMAGE])
+        combat.answer(frame)
         combat.answer(frame)
         self.assertEqual(monster["hp"], 0)
         hits = [request for request in self.worker.requests if request["kind"] == "damage"]
         self.assertEqual([hit["damage"] for hit in hits if hit["attackerId"] == 1],
-                         [81])
-        self.assertEqual([hit["flags"] for hit in hits if hit["attackerId"] == 1], [1])
-        self.assertEqual({hit["targetId"] for hit in hits if hit["attackerId"] == 1},
-                         {monster["id"]})
+                         [27, 27, 27])
+        self.assertEqual([hit["flags"] for hit in hits if hit["attackerId"] == 1],
+                         [0, 0, 1])
         rewards = [request for request in self.worker.requests if request["kind"] == "exp"]
         self.assertEqual(rewards, [{"kind": "exp", "total": monster["exp"]}])
         self.assertEqual([event["kind"] for event in self.events],
-                         ["zone_attack", "zone_reward"])
+                         ["zone_attack", "zone_counter", "zone_attack",
+                          "zone_attack", "zone_reward"])
 
     def test_a_swing_bites_the_fitted_amount_off_a_stronger_row(self):
         # A row the fitted swing cannot one-shot: the beach Kador (hp 582,
@@ -142,7 +156,9 @@ class ZoneCombatTest(unittest.TestCase):
         monster = mobs[lab.ZONE_MOB_ID_BASE]
         frame = swing_frame(pack_position(monster["x"], monster["z"] - 100, 1000),
                             target=monster["id"])
-        combat.answer(frame)
+        # Lab pacing cap: the echinoid takes three capped swings to die.
+        for _ in range(3):
+            combat.answer(frame)
         levelups = [request for request in self.worker.requests
                     if request["kind"] == "levelup"]
         self.assertEqual(len(levelups), 1)
@@ -156,8 +172,10 @@ class ZoneCombatTest(unittest.TestCase):
         combat.attach_progression(1, 0, on_level_up=lambda level, exp: 7,
                                   thresholds=[0, 1, 10 ** 9])
         monster = mobs[lab.ZONE_MOB_ID_BASE]
-        combat.answer(swing_frame(pack_position(monster["x"], monster["z"] - 100, 1000),
-                                  target=monster["id"]))
+        frame = swing_frame(pack_position(monster["x"], monster["z"] - 100, 1000),
+                            target=monster["id"])
+        for _ in range(3):  # capped pacing: three swings to kill
+            combat.answer(frame)
         self.assertEqual([request for request in self.worker.requests
                           if request["kind"] == "sp"],
                          [{"kind": "sp", "sp": 7}])
@@ -257,11 +275,12 @@ class ZoneCombatTest(unittest.TestCase):
         monster = mobs[lab.ZONE_MOB_ID_BASE]
         replies = combat.answer(swing_frame(
             pack_position(monster["x"] + 60, monster["z"] + 80, 1000)))
-        # The fitted swing one-shots the echinoid, so the reply pair is the
-        # killing hit plus the experience reward, and no counter carries.
+        # Lab pacing cap: the first swing lands for a third of the pool and
+        # the surviving echinoid counters, so the reply pair is the capped
+        # hit plus the counter bite, with no experience yet.
         self.assertEqual(replies, [("zone:damage:1->%d" % monster["id"], b"wire"),
-                                   ("zone:exp:%d" % monster["exp"], b"wire")])
-        self.assertEqual(monster["hp"], 0)
+                                   ("zone:damage:%d->1" % monster["id"], b"wire")])
+        self.assertEqual(monster["hp"], 81 - 27)
 
     def test_a_swing_nothing_can_reach_sends_no_frame(self):
         combat, mobs = self.make_combat()
@@ -271,6 +290,37 @@ class ZoneCombatTest(unittest.TestCase):
         self.assertEqual(replies, [])
         self.assertEqual(self.worker.requests, [])
         self.assertEqual(self.events[-1]["reason"], "no creature in reach")
+
+    def test_a_targeted_swing_outside_melee_envelope_does_not_connect(self):
+        # Run 100323 geometry audit: hits landed from 632-952 units because
+        # range was measured to the static spiral spawn point. The server
+        # now bounds a named target by its logical position.
+        combat, mobs = self.make_combat(rng=random.Random(0))
+        monster = mobs[lab.ZONE_MOB_ID_BASE]
+        monster["rx"] = monster["x"] + 900.0  # wandered off its spawn point
+        frame = swing_frame(pack_position(monster["x"], monster["z"] - 100, 1000),
+                            target=monster["id"])
+        combat.answer(frame)
+        self.assertEqual(monster["hp"], monster["max_hp"])
+        self.assertEqual([request for request in self.worker.requests
+                          if request["kind"] == "damage"], [])
+        self.assertEqual(self.events[-1]["reason"], "target out of reach")
+
+    def test_the_counter_bite_waits_for_bite_reach(self):
+        # Inside the 400-unit hit envelope but outside bite reach
+        # (echinoid range 70 + 150 allowance = 220): the hit lands and
+        # aggros, but the counter bite itself does not connect from 300.
+        combat, mobs = self.make_combat(rng=random.Random(0))
+        monster = mobs[lab.ZONE_MOB_ID_BASE]
+        monster["rx"] = monster["x"] + 300.0
+        combat.answer(swing_frame(pack_position(monster["x"], monster["z"], 1000),
+                                  target=monster["id"]))
+        self.assertEqual(monster["hp"], monster["max_hp"] - 27)
+        self.assertTrue(monster["aggro"])
+        self.assertEqual([request for request in self.worker.requests
+                          if request["kind"] == "damage"
+                          and request["attackerId"] == monster["id"]], [])
+        self.assertIn("zone_counter_skipped", [event["kind"] for event in self.events])
 
     def test_a_swing_at_a_non_monster_is_only_recorded(self):
         combat, mobs = self.make_combat()
@@ -313,6 +363,63 @@ class OpenZoneCombatTest(unittest.TestCase):
                                                Path(directory.name), events,
                                                threading.Lock()))
         self.assertEqual(events, [])
+
+    def test_a_town_fixture_arms_a_placeholder_that_rearms_on_warp(self):
+        # A monster-less startup map (Pirke, 97) arms an inert placeholder;
+        # when map_state moves to a monster zone the same driver swaps in
+        # that zone's table instead of staying absent for the session.
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        events = []
+        import threading
+        worker = StubWorker()
+        map_state = {"map_id": 97}
+        combat = lab.open_zone_combat(self.make_fixture(97), worker,
+                                      Path(directory.name), events,
+                                      threading.Lock(), map_state=map_state)
+        self.addCleanup(combat.close)
+        self.assertEqual(combat.mobs, {})
+        frame = swing_frame(pack_position(5000, 4900, 1000), target=2100)
+        self.assertEqual(combat.answer(frame), [])
+        self.assertEqual(worker.requests, [])
+        map_state["map_id"] = 4  # warp/resume into Chico Beach 03
+        combat.answer({})
+        self.assertEqual(combat.scene, "chico-beach03")
+        self.assertGreater(len(combat.mobs), 100)
+        self.assertIn("zone_combat_rearm", [event["kind"] for event in events])
+        # Back into the tutorial map the table clears (tutorial owns 36).
+        map_state["map_id"] = 36
+        combat.answer({})
+        self.assertEqual(combat.mobs, {})
+
+    def test_the_respawn_point_follows_the_rearmed_scene(self):
+        # Run 100323: startup fixture Pirke armed respawn_scene=pirke; the
+        # character resumed at the beach and died there, so the townstone
+        # answer re-entered Pirke and the disconnect snapshot overwrote
+        # the saved beach point. After the re-arm to the beach, respawn
+        # must enter the beach scene and stamp map 4 back into map_state.
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        events = []
+        import threading
+        worker = StubWorker()
+        map_state = {"map_id": 97}
+        combat = lab.open_zone_combat(self.make_fixture(97), worker,
+                                      Path(directory.name), events,
+                                      threading.Lock(), map_state=map_state,
+                                      respawn_scene="pirke",
+                                      entry_state=lambda: {})
+        self.addCleanup(combat.close)
+        map_state["map_id"] = 4
+        combat.answer({})
+        self.assertEqual(combat.respawn_scene, "chico-beach03")
+        combat._respawn()
+        entries = [request for request in worker.requests
+                   if request["kind"] == "entry"]
+        self.assertEqual(entries[-1]["scene"], "chico-beach03")
+        self.assertEqual(map_state["map_id"], 4)
+        self.assertEqual(events[-1]["kind"], "zone_respawn")
+        self.assertEqual(events[-1]["scene"], "chico-beach03")
 
 
 class ZoneRoamTest(unittest.TestCase):
@@ -361,7 +468,9 @@ class ZoneRoamTest(unittest.TestCase):
         mob = self.make_mob(home_x=5600, home_z=5000)
         combat = self.make_combat(mob)
         combat._roam_armed = True  # skip entry-grace re-stagger
-        combat._player_xz = (5000.0, 5000.0)
+        # 600 north: inside the stream range but outside the lab defense
+        # sight (400), so the Defense mob wanders instead of aggroing.
+        combat._player_xz = (5000.0, 5600.0)
         mob["next_wander"] = 99.0
         pairs = combat._roam_tick()
         self.assertEqual(len(pairs), 1)
@@ -424,6 +533,7 @@ class ZoneRoamTest(unittest.TestCase):
                               if r["kind"] == "damage" and r["attackerId"] == 2100]), 2)
 
     def test_defense_ai_holds_until_it_takes_a_hit(self):
+        # Outside the lab defense sight (400), a Defense mob still holds.
         mob = self.make_mob(ai="AI_MON_Defense1")
         mob["next_wander"] = 10 ** 9
         combat = self.make_combat(mob)
@@ -440,6 +550,37 @@ class ZoneRoamTest(unittest.TestCase):
         self.now = 101.0
         combat._roam_tick()
         self.assertEqual(len(self.roam_frames()), 1)
+
+    def test_defense_ai_aggros_inside_the_short_lab_sight(self):
+        # Lab deviation (10 Des): beach pools are all Defense AI, so a
+        # Defense mob aggros inside 400 units instead of never.
+        mob = self.make_mob(ai="AI_MON_Defense1")
+        mob["next_wander"] = 10 ** 9
+        combat = self.make_combat(mob)
+        combat._player_xz = (5300.0, 5000.0)
+        combat._roam_tick()
+        self.assertTrue(mob["aggro"])
+        self.assertIn("zone_roam_aggro", [e["kind"] for e in self.events])
+        self.assertEqual(len(self.roam_frames()), 1)
+
+    def test_wander_leg_from_home_reaches_a_ring_point_in_the_pool(self):
+        # At home the next leg goes to a ring point at radius*0.75 (900
+        # cap), not back to the <=240-unit spiral spawn point.
+        mob = self.make_mob()
+        combat = self.make_combat(mob)
+        combat._roam_armed = True
+        combat._player_xz = (5000.0, 5900.0)  # in stream range, no aggro
+        mob["next_wander"] = 99.0
+        combat._roam_tick()
+        self.assertEqual(mob["wander_steps"], 1)
+        self.now = 110.0
+        combat._roam_tick()
+        frames = self.roam_frames()
+        self.assertEqual(frames[-1]["proto"], 0x46)
+        from labserver.proto import unpack_position
+        x, z, _y, _h = unpack_position(
+            bytes.fromhex(frames[-1]["body_hex"])[2:10].hex())
+        self.assertAlmostEqual(math.hypot(x - 5000, z - 5000), 900.0, delta=2)
 
     def test_far_mobs_are_not_streamed(self):
         # AOI cap: a mob far from the player gets no position steps and

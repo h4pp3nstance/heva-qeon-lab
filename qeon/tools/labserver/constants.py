@@ -573,6 +573,16 @@ ZONE_ROAM_ENTER_GRACE_SECONDS = 5.0
 ZONE_ROAM_MAX_LEGS_PER_TICK = 1
 ZONE_ROAM_CHASE_CORRECT_SECONDS = 0.45
 ZONE_ROAM_SIGHT_UNITS = 1000.0
+# Lab deviation (10 Des 2026, user decision): Defense-AI creatures aggro at
+# this short sight instead of never. Retail Defense ids are 비선공
+# (list_newai.xtb) and beach pools are all Defense, so without this no zone
+# mob ever visibly fights the player first. 400 units = 4 m: contact range,
+# well inside the hostile sight above.
+ZONE_ROAM_DEFENSE_SIGHT_UNITS = 400.0
+# Wander legs go to a ring point inside the pool (radius * 0.75, capped
+# here) instead of the old home<->spiral ping-pong (<=240 units), which
+# read as standing still in manual sessions.
+ZONE_ROAM_WANDER_MAX_UNITS = 900.0
 ZONE_ROAM_LEASH_UNITS = 2500.0
 ZONE_ROAM_ATTACK_COOLDOWN_SECONDS = 2.0
 ZONE_ROAM_IDLE_MIN_SECONDS = 1.0
