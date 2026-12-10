@@ -23,6 +23,7 @@ account.txt
 servers.txt
 
 # Local research artifacts (not part of the public tree)
+/var/
 captures/
 extracted/
 re-v483/
