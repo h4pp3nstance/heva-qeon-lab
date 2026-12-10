@@ -1862,6 +1862,25 @@ class QashShop:
                                   "frames": [{"proto": 0x01, "body_hex": body.hex()}]})
         return reply["wire"]
 
+    def credit_gold(self, amount: int) -> int:
+        """Add gold keeping the ledger invariant; returns the new balance.
+
+        Single writer for the gold+money_ledger pair (Fase 5a): quest
+        rewards credit through here instead of assigning both fields.
+        """
+        value = min(int(getattr(self, "money_ledger", self.gold)) + int(amount),
+                    LAB_MAX_GOLD)
+        self.gold = value
+        self.money_ledger = value
+        return value
+
+    def debit_gold(self, amount: int) -> int:
+        """Subtract gold keeping the ledger invariant; returns new balance."""
+        value = max(int(getattr(self, "money_ledger", self.gold)) - int(amount), 0)
+        self.gold = value
+        self.money_ledger = value
+        return value
+
     def set_gold(self, value: int) -> bytes | None:
         """Set the gold wallet and push the 28-byte 0x51 money sync (GM ``!gold``)."""
         value = max(0, min(int(value), LAB_MAX_GOLD))

@@ -329,10 +329,11 @@ class Persistence:
         """
         sp_gain = self._level_sp(level)
         with self.lock:
-            if self.characters:
-                # BUG preserved until Fase 5a (decision 2026-12-10 #9):
-                # level lands on characters[0], not the selected one.
-                self.characters[0]["level"] = int(level)
+            # Fase 5a fix (decision 2026-12-10 #9): the level belongs
+            # to the selected character, not always characters[0].
+            character = self.selected_character()
+            if character is not None:
+                character["level"] = int(level)
             snapshot = WorldSnapshot.from_dict(self.world) or WorldSnapshot()
             snapshot.set(exp=int(exp))
             if sp_gain:
@@ -1042,7 +1043,11 @@ class Persistence:
             self._save_locked()
         fee = LEARN_FEE_FACTOR * level * level
         if self.shop is not None:
-            self.shop.gold = max(self.shop.gold - fee, 0)
+            debit = getattr(self.shop, "debit_gold", None)
+            if callable(debit):
+                debit(fee)
+            else:  # shop stubs in tests may only carry a raw gold field
+                self.shop.gold = max(self.shop.gold - fee, 0)
         reply = self.build_reply({"kind": "learn-skill", "level": level,
                                   "row": row, "sp": sp - cost, "fee": fee})
         self.log_event({"kind": "persist_learn", "row": row, "level": level,

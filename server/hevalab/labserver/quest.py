@@ -35,7 +35,7 @@ import struct
 from pathlib import Path
 from typing import Callable
 
-from .combat import LEVELUP_TAIL, load_level_thresholds
+from .progression import LEVELUP_TAIL, load_level_thresholds, step_level
 from .constants import (LAB_MAX_GOLD, LAB_PLAYER_WORLD_ID, TABLES,
                         USE_CONTAINER_CASH)
 from .fixture_data import entry_spawn
@@ -547,11 +547,9 @@ class QuestHandler:
             return replies
         thresholds = self._thresholds_now()
         leveled = False
-        while (self.level + 1 < len(thresholds)
-               and thresholds[self.level] > 0
-               and self.exp_level >= thresholds[self.level]):
-            self.exp_level -= thresholds[self.level]
-            self.level += 1
+        while (stepped := step_level(self.level, self.exp_level, thresholds,
+                                     positive_only=True)) is not None:
+            self.level, self.exp_level = stepped
             leveled = True
             try:
                 frame = self.worker.build({
@@ -584,10 +582,14 @@ class QuestHandler:
             self.record({"kind": "quest_gold_skipped", "quest": quest["id"],
                          "money": money, "reason": "no shop"})
             return []
-        ledger = min(int(getattr(self.shop, "money_ledger", self.shop.gold)) + money,
-                     LAB_MAX_GOLD)
-        self.shop.money_ledger = ledger
-        self.shop.gold = ledger
+        credit = getattr(self.shop, "credit_gold", None)
+        if callable(credit):
+            ledger = credit(money)
+        else:  # shop stubs in tests may only carry raw fields
+            ledger = min(int(getattr(self.shop, "money_ledger", self.shop.gold)) + money,
+                         LAB_MAX_GOLD)
+            self.shop.money_ledger = ledger
+            self.shop.gold = ledger
         body = bytes.fromhex("00010a00") + struct.pack("<I", ledger) + bytes(20)
         reply = self._encode([(MONEY_SYNC_OPCODE, body)], f"quest:gold:{ledger}")
         self.record({"kind": "quest_gold", "quest": quest["id"], "money": money,

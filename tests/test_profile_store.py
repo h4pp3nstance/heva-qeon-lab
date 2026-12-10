@@ -77,6 +77,20 @@ class PersistenceSeamTest(unittest.TestCase):
             self.assertIsNotNone(snap)
             self.assertEqual(snap.present, frozenset({"exp"}))
 
+    def test_record_level_up_writes_selected_character_not_first(self):
+        # Fase 5a fix (decision 2026-12-10 #9): level lands on the
+        # selected character, not always characters[0].
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "state.json"
+            JsonProfileStore(path).save({"version": 3, "characters": [
+                _character(None), {**_character(None), "id": 8, "name": "Dua"}]})
+            persistence = Persistence(path, lambda options: {"wire": b""},
+                                      lambda event: None)
+            persistence._selected_id = 8
+            persistence.record_level_up(9, 100)
+            self.assertEqual(persistence.characters[0]["level"], 3)
+            self.assertEqual(persistence.characters[1]["level"], 9)
+
     def test_record_quests_preserves_existing_partial_fields(self):
         with tempfile.TemporaryDirectory() as td:
             persistence, _ = _persistence(Path(td))

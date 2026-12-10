@@ -32,11 +32,11 @@ from .constants import (
 from .common.catalog_files import get_file_catalog
 from .common.xtb import get_xtb_store
 from .fixture_data import entry_spawn, load_quick_slots, skill_for_slot
+from .progression import LEVELUP_TAIL, load_level_thresholds, step_level  # noqa: F401  (re-exported for compatibility)
 from .formula import attack_total, basic_attack_damage
 from .proto import (attack_damage, pack_position, parse_position_frame,
                     parse_skill_cast, unpack_position)
 from .session import log
-from .tables import read_xtb
 
 
 RESPAWN_REQUEST_OPCODE = 0x3B
@@ -823,28 +823,6 @@ class SkillResponder:
 # "0a0000000000000a00". Its meaning (SP/stat points) is not proven, and the
 # Qeon image dump is not present in this checkout to disassemble handler
 # 0x4e1722, so the lab sends zeros and records only level/exp it knows.
-LEVELUP_TAIL = bytes(9)
-
-
-def load_level_thresholds(path: Path = TABLES / "list_level.xtb") -> list[int]:
-    """EXP needed from level N to N+1 (list_level.xtb column 요구경험치).
-
-    Row N describes the N -> N+1 transition; rows 1..29 sum to 8.868.730,
-    exactly the L1->30 total in LEVELING-30.md. Row 0 is empty and stays 0.
-    """
-    if Path(path).parent == TABLES:
-        rows = get_xtb_store(TABLES).rows(Path(path).name)
-    else:
-        rows = read_xtb(path)["rows"]
-    thresholds = []
-    for row in rows:
-        try:
-            thresholds.append(int(row[0]))
-        except (ValueError, IndexError):
-            thresholds.append(0)
-    return thresholds
-
-
 def scene_name_for_map(map_id: int, scenes_path: Path = ZONE_SCENES) -> str | None:
     """Lab scene name for a map id, or None when the map has no scene."""
     return get_file_catalog().scene_for_map(map_id, scenes_path)
@@ -1598,10 +1576,9 @@ class ZoneCombat(PositionSamples):
     def _maybe_level_up(self) -> None:
         progression = self.progression
         thresholds = progression["thresholds"]
-        while (progression["level"] + 1 < len(thresholds)
-               and progression["exp"] >= thresholds[progression["level"]]):
-            progression["exp"] -= thresholds[progression["level"]]
-            progression["level"] += 1
+        while (stepped := step_level(progression["level"], progression["exp"],
+                                     thresholds)) is not None:
+            progression["level"], progression["exp"] = stepped
             try:
                 reply = self.worker.build({
                     "kind": "levelup", "characterId": LAB_PLAYER_WORLD_ID,
