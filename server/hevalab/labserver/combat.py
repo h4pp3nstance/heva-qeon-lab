@@ -12,13 +12,13 @@ from pathlib import Path
 
 from .constants import (
     LAB_PLAYER_WORLD_ID, POSITION_RETRY_DELAY,
-    POSITION_RETRY_LIMIT, POSITION_SAMPLE_WINDOW, QUICK_SLOTS_PATH,
+    POSITION_RETRY_LIMIT, QUICK_SLOTS_PATH,
     SKILL_CAST_END_DELAY, SKILL_CAST_OPCODE, SKILL_TARGET_CAST_OPCODE,
     SKILL_TICK_DELAY, TABLES,
     TUTORIAL_ATTACK_RANGE_UNITS, TUTORIAL_COUNTER_FLOOR, TUTORIAL_LAB_PLAYER_HP,
     TUTORIAL_MAP_ID, TUTORIAL_NPC_STATS, TUTORIAL_SWING_LEGACY_OPCODE,
     TUTORIAL_SWING_OPCODE, TUTORIAL_TARGET_OPCODE, TUTORIAL_TARGET_OFFSET,
-    ZONE_ATTACK_MAX_EXCLUSIVE, ZONE_ATTACK_MIN, ZONE_COMBAT_RANGE_UNITS,
+    ZONE_COMBAT_RANGE_UNITS,
     ZONE_COUNTER_DAMAGE, ZONE_MOB_ID_BASE,
     ZONE_ROAM_ATTACK_COOLDOWN_SECONDS, ZONE_ROAM_BODY_ALLOWANCE_UNITS,
     ZONE_ROAM_IDLE_MAX_SECONDS,
@@ -31,10 +31,12 @@ from .constants import (
 )
 from .common.catalog_files import get_file_catalog
 from .common.xtb import get_xtb_store
+from .damage import damage_roll, zone_damage_roll  # noqa: F401  (re-exported)
 from .fixture_data import entry_spawn, load_quick_slots, skill_for_slot
+from .mob import advance_toward, counter_pacing as _shared_counter_pacing
+from .position import PositionSamples  # noqa: F401  (re-exported)
 from .progression import LEVELUP_TAIL, load_level_thresholds, step_level  # noqa: F401  (re-exported for compatibility)
-from .formula import attack_total, basic_attack_damage
-from .proto import (attack_damage, pack_position, parse_position_frame,
+from .proto import (pack_position, parse_position_frame,
                     parse_skill_cast, unpack_position)
 from .session import log
 
@@ -155,78 +157,6 @@ def load_zone_mobs(scene: dict, catalog_dir: Path, stats: dict) -> dict[int, dic
             "ai": str(entry.get("ai") or ""),
             "job": entry.get("job", 0)}
     return mobs
-
-
-class PositionSamples:
-    """The trailing position-report window the skill tick interpolates against.
-
-    Shared by TutorialTriggers and ZoneCombat: both drivers track where the
-    player last reported standing (POSITION_SAMPLE_WINDOW seconds) and hand
-    the samples to SkillResponder's second-tick interpolation. Requires
-    ``self.clock`` and ``self.position_samples`` on the mixing-in class.
-    """
-
-    def _sample_position(self, packed: str) -> None:
-        """Keep the last POSITION_SAMPLE_WINDOW seconds of position reports."""
-        decoded = unpack_position(packed)
-        if decoded is None:
-            return
-        now = self.clock()
-        self.position_samples.append((now, decoded[0], decoded[1]))
-        cutoff = now - POSITION_SAMPLE_WINDOW
-        if self.position_samples[0][0] < cutoff:
-            self.position_samples = [sample for sample in self.position_samples
-                                     if sample[0] >= cutoff]
-
-    def _skill_position(self) -> list[tuple[float, float, float]]:
-        """Timestamped position reports for the skill tick interpolation."""
-        return self.position_samples
-
-
-def damage_roll(monster: dict) -> tuple[int, bool]:
-    """The one hit a driver takes off a creature, shared by tutorial and zone.
-
-    Killing is decided against the remaining pool BEFORE it is written back,
-    so a hit exactly equal to the remaining HP kills. The 0x4e swing frame and
-    the 0x66 skill frame are built from this same roll.
-
-    Tutorial pacing only: a third of the creature's own maximum, so exactly
-    three accepted swings kill it — the live tutorial's GM-controlled swings
-    on the Statue of Despair ran 879+870+79 = 1828. The open world does NOT
-    use this shape; ``ZoneCombat`` rolls the client's own Cal_Damage fit
-    (see ``formula.py``). Note the fitted formula on a level-58 goblin
-    (defence 792) floors at 10% of the roll — around 19 damage — so the
-    open-world shape would need hundreds of tutorial swings.
-    """
-    damage = min(attack_damage(monster["max_hp"]), monster["hp"])
-    killing = damage >= monster["hp"]
-    monster["hp"] -= damage
-    return damage, killing
-
-
-def zone_damage_roll(monster: dict, rng, max_damage: int | None = None) -> tuple[int, bool]:
-    """The one zone hit, from the client's own Cal_Damage (see formula.py).
-
-    Rolls the fitted attacker power (ZONE_ATTACK_MIN..MAX), subtracts half the
-    creature's physical defence (heva_npc.xtb column 18), applies the 10%
-    floor, and clamps to the remaining pool so a hit exactly equal to it
-    still kills — the same bookkeeping ``damage_roll`` does. ``rng`` is the
-    driver's injected Random, so replays stay deterministic like shop.rng.
-
-    ``max_damage`` is the lab pacing cap ZoneCombat passes (a third of the
-    pool): the fitted roll against the beach's weakest rows (echinoid
-    81 HP vs a 189+ attack span) otherwise one-shots every first hit, so no
-    creature ever survives to chase or counter in a manual session. Strong
-    rows whose fitted roll sits under the cap are unchanged.
-    """
-    atk = attack_total(rng, ZONE_ATTACK_MIN, ZONE_ATTACK_MAX_EXCLUSIVE)
-    damage = basic_attack_damage(atk, monster.get("def") or 0)
-    if max_damage is not None:
-        damage = min(damage, max_damage)
-    damage = min(damage, monster["hp"])
-    killing = damage >= monster["hp"]
-    monster["hp"] -= damage
-    return damage, killing
 
 
 class SkillResponder:
@@ -1242,14 +1172,16 @@ class ZoneCombat(PositionSamples):
         old fixed 8/24 point bites are invisible on the client's bar. The
         counter now takes a tenth of the pool (and the floor a third), which
         keeps the bar moving and leaves room for a potion to matter.
+        Arithmetic lives in mob.counter_pacing (Fase 5b); the scripted
+        whole-pool probe (counter_damage) is preserved verbatim.
         """
         max_hp = int(self.vitals.get("max_hp", 0) or 0)
-        if self.counter_damage:
-            # Scripted death probe: one bite takes the whole pool.
-            return int(self.counter_damage), 0
-        if max_hp <= TUTORIAL_LAB_PLAYER_HP:
-            return fallback_damage, TUTORIAL_COUNTER_FLOOR
-        return max(1, max_hp // 10), max(1, max_hp // 3)
+        return _shared_counter_pacing(
+            max_hp, fallback_damage,
+            lab_threshold_hp=TUTORIAL_LAB_PLAYER_HP,
+            floor_value=TUTORIAL_COUNTER_FLOOR,
+            damage_divisor=10,
+            scripted_damage=self.counter_damage or None)
 
     # -- roaming tick (NATIVE-ROAMING.md) --
     @staticmethod
@@ -1275,20 +1207,11 @@ class ZoneCombat(PositionSamples):
         last = mob.setdefault("roam_last_tick", now)
         mob["roam_last_tick"] = now
         dt = max(0.0, now - last)
-        dx, dz = tx - mob["rx"], tz - mob["rz"]
-        dist = math.hypot(dx, dz)
-        if dist <= 0:
+        if math.hypot(tx - mob["rx"], tz - mob["rz"]) <= 0:
             return mob["rx"], mob["rz"], True
-        step = speed * dt
-        if step >= dist:
-            mob["rx"], mob["rz"] = float(tx), float(tz)
-            arrived = True
-        elif step > 0:
-            mob["rx"] += dx / dist * step
-            mob["rz"] += dz / dist * step
-            arrived = False
-        else:
-            arrived = False
+        arrived_x, arrived_z, arrived = advance_toward(
+            mob["rx"], mob["rz"], tx, tz, speed, dt)
+        mob["rx"], mob["rz"] = arrived_x, arrived_z
         # Mirror the logical position into x/z (the tutorial driver does
         # the same): swing fallback and skill targeting measure distance
         # to x/z, so a mob that wandered/chased away from its spiral

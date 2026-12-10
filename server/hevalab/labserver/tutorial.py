@@ -8,7 +8,10 @@ import threading
 import time
 from pathlib import Path
 
-from .combat import PositionSamples, SkillResponder, damage_roll
+from .combat import SkillResponder
+from .damage import damage_roll
+from .mob import advance_toward, counter_pacing as _shared_counter_pacing
+from .position import PositionSamples
 from .constants import (
     EVENT_PARENT, GROUND_ITEM_OWNER_ID, LAB_PLAYER_WORLD_ID, SKILL_CAST_OPCODE,
     SKILL_TARGET_CAST_OPCODE,
@@ -1088,11 +1091,14 @@ class TutorialTriggers(PositionSamples):
         (statues: 32), i.e. ~0.6% of the pool — the previous tenth-of-pool
         pacing (986) both looked wrong and hit the survival floor after
         a few bites, so creatures appeared to stop attacking entirely.
+        Arithmetic lives in mob.counter_pacing (Fase 5b).
         """
         max_hp = int(self.vitals.get("max_hp", 0) or 0)
-        if max_hp <= TUTORIAL_LAB_PLAYER_HP:
-            return fallback_damage, TUTORIAL_COUNTER_FLOOR
-        return max(1, max_hp * 59 // 9869), max(1, max_hp // 3)
+        return _shared_counter_pacing(
+            max_hp, fallback_damage,
+            lab_threshold_hp=TUTORIAL_LAB_PLAYER_HP,
+            floor_value=TUTORIAL_COUNTER_FLOOR,
+            damage_per_9869=59)
 
     def _damage(self, attacker_id: int, target_id: int | None, damage: int,
                 flags: int = 0) -> bool:
@@ -1171,14 +1177,11 @@ class TutorialTriggers(PositionSamples):
         last = monster.setdefault("roam_last_tick", now)
         monster["roam_last_tick"] = now
         dt = max(0.0, now - last)
-        dx, dz = tx - monster["roam_x"], tz - monster["roam_z"]
-        dist = math.hypot(dx, dz)
-        if dist > 0 and speed > 0 and dt > 0:
-            move = min(speed * dt, dist)
-            monster["roam_x"] += dx / dist * move
-            monster["roam_z"] += dz / dist * move
-        monster["x"], monster["z"] = monster["roam_x"], monster["roam_z"]
-        return monster["roam_x"], monster["roam_z"]
+        nx, nz, _arrived = advance_toward(
+            monster["roam_x"], monster["roam_z"], tx, tz, speed, dt)
+        monster["roam_x"], monster["roam_z"] = nx, nz
+        monster["x"], monster["z"] = nx, nz
+        return nx, nz
 
     def _roam_send(self, monster: dict, x: float, z: float, heading: int,
                    wires: list) -> bool:
