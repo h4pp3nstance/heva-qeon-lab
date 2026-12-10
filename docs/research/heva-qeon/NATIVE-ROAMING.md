@@ -135,7 +135,7 @@ Beach03: 1200 unit) — rumah/leash alami untuk wander. NPC ramah dari
 
 ## 5. Kenapa lab diam (sebab di server lab, bukan client)
 
-`ZoneCombat` (`qeon/tools/labserver/combat.py`) sebelum perubahan ini:
+`ZoneCombat` (`server/hevalab/labserver/combat.py`) sebelum perubahan ini:
 
 - `answer()` hanya bereaksi ke frame C2S (swing/skill/target/respawn);
   tidak ada timer, tidak ada status wander/aggro per mob.
@@ -147,11 +147,11 @@ Beach03: 1200 unit) — rumah/leash alami untuk wander. NPC ramah dari
 
 ## 6. Implementasi lab (9 Des 2026)
 
-- `qeon/tools/labserver/constants.py`: konstanta tick roaming
+- `server/hevalab/labserver/constants.py`: konstanta tick roaming
   (`ZONE_ROAM_*`). Sight 1000 (10 m) dan leash 2500 adalah pilihan lab
   mengikuti pola `N_AI_GUARD01` di atas; angka `.aip` asli tidak tersedia.
-- `qeon/tools/labserver/proto.py`: `pack_position` pasangan `unpack_position`.
-- `qeon/tools/npc_stats.ts` + `qeon/catalog/npc-stats.json`: kolom baru
+- `server/hevalab/labserver/proto.py`: `pack_position` pasangan `unpack_position`.
+- `tools/catalog-gen/npc_stats.ts` + `data/catalog/npc-stats.json`: kolom baru
   c25/c26/c27/c28/c37/c46 per baris.
 - `load_zone_mobs`: pusat pool (`home_x/home_z`), `radius`, `y`, `range`,
   `walk`, `run`, `ai`, `job` pada dict mob.
@@ -173,7 +173,7 @@ Beach03: 1200 unit) — rumah/leash alami untuk wander. NPC ramah dari
   - leash: lewat 2500 unit dari pusat pool, aggro gugur dan mob berjalan
     pulang (satu leg `0x47` ke pusat);
   - pemain mati / tidak ada laporan posisi: aggro gugur, wander lanjut.
-- Test: `ZoneRoamTest` di `qeon/tests/test_zone_combat.py` (5 test);
+- Test: `ZoneRoamTest` di `tests/test_zone_combat.py` (5 test);
   suite zone combat 22/22, clone+zone 43/43, ruff bersih atas file berubah.
 
 Tick yang sama berjalan di `TutorialTriggers` untuk map 36 (diperbaiki

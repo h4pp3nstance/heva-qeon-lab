@@ -147,9 +147,9 @@ tidak diganti oleh handler acknowledgment ini.
 - Penolakan legacy `deobfuscateClientPacket()` bukan bukti seed berubah:
   `xorByte` tetap 0 untuk `logicalBytes=6` karena loop body tidak berjalan,
   sehingga CRC header-only tidak diterapkan dengan benar.
-- Sesi utama melaporkan perbaikan **wrapper** `qeon/tools/wire_codec.cjs`
+- Sesi utama melaporkan perbaikan **wrapper** `server/hevalab/common/wire_codec.cjs`
   untuk CRC bodyless, bukan perubahan library existing
-  `src/network/packetUtils.ts`; `DecodedPeer` di `qeon/tools/codec_peer.py`
+  `src/network/packetUtils.ts`; `DecodedPeer` di `server/hevalab/labserver/common/codec_peer.py`
   memakai step `request_packet_index=1` sesuai reset ini.
 
 **Pembaruan pengamatan:** `boot-primary-characters-07` berhasil menjalankan

@@ -28,7 +28,7 @@ Ada dua build yang tidak saling menggantikan:
 
 | Build | Executable | Sumber alamat | Dipakai untuk |
 |---|---|---|---|
-| Qeon | `HevaID.exe` / `Hevaid-Dual.exe` | `NATIVE-*.md`, `qeon/tools/image_query.py` | Target restorasi |
+| Qeon | `HevaID.exe` / `Hevaid-Dual.exe` | `NATIVE-*.md`, `tools/research/image_query.py` | Target restorasi |
 | pembanding | `HevaID.exe` | `CLIENT-BUILDS.md` | Pembanding alamat dan layout objek |
 
 Offset Qeon tidak berlaku di pembanding, dan sebaliknya. Kesalahan mencampur
@@ -60,15 +60,15 @@ Aturan penting:
 Pemeriksaan tanpa menjalankan game:
 
 ```sh
-python3 -B -m unittest discover -s qeon/tests -v
-ruff check --no-cache qeon/tools qeon/tests
-node -r ts-node/register/transpile-only --test qeon/tests/*.test.cjs
+python3 -B -m unittest discover -s tests -v
+ruff check --no-cache server/hevalab tools/research tools/catalog-gen apps tests
+node -r ts-node/register/transpile-only --test tests/*.test.cjs
 ```
 
 Menjalankan server lab:
 
 ```sh
-python3 -B qeon/tools/interactive_server.py
+python3 -B server/hevalab/interactive_server.py
 ```
 
 Server lab memakai fixture dan tabel yang ikut di repo. Client game, prefix
@@ -111,7 +111,7 @@ repo publik. Path tersebut valid hanya di checkout kerja pemilik proyek:
 | `captures/` | pcap, decode, dan laporan live | besar dan memuat data sesi |
 | `qeon/work/` | ekstraksi tabel dan prefix uji | dihasilkan ulang dari client |
 | `qeon/artifacts/` | dump dan output run | besar dan machine-specific |
-| `qeon/catalog/tables/` | tabel mentah client | konten game pihak ketiga |
+| `data/catalog/tables/` | tabel mentah client | konten game pihak ketiga |
 | `extracted/` | hasil ekstraksi PBZ | konten game pihak ketiga |
 
 Dokumen yang menyebut path di atas tetap menyimpan angka dan kesimpulannya,

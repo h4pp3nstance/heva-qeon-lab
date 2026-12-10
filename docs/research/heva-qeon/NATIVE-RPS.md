@@ -437,7 +437,7 @@ kandidat `frmGamble`/`frmSlotMachine`.)
 ```sh
 # tabel (ANSI) — reader yang sama seperti interactive_server.py
 python3 -B -c '
-import sys; sys.path.insert(0, "qeon/tools")
+import sys; sys.path.insert(0, "server/hevalab")
 from pathlib import Path
 from interactive_server import read_xtb
 t = read_xtb(Path("qeon/work/tables/data/quest_ep2.xtb"))
@@ -476,9 +476,9 @@ python3 -B qeon/work/debug/find_xrefs.py qeon/artifacts/boot-original-04/image.b
   'CSRPSGame' 'frmChallengeReward' 'Server_OP_Challenge'
 
 # ekstrak UI/evt dari arsip client
-python3 -B qeon/tools/assets.py extract qeon/work/client --out qeon/work/rps-extract2 \
+python3 -B server/hevalab/labserver/common/assets.py extract qeon/work/client --out qeon/work/rps-extract2 \
   --match 'script/*frame*.xml' --match 'script/mainframe.xml' --match 'script/mainmenu.xml'
-python3 -B qeon/tools/assets.py extract qeon/work/client --out qeon/work/rps-extract \
+python3 -B server/hevalab/labserver/common/assets.py extract qeon/work/client --out qeon/work/rps-extract \
   --match 'event/event/hq_challenge*.evt' --match 'event/level/lv10/lv004_01_1.evt' \
   --match 'event/level/repeat/rp004_01_1.evt'
 ```
@@ -509,7 +509,7 @@ opcode; `0x63` = invalid) dan jump table `0x4d2166` (dword per indeks) pada
 
 Catatan: `image.bin` adalah dump memori proses (base `0x400000`), bukan PE di
 disk; alamat di dokumen ini = VA dump. Ekstraksi tabel/UI/evt memakai
-`qeon/tools/assets.py` (indeks DB1 client Qeon); arsip mentah dan dump
+`server/hevalab/labserver/common/assets.py` (indeks DB1 client Qeon); arsip mentah dan dump
 merupakan artefak lokal (di-gitignore) dan dapat direproduksi ulang dari arsip
 client di `$CLIENT` atau salinan `qeon/work/client`.
 

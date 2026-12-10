@@ -16,16 +16,16 @@ Semua query memakai tooling resmi (tanpa script ad-hoc):
 
 ```sh
 # UI surat (diextrak dari resource.pbz, indeks utama)
-python3 -B qeon/tools/assets.py extract "qeon/work/client" \
+python3 -B server/hevalab/labserver/common/assets.py extract "qeon/work/client" \
   --match "*communityframe*" --match "*mainframe*" --out $OUT/qeon-mail
 
 # kode native
-python3 -B qeon/tools/image_query.py disasm <VA> <LEN>
-python3 -B qeon/tools/image_query.py refs <VA>
-python3 -B qeon/tools/image_query.py jumptable 0x4e46c8 --count 18 --width 4
+python3 -B tools/research/image_query.py disasm <VA> <LEN>
+python3 -B tools/research/image_query.py refs <VA>
+python3 -B tools/research/image_query.py jumptable 0x4e46c8 --count 18 --width 4
 
 # teks STRID (ID + Korea + Inggris + Jepang + Mandarin + Indonesia)
-node -r ts-node/register/transpile-only qeon/tools/xtb-inspect.ts \
+node -r ts-node/register/transpile-only tools/research/xtb-inspect.ts \
   "qeon/work/tables/localize/indonesia/str_message.xtb"
 ```
 

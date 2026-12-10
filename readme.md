@@ -81,7 +81,7 @@ qeon\work\client\HevaID.exe 127.0.0.1 50000
 Linux, Wine on your display:
 
 ```
-QEON_WINE=/path/to/wine python3 -B qeon/tools/labserver/app.py --executable HevaID.exe
+QEON_WINE=/path/to/wine python3 -B server/hevalab/labserver/app.py --executable HevaID.exe
 ```
 
 </details>
@@ -100,17 +100,17 @@ python3 -m pip install -r requirements-dev.txt
 npm install
 
 # Python tests (pytest uses the Windows shims; unittest also works on Linux)
-python3 -m pytest qeon/tests -q
-# or: python3 -B -m unittest discover -s qeon/tests -v
+python3 -m pytest tests -q
+# or: python3 -B -m unittest discover -s tests -v
 
 # Wire codec tests
 npm run test:qeon
 
 # Lint
-ruff check --no-cache qeon/tools qeon/tests
+ruff check --no-cache server/hevalab tools/research tools/catalog-gen apps tests
 
 # Lab server (needs a local client and extracted tables)
-python3 -B qeon/tools/interactive_server.py
+python3 -B server/hevalab/interactive_server.py
 ```
 
 The lab server needs client data tables extracted from your own copy of the

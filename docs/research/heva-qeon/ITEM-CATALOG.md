@@ -4,7 +4,7 @@ Dokumen ini memetakan apa yang bisa diketahui **tanpa client hidup** tentang
 item Heva Qeon: struktur kolom tabel item, penanda "item cash", selisih jumlah
 baris tabel tipe 4, dan aturan klasifikasi offline. Semua aturan berbasis tabel
 di bawah **sudah diverifikasi** terhadap dump tabel hidup
-(`qeon/catalog/item-catalog.json`, run `item-catalog-01`) setelah dump itu
+(`data/catalog/item-catalog.json`, run `item-catalog-01`) setelah dump itu
 tersedia di paruh akhir pekerjaan. Dibuat 17 Oktober 2026 oleh sesi analisis analisis
 offline (tidak menjalankan client sama sekali); integrasi lab (18 Okt 2026) ada
 di §6.
@@ -13,11 +13,11 @@ Artefak:
 
 | Berkas | Isi |
 |---|---|
-| `qeon/catalog/cash-shop-offline.json` | peta 471 baris `cash_store_id.xtb` → `(id, price, container_guess, rule, confidence)` + bukti + hasil verifikasi per baris |
-| `qeon/catalog/item-tables-offline.json` | skema 6 tabel item, sinyal cash per tabel, hasil sapu 134 tabel |
-| `qeon/tools/item-catalog-offline.ts` | pembuat kedua berkas di atas (`--live <item-catalog.json>` untuk verifikasi) |
-| `qeon/tools/xtb-inspect.ts` | dump header kolom + contoh baris `.xtb` (`--scan` = ringkasan semua tabel) |
-| `qeon/tools/live-table-count.ts` | baca `used(+0x04)`/`count(+0x10)` objek tabel item dari `image.bin` dump lama |
+| `data/catalog/cash-shop-offline.json` | peta 471 baris `cash_store_id.xtb` → `(id, price, container_guess, rule, confidence)` + bukti + hasil verifikasi per baris |
+| `data/catalog/item-tables-offline.json` | skema 6 tabel item, sinyal cash per tabel, hasil sapu 134 tabel |
+| `tools/catalog-gen/item-catalog-offline.ts` | pembuat kedua berkas di atas (`--live <item-catalog.json>` untuk verifikasi) |
+| `tools/research/xtb-inspect.ts` | dump header kolom + contoh baris `.xtb` (`--scan` = ringkasan semua tabel) |
+| `tools/research/live-table-count.ts` | baca `used(+0x04)`/`count(+0x10)` objek tabel item dari `image.bin` dump lama |
 
 ## 1. Struktur tabel item
 
@@ -51,7 +51,7 @@ Header kolom yang relevan untuk klasifikasi:
 - `heva_armor_new.xtb`, `heva_accessory.xtb`, `clone_list.xtb` — serupa; tidak
   ada baris yang bertanda cash.
 
-Skema lengkap ada di `qeon/catalog/item-tables-offline.json`.
+Skema lengkap ada di `data/catalog/item-tables-offline.json`.
 
 ## 2. Penanda cash: tidak ada kolom, tapi ada nilai kolom yang persis
 
@@ -151,7 +151,7 @@ Cross-check dengan pengalaman pengguna:
 | `CASH_Avatar_body_panda_T2` (costume#1131) | costume_id | 3 | spesial ✅ |
 | `Avatar_*` dari toko (mis. `Avatar_helmet_Diver_T2`, costume#1268) | costume_id (tanpa `CASH_` di nama) | 3 | spesial ✅ |
 
-Hasil peta 471 baris toko (`qeon/catalog/cash-shop-offline.json`):
+Hasil peta 471 baris toko (`data/catalog/cash-shop-offline.json`):
 
 - kontainer: **spesial 471 / umum 0**;
 - per aturan: tabel-costume 285, tabel-itemetc≥1000 181, fallback nama `CASH_` 1
@@ -165,16 +165,16 @@ Hasil peta 471 baris toko (`qeon/catalog/cash-shop-offline.json`):
 
 ## 6. Integrasi lab (18 Okt 2026)
 
-Aturan §5 dipindahkan ke kode. Modul `qeon/tools/item_container.py` (kelas
+Aturan §5 dipindahkan ke kode. Modul `server/hevalab/labserver/common/item_container.py` (kelas
 `ItemContainers.classify(type, content, name, from_store) -> (container, rule)`)
 menggantikan heuristik nama/ikon lama (prefix `CASH_` / direktori ikon
-`\CASH\`) di `qeon/tools/interactive_server.py`.
+`\CASH\`) di `server/hevalab/interactive_server.py`.
 
 Presedensi final — yang pertama cocok dipakai, `rule` ikut dicatat:
 
 | # | kondisi | kontainer | `rule` |
 |---:|---|---|---|
-| 1 | baris bernama di `qeon/catalog/item-catalog.json` | ikut byte `cash` (`+0x16`) | `catalog` |
+| 1 | baris bernama di `data/catalog/item-catalog.json` | ikut byte `cash` (`+0x16`) | `catalog` |
 | 2 | `type = 3` (costume) | spesial | `costume` |
 | 3 | `type = 4` + `아이템타입` dari `heva_itemetc.xtb` | `>= 1000` spesial, `< 1000` umum | `itemetc` |
 | 4 | `type = 4` + `content >= 3311` (baris cadangan/quest) | umum | `quest-block` |
@@ -197,28 +197,28 @@ Integrasi di `interactive_server.py`:
 - Setiap entri `purchases.jsonl` memuat `container` + `container_rule` (field
   lama dipertahankan); `uses.jsonl` tidak berubah (container di sana = nilai
   wire 3/4 yang dikirim client, bukan klasifikasi).
-- Tes: `qeon/tests/test_item_container.py` (13 kasus: 4 identitas katalog,
+- Tes: `tests/test_item_container.py` (13 kasus: 4 identitas katalog,
   3 pengecualian prefix `CASH_`, seluruh 471 baris toko, aturan offline + batas
   `아이템타입` 1000/3311, type/content tak valid) plus asersi
-  `container`/`container_rule` di `qeon/tests/test_interactive_purchase.py`.
+  `container`/`container_rule` di `tests/test_interactive_purchase.py`.
 
-### `qeon/tools/catalog_query.py`
+### `tools/catalog-gen/catalog_query.py`
 
 CLI pembaca katalog tanpa `.xtb` (hanya dua JSON di §Artefak):
 
 ```text
-$ python3 qeon/tools/catalog_query.py --type 4 --content 131
+$ python3 tools/catalog-gen/catalog_query.py --type 4 --content 131
 type  content  container  nama
 4     131      bag        BG_SHABBYBAG
 showing 1 of 1 match(es) (limit 25): 1 bag, 0 cash
 
-$ python3 qeon/tools/catalog_query.py --name CASH_PACK_ITEM
+$ python3 tools/catalog-gen/catalog_query.py --name CASH_PACK_ITEM
 type  content  container  nama
 4     595      bag        CASH_PACK_ITEM2_ETC
 4     596      bag        CASH_PACK_ITEM1_ETC
 showing 2 of 2 match(es) (limit 25): 2 bag, 0 cash
 
-$ python3 qeon/tools/catalog_query.py --stats
+$ python3 tools/catalog-gen/catalog_query.py --stats
 type   items  cash  bag
 0      1336   0     1336
 1      1486   0     1486
@@ -249,26 +249,26 @@ disertai type).
 3. **Pakai peta quest**: bila lab perlu memberi item quest, alamatnya
    `type 4, content = 4000 + baris quest_item.xtb` (baris 1-based).
 4. **Perbarui dump** bila client/tabel berubah: ulangi
-   `item-catalog-offline.ts --live qeon/catalog/item-catalog.json` dan cek
+   `item-catalog-offline.ts --live data/catalog/item-catalog.json` dan cek
    `verification.rows_disagree` harus tetap 0.
 
 ## 8. Reproduksi
 
 ```bash
 # skema + sapu 134 tabel + peta 471 baris toko (+verifikasi dump hidup bila ada)
-node -r ts-node/register/transpile-only qeon/tools/item-catalog-offline.ts
+node -r ts-node/register/transpile-only tools/catalog-gen/item-catalog-offline.ts
 
 # tanpa dump hidup (murni offline)
-node -r ts-node/register/transpile-only qeon/tools/item-catalog-offline.ts \
-  --tables --scan --out qeon/catalog/cash-shop-offline.json
+node -r ts-node/register/transpile-only tools/catalog-gen/item-catalog-offline.ts \
+  --tables --scan --out data/catalog/cash-shop-offline.json
 
 # lihat kolom/contoh baris satu tabel
-node -r ts-node/register/transpile-only qeon/tools/xtb-inspect.ts \
+node -r ts-node/register/transpile-only tools/research/xtb-inspect.ts \
   qeon/work/tables/data/heva_itemetc.xtb --rows 5
 
 # ukur count/used tabel hidup dari dump lama (offline)
-node -r ts-node/register/transpile-only qeon/tools/live-table-count.ts qeon/artifacts/bag-sync-01
+node -r ts-node/register/transpile-only tools/research/live-table-count.ts qeon/artifacts/bag-sync-01
 ```
 
 `cash_store_id.xtb` sha256: lihat `source.store_sha256` pada
-`qeon/catalog/cash-shop-offline.json`.
+`data/catalog/cash-shop-offline.json`.

@@ -11,7 +11,7 @@ implementasi. Metode/status umum ada di [NOTES.md](NOTES.md), kontrak wire di
 
 1. **Zona spawn karakter baru = `tutorial_map` (baris 36 `heva_zone_new.xtb`)**, posisi
    marker `Tutorial_s` `(8062.04, 4788.55, 1288.90)` — sudah dipakai scene `tutorial`
-   di `qeon/catalog/scenes.json` dan fixture `qeon/fixtures/world-native.json`.
+   di `data/catalog/scenes.json` dan fixture `data/fixtures/world-native.json`.
    Marker ini **sudah divalidasi ada di lantai** lewat mesh terrain asli client
    (lihat §1.1); jadi kalau karakter terlihat melayang, penyebabnya bukan angka marker.
    **Sejak 19 Okt 2026 jalur ini sudah diimplementasikan dan diverifikasi runtime**:
@@ -37,7 +37,7 @@ implementasi. Metode/status umum ada di [NOTES.md](NOTES.md), kontrak wire di
 | Item | Nilai | Sumber |
 |---|---|---|
 | Zona | `tutorial_map` (row 36, komentar `튜토리얼맵`) | `qeon/work/tables/data/heva_zone_new.xtb` |
-| MIF | `ground/pirke/tutorial_map/tutorial_map.mif`, sha256 `c29736533dfd…a42d` | scene `tutorial` (`qeon/catalog/scenes.json`) |
+| MIF | `ground/pirke/tutorial_map/tutorial_map.mif`, sha256 `c29736533dfd…a42d` | scene `tutorial` (`data/catalog/scenes.json`) |
 | Musik | `sound/music/Tutori.ogg` | `heva_zone_new` c4 |
 | Event file | `Event/Dungeon/Tutoral.evt` (c14) | `heva_zone_new` c14 |
 | Marker masuk | `Tutorial_s` `(8062.04, 4788.55, 1288.90)`, bagian `[Potal]` tipe 2 | MIF baris 1165 |
@@ -80,7 +80,7 @@ dipakai untuk menyimpulkan "terbang".
 
 ```bash
 # ekstrak geometri tutorial dari arsip client (35 file, ~9,9 MB)
-python3 -B qeon/tools/assets.py extract qeon/work/client --out $OUT/tut-res \
+python3 -B server/hevalab/labserver/common/assets.py extract qeon/work/client --out $OUT/tut-res \
   --match 'ground/Pirke/tutorial_map/*'
 # lalu baca <vert> dari tutorial_map.xml dan bandingkan dengan marker [Potal] MIF
 ```
@@ -90,7 +90,7 @@ python3 -B qeon/tools/assets.py extract qeon/work/client --out $OUT/tut-res \
 Dibangun dengan tool lab yang sudah ada (tanpa kode baru):
 
 ```
-python3 -B qeon/tools/mif_spawns.py \
+python3 -B tools/catalog-gen/mif_spawns.py \
   --mif qeon/work/mif-check/ground/pirke/tutorial_map/tutorial_map.mif \
   --zone tutorial --zone-row 36 --out $OUT/tutorial-spawns.json
 ```
@@ -292,9 +292,9 @@ Catatan implementasi:
 
 | Bagian | Status sekarang | Perlu |
 |---|---|---|
-| `qeon/catalog/scenes.json` | **`tutorial` sudah punya `spawnCatalog`** (19 Okt); belum ada scene `chico-beach03` | scene row 4 (Tahap B) |
-| `qeon/tests/world_packets.test.cjs` | **assert lama sudah diganti** tes katalog + fixture tutorial (19 Okt) | — |
-| `qeon/tools/interactive_server.py` | **`--start tutorial\|pirke`** (default `pirke`); `--fixture` tetap menang | — |
+| `data/catalog/scenes.json` | **`tutorial` sudah punya `spawnCatalog`** (19 Okt); belum ada scene `chico-beach03` | scene row 4 (Tahap B) |
+| `tests/world_packets.test.cjs` | **assert lama sudah diganti** tes katalog + fixture tutorial (19 Okt) | — |
+| `server/hevalab/interactive_server.py` | **`--start tutorial\|pirke`** (default `pirke`); `--fixture` tetap menang | — |
 | `PORTALS_BY_MAP_ID` | tidak ada entri map 36/4 | hanya bila mau portal `Chico_Beach03_P_02` manual |
 | Use item → warp | jalur `0x50/0x51` ada, tanpa cabang teleport | cabang tipe 514 → baca `heva_itemetc` c21 → entry ke zona tujuan (Tahap C) |
 | Worn equipment | hanya costume/pet | jalur equip weapon/armor (gap terpisah) |
@@ -308,10 +308,10 @@ membawa device + NPC + mob zona tujuan), `PortalWarps` (entry `0x15` + `0x16`×3
 ## 6. Rencana implementasi (status per 19 Okt 2026)
 
 1. **Tahap A — spawn & visual tutorial: SELESAI.** `spawnCatalog` +
-   `qeon/catalog/tutorial-spawns.json` (48 npc / 0 mob / 118 device), fixture
-   `qeon/fixtures/world-tutorial-npc.json` (init set `4:5`×30, `4:25`×30, `4:92`×1),
+   `data/catalog/tutorial-spawns.json` (48 npc / 0 mob / 118 device), fixture
+   `data/fixtures/world-tutorial-npc.json` (init set `4:5`×30, `4:25`×30, `4:92`×1),
    mode `--start tutorial|pirke` di `interactive_server.py`, skenario
-   `qeon/scenarios/world-tutorial-move.json`. Verifikasi: 2 run boot
+   `data/scenarios/world-tutorial-move.json`. Verifikasi: 2 run boot
    (`tutorial-npc-01`, `tutorial-move-01`) — map 36, 49 objek hidup
    (1 pemain + 48 entitas katalog), tanpa anomali, tombol SKIP tampil, karakter
    **jalan di lantai** (`y` tetap 4788). Detail: §10.
@@ -352,21 +352,21 @@ membawa device + NPC + mob zona tujuan), `PortalWarps` (entry `0x15` + `0x16`×3
 
 ```bash
 # katalog spawn tutorial & chico-beach03
-python3 -B qeon/tools/mif_spawns.py --mif qeon/work/mif-check/ground/pirke/tutorial_map/tutorial_map.mif \
+python3 -B tools/catalog-gen/mif_spawns.py --mif qeon/work/mif-check/ground/pirke/tutorial_map/tutorial_map.mif \
   --zone tutorial --zone-row 36 --out $OUT/tutorial-spawns.json
-python3 -B qeon/tools/mif_spawns.py --mif qeon/work/mif-check/ground/haz/chico_beach03/chico_beach03.mif \
+python3 -B tools/catalog-gen/mif_spawns.py --mif qeon/work/mif-check/ground/haz/chico_beach03/chico_beach03.mif \
   --zone chico-beach03 --zone-row 4 --out $OUT/chico-beach03-spawns.json
 
 # tabel: init set, item skip, teks
-node -r ts-node/register/transpile-only qeon/tools/xtb-inspect.ts qeon/work/tables/data/init_setitem_id.xtb
-node -r ts-node/register/transpile-only qeon/tools/xtb-inspect.ts qeon/work/tables/data/heva_itemetc.xtb
+node -r ts-node/register/transpile-only tools/research/xtb-inspect.ts qeon/work/tables/data/init_setitem_id.xtb
+node -r ts-node/register/transpile-only tools/research/xtb-inspect.ts qeon/work/tables/data/heva_itemetc.xtb
 
 # image: visibilitas tombol + dialog konfirmasi
-python3 -B qeon/tools/image_query.py disasm 0x4e8d60 0xa0 --annotate
-python3 -B qeon/tools/image_query.py disasm 0x4b9b60 0x120 --annotate
+python3 -B tools/research/image_query.py disasm 0x4e8d60 0xa0 --annotate
+python3 -B tools/research/image_query.py disasm 0x4b9b60 0x120 --annotate
 
 # event file (string + blok)
-python3 -B qeon/tools/assets.py extract qeon/work/client --out $OUT/evt-all --match 'Event/*'
+python3 -B server/hevalab/labserver/common/assets.py extract qeon/work/client --out $OUT/evt-all --match 'Event/*'
 strings -n 5 $OUT/evt-all/event/dungeon/tutoral.evt
 
 # bukti screenshot tombol SKIP
@@ -374,73 +374,73 @@ strings -n 5 $OUT/evt-all/event/dungeon/tutoral.evt
 
 # --- implementasi 19 Okt 2026 (Tahap A) ---
 # katalog dari extraction root (source.mif jadi path game-relatif)
-python3 -B qeon/tools/mif_spawns.py \
+python3 -B tools/catalog-gen/mif_spawns.py \
   --mif extracted/core/ground/pirke/tutorial_map/tutorial_map.mif \
-  --zone tutorial_map --zone-row 36 --out qeon/catalog/tutorial-spawns.json
+  --zone tutorial_map --zone-row 36 --out data/catalog/tutorial-spawns.json
 
 # fixture tutorial + init set — REGEN 22 Okt (fix bar HP, layout 0x42 baru);
 # setiap perubahan builder S2C bake wajib regenerasi fixture ini dan pirke
-node -r ts-node/register/transpile-only qeon/tools/world_packets.cjs \
-  --out qeon/fixtures/world-tutorial-npc.json --scene tutorial \
-  --entry-frames qeon/catalog/live-entry-frames.json \
+node -r ts-node/register/transpile-only server/hevalab/common/world_packets.cjs \
+  --out data/fixtures/world-tutorial-npc.json --scene tutorial \
+  --entry-frames data/catalog/live-entry-frames.json \
   --items 4:8:30,4:28:30,4:92:1
 
 # run verifikasi (boot, tanpa display pengguna)
-timeout 130s bash qeon/tools/boot-primary.sh \
+timeout 130s bash apps/boot-primary.sh \
   --out "$PWD/qeon/artifacts/tutorial-npc-01" --duration 95 --lab-startup \
-  --world-state --decoded-replies "$PWD/qeon/fixtures/world-tutorial-npc.json" \
-  --ui-actions "$PWD/qeon/scenarios/world-native-move.json"
-timeout 130s bash qeon/tools/boot-primary.sh \
+  --world-state --decoded-replies "$PWD/data/fixtures/world-tutorial-npc.json" \
+  --ui-actions "$PWD/data/scenarios/world-native-move.json"
+timeout 130s bash apps/boot-primary.sh \
   --out "$PWD/qeon/artifacts/tutorial-move-01" --duration 95 --lab-startup \
-  --world-state --decoded-replies "$PWD/qeon/fixtures/world-tutorial-npc.json" \
-  --ui-actions "$PWD/qeon/scenarios/world-tutorial-move.json"
+  --world-state --decoded-replies "$PWD/data/fixtures/world-tutorial-npc.json" \
+  --ui-actions "$PWD/data/scenarios/world-tutorial-move.json"
 
 # sesi manual (display pengguna): mode tutorial vs pirke
-python3 -B qeon/tools/interactive_server.py --start tutorial
-python3 -B qeon/tools/interactive_server.py --start pirke
+python3 -B server/hevalab/interactive_server.py --start tutorial
+python3 -B server/hevalab/interactive_server.py --start pirke
 
 # --- SKIP tutorial -> Chico_Beach03 (20 Okt 2026) ---
 # katalog spawn zona 4 + scene (arrival = marker Chico_Beach03_S)
-python3 -B qeon/tools/mif_spawns.py \
+python3 -B tools/catalog-gen/mif_spawns.py \
   --mif extracted/core/ground/haz/chico_beach03/chico_beach03.mif \
-  --zone Chico_Beach03 --zone-row 4 --out qeon/catalog/chico-beach03-spawns.json
+  --zone Chico_Beach03 --zone-row 4 --out data/catalog/chico-beach03-spawns.json
 
 # fixture tutorial + init set (scroll skip di slot tas 2 = tp_Chico_Beach03)
-node -r ts-node/register/transpile-only qeon/tools/world_packets.cjs \
-  --out qeon/fixtures/world-tutorial-skip.json --scene tutorial \
+node -r ts-node/register/transpile-only server/hevalab/common/world_packets.cjs \
+  --out data/fixtures/world-tutorial-skip.json --scene tutorial \
   --items 4:5:30,4:25:30,4:92:1
 
 # run: klik SKIP (992,668) -> dialog konfirmasi -> Konfirm (576,460) -> C2S 0x50
-timeout 220s bash qeon/tools/boot-primary.sh \
+timeout 220s bash apps/boot-primary.sh \
   --out "$PWD/qeon/artifacts/tutorial-skip-item-03" --duration 130 --lab-startup --shop \
-  --world-state --decoded-replies "$PWD/qeon/fixtures/world-tutorial-skip.json" \
-  --ui-actions "$PWD/qeon/scenarios/tutorial-skip-item.json"
+  --world-state --decoded-replies "$PWD/data/fixtures/world-tutorial-skip.json" \
+  --ui-actions "$PWD/data/scenarios/tutorial-skip-item.json"
 
 # peta opcode S2C -> handler (108 opcode; dump image + jumptable)
-#   hasilnya: qeon/catalog/opcode-handlers.json
+#   hasilnya: data/catalog/opcode-handlers.json
 
 # --- Tahap E lanjutan (19 Okt 2026, sesi malam) ---
 # scene + pause 0x22 + lepas On_EventEnd (client mengirim C2S 0x01):
-timeout 230s bash qeon/tools/boot-primary.sh \
+timeout 230s bash apps/boot-primary.sh \
   --out "$PWD/qeon/artifacts/tutorial-scene-wait-01" --duration 178 --lab-startup \
-  --world-state --decoded-replies "$PWD/qeon/fixtures/world-tutorial-npc.json" \
-  --ui-actions "$PWD/qeon/scenarios/tutorial-scene-wait.json"
+  --world-state --decoded-replies "$PWD/data/fixtures/world-tutorial-npc.json" \
+  --ui-actions "$PWD/data/scenarios/tutorial-scene-wait.json"
 
 # panjat tangga (C2S 0x4b) lalu scene 2 di puncak:
-timeout 230s bash qeon/tools/boot-primary.sh \
+timeout 230s bash apps/boot-primary.sh \
   --out "$PWD/qeon/artifacts/tutorial-jump-02" --duration 178 --lab-startup \
-  --world-state --decoded-replies "$PWD/qeon/fixtures/world-tutorial-npc.json" \
-  --ui-actions "$PWD/qeon/scenarios/tutorial-walk-jump.json"
+  --world-state --decoded-replies "$PWD/data/fixtures/world-tutorial-npc.json" \
+  --ui-actions "$PWD/data/scenarios/tutorial-walk-jump.json"
 
 # mulai dekat trigger (--spawn x,y,z[,heading]); contoh fixture sesi skip/panjat:
-node -r ts-node/register/transpile-only qeon/tools/world_packets.cjs \
-  --out qeon/fixtures/world-tutorial-climb.json --scene tutorial \
+node -r ts-node/register/transpile-only server/hevalab/common/world_packets.cjs \
+  --out data/fixtures/world-tutorial-climb.json --scene tutorial \
   --spawn 8080,5100,2900
 
 # durasi scene: timeline sceneseq.xtb + suara dialog (lihat §11.8)
-node -r ts-node/register/transpile-only qeon/tools/xtb-inspect.ts \
+node -r ts-node/register/transpile-only tools/research/xtb-inspect.ts \
   extracted/core/ground/pirke/tutorial_map/sceneevt/sceneseq.xtb --rows 900
-python3 -B qeon/tools/assets.py extract qeon/work/client \
+python3 -B server/hevalab/labserver/common/assets.py extract qeon/work/client \
   --match "sound/voice/tutorial/scn02/*.wav" --verify none \
   --out qeon/work/voice-scn02 --max-total-mib 100
 python3 -c "import wave, glob; print(sum(wave.open(p).getnframes()/wave.open(p).getframerate() for p in glob.glob('qeon/work/voice-scn02/sound/voice/tutorial/scn02/*.wav')))"
@@ -470,13 +470,13 @@ Perubahan yang menyertai dokumen ini:
 
 | Berkas | Isi |
 |---|---|
-| `qeon/catalog/tutorial-spawns.json` | katalog MIF zona 36: 48 `[NPC/MOB]`, 0 `[REGEN Point]`, 118 `[DEVICE Info]` |
-| `qeon/catalog/scenes.json` | scene `tutorial` + `spawnCatalog`; catatan `interpretation` menunjuk validasi mesh |
-| `qeon/fixtures/world-tutorial-npc.json` | entry map 36 + 48 spawn `0x42` + init set `4:5`×30, `4:25`×30, `4:92`×1 |
-| `qeon/scenarios/world-tutorial-move.json` | skenario boot: tutup tip (831,277) lalu jalan (Right/Up) |
-| `qeon/tools/interactive_server.py` | `--start tutorial\|pirke` (default `pirke`), `--fixture` tetap bisa menimpa |
-| `qeon/tests/world_packets.test.cjs` | tes katalog + fixture tutorial (assert `null` lama dihapus) |
-| `qeon/tests/test_mif_spawns.py` | `tutorial-spawns` masuk tabel paritas MIF + objek tanda tangan |
+| `data/catalog/tutorial-spawns.json` | katalog MIF zona 36: 48 `[NPC/MOB]`, 0 `[REGEN Point]`, 118 `[DEVICE Info]` |
+| `data/catalog/scenes.json` | scene `tutorial` + `spawnCatalog`; catatan `interpretation` menunjuk validasi mesh |
+| `data/fixtures/world-tutorial-npc.json` | entry map 36 + 48 spawn `0x42` + init set `4:5`×30, `4:25`×30, `4:92`×1 |
+| `data/scenarios/world-tutorial-move.json` | skenario boot: tutup tip (831,277) lalu jalan (Right/Up) |
+| `server/hevalab/interactive_server.py` | `--start tutorial\|pirke` (default `pirke`), `--fixture` tetap bisa menimpa |
+| `tests/world_packets.test.cjs` | tes katalog + fixture tutorial (assert `null` lama dihapus) |
+| `tests/test_mif_spawns.py` | `tutorial-spawns` masuk tabel paritas MIF + objek tanda tangan |
 
 Tes: Node 528 lulus, Python 268 lulus, `ruff` bersih.
 
@@ -571,7 +571,7 @@ Rantai dispatch (byte table `0x4d22f6`, dword table `0x4d2166`):
 
 **Terverifikasi runtime 19 Okt 2026** (run `qeon/artifacts/tutorial-scene-01`):
 frame S2C `0x6c` buatan append ke respons masuk-zona fixture
-(`qeon/fixtures/world-tutorial-0x6c.json`) dengan body
+(`data/fixtures/world-tutorial-0x6c.json`) dengan body
 
 ```
 ffff | 00 00 00 | 00c03e705081a60a | "Z36_Event002\0"
@@ -590,7 +590,7 @@ Screenshot: `screen-action-20-before.png` … `screen-final.png`.
 Layout ini sudah masuk tooling: `world_packets.cjs` → `buildClientScriptCall({
 name, position, objectId })` (frame 26 byte di atas, diuji byte-for-byte di
 `world_packets.test.cjs`), dan reproducer-nya
-`qeon/fixtures/world-tutorial-0x6c.json` (entry tutorial + frame `0x6c`).
+`data/fixtures/world-tutorial-0x6c.json` (entry tutorial + frame `0x6c`).
 Run lanjutan `tutorial-scene-02` (150 dtk) memperlihatkan scene berjalan sampai
 adegan kuil (`TUTO_HERO`, dialog `…text07/08.cvt`) tanpa satu pun C2S tambahan.
 
@@ -602,7 +602,7 @@ Kandidat tetangga (keluarga objek): `0x6a` → handler `0x4dae42` (cari objek �
 | Bagian | Status |
 |---|---|
 | `0x6c` cutscene | **terverifikasi runtime** (`tutorial-scene-01`) dan **dipakai otomatis oleh driver** (`tutorial-driver-03`): layout body + pemanggilan `scenario.<nama>` jalan; client memutar scene penuh. Capture server asli (§11.8) mengonfirmasi frame yang sama untuk `Z36_Event001` |
-| trigger user event (`TIP_*`, `MSG_*`, `WarpTown`) | **terpasang** (§11.9): S2C `0x33` = dispatcher pesan server (handler `0x4ea305`, subtipe di `body+0`, jump table `0x4ebb19`); subtipe `0x08` = "tampilkan tip dengan nama" (id tip ASCII di `body+5`). Peta lengkap 108 opcode S2C → handler di `qeon/catalog/opcode-handlers.json`; 20 trigger dipetakan ke id tip di `qeon/catalog/tutorial-events.json`. **Bukti:** tip pertama tampil di layar (run `tutorial-tip-03`) |
+| trigger user event (`TIP_*`, `MSG_*`, `WarpTown`) | **terpasang** (§11.9): S2C `0x33` = dispatcher pesan server (handler `0x4ea305`, subtipe di `body+0`, jump table `0x4ebb19`); subtipe `0x08` = "tampilkan tip dengan nama" (id tip ASCII di `body+5`). Peta lengkap 108 opcode S2C → handler di `data/catalog/opcode-handlers.json`; 20 trigger dipetakan ke id tip di `data/catalog/tutorial-events.json`. **Bukti:** tip pertama tampil di layar (run `tutorial-tip-03`) |
 | alur SKIP tutorial → `Chico_Beach03` | **terpasang & terverifikasi** (§11.9): item `tp_Chico_Beach03` (itemetc row 92, tipe 514, `워프할 존 ID` = `Chico_Beach03`) → server memakai scroll + menyisipkan entry zona tujuan di balasan yang sama. Run `tutorial-skip-item-03`: klik SKIP → dialog konfirmasi → Konfirm → C2S `0x50` slot 2 → karakter mendarat di `Chico_Beach03` (minimap "Kai Bird's Nest"), arrival = marker `_S` (7467, 1740, 25944) sesuai capture live |
 | `SetObjectActivate` | **terpasang** (§11.10): S2C `0x6a` = body 2 byte (u16 id objek di body+0; handler `0x4dae42` mencari objek di manajer dunia lalu memanggil method aktivasi). Driver mengirimnya untuk tiap aksi `object on`; arah "matikan" = `0x68` (handler `0x4dae26` → `0x48125c(obj)`, §11.13) dan kini ikut terkirim. Kandidat lama "0x6a bukan SetObjectActivate" ternyata keliru |
 | dialog NPC (`CL_Tu_M1_Irise`) | **sisi server terpasang** (§11.11): tabel event diurai penuh, jadi `CL_Tu_M1_Irise` → spawn `NPC_Tu_Crystal_N_1` + `MON_Tu_Crystal_N_1` + handler `On_Scene04` + objek panah/`TipBox5`; file percakapan ada di tabel client sendiri (`heva_npc` kolom 42 = `conversation\Tu_Irise.cvt`) dan kolom 45 = `CL_Tu_M1_Irise`. Yang belum: opcode C2S yang membawa event klik itu |
@@ -616,7 +616,7 @@ Kandidat tetangga (keluarga objek): `0x6a` → handler `0x4dae42` (cari objek �
 
 `InitZone` mematikan **52 objek** (box/gate/panah/mob) → keadaan awal tutorial;
 `SetEventFunction(hZone, "<key>", "<EF_*>")` memasang 26 box ke handler (daftar
-persisnya = `qeon/catalog/tutorial-driver.json`). Peta lengkap box → aksi:
+persisnya = `data/catalog/tutorial-driver.json`). Peta lengkap box → aksi:
 
 | Box MIF (`Key`) | Aksi |
 |---|---|
@@ -665,11 +665,11 @@ untuk deteksi tabrakan dari posisi player (`0x46/0x48`).
 
 Implementasi Tahap E, semua terverifikasi tes (Node 537, Python 288, ruff bersih):
 
-- **Spec**: `qeon/tools/tutorial_driver_spec.py` membaca
-  `script/zone/tutorial_map.gm` → `qeon/catalog/tutorial-driver.json`
+- **Spec**: `tools/catalog-gen/tutorial_driver_spec.py` membaca
+  `script/zone/tutorial_map.gm` → `data/catalog/tutorial-driver.json`
   (26 binding, 52 objek dimatikan `InitZone`, 36 handler, 2 `LinkToDevice`,
   timer `TF_WARP`/`TF_DELAY_TIP_CONTROL`);
-  `qeon/tests/test_tutorial_driver_spec.py` meregenerasi + membandingkan
+  `tests/test_tutorial_driver_spec.py` meregenerasi + membandingkan
   (parity) dan memaku fakta yang dipakai driver.
 - **Runtime**: `interactive_server.py` → `TutorialTriggers`. Setiap laporan
   posisi (`0x46/0x48/0x49/0x4e`) diuji terhadap box aktif — geometri dari baris
@@ -687,7 +687,7 @@ Implementasi Tahap E, semua terverifikasi tes (Node 537, Python 288, ruff bersih
   State awal = 20 box aktif; 6 box (HugeBox×4, `M1_TipBox3`, `M1_TipBox5`)
   dimatikan `InitZone` dan dinyalakan lagi oleh handler lain (`EF_Scene07`,
   `ON_SCENE03`) → driver ikut men-arm ulang.
-- **Bukti run `tutorial-driver-03`** (skenario `qeon/scenarios/tutorial-walk-scene.json`:
+- **Bukti run `tutorial-driver-03`** (skenario `data/scenarios/tutorial-walk-scene.json`:
   tutup tip di (831,277) lalu 10 tap `Right` 1 dtk): jalan kaki itu melewati
   koridor dan memicu handler aslinya berurutan — `TipBox1 → EF_TIP_CONTROL`
   (t=45,6 dtk), timer `TF_DELAY_TIP_CONTROL` → `TIP_CONRTOL2` (49,3),
@@ -723,7 +723,7 @@ perlu menjawab). Capture live mengonfirmasi pasangannya: di kota pemain
 menyerang lalu melompat — `0x4c` (serangan) disusul `0x4b` (lompat), sesuai
 catatan meta "1 attack → 1 jump". Tombolnya: tutorial Indonesia "Operasi Dasar"
 = `Z` target, `X` attack, `C` jump, panah move. Skenario
-`qeon/scenarios/tutorial-walk-jump.json` menambahkan burst `key_down Right` +
+`data/scenarios/tutorial-walk-jump.json` menambahkan burst `key_down Right` +
 `C` ×2 + `key_up Right` (8 burst) lalu jalan datar + `X` ×2.
 Catatan geometri: `SCEBox1` (scene 2) duduk di lantai `y=5494`, jadi selama
 karakter masih di `y≈5172` box itu memang belum boleh terpicu (band vertikal
@@ -794,7 +794,7 @@ tiap stub = `mov ecx, esi; call <handler>`):
 **Berkas `.evt` (1860 buah) sudah bisa diekstrak:**
 
 ```bash
-python3 -B qeon/tools/assets.py extract qeon/work/client \
+python3 -B server/hevalab/labserver/common/assets.py extract qeon/work/client \
   --match "*.evt" --verify none --out qeon/work/evt-raw --max-total-mib 300
 ```
 
@@ -875,7 +875,7 @@ memakai tabel byte `0x4d22f6` (opcode → indeks handler, `0x63` = tak
 ditangani) lalu tabel dword `0x4d2166` (indeks → stub) dan setiap stub hanya
 `jmp` ke handler asli. Membaca kedua tabel + target `jmp` menghasilkan peta
 **108 opcode → handler** (94 handler unik) yang disimpan di
-`qeon/catalog/opcode-handlers.json`. Nilainya cocok dengan peta lama:
+`data/catalog/opcode-handlers.json`. Nilainya cocok dengan peta lama:
 `0x15`→`0x4df197`, `0x16`→`0x4dc5bc`, `0x22`→`0x4d95b0`, `0x5e/0x5f`→`0x4dbbda`,
 `0x6a`→`0x4dae42`, `0x6c`→`0x4dbdb3`.
 
@@ -983,7 +983,7 @@ menyalakan `Key_Mon_M1_Kasias1..3` (entitas 2000+seq ✓) dan `Key_Dev_M1_TipBox
 (`Event/Dungeon/Tutoral.evt`, offset 0x2ec8) memetakannya ke
 `event_GameStartPoint_Change` dengan nilai **`Chico_Beach03`** (blok KR
 `WarpTown_01` → `T_Chico` di 0x2fe8 tidak dipakai). Pemetaan trigger ini kini
-disimpan di `qeon/catalog/tutorial-events.json` ✓ (bersama pemicu kematian
+disimpan di `data/catalog/tutorial-events.json` ✓ (bersama pemicu kematian
 mob: `Mon_M1_Kasias_Dead` → `ON_SCENE03`, `Mon_Crystal1..4_Dead` →
 `On_Scene05*` ✓).
 
@@ -1012,10 +1012,10 @@ disimpan handler sebelum memanggil helper: `0x00`→9, `0x01`/`0x02`→7,
 (`0x507a3c`), jadi string-nya adalah **id tip** (`TIP_Tutorial001`, 15
 karakter ✓ muat karena 11 itu offset, bukan kapasitas).
 
-Encoder: `qeon/tools/world_packets.cjs` `buildServerMessage()` + kind worker
+Encoder: `server/hevalab/common/world_packets.cjs` `buildServerMessage()` + kind worker
 `"message"`. Driver: `TutorialTriggers._tip()` mengirimnya saat trigger
 `TIP_*`/`MSG_*`/`ON_*` muncul, memakai pemetaan trigger→tip di
-`qeon/catalog/tutorial-events.json` (20 trigger, dibaca dari urutan string-pool
+`data/catalog/tutorial-events.json` (20 trigger, dibaca dari urutan string-pool
 `tutoral.evt` ✓).
 
 **Bukti runtime (run `tutorial-tip-03`).** Tip pertama (`TIP_CONRTOL2` →
@@ -1045,8 +1045,8 @@ menggantikan perilaku server asli.
 ### 11.11 Tabel event zona terurai penuh + HP/kematian monster (20 Okt 2026)
 
 `Event/Dungeon/Tutoral.evt` **bisa diurai penuh** — ini yang menutup peta
-mekanisme tutorial. `qeon/tools/evt_table.py` membacanya dan menulis
-`qeon/catalog/tutorial-events.json` (**56 rekaman**).
+mekanisme tutorial. `tools/catalog-gen/evt_table.py` membacanya dan menulis
+`data/catalog/tutorial-events.json` (**56 rekaman**).
 
 Format rekaman (little endian, dibaca dari berkas):
 
@@ -1093,7 +1093,7 @@ dikirim client, jadi client bisa menggambar bar HP sendiri):
 | 42 | file percakapan | `conversation\Tu_Irise.cvt` (baris 2004 `NPC_Tu_Irise_N_N`) |
 | 45 | event saat NPC diklik | `CL_Tu_M1_Irise` (baris 2004) |
 
-`qeon/tools/npc_stats.ts` menulis `qeon/catalog/npc-stats.json` (2785 baris
+`tools/catalog-gen/npc_stats.ts` menulis `data/catalog/npc-stats.json` (2785 baris
 penting).
 
 **Frame client yang dipakai (dibuktikan run lab):**
@@ -1193,10 +1193,10 @@ hanya membawa id pemain. Jadi server asli memakai pasangan ini untuk
 menyembunyikan monster/objek yang mati maupun menyembunyikan pemain saat
 adegan, dan lab sekarang mengirimkan arah "off"-nya:
 
-- `qeon/tools/world_packets.cjs`: `buildObjectActivate({objectId, state})` →
+- `server/hevalab/common/world_packets.cjs`: `buildObjectActivate({objectId, state})` →
   `proto 0x6a` bila `state` benar, `0x68` bila nol (`state` dari request
   `object-activate`).
-- `qeon/tools/interactive_server.py`: `_activate(key, state=1)`; seluruh aksi
+- `server/hevalab/interactive_server.py`: `_activate(key, state=1)`; seluruh aksi
   `SetObjectActivate(hZone, key, 0)` dari `.gm` — termasuk kotak yang
   menonaktifkan dirinya sendiri (`EF_Scene02`, `EF_Scene07`, `EF_TIP_CONTROL`)
   — kini terkirim dan **tidak lagi tercatat `pending`**.
@@ -1383,7 +1383,7 @@ lantai y=5497)`, jadi bentang z 6018..6518. Kotak ini **tidak** ada di daftar
 
 Rantainya: laporan posisi client masuk kotak → `EF_WARP` →
 `DoUserEventTrigger(WarpTown)` → tabel event zona
-(`qeon/catalog/tutorial-events.json`) → `event_GameStartPoint_Change` dengan
+(`data/catalog/tutorial-events.json`) → `event_GameStartPoint_Change` dengan
 zona **`Chico_Beach03`** (baris zona 4) → lab mengirim bundle entry penuh
 (322 frame, 28.844 B). `Chico_Beach03` adalah map yang sama dengan tujuan
 SKIP (`tp_Chico_Beach03`), jadi kedua jalur konsisten; `tp_T_Chico` (KR)
@@ -1391,7 +1391,7 @@ tetap tidak dipakai.
 
 **Regresi server-side.** Tes
 `test_a_walk_through_every_box_reaches_the_end_warp`
-(`qeon/tests/test_tutorial_triggers.py`) mengunjungi **setiap** kotak yang
+(`tests/test_tutorial_triggers.py`) mengunjungi **setiap** kotak yang
 punya binding di katalog, berurutan: ≥15 trigger menyala, tidak ada satu pun
 aksi `pending`, tepat **satu** warp dan **satu** permintaan entry
 `Chico_Beach03`. Ini pengaman bahwa seluruh rantai zona (tip, scene, objek,
@@ -1419,9 +1419,9 @@ mendarat di `Chico_Beach03` bisa berjalan tetapi **tidak bisa memukul apa
 pun**: ayunan client tidak pernah dijawab, tidak ada damage, tidak ada EXP.
 Itu celah terbesar setelah warp akhir.
 
-**Yang ditambahkan.** `ZoneCombat` (`qeon/tools/interactive_server.py`)
+**Yang ditambahkan.** `ZoneCombat` (`server/hevalab/interactive_server.py`)
 menjawab ayunan di zona mana pun yang punya spawn catalog di
-`qeon/catalog/scenes.json`:
+`data/catalog/scenes.json`:
 
 - Katalog `[REGEN Point]` zona itu dipetakan ke **id dunia yang sama** dengan
   yang dikirim encoder: `2100 + seq` (bukan `2000 + seq` milik daftar NPC
@@ -1472,9 +1472,9 @@ capture live — pemain hanya memakai serangan dasar).
 
 **Default (20 Okt, lanjutan).** Setelah pengguna masih melihat Lv1 pada run
 `interactive-20261020-135132`, penyebabnya adalah fixture bawaan
-(`qeon/fixtures/world-tutorial-npc.json` untuk `--start tutorial`,
+(`data/fixtures/world-tutorial-npc.json` untuk `--start tutorial`,
 `world-pirke-npc.json` untuk `--start pirke`) yang masih dibuat sebelum
-perubahan. Builder sekarang **memakai `qeon/catalog/char-info-template.json`
+perubahan. Builder sekarang **memakai `data/catalog/char-info-template.json`
 sebagai default** (opsi `--no-char-stats` untuk run kontrol), dan kedua fixture
 itu sudah diregenerasi: body spawnnya kini level 70, job 122, HP 9869, MP
 2677 — hanya frame entri yang berubah (diff 9 baris). Bukti client run
@@ -1498,8 +1498,8 @@ karakter baru tutorial yang sebenarnya:
 Akibat salah asumsi itu: skill window menampilkan "Skill Point 0", hotbar
 kosong, dan EXP bar Lv1 (0/300) padahal live 0/360.800.000.
 
-**Tooling baru.** `qeon/tools/char_template.py` mengekstrak body `0x15` live
-ke `qeon/catalog/char-info-template.json` (nama karakter dihapus sebelum
+**Tooling baru.** `tools/catalog-gen/char_template.py` mengekstrak body `0x15` live
+ke `data/catalog/char-info-template.json` (nama karakter dihapus sebelum
 ditulis; offset nama dicatat, sha256 body disimpan). Builder menerima:
 
 - `--char-stats <template>` — **aman, dipakai**: hanya nilai level/job/HP/MP
@@ -1532,8 +1532,8 @@ dari capture — supaya skill point/daftar skill terisi.
 
 Lab hanya pernah mengirim `0x15`, `0x16`, `0x23` dan `0x01` cash. Server rekaman
 mengirim blok status lagi setelah spawn, dan di situlah data skill berada.
-`qeon/tools/char_template.py --bundle-out` sekarang mengekstrak frame S2C
-pertama (t <= 2,5 dtk) ke `qeon/catalog/live-entry-frames.json`: 15 frame —
+`tools/catalog-gen/char_template.py --bundle-out` sekarang mengekstrak frame S2C
+pertama (t <= 2,5 dtk) ke `data/catalog/live-entry-frames.json`: 15 frame —
 `0x51` x7, `0x18` x3, `0x01` subtype `0xe3` dan `0xe0`, `0x21` (1044 B),
 `0x56`, `0x87`.
 
@@ -1615,7 +1615,7 @@ Judul window kedua client berbeda:
 
 Bukti: C2S `0x11` di capture berisi nama **Sig**, dan screenshot live pengguna
 menampilkan karakter `Sig` di client pembanding. Jadi body `0x15` yang dibekukan di
-`qeon/catalog/char-info-template.json` adalah body **pembanding**, bukan SE.
+`data/catalog/char-info-template.json` adalah body **pembanding**, bukan SE.
 
 Head-nya kebetulan kompatibel (level 70, job 122, HP 9869, MP 2677, poin skill
 399 di `0x3a`/`0x3c` — semuanya terbukti di client SE), dan tabel equipment
@@ -1806,7 +1806,7 @@ mis. pemungut item *Little Angel*) datang dari array 20 x 24 B di
 itu bar item aktif, bukan action bar. Screenshot `bar-items-01` membuktikan: tiga
 potion/teleport muncul di sana, bukan di baris 1..0.
 
-**Implementasi lab.** `qeon/catalog/quick-slots.json` (skills + items +
+**Implementasi lab.** `data/catalog/quick-slots.json` (skills + items +
 daftar owned) dibaca builder lewat `--quick-slots` (default aktif):
 entri bar masuk daftar `0x16` subtype `0xe2` (page 0), daftar owned masuk
 frame baru `0x16` subtype `0xe0` tepat setelahnya. Fixture default
@@ -1842,8 +1842,8 @@ berikutnya, bukan lagi masalah "bar kosong".
 
 **Sisa.** Baris huruf A..T (`char+0xa03`) masih kosong: blok kedua diisi
 dengan baris yang sama, tapi UI menggambar halaman 0 saja. Scenario
-`qeon/scenarios/tutorial-bar-use.json` (klik target + tombol hotbar) dan
-`qeon/scenarios/tutorial-skill-cmd.json` (buka window skill lalu tombol
+`data/scenarios/tutorial-bar-use.json` (klik target + tombol hotbar) dan
+`data/scenarios/tutorial-skill-cmd.json` (buka window skill lalu tombol
 hotbar) siap dipakai untuk eksperimen berikutnya.
 
 

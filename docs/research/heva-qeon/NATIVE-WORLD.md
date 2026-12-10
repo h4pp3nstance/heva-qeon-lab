@@ -224,7 +224,7 @@ permintaan: baris, harga, saldo sebelum/sesudah, slot, identitas item).
 Harga di atas saldo → saldo dijepit ke 0, item tidak diberikan, log
 `purchase_rejected` (tidak ada crash).
 
-**Resolusi baris → item** (best effort; `qeon/tools/interactive_server.py`):
+**Resolusi baris → item** (best effort; `server/hevalab/interactive_server.py`):
 baris `cash_store_id.xtb` → kolom `아이템 ID` (indeks data 2) → nama dicari di
 tabel kategori yang dipakai client → `(type, content = indeks baris 0-based)`:
 
@@ -261,7 +261,7 @@ ikon bag: blok notification `0x405fa2` (kasus 0 → `0x405fc8`, kasus 2 →
 **klik ikon bag pertama** (baris 5 ikon pertama grid, pusat `(784,267)` pada
 layar 1280×800) membangun baris item langsung dari entri AInventory tanpa
 frame sync — tanpa assert. Dua run pembanding (fixture `--items 4:1:40,4:21:40
---no-bag-sync`, skenario `qeon/scenarios/world-pirke-bag-click.json`):
+--no-bag-sync`, skenario `data/scenarios/world-pirke-bag-click.json`):
 
 | Run | Header halaman 0 | Hasil |
 |---|---|---|
@@ -511,7 +511,7 @@ delivery default (`--item-delivery additem`); mode `blob` mengirim pasangan
 `0x01` saldo + `0x16` subtipe 4 (cash) / subtipe 3 (biasa) untuk penempatan yang
 ditentukan lab. Kontainer ditentukan flag client: byte baris `+0x16` yang
 dibaca `IsCashItem 0x4f7546`. Lab memakai katalog hasil dump tabel hidup
-(`qeon/tools/item_container.py` → `qeon/catalog/item-catalog.json`) dengan
+(`server/hevalab/labserver/common/item_container.py` → `data/catalog/item-catalog.json`) dengan
 aturan offline berurutan — lihat bagian "Katalog item hasil dump tabel hidup"
 dan ITEM-CATALOG.md §6. 471 baris toko semuanya item Spesial (5 baris mall-only
 lewat aturan `store`), dan 3 baris ber-prefix `CASH_` yang byte `+0x16`-nya 0
@@ -598,11 +598,11 @@ client setia menulis balasan lab ke slot cash — bukti dua arah.
 tidak pernah terjadi (run `use-potion-1` dan `cash-use-1/2` awal). Aksi `click`
 kini menerima `"repeat"` (1..4) dan `"delay_ms"` (1..500) dan mengirimnya dalam
 **satu** pemanggilan `xdotool click --repeat N --delay D 1`
-(`qeon/scenarios/world-pirke-cash-use.json`, `0e0051…` di
+(`data/scenarios/world-pirke-cash-use.json`, `0e0051…` di
 `qeon/artifacts/cash-use-2/frames-2.jsonl` adalah bukti pertama klik ganda
 otomatis yang benar-benar sampai ke client).
 
-**Log frame c2s yang bisa dibaca.** `FrameLog` (`qeon/tools/fixture_peer.py`)
+**Log frame c2s yang bisa dibaca.** `FrameLog` (`server/hevalab/labserver/common/fixture_peer.py`)
 menulis `frames-<conn>.jsonl` — satu objek JSON per frame decoded
 (`connection`, `opcode`, `opcode_hex`, `body_hex`, `logical_hex`, `wire_bytes`).
 `boot_probe.py` (mode `--decoded-replies`) dan `interactive_server.py` (sesi
@@ -695,15 +695,15 @@ nol = Umum (container 3)**; byte itu hanya bernilai 0/1 pada seluruh 13.640
 baris hidup.
 
 Dump lengkap (probe `qeon/artifacts/item-catalog-01`, observasi `item_catalog`
-di `qeon/tools/world_state.py` via `boot_probe.py --item-catalog`):
+di `tools/research/world_state.py` via `boot_probe.py --item-catalog`):
 
 - `<type>.rows.bin` — baris mentah seluruh tabel (count × 0x7C).
 - `item-catalog-raw.json` — per baris: nomor, flag `+0x16`, 8 dword pertama,
   nama hasil resolusi pointer + offset field-nya.
-- `qeon/catalog/item-catalog.json` — katalog bersih `{c, id, cash}` per type.
-- `qeon/catalog/cash-shop-catalog.json` — 471 baris `cash_store_id.xtb`
+- `data/catalog/item-catalog.json` — katalog bersih `{c, id, cash}` per type.
+- `data/catalog/cash-shop-catalog.json` — 471 baris `cash_store_id.xtb`
   dipetakan nama (case-insensitive) ke katalog.
-- `qeon/catalog/item-catalog-validation.json` — hasil cek silang.
+- `data/catalog/item-catalog-validation.json` — hasil cek silang.
 
 Isi 13.640 baris hidup: type0 2401 (1336 bernama, 0 cash), type1 2273 (1486,
 0), type2 1163 (936, 0), type3 1901 (1249 bernama, **semua bernama cash**;
@@ -774,10 +774,10 @@ di dekat pemain):
   dan setelah berjalan NPC katalog MIF ikut tampil (Town Stone, Wood Elf Male,
   Teleporter/Kai).
 
-Katalog 64 NPC: `qeon/catalog/pirke-npcs.json`, dibangun dari section
+Katalog 64 NPC: `data/catalog/pirke-npcs.json`, dibangun dari section
 `[NPC/MOB]` MIF (`7558516c…`); field kedua baris = baris `heva_NPC`. Builder
 mengirim satu `0x42` per NPC dengan world id 2000+seq. Fixture
-`qeon/fixtures/world-pirke-npc.json` berisi `0x15`, `0x16`, `0x23`, `0x01`
+`data/fixtures/world-pirke-npc.json` berisi `0x15`, `0x16`, `0x23`, `0x01`
 (push qash), lalu 64× `0x42` (sha256
 `c1d4ff39e02d10412317ea63c7d688cbf05ef3d55b876fa4a70abd5937825bd3`, wallet gold
 dan qash maksimum).
@@ -786,7 +786,7 @@ konstanta interaksi belum dipetakan ke arti aslinya.
 
 ## 5. Zona dari aset Qeon
 
-Katalog: `qeon/catalog/scenes.json`. Sumber DB1 baseline telah diperiksa sebelumnya;
+Katalog: `data/catalog/scenes.json`. Sumber DB1 baseline telah diperiksa sebelumnya;
 pemeriksaan lanjutan membaca payload terpilih dari salinan kerja, dengan CRC/ukuran
 dan hash tabel. Kedua tabel zone mempunyai306 row, zero-based.
 
@@ -853,7 +853,7 @@ Run NPC (17 Okt 2026) belum dibundel ke REA; bukti utama ada di folder run:
 Jalur manual sekarang default ke Pirke agar tidak bergantung pada SKIP tutorial:
 
 ```sh
-python3 -B qeon/tools/interactive_server.py
+python3 -B server/hevalab/interactive_server.py
 ```
 
 HEVA → Hubungkan → CH-01 → Hubungkan → Buat → nama tepat `teste`, default
@@ -881,16 +881,16 @@ dua client pada prefix Qeon yang sama. Interaktif memakai desktop/loopback host;
 namespace/display privat hanya berlaku untuk probe otomatis.
 
 ```sh
-timeout 110s bash qeon/tools/boot-primary.sh \
+timeout 110s bash apps/boot-primary.sh \
   --out "$PWD/qeon/artifacts/pirke-new-run" --duration 80 --lab-startup \
-  --world-state --decoded-replies "$PWD/qeon/fixtures/world-pirke-npc.json" \
-  --ui-actions "$PWD/qeon/scenarios/world-pirke-move.json"
+  --world-state --decoded-replies "$PWD/data/fixtures/world-pirke-npc.json" \
+  --ui-actions "$PWD/data/scenarios/world-pirke-move.json"
 ```
 
 Output harus baru. Untuk menghasilkan ulang fixture ke path baru:
 
 ```sh
-node -r ts-node/register/transpile-only qeon/tools/world_packets.cjs \
+node -r ts-node/register/transpile-only server/hevalab/common/world_packets.cjs \
   --out qeon/artifacts/world-pirke-npc-rebuilt.json --scene pirke
 ```
 
@@ -1222,7 +1222,7 @@ wrapper+0xdc=string]`; bila string kosong → diag `0x6d12fc` + lookup
 baru aktif pada device ber-scriptorial, atau koordinat pemain di evaluator
 dibaca dalam ruang meter dan butuh pemain bergerak (0x48/0x49) setelah
 device hidup — belum sepenuhnya disingkap. Uji berikutnya memakai server
-interaktif dengan `qeon/fixtures/world-pirke-portal-u16c.json`.
+interaktif dengan `data/fixtures/world-pirke-portal-u16c.json`.
 
 ## 9. Warp zona server-driven — portal `[Potal]` hidup (19 Okt 2026)
 
@@ -1363,7 +1363,7 @@ di pusat portal `[Potal]` tipe 0; menutup BBox device `row 818`
 >600 unit dari region portal lain di zona yang sama (tes invarian
 `test_portal_warps.py`), jadi tidak ada warp berantai saat mendarat.
 
-**Tabel portal lab** (`PORTALS_BY_MAP_ID` di `qeon/tools/interactive_server.py`):
+**Tabel portal lab** (`PORTALS_BY_MAP_ID` di `server/hevalab/interactive_server.py`):
 
 | mapId | portal | gerbang | tujuan |
 |-------|--------|---------|--------|
@@ -1390,7 +1390,7 @@ men-spawn NPC dari file lokalnya (probe `probe-sarron-03`: preset id 2038–2063
 tetap kosong saat 38 spawn Marimo dikirim). Jadi bundle warp harus membawa
 spawn lengkap zona tujuan, sama seperti server asli.
 
-`qeon/tools/mif_spawns.py` membangun katalog spawn dari MIF:
+`tools/catalog-gen/mif_spawns.py` membangun katalog spawn dari MIF:
 
 - `[NPC/MOB]` → `npcs[]` (`seq`, `templateIndex` = baris `heva_npc.xtb`,
   `name`, `x`, `z`, `height`, `headingDegrees`) → frame `0x42`, id `2000+seq`.
@@ -1410,18 +1410,18 @@ spawn lengkap zona tujuan, sama seperti server asli.
 `list_object.xtb` yang lebih lama: `ah_gaul_north.mif` menyebut row **813**
 untuk gate `BG_gate_ff_01`, padahal row 813 di build ini `BG_BRIDGE2`
 (징검다리, batu pijakan tanpa kolisi) dan gate sebenarnya row **818**. Maka
-`qeon/tools/object_rows.ts` men-dump tabel klien ke
-`qeon/catalog/list-object-rows.json` dan `mif_spawns.py` meresolusi
+`tools/catalog-gen/object_rows.ts` men-dump tabel klien ke
+`data/catalog/list-object-rows.json` dan `mif_spawns.py` meresolusi
 `row` lewat `NAME_ID` (menyimpan angka MIF di `mifRow`). Efek nyata: gerbang
 Avalon dulu tampil sebagai batu pijakan kayu; sekarang `BG_gate_ff_01`.
 
-Hasil: `qeon/catalog/pirke-spawns.json` (64 NPC + 2 gate),
+Hasil: `data/catalog/pirke-spawns.json` (64 NPC + 2 gate),
 `sarron-east-spawns.json` (38 NPC + 111 enemy + 16 device: 2 gate 818, 2
 `BG_tornado_gate_BLUE_S` 844, 6 `BG_PLAN` 801, 6 `TG_hand` 833),
 `gaul-north-spawns.json` (48 NPC + 95 enemy + 15 device: 2 gate **818** [MIF
 813], 6 `BG_cannon_F_silver` 799, 7 `TG_hand` 833 [MIF 828]). Paritas NPC
 Pirke terhadap `pirke-npcs.json` lama diuji di
-`qeon/tests/test_mif_spawns.py`; `buildZoneEntry()` memuat katalog scene
+`tests/test_mif_spawns.py`; `buildZoneEntry()` memuat katalog scene
 tujuan otomatis (override lewat `devices`/`npcs`/`mobs` di request worker),
 jadi warp selalu membawa spawn lengkap.
 

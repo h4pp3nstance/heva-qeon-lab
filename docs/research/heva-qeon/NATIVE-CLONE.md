@@ -10,7 +10,7 @@ Sumber bukti:
 - Disasm dump `qeon/artifacts/overnight-tutorial-20261209-03/image.bin`
   (SHA-256 `a1b6a259…`; dump primary tercatat `2fb62235…` tidak ada di disk
   sesudah slim). VA di bawah cocok dengan katalog
-  `qeon/catalog/opcode-handlers.json` dan handler `0x50` yang sudah
+  `data/catalog/opcode-handlers.json` dan handler `0x50` yang sudah
   terdokumentasi, tetapi **wajib diverifikasi ulang ke dump primary**
   sebelum dipakai sebagai kontrak implementasi.
 - Capture pembanding `capture sesi 2026-10-25`

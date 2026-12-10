@@ -18,7 +18,7 @@ sebagai **“Format huruf salah”**. Ini bukan larangan huruf besar/kecil.
 Hash primary, dump, XTB, dan kedua payload diperiksa langsung. Dump berukuran
 5.922.816 byte; alamat native di bawah adalah **VA**, offset dump = VA −
 `0x400000`. Analisis memakai Python `-B`, Capstone x86-32, pencarian literal
-terbatas, dan `AssetStore` dari `qeon/tools/assets.py`. Setiap shell call dibatasi
+terbatas, dan `AssetStore` dari `server/hevalab/labserver/common/assets.py`. Setiap shell call dibatasi
 maksimal 20 detik. Tidak memakai REA, menjalankan game/server/network, atau
 mengubah source/artefak. Tidak mengasumsikan kesetaraan Dual dengan primary.
 

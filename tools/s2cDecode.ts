@@ -25,7 +25,7 @@
 import GameBoard from '../src/controllers/obfuscation/GameBoard';
 
 // Static codec tables (pure Node module; no legacy boot, Fase 2c).
-const codecTables = require('../qeon/tools/wire_tables.cjs');
+const codecTables = require('../server/hevalab/common/wire_tables.cjs');
 const STATIC_CRC_TABLE: number[] = Array.from(codecTables.tables.crc);
 
 export type Candidate = {

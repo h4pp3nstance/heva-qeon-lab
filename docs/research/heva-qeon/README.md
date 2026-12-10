@@ -135,7 +135,7 @@ Contoh nyata: `localize/indonesia/str_message.xtb` dipilih indeks utama dari
 Seluruh **177 `.xtb` dan 13 `.as`** pada kelompok pertama indeks utama berhasil
 didekompresi di memori. **190/190** cocok dengan ukuran hasil dekompresi dan
 CRC32 yang tersimpan pada record DB1. Pemeriksaan lanjutan melalui
-`qeon/tools/assets.py --verify all` telah meliputi seluruh 45.031 payload
+`server/hevalab/labserver/common/assets.py --verify all` telah meliputi seluruh 45.031 payload
 kelompok pertama, total 2.966.082.962 byte terurai. Kelompok flag 1 belum
 diverifikasi seluruh payload-nya.
 

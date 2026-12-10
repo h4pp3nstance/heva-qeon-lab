@@ -187,7 +187,7 @@ kill dan reset kecil setelah level-up (t405).
 34 dword unik dari sub15 di 061441 tidak cocok dengan satu pun:
 (a) decode packed tas `type&0x3f | content<<6 | count<<20` (mentah,
 XOR seed `0xabcdef12`, byte-swap) terhadap
-`qeon/catalog/item-catalog.json` — 0 cocok; (b) hash nama item
+`data/catalog/item-catalog.json` — 0 cocok; (b) hash nama item
 (CRC32, FNV-1/1a, DJB2, DJB2-xor, Jenkins, SDBM atas 11.568 nama
 dari katalog + `heva_itemetc` + `quest_item` + `heva_product`) —
 0 cocok. Handler memang memperlakukan dword sebagai **kunci hash
@@ -200,7 +200,7 @@ tidak dibutuhkan: reward item complete berasal dari field quest
 ## 6. Rencana implementasi lab (v1 = M7 minimal)
 
 Status saat dokumen ditulis: riset selesai; implementasi mengikuti
-di `qeon/tools/labserver/quest.py` dengan kontrak:
+di `server/hevalab/labserver/quest.py` dengan kontrak:
 
 1. **Accept (C2S sub0)** → resolve entity→row NPC (registri spawn
    zona: NPC `2000+seq`, mob `2100+seq` seperti entry builder lab)
@@ -252,10 +252,10 @@ complete ber-`보상금액`, encoding dword sub15/sub5.
 Reproduksi cepat:
 
 ```sh
-python3 -B qeon/tools/image_query.py \
+python3 -B tools/research/image_query.py \
   --image qeon/artifacts/overnight-tutorial-20261209-03/image.bin \
   disasm 0x4e7668 0x120
-python3 -B qeon/tools/image_query.py \
+python3 -B tools/research/image_query.py \
   --image qeon/artifacts/overnight-tutorial-20261209-03/image.bin \
   callsites 0x4ed5da --args
 grep -E "proto=0x0052|proto=0x0053|proto=0x003c" \

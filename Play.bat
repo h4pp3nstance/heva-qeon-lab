@@ -14,7 +14,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-python -B "qeon\tools\play_win.py"
+python -B "apps\play_win.py"
 set CODE=%ERRORLEVEL%
 if not "%CODE%"=="0" (
   echo.

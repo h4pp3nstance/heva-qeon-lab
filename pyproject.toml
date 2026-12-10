@@ -19,12 +19,9 @@ dev = [
     "ruff>=0.13",
 ]
 
-# The labserver package lives under qeon/tools until the Fase 1 atomic
-# move relocates it to server/hevalab; this find config is updated in
-# that same commit.
 [tool.setuptools.packages.find]
-where = ["qeon/tools"]
+where = ["server/hevalab"]
 include = ["labserver*"]
 
 [tool.pytest.ini_options]
-pythonpath = ["qeon/tools", "qeon/tools/windows"]
+pythonpath = ["server/hevalab", "server/hevalab/windows"]

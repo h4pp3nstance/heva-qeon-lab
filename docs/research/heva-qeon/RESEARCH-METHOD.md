@@ -30,7 +30,7 @@ bukan pengganti.
    ID kosong pada gear menjawab "yang mana punya model 3D")
    tanpa menyentuh binary sama sekali.
 3. Cari katalog opcode yang sudah jadi
-   (`qeon/catalog/opcode-handlers.json`) sebelum disasm:
+   (`data/catalog/opcode-handlers.json`) sebelum disasm:
    dari opcode langsung dapat VA handler (mis. `0x7a ->
    0x4de0c2`, `0x51 -> 0x4dfbaa`, `0x47 -> 0x4d9f1f`).
 

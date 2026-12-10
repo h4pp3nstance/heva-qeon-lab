@@ -23,5 +23,5 @@ Aturan yang mengikat semua pekerjaan native:
 Rujukan cepat:
 
 - Daftar kontrak wire per fitur: `NATIVE-*.md` di folder ini.
-- Cara query dump primary: `qeon/tools/image_query.py`.
+- Cara query dump primary: `tools/research/image_query.py`.
 - Status milestone dan gerbang: `PLAN.md` §3 dan §6.

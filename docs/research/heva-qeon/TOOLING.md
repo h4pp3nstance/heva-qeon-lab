@@ -8,17 +8,17 @@ ke stdout atau file run.
 
 | Tool | Fungsi | Input |
 |---|---|---|
-| `qeon/tools/session_digest.py` | Ringkasan satu sesi: koneksi, opcode, anomali, timeline | Folder run |
-| `qeon/tools/image_query.py` | Query dump primary: disasm, xref, call site, jump table | `image.bin` + `image-maps.txt` |
-| `qeon/tools/catalog_query.py` | Query katalog item, skill, NPC, dan tabel | `qeon/catalog/` |
-| `qeon/tools/assets.py` | Inventaris dan verifikasi arsip PBZ/DB1 | Folder client |
-| `qeon/tools/catalog_build.py` | Bangun katalog dari tabel hasil ekstraksi | Tabel client |
-| `qeon/tools/catalog_validate.py` | Validasi katalog terhadap tabel | Tabel client |
-| `qeon/tools/cash_shop_dump.py` | Dump baris cash shop dari tabel | Tabel client |
-| `qeon/tools/golden_baseline.py` | Gate regresi byte-level untuk fixture | `qeon/artifacts/` |
-| `qeon/tools/boot-primary.sh` | Boot client terisolasi (bwrap + Xvfb) | Client lokal |
-| `qeon/tools/interactive_server.py` | Server lab untuk uji manual | Fixture + tabel |
-| `qeon/tools/labserver/` | Paket server: sesi, combat, shop, tutorial | Fixture + tabel |
+| `tools/research/session_digest.py` | Ringkasan satu sesi: koneksi, opcode, anomali, timeline | Folder run |
+| `tools/research/image_query.py` | Query dump primary: disasm, xref, call site, jump table | `image.bin` + `image-maps.txt` |
+| `tools/catalog-gen/catalog_query.py` | Query katalog item, skill, NPC, dan tabel | `data/catalog/` |
+| `server/hevalab/labserver/common/assets.py` | Inventaris dan verifikasi arsip PBZ/DB1 | Folder client |
+| `tools/catalog-gen/catalog_build.py` | Bangun katalog dari tabel hasil ekstraksi | Tabel client |
+| `tools/catalog-gen/catalog_validate.py` | Validasi katalog terhadap tabel | Tabel client |
+| `tools/catalog-gen/cash_shop_dump.py` | Dump baris cash shop dari tabel | Tabel client |
+| `tools/research/golden_baseline.py` | Gate regresi byte-level untuk fixture | `qeon/artifacts/` |
+| `apps/boot-primary.sh` | Boot client terisolasi (bwrap + Xvfb) | Client lokal |
+| `server/hevalab/interactive_server.py` | Server lab untuk uji manual | Fixture + tabel |
+| `server/hevalab/labserver/` | Paket server: sesi, combat, shop, tutorial | Fixture + tabel |
 
 Tool lama atau script sekali pakai tidak disimpan. Kalau sebuah pertanyaan
 berulang, tambahkan subcommand ke tool yang ada.
@@ -36,8 +36,8 @@ Setiap run uji menulis `digest.md` dan `digest.json`. Isinya:
 Baca digest sebelum membuka file mentah. Filter yang sering dipakai:
 
 ```sh
-python3 -B qeon/tools/session_digest.py <run-dir> --opcode 0x51
-python3 -B qeon/tools/session_digest.py <run-dir> --conn 1
+python3 -B tools/research/session_digest.py <run-dir> --opcode 0x51
+python3 -B tools/research/session_digest.py <run-dir> --conn 1
 ```
 
 ## 3. Query image
@@ -46,10 +46,10 @@ python3 -B qeon/tools/session_digest.py <run-dir> --conn 1
 `NATIVE-*.md`. Perintah yang didukung:
 
 ```sh
-python3 -B qeon/tools/image_query.py disasm 0x4f0f76
-python3 -B qeon/tools/image_query.py refs 0x4d2166
-python3 -B qeon/tools/image_query.py callsites 0x4f0f76
-python3 -B qeon/tools/image_query.py jumptable 0x4d1f00
+python3 -B tools/research/image_query.py disasm 0x4f0f76
+python3 -B tools/research/image_query.py refs 0x4d2166
+python3 -B tools/research/image_query.py callsites 0x4f0f76
+python3 -B tools/research/image_query.py jumptable 0x4d1f00
 ```
 
 Alamat hanya valid untuk build yang hash-nya tercatat di
@@ -57,9 +57,9 @@ Alamat hanya valid untuk build yang hash-nya tercatat di
 
 ## 4. Test dan baseline
 
-- `qeon/tests/` berisi unit test Python dan test Node untuk wire codec.
-- `qeon/fixtures/` berisi rekaman frame yang dipakai sebagai kontrak.
-- `qeon/tests/golden_baseline.json` mengunci jawaban server untuk urutan
+- `tests/` berisi unit test Python dan test Node untuk wire codec.
+- `data/fixtures/` berisi rekaman frame yang dipakai sebagai kontrak.
+- `tests/golden_baseline.json` mengunci jawaban server untuk urutan
   fixture tertentu. Perubahan baseline harus disertai alasan dan bukti.
 
 Perintah verifikasi memakai tier gate. Definisi kanonis dan tabel

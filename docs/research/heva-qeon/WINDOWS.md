@@ -7,8 +7,8 @@ dijalankan sendiri oleh pengguna; repo tidak menyertakan client, DLL, atau
 panel in-game.
 
 **Aturan yang dipegang: tidak ada file lab yang ditimpa.** Semua tambahan ada di
-`qeon/tools/windows/`, `qeon/tests/conftest.py`, dan
-`qeon/tests/test_mcp_qeon_logs_win.py`. `labserver/*.py`, `codec_peer.py`,
+`server/hevalab/windows/`, `tests/conftest.py`, dan
+`tests/test_mcp_qeon_logs_win.py`. `labserver/*.py`, `codec_peer.py`,
 `interactive_server.py`, dan `mcp_qeon_logs.py` tetap byte-identik dengan versi
 Linux; shim bekerja dari luar lewat monkeypatch yang terdokumentasi.
 
@@ -27,7 +27,7 @@ decoder (`session_digest`, `golden_baseline`, worker lab).
 
 ```powershell
 nvm use 20.19.6
-python qeon/tools/windows/lab_server_win.py --start pirke --port 50000 `
+python server/hevalab/windows/lab_server_win.py --start pirke --port 50000 `
     --client-exe 'C:\Games\Heva\HevaID.exe'
 ```
 
@@ -57,8 +57,8 @@ HevaID.exe 127.0.0.1 50000
 | `session_digest.py` + decode S2C | frame S2C ter-decode penuh, `undecodable_at: null` |
 | `image_query.py disasm 0x4f7546` | `call 0x43cc00` (sama dengan baseline Linux) |
 | `image_query.py refs 0x4f0f76` | 65 referensi (angka dokumen sama) |
-| `qeon/tests/test_image_query.py` | 19/19 lulus |
-| `mcp_qeon_logs.py` | jalankan lewat `qeon/tools/windows/mcp_qeon_logs_win.py` |
+| `tests/test_image_query.py` | 19/19 lulus |
+| `mcp_qeon_logs.py` | jalankan lewat `server/hevalab/windows/mcp_qeon_logs_win.py` |
 
 Registrasi MCP pada MCP client Anda di Windows harus memakai
 path Windows dan wrapper UTF-8:
@@ -75,13 +75,13 @@ path Windows dan wrapper UTF-8:
 ## 4. Gate refactor
 
 ```powershell
-python qeon/tools/windows/golden_baseline_win.py --check
-python qeon/tools/windows/golden_baseline_win.py --check --no-streams
+python server/hevalab/windows/golden_baseline_win.py --check
+python server/hevalab/windows/golden_baseline_win.py --check --no-streams
 ```
 
 Wrapper hanya memasang `pipe_compat` lalu menjalankan `golden_baseline.main()`
 yang asli, jadi kontrak byte yang dibandingkan tetap
-`qeon/tests/golden_baseline.json`. Jalankan di checkout yang punya
+`tests/golden_baseline.json`. Jalankan di checkout yang punya
 `qeon/artifacts`.
 
 ## 5. Tiga bug portabilitas
@@ -90,7 +90,7 @@ Tanpa perbaikan ini, lab di Windows tidak mengirim satu pun balasan generate.
 
 1. **`select.select` pada pipe.** `labserver/worker.py` dan `codec_peer.py`
    menunggu balasan Node lewat `select`; di Windows `select` hanya menerima
-   socket. Perbaikan: `qeon/tools/windows/pipe_compat.py` (`PumpedPipe` + patch
+   socket. Perbaikan: `server/hevalab/windows/pipe_compat.py` (`PumpedPipe` + patch
    `select.select`, dipasang dari `lab_server_win.py`, `golden_baseline_win.py`,
    dan `conftest.py`).
 2. **Encoding teks = code page ANSI (cp1252).** `Path.read_text()` tanpa
@@ -106,7 +106,7 @@ Tanpa perbaikan ini, lab di Windows tidak mengirim satu pun balasan generate.
 
 | Perintah | Hasil |
 |---|---|
-| `python -m pytest qeon/tests -q` | lulus; jumlah skip tergantung tabel lokal |
+| `python -m pytest tests -q` | lulus; jumlah skip tergantung tabel lokal |
 | `golden_baseline_win.py --check` | berjalan tanpa `WinError` |
 | `session_digest` pada run nyata | header, timeline, koneksi, dan S2C tampil normal |
 | `test_mcp_qeon_logs_win.py` | 8/8 lulus lewat wrapper UTF-8 |
