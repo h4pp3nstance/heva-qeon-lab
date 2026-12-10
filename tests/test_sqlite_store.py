@@ -46,7 +46,7 @@ def _state():
             "owned_skills": [2334, 49],
             "quests": {"active": [{"slot": 0, "row": 17, "ready": True}],
                        "completed": [3]},
-            "worn": {"1": {**_entry(3, 55, 1), "kind": "costume"}},
+            "worn": {"3:1": {**_entry(3, 55, 1), "kind": "costume"}},
             "appearance": 16,
         }),
         _character(8, "Dua", 1, None),
@@ -126,6 +126,106 @@ class ImporterValidationTest(unittest.TestCase):
             state["characters"][0]["world"]["slots"]["0"]["content"] = 70000
             with self.assertRaises(ValueError):
                 self._store(td).save(state)
+
+
+class CommitFromShopTest(unittest.TestCase):
+    def _shop_stub(self):
+        from types import SimpleNamespace
+
+        return SimpleNamespace(
+            gold=777, cash=5, headers=[_entry(4, 131, 0)],
+            slots={0: _entry()}, cash_slots={},
+            clone_worn={}, clone_storage={},
+            vitals={"hp": 4321, "mp": 222, "max_hp": 9869, "max_mp": 500},
+            worn={(3, 1): {**_entry(3, 55, 1), "kind": "costume"}},
+            appearance=16)
+
+    def test_sqlite_commit_persists_shop_state_including_vitals_worn(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            JsonProfileStore(root / "state.json").save(
+                {"version": 3, "characters": [_character(7, "Tata", 3, None)]})
+            store = SqliteProfileStore(root / "state.db", root / "state.json")
+            persistence = Persistence(root / "state.json",
+                                      lambda options: {"wire": b""},
+                                      lambda event: None,
+                                      map_state={"map_id": 97}, store=store)
+            persistence._in_world = True
+            persistence._position = "0102030405060708"
+            persistence.commit_from_shop(self._shop_stub())
+            store.close()
+            reopened = SqliteProfileStore(root / "state.db", root / "state.json")
+            world = reopened.load()["characters"][0]["world"]
+            self.assertEqual(world["gold"], 777)
+            self.assertEqual(world["vitals"]["hp"], 4321)
+            self.assertEqual(world["worn"]["3:1"]["kind"], "costume")
+            self.assertEqual(world["appearance"], 16)
+            self.assertEqual(world["position"], "0102030405060708")
+            reopened.close()
+
+    def test_json_backend_commit_is_noop(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            JsonProfileStore(root / "state.json").save(
+                {"version": 3, "characters": [_character(7, "Tata", 3, None)]})
+            persistence = Persistence(root / "state.json",
+                                      lambda options: {"wire": b""},
+                                      lambda event: None,
+                                      map_state={"map_id": 97})
+            persistence._in_world = True
+            persistence._position = "0102030405060708"
+            persistence.commit_from_shop(self._shop_stub())
+            self.assertIsNone(persistence.world)
+
+
+class ApplyWorldRestoreTest(unittest.TestCase):
+    def _bare_shop(self):
+        from labserver.shop import QashShop
+
+        shop = QashShop.__new__(QashShop)
+        shop._default_world = {
+            "gold": 1, "cash": 2, "headers": [], "slots": {}, "cash_slots": {},
+            "money_ledger": 1,
+            "vitals": {"hp": 10, "mp": 10, "max_hp": 100, "max_mp": 100},
+            "clone_worn": {}, "clone_storage": {},
+        }
+        shop.vitals = {"hp": 10, "mp": 10, "max_hp": 100, "max_mp": 100}
+        shop.worn = {(3, 9): {"type": 3, "content": 1, "count": 1, "kind": "costume"}}
+        shop.appearance = 99
+        shop.gold = shop.money_ledger = 1
+        return shop
+
+    def test_restore_vitals_worn_appearance_in_place(self):
+        shop = self._bare_shop()
+        vitals_obj = shop.vitals
+        shop.apply_world({
+            "gold": 500,
+            "vitals": {"hp": 4321, "mp": 222, "max_hp": 9869, "max_mp": 500},
+            "appearance": 16,
+            "worn": {"3:1": {**_entry(3, 55, 1), "kind": "costume"}},
+        })
+        self.assertIs(shop.vitals, vitals_obj)
+        self.assertEqual(shop.vitals["hp"], 4321)
+        self.assertEqual(shop.appearance, 16)
+        self.assertEqual(shop.worn[(3, 1)]["kind"], "costume")
+        self.assertEqual(shop.money_ledger, 500)
+
+    def test_none_resets_worn_and_appearance(self):
+        shop = self._bare_shop()
+        shop.apply_world(None)
+        self.assertEqual(shop.worn, {})
+        self.assertEqual(shop.appearance, 0)
+        self.assertEqual(shop.vitals["hp"], 10)
+
+    def test_patch_spawn_appearance_byte(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            JsonProfileStore(root / "state.json").save(_state())
+            persistence = Persistence(root / "state.json",
+                                      lambda options: {"wire": b""},
+                                      lambda event: None)
+            patched = persistence._patch_spawn(bytes(64), restore_position=False)
+            self.assertEqual(patched[4], 16)
 
 
 class PersistenceOnSqliteTest(unittest.TestCase):

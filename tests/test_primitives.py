@@ -47,5 +47,30 @@ class CounterPacingTest(unittest.TestCase):
             (9869, 0))
 
 
+class VitalsShadowSyncTest(unittest.TestCase):
+    def _combat(self):
+        from labserver.combat import ZoneCombat
+
+        combat = ZoneCombat.__new__(ZoneCombat)
+        combat.vitals = {"hp": 500, "mp": 100, "max_hp": 9869, "max_mp": 500}
+        combat.player_hp = 500
+        combat._synced_hp = 500
+        return combat
+
+    def test_external_heal_syncs_shadow(self):
+        combat = self._combat()
+        combat.vitals["hp"] = 4321  # potion / GM / restore write
+        combat._sync_vitals_shadow()
+        self.assertEqual(combat.player_hp, 4321)
+
+    def test_own_bite_write_does_not_retrigger(self):
+        combat = self._combat()
+        combat.player_hp = 400
+        combat.vitals["hp"] = 400
+        combat._synced_hp = 400
+        combat._sync_vitals_shadow()
+        self.assertEqual(combat.player_hp, 400)
+
+
 if __name__ == "__main__":
     unittest.main()

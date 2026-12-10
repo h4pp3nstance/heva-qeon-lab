@@ -1004,10 +1004,19 @@ class QashShop:
         self.clone_spawned = False
         self.clone_last_position = None
         self.clone_mode = CLONE_MODE_DEFAULT
+        # Worn/appearance reset with the base seed (Fase 7b): worn state
+        # must not leak across character selects through apply_world.
+        self.worn = {(int(c), int(s)): dict(e) for (c, s), e in
+                     ((k if isinstance(k, tuple) else tuple(k.split(":")), v)
+                      for k, v in base.get("worn", {}).items())}
+        self.appearance = int(base.get("appearance", 0))
         if not world:
             return
         if "gold" in world:
             self.gold = int(world["gold"])
+            # Ledger invariant (DB review): restore re-syncs the ledger
+            # to the restored gold instead of keeping the seed value.
+            self.money_ledger = self.gold
         if "cash" in world:
             self.cash = int(world["cash"])
         if "headers" in world:
@@ -1027,6 +1036,16 @@ class QashShop:
         self.clone_spawned = False
         self.clone_last_position = None
         self.clone_mode = CLONE_MODE_DEFAULT
+        if "vitals" in world:
+            # In place: combat/tutorial hold this dict by reference.
+            self.vitals.update(world["vitals"])
+        self.appearance = int(world.get("appearance", 0))
+        self.worn = {}
+        for key, entry in (world.get("worn") or {}).items():
+            cont_s, sep, slot_s = str(key).partition(":")
+            if not sep:
+                cont_s, slot_s = "3", cont_s
+            self.worn[(int(cont_s), int(slot_s))] = dict(entry)
 
     def answer_warp_item(self, warp: dict, entry: dict, wire: bytes, extra: dict) -> bytes:
         """Append the destination zone entry to a warp item's use reply.

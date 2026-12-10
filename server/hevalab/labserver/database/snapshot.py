@@ -22,11 +22,11 @@ from dataclasses import dataclass, field
 FIELD_ORDER = (
     "position", "map_id", "gold", "cash", "headers", "slots",
     "cash_slots", "clone_worn", "clone_storage", "owned_skills",
-    "exp", "sp", "quests",
+    "exp", "sp", "quests", "vitals", "worn", "appearance",
 )
 _KNOWN = frozenset(FIELD_ORDER)
 _MUTABLE = frozenset({"headers", "slots", "cash_slots", "clone_worn",
-                      "clone_storage", "owned_skills", "quests"})
+                      "clone_storage", "owned_skills", "quests", "vitals", "worn"})
 
 
 @dataclass
@@ -46,6 +46,9 @@ class WorldSnapshot:
     clone_storage: dict | None = None
     owned_skills: list | None = None
     quests: dict | None = None
+    vitals: dict | None = None
+    worn: dict | None = None
+    appearance: int | None = None
 
     def __bool__(self) -> bool:
         return bool(self.present or self.extra)

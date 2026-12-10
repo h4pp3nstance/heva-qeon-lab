@@ -812,6 +812,7 @@ class ZoneCombat(PositionSamples):
                                                          "mp": 0, "max_hp": TUTORIAL_LAB_PLAYER_HP,
                                                          "max_mp": 0}
         self.player_hp = int(self.vitals.get("hp", TUTORIAL_LAB_PLAYER_HP))
+        self._synced_hp = self.player_hp
         self.countered: set[int] = set()
         # The open-world attacker's roll source; deterministic replays inject
         # a seeded Random the same way shop.rng is pinned for golden runs.
@@ -916,6 +917,7 @@ class ZoneCombat(PositionSamples):
         self.log_event(event)
 
     def answer(self, frame: dict) -> list[tuple[str, bytes]]:
+        self._sync_vitals_shadow()
         self._rearm_if_map_changed()
         packed = parse_position_frame(frame.get("logicalHex", ""))
         if packed is not None:
@@ -1144,6 +1146,7 @@ class ZoneCombat(PositionSamples):
             return False
         self.player_hp = max(0, self.player_hp - damage)
         self.vitals["hp"] = self.player_hp
+        self._synced_hp = self.player_hp
         self.record({"kind": kind, "scene": self.scene,
                      "target": monster["key"], "attacker": monster["id"],
                      "damage": damage, "player_hp": self.player_hp,
@@ -1496,6 +1499,18 @@ class ZoneCombat(PositionSamples):
             "on_xp_loss": on_xp_loss,
         }
 
+    def _sync_vitals_shadow(self) -> None:
+        """Adopt external vitals writes (heal/potion/restore) into player_hp.
+
+        External writers update the shared vitals dict without touching
+        this driver's scalar shadow; own bite/respawn writes update
+        _synced_hp alongside, so a divergence here is always external.
+        """
+        current = int(self.vitals.get("hp", self.player_hp))
+        if current != getattr(self, "_synced_hp", self.player_hp):
+            self.player_hp = current
+            self._synced_hp = current
+
     def set_vitals(self, hp=None, mp=None) -> None:
         """Sync the shared vitals dict and the player_hp shadow (GM fix, 5a).
 
@@ -1508,6 +1523,7 @@ class ZoneCombat(PositionSamples):
         if hp is not None:
             self.vitals["hp"] = int(hp)
             self.player_hp = int(hp)
+            self._synced_hp = self.player_hp
         if mp is not None:
             self.vitals["mp"] = int(mp)
 
@@ -1601,6 +1617,7 @@ class ZoneCombat(PositionSamples):
                 self.outbox.append(("zone:respawn-entry", entry["wire"]))
         self.player_hp = int(self.vitals.get("max_hp", TUTORIAL_LAB_PLAYER_HP))
         self.vitals["hp"] = self.player_hp
+        self._synced_hp = self.player_hp
         self.dead = False
         if self.map_state is not None and self.respawn_scene is not None:
             respawn_map = map_id_for_scene(self.respawn_scene)

@@ -65,7 +65,7 @@ CREATE TABLE IF NOT EXISTS character_worlds (
 CREATE TABLE IF NOT EXISTS character_items (
   character_id INTEGER NOT NULL REFERENCES characters(id) ON DELETE CASCADE,
   container TEXT NOT NULL CHECK (container IN
-    ('bag','cash','clone_worn','clone_storage','bag_header','worn')),
+    ('bag','cash','clone_worn','clone_storage','bag_header','worn','worn_bag','worn_cash')),
   slot INTEGER NOT NULL CHECK (slot >= 0),
   item_type INTEGER NOT NULL CHECK (item_type BETWEEN 0 AND 63),
   content INTEGER NOT NULL CHECK (content BETWEEN 0 AND 16383),
@@ -90,6 +90,11 @@ CREATE TABLE IF NOT EXISTS character_quests_active (
   ready INTEGER NOT NULL DEFAULT 0 CHECK (ready IN (0,1)),
   PRIMARY KEY (character_id, slot)
 );
+CREATE TABLE IF NOT EXISTS character_vitals (
+  character_id INTEGER PRIMARY KEY REFERENCES characters(id) ON DELETE CASCADE,
+  hp INTEGER NOT NULL, mp INTEGER NOT NULL,
+  max_hp INTEGER NOT NULL, max_mp INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS character_quests_completed (
   character_id INTEGER NOT NULL REFERENCES characters(id) ON DELETE CASCADE,
   quest_row INTEGER NOT NULL,
@@ -98,6 +103,7 @@ CREATE TABLE IF NOT EXISTS character_quests_completed (
 """
 
 _WORLD_KEYS = {
+    "vitals",
     "gold", "cash", "exp", "sp", "map_id", "position", "appearance",
     "headers", "slots", "cash_slots", "clone_worn", "clone_storage",
     "owned_skills", "quests", "worn",
@@ -149,6 +155,16 @@ def validate_state_for_import(state: dict) -> None:
         for slot, entry in (world.get("worn") or {}).items() \
                 if isinstance(world.get("worn"), dict) else ():
             _validate_entry(entry, f"{where}.world.worn[{slot}]")
+        vitals = world.get("vitals")
+        if vitals is not None:
+            if not isinstance(vitals, dict) or set(vitals) - {"hp", "mp", "max_hp", "max_mp"}:
+                raise ValueError(f"{where}.world.vitals: unknown or malformed vitals")
+            for vk, vv in vitals.items():
+                if not isinstance(vv, int) or not 0 <= vv <= 0xFFFFFFFF:
+                    raise ValueError(f"{where}.world.vitals.{vk}: out of u32 range")
+            for required in ("hp", "mp", "max_hp", "max_mp"):
+                if required not in vitals:
+                    raise ValueError(f"{where}.world.vitals: misses {required!r}")
         skills = world.get("owned_skills") or []
         if len(set(skills)) != len(skills):
             raise ValueError(f"{where}.world.owned_skills: duplicate skill rows")
@@ -288,11 +304,19 @@ class SqliteProfileStore:
                 headers = [by_slot.get(i, dict(_ZERO_ENTRY))
                            for i in range(max(by_slot) + 1)]
             world["headers"] = headers
-        worn = by_container.get("worn", [])
-        if worn:
+        worn_rows = [(3, s, e, k) for s, e, k in by_container.get("worn_bag", [])]
+        worn_rows += [(4, s, e, k) for s, e, k in by_container.get("worn_cash", [])]
+        worn_rows += [(3, s, e, k) for s, e, k in by_container.get("worn", [])]
+        if worn_rows:
             world["worn"] = {
-                f"{slot}": {**entry, "kind": kind}
-                for slot, entry, kind in worn}
+                f"{cont}:{slot}": {**entry, "kind": kind}
+                for cont, slot, entry, kind in worn_rows}
+        vitals_row = conn.execute(
+            "SELECT hp, mp, max_hp, max_mp FROM character_vitals"
+            " WHERE character_id = ?", (cid,)).fetchone()
+        if vitals_row is not None:
+            world["vitals"] = {"hp": vitals_row[0], "mp": vitals_row[1],
+                               "max_hp": vitals_row[2], "max_mp": vitals_row[3]}
         if has_owned_skills:
             world["owned_skills"] = [r[0] for r in conn.execute(
                 "SELECT skill_row FROM character_skills"
@@ -366,9 +390,20 @@ class SqliteProfileStore:
                 self._insert_item(conn, cid, container, int(slot), entry)
         for idx, entry in enumerate(world.get("headers") or []):
             self._insert_item(conn, cid, "bag_header", idx, entry)
-        for slot, entry in (world.get("worn") or {}).items():
-            self._insert_item(conn, cid, "worn", int(slot), entry,
+        for key, entry in (world.get("worn") or {}).items():
+            cont_s, _, slot_s = str(key).partition(":")
+            if not slot_s:  # bare slot key defaults to the bag container
+                cont_s, slot_s = "3", cont_s
+            container_db = "worn_bag" if cont_s == "3" else "worn_cash"
+            self._insert_item(conn, cid, container_db, int(slot_s), entry,
                               kind=entry.get("kind"))
+        vitals = world.get("vitals")
+        if vitals is not None:
+            conn.execute(
+                "INSERT INTO character_vitals"
+                " (character_id, hp, mp, max_hp, max_mp) VALUES (?, ?, ?, ?, ?)",
+                (cid, int(vitals["hp"]), int(vitals["mp"]),
+                 int(vitals["max_hp"]), int(vitals["max_mp"])))
         for seq, skill_row in enumerate(world.get("owned_skills") or []):
             conn.execute(
                 "INSERT INTO character_skills (character_id, seq, skill_row)"

@@ -56,6 +56,7 @@ from .database.profile_store import (
     _validate_world,  # noqa: F401  (re-exported for tests)
 )
 from .database.snapshot import WorldSnapshot
+from .database.sqlite_store import SqliteProfileStore
 from .proto import parse_position_frame, unpack_position
 from .common.xtb import get_xtb_store
 from .tables import encode_item_entry
@@ -594,28 +595,84 @@ class Persistence:
                 # a relog restarts it instead of restoring a half state.
                 return
             snapshot = WorldSnapshot.from_dict(self.world) or WorldSnapshot()
-            if self._position is not None:
-                snapshot.set(position=self._position)
-            if self.map_state is not None and self.map_state.get("map_id") is not None:
-                snapshot.set(map_id=int(self.map_state["map_id"]))
-            if shop is not None:
-                snapshot.set(
-                    gold=int(shop.gold),
-                    cash=int(shop.cash),
-                    headers=[dict(header) for header in shop.headers],
-                    slots={str(slot): dict(entry)
-                           for slot, entry in shop.slots.items()},
-                    cash_slots={str(slot): dict(entry)
-                                for slot, entry in shop.cash_slots.items()},
-                    clone_worn={str(slot): dict(entry)
-                                for slot, entry in getattr(shop, "clone_worn", {}).items()},
-                    clone_storage={str(slot): dict(entry)
-                                   for slot, entry in getattr(shop, "clone_storage", {}).items()},
-                )
-            if snapshot.owned_skills is None:
-                owned = self._entry_owned_skills()
-                if owned:
-                    snapshot.set(owned_skills=owned)
+            self._overlay_shop_snapshot(snapshot, shop)
+            if snapshot:
+                self.apply_world_snapshot(snapshot)
+                self._save_locked()
+
+    def _overlay_shop_snapshot(self, snapshot: WorldSnapshot, shop) -> None:
+        """Overlay live shop state (and position/map) onto a snapshot.
+
+        Shared by snapshot() (disconnect) and commit_from_shop()
+        (pre-send transactional commit, Fase 7b). Vitals/worn/appearance
+        ride along only when the shop carries them, which is how the
+        SQLite backend persists them without changing JSON files that
+        never had those keys (the overlay runs only on snapshot paths;
+        JSON worlds gain the keys on first snapshot after this change,
+        which the tolerant loader preserves).
+        """
+        if self._position is not None:
+            snapshot.set(position=self._position)
+        if self.map_state is not None and self.map_state.get("map_id") is not None:
+            snapshot.set(map_id=int(self.map_state["map_id"]))
+        if shop is not None:
+            snapshot.set(
+                gold=int(shop.gold),
+                cash=int(shop.cash),
+                headers=[dict(header) for header in shop.headers],
+                slots={str(slot): dict(entry)
+                       for slot, entry in shop.slots.items()},
+                cash_slots={str(slot): dict(entry)
+                            for slot, entry in shop.cash_slots.items()},
+                clone_worn={str(slot): dict(entry)
+                            for slot, entry in getattr(shop, "clone_worn", {}).items()},
+                clone_storage={str(slot): dict(entry)
+                               for slot, entry in getattr(shop, "clone_storage", {}).items()},
+            )
+            # Vitals/worn/appearance persist only on the SQLite backend
+            # (Fase 7b): JSON worlds keep their historical shape.
+            if isinstance(self.store, SqliteProfileStore):
+                vitals = getattr(shop, "vitals", None)
+                if isinstance(vitals, dict) and vitals:
+                    snapshot.set(vitals=dict(vitals))
+                worn = getattr(shop, "worn", None)
+                if isinstance(worn, dict) and worn:
+                    snapshot.set(worn={f"{cont}:{slot}": dict(entry)
+                                       for (cont, slot), entry in worn.items()})
+                appearance = getattr(shop, "appearance", None)
+                if isinstance(appearance, int) and appearance:
+                    snapshot.set(appearance=int(appearance))
+        if snapshot.owned_skills is None:
+            owned = self._entry_owned_skills()
+            if owned:
+                snapshot.set(owned_skills=owned)
+
+    def commit_from_shop(self, shop=None) -> None:
+        """Pre-send transactional commit for the SQLite backend (Fase 7b).
+
+        No-op on the JSON backend (disconnect snapshot remains the
+        commit point there). On SQLite, session.handle calls this
+        after handlers have built replies and before any byte is
+        handed to the transport, so an acked reply is always durable.
+        Tutorial guard mirrors snapshot(): no world row is born from
+        shop state inside map 36, but a partial row already birthed
+        by record_* does receive shop fields.
+        """
+        if not isinstance(self.store, SqliteProfileStore):
+            return
+        if shop is None:
+            shop = self.shop
+        if shop is None:
+            return
+        with self.lock:
+            if not self._in_world and self._position is None and self.world is None:
+                return
+            if (self.map_state is not None
+                    and self.map_state.get("map_id") == TUTORIAL_MAP_ID
+                    and self.world is None):
+                return
+            snapshot = WorldSnapshot.from_dict(self.world) or WorldSnapshot()
+            self._overlay_shop_snapshot(snapshot, shop)
             if snapshot:
                 self.apply_world_snapshot(snapshot)
                 self._save_locked()
@@ -692,6 +749,18 @@ class Persistence:
                 continue
             if proto == 0x15:
                 body = self._patch_spawn(body, restore_position)
+            elif proto == 0x23 and world.get("vitals"):
+                # Restored HP/MP (Fase 7b): patch the ready frame at the
+                # same offsets shop.ready_reply uses (hp u32 at +2,
+                # mp u32 at +6), instead of appending a second 0x23.
+                vitals = world["vitals"]
+                buf = bytearray(body)
+                if len(buf) >= 10:
+                    if vitals.get("hp") is not None:
+                        buf[2:6] = int(vitals["hp"]).to_bytes(4, "little")
+                    if vitals.get("mp") is not None:
+                        buf[6:10] = int(vitals["mp"]).to_bytes(4, "little")
+                    body = bytes(buf)
             elif (world and proto == 0x16
                   and body[:1] == bytes([OWNED_SKILL_SUBTYPE])):
                 body = self._patch_owned(body)
@@ -810,6 +879,12 @@ class Persistence:
         if len(patched) > 776:
             patched[776:min(len(patched), 776 + 600)] = bytes(
                 min(len(patched), 776 + 600) - 776)
+        # Worn-costume appearance byte (Fase 7b): body[4] is the same
+        # field the 0x10 char-info frame writes through its setter, so
+        # restoring it here renders the costume at spawn directly.
+        stored_world = self.world or {}
+        if stored_world.get("appearance") and len(patched) > 4:
+            patched[4] = int(stored_world["appearance"]) & 0xFF
         if restore_position:
             position = bytes.fromhex(self.world["position"])
             end = SPAWN_POSITION_OFFSET + SPAWN_POSITION_BYTES
