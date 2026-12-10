@@ -14,7 +14,7 @@ from labserver.common.assets import AssetError, AssetStore, MAGIC, RECORD, read_
 class AssetsTest(unittest.TestCase):
     def setUp(self):
         base = Path(__file__).resolve().parents[1] / "var" / "work"
-        base.mkdir(exist_ok=True)
+        base.mkdir(parents=True, exist_ok=True)
         self.temp = tempfile.TemporaryDirectory(prefix="test-assets-", dir=base)
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / "client"
