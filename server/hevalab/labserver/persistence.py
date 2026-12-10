@@ -1164,7 +1164,11 @@ def open_persistence(profile: Path | None, worker,
         print("Persistence disabled: reply worker unavailable.", flush=True)
         return None
 
-    backend = os.environ.get("HEVALAB_PROFILE_BACKEND", "json")
+    # Default flipped to sqlite after the Fase 7a shadow proof and the
+    # lossless import check against the live profile (10 Des 2026).
+    # HEVALAB_PROFILE_BACKEND=json remains the instant rollback hatch
+    # (state.json is kept beside state.db and re-exportable any time).
+    backend = os.environ.get("HEVALAB_PROFILE_BACKEND", "sqlite")
     if backend not in ("json", "sqlite"):
         raise ValueError(f"unknown HEVALAB_PROFILE_BACKEND {backend!r} (want json|sqlite)")
     store = None

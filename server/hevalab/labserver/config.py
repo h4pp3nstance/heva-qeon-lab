@@ -37,7 +37,7 @@ ENV_INVENTORY = {
     "QC_BUFF_SYNC_MP": "buff sync MP override (combat.buff_sync_mp)",
     "QC_ZONE_ROAM_OFF": "kill switch for zone roaming stream (combat)",
     "QEON_IMAGE": "client image dump path (image_query tooling)",
-    "HEVALAB_PROFILE_BACKEND": "json (default) | sqlite (Fase 7 shadow)",
+    "HEVALAB_PROFILE_BACKEND": "sqlite (default) | json (rollback hatch)",
     # legacy TS server (read in legacy/ts-server, out of labserver scope)
     "AUTH_ACCOUNTS_PATH": "legacy auth accounts file (default var/legacy/accounts.json via launch env)",
 }
