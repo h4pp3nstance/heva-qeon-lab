@@ -146,7 +146,7 @@ function buildSkillImpact({ skillId, actorId = LAB_PLAYER_WORLD_ID,
 
 function buildSkillDamage({ attackerId = LAB_PLAYER_WORLD_ID, targetId,
                             skillId, damage = 0,
-                            flags = 0, statusMask = 0,
+                            flags = 0, statusMask = 0, statusValues,
                             extended = false, mirrorMask = false } = {}) {
     // S2C 0x66: the hit of a skill. Live capture ground truth (15 frames in
     // captures/sesi-referensi.txt, e.g. `c70f 2400 1e09 03 2407
@@ -190,7 +190,16 @@ function buildSkillDamage({ attackerId = LAB_PLAYER_WORLD_ID, targetId,
     body.writeUInt8(integer(statusMask, 'statusMask', 0, 0x3f)
                     | (extended ? 0x40 : 0), 10);
     if (extended) {
-        const tail = Buffer.from('ecff000000000000', 'hex');
+        // Per-slot signed status payload words (live-caught 10 Des):
+        // the tail used to hardcode -20 (Shadow Strike's value), which
+        // slowed the player on Quick Move. Callers now pass the row's
+        // computed values; absent values stay zero (live parity for
+        // slots the row does not fill).
+        const values = statusValues ?? [];
+        const tail = Buffer.alloc(8);
+        for (let i = 0; i < 4; i++) {
+            tail.writeInt16LE(integer(values[i] ?? 0, 'statusValue', -0x8000, 0x7fff), i * 2);
+        }
         tail.copy(body, 11);
     }
     return { proto: SKILL_DAMAGE_OPCODE, body };

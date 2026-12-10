@@ -453,6 +453,7 @@ test('skill hit 0x66 follows the live layout: victim, attacker, skill id, hit in
     // Extended hit frame: live's 20-byte effect shape (`41 ec ff` tail).
     const effect = buildSkillDamage({ targetId: 1, attackerId: 1, skillId: 49,
                                       damage: 0, statusMask: 1,
+                                      statusValues: [-20, 0, 0, 0],
                                       extended: true });
     // 19 bytes: the encoder adds the 6-byte header, so the declared size is
     // 25 — sizeof(fsv_DAMAGE_OF_SKILL_1), the value live sends and the client

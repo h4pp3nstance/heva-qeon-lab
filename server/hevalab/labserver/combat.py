@@ -90,6 +90,74 @@ def skill_status_slots(skill_id) -> tuple[str, ...]:
         return ()
 
 
+_SKILL_STATUS_NUMBERS: dict[str, int] | None = None
+
+
+def _status_numbers() -> dict[str, int]:
+    """skill_status.xtb name -> status number (group-A detection).
+
+    Built only on a successful read; a missing table returns {} and
+    the next call retries (same no-poison discipline as the slots).
+    """
+    global _SKILL_STATUS_NUMBERS
+    if _SKILL_STATUS_NUMBERS is None:
+        try:
+            rows = get_xtb_store(TABLES).rows("skill_status.xtb")
+        except (OSError, ValueError, KeyError, IndexError, TypeError):
+            return {}
+        built = {}
+        for row in rows:
+            if row and len(row) > 1 and str(row[1]).strip().lstrip("-").isdigit():
+                built[str(row[0])] = int(row[1])
+        _SKILL_STATUS_NUMBERS = built
+    return _SKILL_STATUS_NUMBERS
+
+
+def skill_status_values(skill_id) -> tuple[int, int, int, int]:
+    """Signed per-slot status payload words for the extended 0x66 tick.
+
+    Live-caught fix (10 Des): the tick tail used to hardcode -20 (the
+    Shadow Strike attackspeed value copied from a live frame), which
+    slowed the player on Quick Move instead of speeding them up.
+    Per slot: flat 적용수치 (cols 35+3i) wins over ratio 적용비율
+    (cols 36+3i). Group-A statuses (numbers 5-10: maxhealth/maxmana/
+    speed/attackspeed inc/dec) carry a signed delta, negated for
+    ``_dec`` names; group-B statuses carry a positive magnitude and
+    the client applies its own sign. Ratio magnitudes for group-A
+    enemy debuffs stay approximate (live computes percent-of-stat;
+    the lab has no target stat sheet) but direction is correct.
+    """
+    try:
+        row = get_xtb_store(TABLES).rows("skill_list.xtb")[int(skill_id)]
+    except (OSError, ValueError, KeyError, IndexError, TypeError):
+        return (0, 0, 0, 0)
+    names = skill_status_slots(skill_id)
+    numbers = _status_numbers()
+    values: list[int] = []
+    for i in range(4):
+        name = names[i] if i < len(names) else ""
+        if not name:
+            values.append(0)
+            continue
+
+        def cell(idx):
+            if idx >= len(row) or str(row[idx]).strip() == "":
+                return None
+            try:
+                return int(str(row[idx]).strip())
+            except ValueError:
+                return None
+
+        magnitude = cell(35 + 3 * i)
+        if magnitude is None:
+            magnitude = cell(36 + 3 * i) or 0
+        number = numbers.get(name)
+        if number is not None and 5 <= number <= 10 and name.endswith("_dec"):
+            magnitude = -magnitude
+        values.append(magnitude)
+    return tuple(values)
+
+
 def buff_sync_hp() -> int:
     """The hp value the heal-sync probe rides the 0x56 with (default full)."""
     return int(os.environ.get("QC_BUFF_SYNC_HP", "65535") or 0)
@@ -265,7 +333,8 @@ class SkillResponder:
         mask = self._status_mask(skill)
         if not mask:
             return {}
-        return {"statusMask": mask, "extended": True}
+        return {"statusMask": mask, "extended": True,
+                "statusValues": list(skill_status_values(skill.get("id")))}
 
     def _position_at(self, due: float) -> tuple[float, float] | None:
         """The player's position at `due`, interpolated from the reports.
@@ -342,7 +411,10 @@ class SkillResponder:
             if point is not None:
                 distance = math.hypot(victim["x"] - point[0],
                                       victim["z"] - point[1])
-                if distance > self._reach(skill):
+                # Tick 2 tolerance +100 (n=1 live sample: Wind Spin tick 2
+                # landed at 447 centre-to-centre on a statue, area 350;
+                # surface distance fits a ~97-unit statue radius).
+                if distance > self._reach(skill) + 100:
                     victim["hp"] += damage
                     self.record({"kind": "skill_tick_skipped",
                                  "target": victim.get("key"),
@@ -525,6 +597,26 @@ class SkillResponder:
             replies.append((f"skill:target-flag:{self.player_id}", flag))
         victim = next((monster for monster in self.monsters()
                        if monster.get("id") == target_id), None)
+        if victim is not None and victim.get("hp", 0) > 0:
+            # Targeted-cast reach gate (live-caught 10 Des): 0x63 used
+            # to damage at any distance. Gate by the row range (else
+            # area) from the last reported player position; no samples
+            # (offline drivers) means no gate, as before.
+            reach = (float(skill.get("range") or 0)
+                     or float(skill.get("area") or 0)
+                     or TUTORIAL_ATTACK_RANGE_UNITS)
+            samples = self.position() if callable(self.position) else None
+            if samples:
+                _t, px, pz = samples[-1]
+                if math.hypot(float(victim.get("x", 0)) - px,
+                              float(victim.get("z", 0)) - pz) > reach:
+                    self.record({"kind": "skill_cast", "slot": slot,
+                                 "skill": skill.get("name"), "skill_id": skill_id,
+                                 "target": victim.get("key"),
+                                 "target_id": target_id, "damage": 0,
+                                 "killing": False, "hit": hit,
+                                 "target_type": "target-out-of-reach", "via": "0x63"})
+                    return replies
         if victim is None or victim.get("hp", 0) <= 0:
             self.record({"kind": "skill_cast", "slot": slot,
                          "skill": skill.get("name"), "skill_id": skill_id,
@@ -636,10 +728,12 @@ class SkillResponder:
                             "skillId": tick_skill,
                             "damage": 1 if mode == "selftick-dmg" else 0,
                             "flags": 0,
-                            "statusMask": 0xF if mode in ("selftick-status",
-                                                          "extended-status",
-                                                          "extended-dummy")
+                            "statusMask": self._status_mask(skill)
+                            if mode in ("selftick-status",
+                                       "extended-status",
+                                       "extended-dummy")
                             else 0,
+                            "statusValues": list(skill_status_values(skill_id)),
                             "extended": extended}
             if extended:
                 # The status path needs the caster's action record

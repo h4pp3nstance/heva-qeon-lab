@@ -370,7 +370,8 @@ class SkillResponderBuffTest(unittest.TestCase):
         tick = worker.requests[1]
         # body[9] of the 0x66 frame carries the status mask (bit 0 = slot 0 =
         # status 7 st_c_speed_inc for row 49); zero means "no status applied".
-        self.assertEqual(tick["statusMask"], 0xF)
+        self.assertEqual(tick["statusMask"], 1)
+        self.assertEqual(tick["statusValues"], [70, 0, 0, 0])
         self.assertEqual(tick["damage"], 0)
 
     def test_default_type7_answer_is_the_extended_status_tick(self):
@@ -387,7 +388,8 @@ class SkillResponderBuffTest(unittest.TestCase):
         # The extended branch (body[10] & 0x40) is the only one that reaches
         # the status application; the mask bits select the row's status slots.
         self.assertTrue(tick["extended"])
-        self.assertEqual(tick["statusMask"], 0xF)
+        self.assertEqual(tick["statusMask"], 1)
+        self.assertEqual(tick["statusValues"], [70, 0, 0, 0])
         self.assertEqual(tick["targetId"], responder.player_id)
         self.assertEqual(tick["attackerId"], responder.player_id)
         self.assertEqual(tick["damage"], 0)
@@ -570,6 +572,23 @@ class SkillResponderTargetCastTest(unittest.TestCase):
         self.assertEqual(records[-1]["target_type"], "target-missing")
         self.assertEqual(records[-1]["damage"], 0)
 
+    def test_targeted_cast_out_of_reach_confirms_without_damage(self):
+        # Regression (live-caught 10 Des): 0x63 had no reach gate at
+        # all; the row range (260 for 2331) now bounds it from the
+        # last reported player position, confirm frames only.
+        monsters = SkillResponderAoETest().make_scene()
+        responder, worker, casts = make_responder(
+            monsters, slots=self.make_slots(),
+            position=lambda: [(0.0, 1000.0, 2000.0)])
+        records = []
+        responder.record = records.append
+        responder.answer_target(target_cast_frame(0, 2050))
+        kinds = [request["kind"] for request in worker.requests]
+        self.assertEqual(kinds, ["skill-target-cast", "object-activate"])
+        self.assertEqual(casts, [])
+        self.assertEqual(records[-1]["target_type"], "target-out-of-reach")
+        self.assertEqual(records[-1]["damage"], 0)
+
     def test_unknown_slot_is_recorded_and_answered_silently(self):
         worker = StubWorker()
         records = []
@@ -614,3 +633,22 @@ class DeferredRepliesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SkillStatusValuesTest(unittest.TestCase):
+    """Signed payload words per slot (live-caught 10 Des speed bug)."""
+
+    def test_quick_move_flat_speed_up_is_positive_70(self):
+        from labserver.combat import skill_status_values
+
+        self.assertEqual(skill_status_values(49), (70, 0, 0, 0))
+
+    def test_shadow_strike_attackspeed_dec_is_negative_ratio(self):
+        from labserver.combat import skill_status_values
+
+        self.assertEqual(skill_status_values(2331), (-20, 0, 0, 0))
+
+    def test_shadow_strike_267_group_a_signed_group_b_magnitude(self):
+        from labserver.combat import skill_status_values
+
+        self.assertEqual(skill_status_values(267), (-60, 15, 0, 0))

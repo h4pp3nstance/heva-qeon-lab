@@ -47,6 +47,15 @@ class CombatMixin:
                                  "target": world_id,
                                  "reason": "creature not live yet"})
                     return
+                # Server-side melee envelope (live-caught 10 Des): the
+                # targeted branch used to land at any distance because
+                # only the untargeted fallback was range-checked.
+                if math.hypot(float(monster["x"]) - x,
+                              float(monster["z"]) - z) > TUTORIAL_ATTACK_RANGE_UNITS:
+                    self.record({"kind": "tutorial_attack", "position": [x, z],
+                                 "target": world_id,
+                                 "reason": "target out of reach"})
+                    return
                 self._hit(monster)
                 return
             if world_id:
@@ -362,6 +371,20 @@ class CombatMixin:
         """
         if monster.get("countered"):
             return
+        # Bite-reach gate (zone _bite already had it): a counter only
+        # lands inside the creature row's range + body allowance of
+        # the player's last reported position.
+        if self.position:
+            decoded = unpack_position(self.position)
+            if decoded is not None:
+                _walk, _run, reach = self._roam_speeds(monster)
+                if math.hypot(float(monster["x"]) - decoded[0],
+                              float(monster["z"]) - decoded[1]) > reach:
+                    self.record({"kind": "tutorial_counter_skipped",
+                                 "target": monster["key"],
+                                 "player_hp": self.player_hp,
+                                 "reason": "out of bite reach"})
+                    return
         monster["countered"] = True
         damage, floor = self._counter_pacing(TUTORIAL_COUNTER_DAMAGE)
         if self.player_hp - damage < floor:

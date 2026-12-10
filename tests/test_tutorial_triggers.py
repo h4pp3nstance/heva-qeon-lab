@@ -1090,6 +1090,18 @@ class TutorialTriggersTest(unittest.TestCase):
         triggers.answer(self.swing_frame(2000))
         self.assertEqual(len(self.damages()), before)
 
+    def test_a_targeted_swing_out_of_reach_does_not_land(self):
+        # Regression (live-caught 10 Des): the targeted 0x4d branch had
+        # no server-side range check, so a named monster took the hit
+        # from any distance (the Dullahan screenshot).
+        triggers = self.make_triggers()
+        self.make_live(triggers)
+        triggers.answer(self.swing_frame(2000, x=0, z=0))
+        self.assertEqual(self.damages(), [])
+        attack = [event for event in self.events if event["kind"] == "tutorial_attack"]
+        self.assertEqual(attack[-1]["target"], 2000)
+        self.assertEqual(attack[-1]["reason"], "target out of reach")
+
     def test_a_swing_at_a_non_monster_reports_it(self):
         triggers = self.make_triggers()
         triggers.answer(self.swing_frame(150))

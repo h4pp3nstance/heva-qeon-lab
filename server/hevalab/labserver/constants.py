@@ -521,7 +521,9 @@ TUTORIAL_PRACTICE_DUMMY_SEQ = 48
 TUTORIAL_PRACTICE_DUMMY_KEY = "LAB_PracticeDummy"
 TUTORIAL_PRACTICE_DUMMY_OFFSET = 150
 
-TUTORIAL_ATTACK_RANGE_UNITS = 400.0
+# Live static melee hits measure at most 250 units centre-to-centre
+# (captures 20261020/21); 300 covers moving-target interpolation lag.
+TUTORIAL_ATTACK_RANGE_UNITS = 300.0
 # Sight gate for the tutorial chase tick (NATIVE-ROAMING.md): movers spawned
 # by the entry burst sit in later rooms and must not rush the player across
 # the map. 15 m, the guard leash pattern from list_newai.xtb.
@@ -558,7 +560,8 @@ ZONE_SCENES = ROOT / "catalog" / "scenes.json"
 # world_packets.cjs MOB_ID_BASE: roaming enemies are 2100 + seq, a different
 # range from the tutorial's 2000 + seq entity list.
 ZONE_MOB_ID_BASE = 2100
-ZONE_COMBAT_RANGE_UNITS = 400.0
+# Same live-measured envelope as the tutorial melee gate (300).
+ZONE_COMBAT_RANGE_UNITS = 300.0
 # The MIF stores one centre and radius per pool; the encoder spreads its
 # entries on a golden-angle spiral so every run sends identical bytes.
 ZONE_SPIRAL_ANGLE = 2.399963229728653
