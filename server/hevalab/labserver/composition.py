@@ -33,7 +33,7 @@ from .combat import open_zone_combat, scene_name_for_map
 from .fixture_data import entry_spawn
 from .gm import GmConsole
 from .map_state import CurrentMap
-from .paths import assert_required
+from .config import load_config
 from .persistence import open_persistence
 from .quest import open_quest
 from .session import log
@@ -128,7 +128,7 @@ def build_server(fixture: list[dict], out: Path, events: list, lock: threading.L
     ``enable_*`` flags encode the per-caller subsets (golden, boot_probe);
     defaults reproduce the live app wiring byte for byte.
     """
-    assert_required()
+    load_config().assert_critical()
     _log = log_event if log_event is not None else (lambda event: log(events, lock, event))
     if map_state is None:
         map_state = CurrentMap()
