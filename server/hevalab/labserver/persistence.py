@@ -40,7 +40,6 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-import struct
 import threading
 import time
 from typing import Callable
@@ -57,7 +56,8 @@ from .database.profile_store import (
 )
 from .database.snapshot import WorldSnapshot
 from .proto import parse_position_frame, unpack_position
-from .tables import encode_item_entry, read_xtb
+from .common.xtb import get_xtb_store
+from .tables import encode_item_entry
 
 CHAR_LIST_OPCODE = 0x12
 CHAR_CREATE_OPCODE = 0x13
@@ -395,15 +395,14 @@ class Persistence:
 
     def _level_sp(self, level: int) -> int:
         """SP granted by reaching ``level`` (list_level.xtb row level-1)."""
-        if self._level_rows is None:
-            try:
-                self._level_rows = read_xtb(TABLES / "list_level.xtb")["rows"]
-            except (OSError, ValueError, struct.error):
-                self._level_rows = []
-        index = level - 1
-        if not 0 <= index < len(self._level_rows):
+        try:
+            rows = get_xtb_store(TABLES).rows("list_level.xtb")
+        except (OSError, ValueError, KeyError, IndexError, TypeError):
             return 0
-        cells = self._level_rows[index]
+        index = level - 1
+        if not 0 <= index < len(rows):
+            return 0
+        cells = rows[index]
         if len(cells) < 3:
             return 0
         try:
@@ -995,14 +994,13 @@ class Persistence:
         return None
 
     def _skill_sp_cost(self, row: int) -> int | None:
-        if self._skill_rows is None:
-            try:
-                self._skill_rows = read_xtb(TABLES / "skill_list.xtb")["rows"]
-            except (OSError, ValueError, struct.error):
-                self._skill_rows = []
-        if not 0 <= row < len(self._skill_rows):
+        try:
+            rows = get_xtb_store(TABLES).rows("skill_list.xtb")
+        except (OSError, ValueError, KeyError, IndexError, TypeError):
             return None
-        cells = self._skill_rows[row]
+        if not 0 <= row < len(rows):
+            return None
+        cells = rows[row]
         if len(cells) <= LEARN_SP_COLUMN:
             return None
         try:

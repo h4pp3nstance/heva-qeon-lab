@@ -29,6 +29,8 @@ from .constants import (
     ZONE_ROAM_WANDER_MAX_UNITS, ZONE_ROAM_WALK_FALLBACK,
     ZONE_SCENES, ZONE_SPIRAL_ANGLE, ZONE_SPIRAL_MAX_REACH,
 )
+from .common.catalog_files import get_file_catalog
+from .common.xtb import get_xtb_store
 from .fixture_data import entry_spawn, load_quick_slots, skill_for_slot
 from .formula import attack_total, basic_attack_damage
 from .proto import (attack_damage, pack_position, parse_position_frame,
@@ -66,16 +68,20 @@ def skill_status_slots(skill_id) -> tuple[str, ...]:
     """
     global _SKILL_STATUSES
     if _SKILL_STATUSES is None:
-        _SKILL_STATUSES = {}
         try:
-            rows = read_xtb(TABLES / "skill_list.xtb")["rows"]
+            rows = get_xtb_store(TABLES).rows("skill_list.xtb")
         except (OSError, ValueError, KeyError, IndexError, TypeError):
-            rows = []
+            # Poison-cache fix (Fase 4): a missing/unreadable table must
+            # not stick as an empty cache for the life of the process.
+            # Return no statuses now and retry on the next call.
+            return ()
+        built: dict[int, tuple[str, ...]] = {}
         for row_id, row in enumerate(rows):
             if row and len(row) > 31:
                 names = tuple(str(name) for name in row[28:32])
                 if any(names):
-                    _SKILL_STATUSES[row_id] = names
+                    built[row_id] = names
+        _SKILL_STATUSES = built
     try:
         return _SKILL_STATUSES.get(int(skill_id), ())
     except (TypeError, ValueError):
@@ -826,9 +832,12 @@ def load_level_thresholds(path: Path = TABLES / "list_level.xtb") -> list[int]:
     Row N describes the N -> N+1 transition; rows 1..29 sum to 8.868.730,
     exactly the L1->30 total in LEVELING-30.md. Row 0 is empty and stays 0.
     """
-    table = read_xtb(path)
+    if Path(path).parent == TABLES:
+        rows = get_xtb_store(TABLES).rows(Path(path).name)
+    else:
+        rows = read_xtb(path)["rows"]
     thresholds = []
-    for row in table["rows"]:
+    for row in rows:
         try:
             thresholds.append(int(row[0]))
         except (ValueError, IndexError):
@@ -838,24 +847,12 @@ def load_level_thresholds(path: Path = TABLES / "list_level.xtb") -> list[int]:
 
 def scene_name_for_map(map_id: int, scenes_path: Path = ZONE_SCENES) -> str | None:
     """Lab scene name for a map id, or None when the map has no scene."""
-    try:
-        scenes = json.loads(scenes_path.read_text())
-    except (OSError, ValueError):
-        return None
-    for name, record in scenes.items():
-        if record.get("mapId") == map_id:
-            return name
-    return None
+    return get_file_catalog().scene_for_map(map_id, scenes_path)
 
 
 def map_id_for_scene(scene: str, scenes_path: Path = ZONE_SCENES) -> int | None:
     """Map id of a lab scene (the reverse of scene_name_for_map)."""
-    try:
-        scenes = json.loads(scenes_path.read_text())
-    except (OSError, ValueError):
-        return None
-    record = scenes.get(scene)
-    return record.get("mapId") if record else None
+    return get_file_catalog().map_for_scene(scene, scenes_path)
 
 
 class ZoneCombat(PositionSamples):
@@ -1691,9 +1688,10 @@ def _load_scene_mobs(map_id: int, scenes_path: Path = ZONE_SCENES,
                      stats_path: Path = TUTORIAL_NPC_STATS) -> tuple[str | None, dict]:
     """(scene name, mobs) for a map id; (None, {}) when the map has no
     monster catalog. Shared by open_zone_combat and the warp re-arm."""
+    catalog = get_file_catalog()
     try:
-        scenes = json.loads(scenes_path.read_text())
-        stats = json.loads(stats_path.read_text())
+        scenes = catalog.load_json(Path(scenes_path))
+        stats = catalog.load_json(Path(stats_path))
     except (OSError, ValueError):
         return None, {}
     for name, record in scenes.items():
