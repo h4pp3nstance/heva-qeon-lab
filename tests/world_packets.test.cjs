@@ -290,6 +290,29 @@ test('zone entry device overrides keep live fieldC, tail and heading', () => {
     assert.equal(device.body.toString('hex'), '1f034fd90e00ea01580c9808000000');
 });
 
+test('zone entry novice overrides win over template stats (tutorial egress)', () => {
+    // Live egress spawn (061441 t=378.997): Lv1, job 1, hp 160, mp 50,
+    // stat head [2,2,2,2,2,0,0,4], no owned-skill frames. stats:true
+    // alone copies the Lv70 template head (job 122, 9869 HP, SP 399).
+    const frames = buildZoneEntry({ scene: SCENES['chico-beach03'], sceneName: 'chico-beach03',
+        gold: 12, cash: 0, level: 1, job: 1, hp: 160, mp: 50,
+        owned: [], statHead: [2, 2, 2, 2, 2, 0, 0, 4], stats: true,
+        quickSlots: readQuickSlots(path.join(__dirname, '../data/catalog/quick-slots.json')),
+        npcs: [], mobs: [], devices: [] });
+    const spawn = frames.find(frame => frame.proto === 0x15);
+    assert.equal(spawn.body.readUInt32LE(13), 160);
+    assert.equal(spawn.body.readUInt32LE(17), 50);
+    assert.equal(spawn.body.readUInt16LE(21), 1);
+    assert.equal(spawn.body.readUInt16LE(23), 1);
+    const words = [0, 1, 2, 3, 4, 5, 6, 7].map(i => spawn.body.readUInt16LE(48 + i * 2));
+    assert.deepEqual(words, [2, 2, 2, 2, 2, 0, 0, 4]);
+    const ready = frames.find(frame => frame.proto === 0x23);
+    assert.equal(ready.body.readUInt32LE(2), 160);
+    assert.equal(ready.body.readUInt32LE(6), 50);
+    const ownedFrame = frames.find(frame => frame.proto === 0x16 && frame.body[0] === 0xe0);
+    assert.equal(ownedFrame, undefined);
+});
+
 test('water fountain 0x5e/0x3d pair matches the live TU_water_up bounce', () => {
     // Live (sesi-referensi t=139.751): the server answers the
     // grounded pit report at packed (14179, 14848, 5161) heading 276 with

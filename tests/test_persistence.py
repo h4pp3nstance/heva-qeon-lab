@@ -538,6 +538,11 @@ class WorldRestoreTest(unittest.TestCase):
         self.assertEqual(request["mapId"], 4)
         self.assertEqual(request["characterId"], 2)
         self.assertEqual(request["name"], "dua")
+        # Egress-born Lv1 resume carries the novice head, not the
+        # Lv70 template stats (live-caught 10 Des: class stayed Bloodier).
+        self.assertEqual((request["job"], request["hp"], request["mp"]), (1, 160, 50))
+        self.assertEqual(request["owned"], [])
+        self.assertEqual(request["statHead"], [2, 2, 2, 2, 2, 0, 0, 4])
 
     def test_leave_world_request_closes_the_session(self):
         self.persistence.snapshot()

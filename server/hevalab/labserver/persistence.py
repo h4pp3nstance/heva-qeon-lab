@@ -216,6 +216,23 @@ class Persistence:
         self.shop = shop
         self.store = store if store is not None else JsonProfileStore(state_path)
         self.state = self.store.load()
+        # Egress-born Lv1 worlds saved before the novice reset existed
+        # carry template vitals/owned skills. Sanitize in memory (the
+        # next commit/snapshot persists the correction); map 4 +
+        # record-level 1 identifies exactly those worlds.
+        for _character in self.state["characters"]:
+            _world = _character.get("world") or {}
+            try:
+                _level = int(_character.get("level", 1))
+            except (TypeError, ValueError):
+                continue
+            if _level <= 1 and _world.get("map_id") == 4:
+                _vitals = _world.get("vitals") or {}
+                if int(_vitals.get("max_hp", 0) or 0) > 160:
+                    _world["vitals"] = {"hp": 160, "mp": 50,
+                                        "max_hp": 160, "max_mp": 50}
+                if _world.get("owned_skills"):
+                    _world["owned_skills"] = []
         self.lock = threading.Lock()
         self.entry_frames: list[tuple[int, bytes]] | None = None
         self.tutorial_entry_frames: list[tuple[int, bytes]] | None = None
@@ -643,9 +660,14 @@ class Persistence:
                 if isinstance(appearance, int) and appearance:
                     snapshot.set(appearance=int(appearance))
         if snapshot.owned_skills is None:
-            owned = self._entry_owned_skills()
-            if owned:
-                snapshot.set(owned_skills=owned)
+            if snapshot.map_id == 4 and self.character_level() <= 1:
+                # Egress-born novice: owned stays empty instead of
+                # seeding the startup fixture's template skill list.
+                snapshot.set(owned_skills=[])
+            else:
+                owned = self._entry_owned_skills()
+                if owned:
+                    snapshot.set(owned_skills=owned)
 
     def commit_from_shop(self, shop=None) -> None:
         """Pre-send transactional commit for the SQLite backend (Fase 7b).
@@ -835,6 +857,14 @@ class Persistence:
                       for slot, entry in sorted(world.get("slots", {}).items(),
                                                 key=lambda pair: int(pair[0]))],
         }
+        # Novice derivation for egress-born Lv1 characters (live-caught
+        # 10 Des): a fresh character must resume with the novice head
+        # (job 1, hp/mp 160/50, empty owned/SP), not the Lv70 template
+        # head stats:true copies. Existing Lv70-record characters keep
+        # the template path byte-identical.
+        if self.character_level() <= 1 and world.get("map_id") == 4:
+            request.update({"job": 1, "hp": 160, "mp": 50, "owned": [],
+                            "statHead": [2, 2, 2, 2, 2, 0, 0, 4]})
         position = (unpack_position(world["position"])
                     if world.get("position") else None)
         if position is not None:

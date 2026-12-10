@@ -185,6 +185,27 @@ class EventExecutionTest(unittest.TestCase):
             triggers.answer(attack_frame(monster["id"], x=int(monster["x"]), z=int(monster["z"])))
         triggers.answer(talk_frame(2003))
 
+    def test_warp_town_sends_novice_head_and_resets_shop(self):
+        # Regression (live-caught 10 Des): the exit warp used the Lv70
+        # template head via stats:true, so the character arrived in Kai
+        # Bird's Nest still Lv70/Bloodier with every tutorial skill.
+        from types import SimpleNamespace
+
+        applied = []
+        shop = SimpleNamespace(gold=12, cash=0, headers=[], slots={},
+                               cash_slots={}, apply_world=applied.append)
+        triggers = self.make_triggers(shop=shop)
+        self.assertTrue(triggers._event("test-origin", {"trigger": "WarpTown"}))
+        entry = [r for r in self.worker.requests if r["kind"] == "entry"][-1]
+        self.assertEqual((entry["level"], entry["job"], entry["hp"], entry["mp"]),
+                         (1, 1, 160, 50))
+        self.assertEqual(entry["owned"], [])
+        self.assertEqual(entry["statHead"], [2, 2, 2, 2, 2, 0, 0, 4])
+        self.assertEqual(len(applied), 1)
+        self.assertEqual(applied[0]["owned_skills"], [])
+        self.assertEqual(applied[0]["vitals"]["max_hp"], 160)
+
+
     def test_a_crystal_death_runs_its_scene_and_switches_the_objects(self):
         triggers = self.make_triggers()
         triggers.fire_event("test", "Mon_Crystal1_Dead")

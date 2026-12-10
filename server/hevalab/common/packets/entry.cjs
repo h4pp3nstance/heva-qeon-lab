@@ -252,7 +252,9 @@ async function createFixture(base, sceneName = 'tutorial', options = {}) {
 
 function buildZoneEntry({ scene, sceneName = null, gold = LAB_MAX_GOLD, cash = LAB_MAX_QASH,
                           items = [], headers, devices, npcs, mobs,
-                          position = null, level = null, stats = null, quickSlots = null,
+                          position = null, level = null, job = null, hp = null, mp = null,
+                          sp = null, statHead = null, owned = null,
+                          stats = null, quickSlots = null,
                           name = null, characterId = null }) {
     // Server-driven zone change (interactive [Potal] warp): the world-entry core
     // (0x15 spawn -> 0x16 subtype-3 storage -> 0x16 subtype-0xe2 mall list ->
@@ -270,18 +272,35 @@ function buildZoneEntry({ scene, sceneName = null, gold = LAB_MAX_GOLD, cash = L
     const bagItems = items.map(item => ({ value8: (item.count ?? 1) << 16, ...item }));
     const [spawn, storage, ready] = buildEntry({ scene, gold, items: bagItems, headers,
                                                 position, level, stats,
+                                                ...(job != null ? { job } : {}),
+                                                ...(hp != null ? { hp } : {}),
+                                                ...(mp != null ? { mp } : {}),
                                                 ...(name != null ? { name } : {}),
                                                 ...(characterId != null ? { characterId } : {}) });
+    // Novice egress overrides (Fase 7b): explicit stat-head words at
+    // body+48 and SP words at body+58/+60 win over the template head
+    // stats:true copied into the spawn. Live novice head at the
+    // tutorial exit is [2,2,2,2,2,0,0,4] with SP 0 (capture 378.997).
+    if (statHead != null) {
+        statHead.forEach((word, i) => spawn.body.writeUInt16LE(integer(word, 'statHead', 0, 0xffff), 48 + i * 2));
+    }
+    if (sp != null) {
+        spawn.body.writeUInt16LE(integer(sp, 'sp', 0, 0xffff), 58);
+        spawn.body.writeUInt16LE(integer(sp, 'sp', 0, 0xffff), 60);
+    }
     // Mirror the fixture path (createFixture): the learned block and its
     // bitmap ride in the spawn body, the bar entries in the 0xe2 mall
     // list and the owned list in 0xe0, right after storage. Without
     // them a generated entry that recreates the character object
     // comes back with an empty action bar and no castable skills.
-    applyLearnedSkills(spawn, quickSlots?.learned ?? []);
+    applyLearnedSkills(spawn, owned ?? quickSlots?.learned ?? []);
+    const barSpec = (owned != null && quickSlots && typeof quickSlots === 'object')
+        ? { ...quickSlots, skills: (quickSlots.skills ?? []).filter(s => owned.includes(s.id)) }
+        : quickSlots;
     const mallFrame = buildMallList({
-        entries: quickSlots ? quickSlotEntries(quickSlots) : [],
+        entries: barSpec ? quickSlotEntries(barSpec) : [],
     });
-    const ownedIds = quickSlots ? (quickSlots.owned ?? quickSlots.learned ?? []) : [];
+    const ownedIds = owned ?? (quickSlots ? (quickSlots.owned ?? quickSlots.learned ?? []) : []);
     const ownedFrames = ownedIds.length > 0 ? [buildOwnedSkillList(ownedIds)] : [];
     const deviceSpawns = devices === undefined
         ? buildSceneDeviceSpawns(zone)

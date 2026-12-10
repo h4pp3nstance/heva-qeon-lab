@@ -469,7 +469,10 @@ async function replyWorker() {
                                                 items: request.items ?? [], headers: request.headers,
                                                 devices: request.devices, npcs: request.npcs,
                                                 mobs: request.mobs, position: request.position,
-                                                level: request.level, stats: entryStats,
+                                                level: request.level, job: request.job,
+                                                hp: request.hp, mp: request.mp, sp: request.sp,
+                                                statHead: request.statHead, owned: request.owned,
+                                                stats: entryStats,
                                                 quickSlots: entryQuickSlots, name: request.name,
                                                 characterId: request.characterId });
                 const wire = await encodePackets(frames);

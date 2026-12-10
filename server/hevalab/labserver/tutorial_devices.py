@@ -347,14 +347,41 @@ class DeviceMixin:
             return False
         zone = event["value"]
         try:
+            # Tutorial egress reset (live-caught 10 Des): the live server
+            # rebuilds the character as a Lv1 novice at WarpTown (job 1,
+            # hp/mp 160/50, stat head [2,2,2,2,2,0,0,4], owned empty,
+            # SP 0; capture t=378.997). stats:true alone copied the Lv70
+            # template head, so the character stayed Lv70/Bloodier with
+            # every tutorial skill until relog.
             reply = self.worker.build({"kind": "entry", "zone": zone,
                                         **self.state(), "stats": True,
-                                        "quickSlots": True})
+                                        "quickSlots": True,
+                                        "level": 1, "job": 1, "hp": 160, "mp": 50,
+                                        "owned": [], "statHead": [2, 2, 2, 2, 2, 0, 0, 4]})
         except (OSError, RuntimeError, ValueError) as error:
             self.record({"kind": "tutorial_trigger_failed", "event": trigger,
                          "zone": zone, "error": str(error)})
             return False
         self.outbox.append((f"tutorial:warp:{zone}", reply["wire"]))
+        if self.shop is not None:
+            # Reset the live shop into the novice state the egress spawn
+            # declares, so subsequent answers and the disconnect
+            # snapshot persist the Lv1 character instead of the Lv70
+            # tutorial template it borrowed.
+            try:
+                self.shop.apply_world({
+                    "gold": self.shop.gold, "cash": self.shop.cash,
+                    "headers": [dict(h) for h in self.shop.headers],
+                    "slots": {str(s): dict(e) for s, e in self.shop.slots.items()},
+                    "cash_slots": {str(s): dict(e)
+                                   for s, e in self.shop.cash_slots.items()},
+                    "clone_worn": {}, "clone_storage": {},
+                    "owned_skills": [],
+                    "vitals": {"hp": 160, "mp": 50, "max_hp": 160, "max_mp": 50},
+                    "appearance": 0, "worn": {},
+                })
+            except Exception as error:  # noqa: BLE001 - reset must not eat the warp reply
+                self.record({"kind": "tutorial_warp_reset_failed", "error": str(error)})
         if self.map_state is not None and reply.get("mapId") is not None:
             self.map_state["map_id"] = reply["mapId"]
         self.record({"kind": "tutorial_warp", "origin": origin, "trigger": trigger,
