@@ -66,7 +66,7 @@ process.chdir(REPO);
 if (!require.extensions['.ts']) {
   require('ts-node').register({ transpileOnly: true, project: path.join(REPO, 'tsconfig.json') });
 }
-const { useSeed, decodeServerPacket } = require(path.join(REPO, 'tools', 's2cDecode.ts'));
+const { useSeed, decodeServerPacket } = require(path.join(REPO, 'legacy', 'ts-tools', 's2cDecode.ts'));
 
 const BODY_CAP = parsed.values.full ? Infinity : Math.max(0, Number(parsed.values['body-max']) || 64);
 
@@ -81,7 +81,7 @@ function bodyView(body) {
 
 // Domain summary for the pembanding summon/possession frame family lives in
 // tools/s2cDomain.ts (shared with tools/decode-pcap.ts) — reused here, not duplicated.
-const { summarizeS2C } = require(path.join(REPO, 'tools', 's2cDomain.ts'));
+const { summarizeS2C } = require(path.join(REPO, 'legacy', 'ts-tools', 's2cDomain.ts'));
 
 /** Parse the documented lab layouts; null when there is no contract to apply. */
 function summarize(proto, body) {

@@ -1,6 +1,7 @@
 import HevaServer from "../main/hevaServer";
 
 const fs = require('fs');
+const path = require('path');
 const readline = require('readline');
 
 /**
@@ -325,7 +326,7 @@ function xorWorkaround(obfuscatedPacket: Buffer)
 
 export async function readTable2()
 {
-    const fileStream = fs.createReadStream('./src/res/table2.txt');
+    const fileStream = fs.createReadStream(path.join(__dirname, '..', 'res', 'table2.txt'));
 
     const rl = readline.createInterface({
         input: fileStream,
@@ -343,7 +344,7 @@ export async function readTable2()
 
 export async function readItemsTable()
 {
-    const fileStream = fs.createReadStream('./src/res/itemsHashTable.txt');
+    const fileStream = fs.createReadStream(path.join(__dirname, '..', 'res', 'itemsHashTable.txt'));
 
     const rl = readline.createInterface({
         input: fileStream,

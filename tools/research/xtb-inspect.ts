@@ -9,7 +9,7 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { xtbReader } from '../../src/libs/hevaReader/xtbReader';
+import { xtbReader } from '../../legacy/ts-server/libs/hevaReader/xtbReader';
 
 function fmtRow(r: { id: number; comment: string; data: string[] }, max = 8) {
   return `#${r.id} cmt=${JSON.stringify(r.comment)} data=[${r.data.slice(0, max).join(' | ')}]`;

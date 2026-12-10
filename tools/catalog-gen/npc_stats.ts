@@ -18,7 +18,7 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { xtbReader } from '../../src/libs/hevaReader/xtbReader';
+import { xtbReader } from '../../legacy/ts-server/libs/hevaReader/xtbReader';
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const TABLE = path.join(ROOT, 'qeon', 'work', 'tables', 'data', 'heva_npc.xtb');

@@ -19,7 +19,7 @@
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
-import { xtbReader } from '../../src/libs/hevaReader/xtbReader';
+import { xtbReader } from '../../legacy/ts-server/libs/hevaReader/xtbReader';
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const args = process.argv.slice(2);

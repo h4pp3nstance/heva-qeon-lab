@@ -6,7 +6,7 @@ import test from 'node:test';
 import zlib from 'node:zlib';
 import { extractEntries, parseArgs, readEntries, scanEntries } from './pbz-extract';
 
-const REPO = path.resolve(__dirname, '..');
+const REPO = path.resolve(__dirname, '..', '..');
 const SCRIPT = path.join(__dirname, 'pbz-extract.ts');
 const REGISTER = require.resolve('ts-node/register/transpile-only');
 const MAGIC = Buffer.from('PlayBuster package archive v0.02\x1a\x00', 'latin1');

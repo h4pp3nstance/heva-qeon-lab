@@ -40,9 +40,9 @@ SCAN_ROOTS = [
 ]
 
 FORBIDDEN = re.compile(r"""
-    (?:from|import)\s+['"][^'"]*(?:src/|tools/[^'"]*\.ts)
-  | require\(\s*['"][^'"]*(?:src/|tools/[^'"]*\.ts)
-  | ['"]tools['"]\s*,\s*['"][^'"]+\.ts['"]
+    (?:from|import)\s+['"][^'"]*(?:legacy/ts-server/|legacy/ts-tools/[^'"]*\.ts)
+  | require\(\s*['"][^'"]*(?:legacy/ts-server/|legacy/ts-tools/[^'"]*\.ts)
+  | ['"]legacy['"]\s*,\s*['"]ts-tools['"]
 """, re.VERBOSE)
 
 ALLOWLISTED = {

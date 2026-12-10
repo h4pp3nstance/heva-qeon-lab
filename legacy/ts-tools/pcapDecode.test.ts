@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import HevaServer from '../src/main/hevaServer';
-import HevaProtocolWriter from '../src/network/hevaProtocolWriter';
+import HevaServer from '../ts-server/main/hevaServer';
+import HevaProtocolWriter from '../ts-server/network/hevaProtocolWriter';
 import { decodeServerStream, parsePcap, reassembleAll, reassemble, tsAt, type Conn, type Segment } from './pcapDecode';
 import { useSeed } from './s2cDecode';
 
@@ -100,7 +100,7 @@ test('paket spawn multi-segmen pulih setelah reorder dan lolos checksum', async 
     assert.deepEqual(decoded.packets[0].body, body);
 });
 
-const capture = path.join(__dirname, '../captures/sesi-referensi.pcap');
+const capture = path.join(__dirname, '../../captures/sesi-referensi.pcap');
 test('capture live: 68511 byte game utuh dan dua spawn pulih tanpa resync', {
     skip: !fs.existsSync(capture) && 'capture lokal tidak disertakan di Git',
 }, async () => {
@@ -117,6 +117,6 @@ test('capture live: 68511 byte game utuh dan dua spawn pulih tanpa resync', {
     assert.equal(decoded.packets.length, 367);
     assert.deepEqual(decoded.packets.filter(p => p.proto === 0x15).map(p => p.body.readUInt16LE(38)), [36, 4]);
     const recorded = ['tutorialEntryOrdered.json', 'townTransitionOrdered.json'].flatMap(file =>
-        JSON.parse(fs.readFileSync(path.join(__dirname, '../src/res', file), 'utf8')));
+        JSON.parse(fs.readFileSync(path.join(__dirname, '../ts-server/res', file), 'utf8')));
     assert.deepEqual(recorded, decoded.packets.map(p => ({ t: 'S', proto: p.proto, body: p.body.toString('hex') })));
 });

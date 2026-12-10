@@ -34,8 +34,8 @@ import path from 'path';
 // jadi proses harus berjalan dari akar repo.
 process.chdir(path.resolve(__dirname, '..'));
 
-import HevaServer from '../src/main/hevaServer';
-import HevaProtocolWriter from '../src/network/hevaProtocolWriter';
+import HevaServer from '../ts-server/main/hevaServer';
+import HevaProtocolWriter from '../ts-server/network/hevaProtocolWriter';
 import { useSeed, decodeServerPacket } from './s2cDecode';
 import { looksLikeHttp, httpTranscript } from './httpTranscript';
 import { summarizeC2S, summarizeS2C, noteLine } from './s2cDomain';
@@ -257,7 +257,7 @@ function roundtrip(): number
     // Bagian kedua: paket burst asli yang tersimpan di repo (hasil distilasi
     // capture 2026-10-15) harus ter-decode balik persis.
     let burstCases = 0;
-    for (const file of ['../src/res/tutorialBurst.json', '../src/res/townBurst.json'])
+    for (const file of ['../ts-server/res/tutorialBurst.json', '../ts-server/res/townBurst.json'])
     {
         const raw = fs.readFileSync(path.join(__dirname, file), 'utf8');
         const packets = (JSON.parse(raw) as { proto: number; body: string }[]).slice(0, 20);

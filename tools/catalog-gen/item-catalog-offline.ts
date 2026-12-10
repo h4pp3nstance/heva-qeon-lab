@@ -19,7 +19,7 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
-import { xtbReader } from '../../src/libs/hevaReader/xtbReader';
+import { xtbReader } from '../../legacy/ts-server/libs/hevaReader/xtbReader';
 
 const TABLES_DIR = path.join(__dirname, '..', '..', 'qeon', 'work', 'tables', 'data');
 const STORE_FILE = 'cash_store_id.xtb';

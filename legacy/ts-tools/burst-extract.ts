@@ -31,7 +31,7 @@ import path from 'path';
 
 process.chdir(path.resolve(__dirname, '..'));
 
-import HevaServer from '../src/main/hevaServer';
+import HevaServer from '../ts-server/main/hevaServer';
 import { useSeed, type Candidate } from './s2cDecode';
 import { logLine, logError, parsePcap, reassembleAll, decodeClientStream, decodeServerStream, tsAt, setMuted } from './pcapDecode';
 

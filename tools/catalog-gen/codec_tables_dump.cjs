@@ -54,8 +54,8 @@ async function legacyTables() {
             transpileOnly: true,
             project: path.join(ROOT, 'tsconfig.json'),
         });
-        const HevaServer = require('../../src/main/hevaServer').default;
-        GameBoard = require('../../src/controllers/obfuscation/GameBoard').default;
+        const HevaServer = require('../../legacy/ts-server/main/hevaServer').default;
+        GameBoard = require('../../legacy/ts-server/controllers/obfuscation/GameBoard').default;
         await HevaServer.initTables();
         return {
             lookupTables: HevaServer.lookupTables.map(row => Buffer.from(row)),

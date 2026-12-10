@@ -2,20 +2,20 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { playTutorialEntry, playTownBurst } from '../src/game/worldBurst';
-import HevaServer from '../src/main/hevaServer';
-import HevaClient from '../src/network/hevaClient';
-import HevaProtocolReader from '../src/network/hevaProtocolReader';
-import HevaProtocolWriter from '../src/network/hevaProtocolWriter';
-import ProtocolHandler from '../src/network/protocolHandler';
-import CharacterCreationProtocol from '../src/network/protocols/characterCreationProtocol';
+import { playTutorialEntry, playTownBurst } from '../ts-server/game/worldBurst';
+import HevaServer from '../ts-server/main/hevaServer';
+import HevaClient from '../ts-server/network/hevaClient';
+import HevaProtocolReader from '../ts-server/network/hevaProtocolReader';
+import HevaProtocolWriter from '../ts-server/network/hevaProtocolWriter';
+import ProtocolHandler from '../ts-server/network/protocolHandler';
+import CharacterCreationProtocol from '../ts-server/network/protocols/characterCreationProtocol';
 import { decodeServerPacket, useSeed } from './s2cDecode';
 
 type Recorded = { t: string; proto: number; body: string };
 
 function recording(file: string): Recorded[]
 {
-    return JSON.parse(fs.readFileSync(path.join(__dirname, '../src/res', file), 'utf8'));
+    return JSON.parse(fs.readFileSync(path.join(__dirname, '../ts-server/res', file), 'utf8'));
 }
 
 function receiver()

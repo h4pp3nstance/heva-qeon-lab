@@ -17,7 +17,7 @@ function requireDecoder() {
             project: path.resolve(__dirname, '..', 'tsconfig.json'),
         });
     }
-    return require('../tools/s2cDecode.ts');
+    return require('../legacy/ts-tools/s2cDecode.ts');
 }
 const { SCENES, SPAWN_NAME_OFFSET, DEVICE_SPAWN_BYTES, ENTITY_SPAWN_BYTES, ENTITY_ID_BASE,
         MOB_ID_BASE, WALLET_OFFSET, STORAGE_BODY_BYTES, LAB_MAX_GOLD,

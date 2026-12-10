@@ -5,8 +5,8 @@
  * (bentuk ulang burst JSON dari capture).
  */
 import fs from 'fs';
-import HevaServer from '../src/main/hevaServer';
-import { deobfuscateClientPacket, deobfuscateClientPacketHeader } from '../src/network/packetUtils';
+import HevaServer from '../ts-server/main/hevaServer';
+import { deobfuscateClientPacket, deobfuscateClientPacketHeader } from '../ts-server/network/packetUtils';
 import { useSeed, decodeServerPacket, type Candidate } from './s2cDecode';
 
 export const DEFAULT_SEED = 0xabcdef12;

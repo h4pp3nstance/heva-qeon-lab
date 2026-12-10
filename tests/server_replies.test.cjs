@@ -10,7 +10,7 @@ if (!require.extensions['.ts']) {
     const root = path.resolve(__dirname, '..');
     require('ts-node').register({ transpileOnly: true, project: path.join(root, 'tsconfig.json') });
 }
-const { useSeed, decodeServerPacket, reencodeMatches } = require('../tools/s2cDecode.ts');
+const { useSeed, decodeServerPacket, reencodeMatches } = require('../legacy/ts-tools/s2cDecode.ts');
 
 let candidates;
 before(() => {
