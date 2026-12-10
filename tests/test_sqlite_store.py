@@ -163,6 +163,23 @@ class CommitFromShopTest(unittest.TestCase):
             self.assertEqual(world["position"], "0102030405060708")
             reopened.close()
 
+    def test_commit_before_entry_does_not_overwrite_profile_with_seed(self):
+        # Regression (live-caught 10 Des): the pre-send commit ran on the
+        # login connection before any select/entry, overlaying the
+        # startup-fixture shop seed onto the persisted world. The guard
+        # must mirror snapshot(): no _in_world and no position, no-op.
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            JsonProfileStore(root / "state.json").save(_state())
+            store = SqliteProfileStore(root / "state.db", root / "state.json")
+            persistence = Persistence(root / "state.json",
+                                      lambda options: {"wire": b""},
+                                      lambda event: None,
+                                      map_state={"map_id": 97}, store=store)
+            persistence.commit_from_shop(self._shop_stub())
+            self.assertEqual(persistence.world["gold"], 500)
+            store.close()
+
     def test_json_backend_commit_is_noop(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

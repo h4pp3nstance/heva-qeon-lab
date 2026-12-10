@@ -200,7 +200,11 @@ def handle(conn: socket.socket, conn_id: int, steps: list[dict], out: Path,
                 drain_leave_push()
                 due = deferred.flush_due()
                 if persistence is not None:
-                    persistence.commit_from_shop(shop)
+                    try:
+                        persistence.commit_from_shop(shop)
+                    except (OSError, RuntimeError, TypeError, ValueError) as error:
+                        log(events, lock, {"kind": "persist_commit_failed",
+                                           "error": str(error)})
                 for step, reply in due:
                     send(step, reply)
                 if (persistence is not None
@@ -234,14 +238,25 @@ def handle(conn: socket.socket, conn_id: int, steps: list[dict], out: Path,
                 # Transactional pre-send commit (Fase 7b, SQLite backend):
                 # handlers have built replies from mutated memory; the
                 # commit lands before any byte reaches the transport.
-                persistence.commit_from_shop(shop)
+                # A commit failure is logged, never fatal to the session:
+                # the already-built replies still go out (same policy as
+                # the disconnect snapshot failure above).
+                try:
+                    persistence.commit_from_shop(shop)
+                except (OSError, RuntimeError, TypeError, ValueError) as error:
+                    log(events, lock, {"kind": "persist_commit_failed",
+                                       "error": str(error)})
             for step, reply in replies:
                 send(step, reply)
             drain_console_inbox()
             drain_leave_push()
             due = deferred.flush_due()
             if persistence is not None:
-                persistence.commit_from_shop(shop)
+                try:
+                    persistence.commit_from_shop(shop)
+                except (OSError, RuntimeError, TypeError, ValueError) as error:
+                    log(events, lock, {"kind": "persist_commit_failed",
+                                       "error": str(error)})
             for step, reply in due:
                 send(step, reply)
             if (persistence is not None and persistence.close_for == conn_id

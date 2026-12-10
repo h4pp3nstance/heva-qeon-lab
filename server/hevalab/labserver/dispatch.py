@@ -49,6 +49,12 @@ class DriverSpec:
     name: str
     driver: object
     when: Callable[[FrameContext], bool] | None = None
+    # Persistence answers through handle(), every other driver through
+    # answer(). The old peer fan-out called each by its own name; the
+    # registry must not silently unify them (live-caught 10 Des: the
+    # first login frame raised AttributeError and killed the session
+    # before any reply could be sent).
+    method: str = "answer"
 
 
 class Dispatcher:
@@ -65,11 +71,12 @@ class Dispatcher:
                    "tutorial": tutorial, "combat": combat, "quest": quest,
                    "gm": gm}
         whens = whens or {}
-        return cls(DriverSpec(name, drivers[name], whens.get(name))
+        return cls(DriverSpec(name, drivers[name], whens.get(name),
+                              method="handle" if name == "persistence" else "answer")
                    for name in DRIVER_ORDER if drivers[name] is not None)
 
     def _raw(self, spec: DriverSpec, frame: dict) -> list:
-        result = spec.driver.answer(frame)
+        result = getattr(spec.driver, spec.method)(frame)
         if result is None:
             return []
         if isinstance(result, tuple):

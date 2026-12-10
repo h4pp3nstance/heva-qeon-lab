@@ -665,7 +665,7 @@ class Persistence:
         if shop is None:
             return
         with self.lock:
-            if not self._in_world and self._position is None and self.world is None:
+            if not self._in_world and self._position is None:
                 return
             if (self.map_state is not None
                     and self.map_state.get("map_id") == TUTORIAL_MAP_ID

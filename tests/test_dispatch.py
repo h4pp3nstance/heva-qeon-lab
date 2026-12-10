@@ -41,6 +41,25 @@ class DispatcherTest(unittest.TestCase):
         for driver in (tutorial, combat, quest):
             self.assertEqual(driver.seen, [frame])
 
+    def test_persistence_handle_method_is_dispatched(self):
+        # Regression (live-caught 10 Des): Persistence answers through
+        # handle(), not answer(). A uniform .answer dispatch raised
+        # AttributeError on the first login frame and the session died
+        # before sending the version reply.
+        class PersistenceLike:
+            def handle(self, frame):
+                return [("persist", b"x")]
+
+            def owns(self, step):
+                return False
+
+            def claim(self, frame):
+                return False
+
+        dispatcher = Dispatcher.from_drivers(persistence=PersistenceLike())
+        self.assertEqual(dispatcher.feed_frame({"opcode": 0x12}),
+                         [("persist", b"x")])
+
     def test_tuple_and_none_normalisation(self):
         shop = FakeDriver(("shop", b"wire"))
         warps = FakeDriver(None)
