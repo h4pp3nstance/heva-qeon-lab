@@ -17,7 +17,6 @@ venv/
 # Local config and credentials
 .env
 .env.*
-/data/
 credentials.json
 account.txt
 servers.txt
