@@ -86,58 +86,17 @@ from .common.assets import sha256
 from .common.fixture_peer import FrameLog, load_steps
 from .common.lab_startup import apply_startup
 
-from .constants import DELIVERIES, START_FIXTURES, TUTORIAL_MAP_ID
+from .constants import DELIVERIES, START_FIXTURES
 from .console import (SessionHandle, SessionRegistry, TerminalContext,
                       build_dispatcher, socket_kick, start_terminal_console)
-from .gm import GmConsole
 from .peer import PurchasePeer
 from .database.profile_store import JsonProfileStore
-from .persistence import open_persistence
 from .session import DeferredReplies, handle, log, write_run_digest
-from .shop import initial_shopping_state, open_shop, portal_state
-from .warps import open_warps
-from .tutorial import open_tutorial
-from .combat import open_zone_combat, scene_name_for_map
-from .quest import open_quest
-from .fixture_data import entry_spawn
+from .composition import build_server
 from .paths import assert_required as _assert_required_paths
 from .paths import resolve_paths as _resolve_paths
 
 _PATHS = _resolve_paths()
-
-
-def _zone_respawn(fixture: list[dict], shop):
-    """Respawn scene (the session's entry map) and the live entry state."""
-    spawn = entry_spawn(fixture)
-    return (scene_name_for_map(spawn[1]) if spawn is not None else None,
-            (lambda: portal_state(shop)) if shop is not None else None)
-
-
-def _bind_shop_identity(persistence, shop) -> None:
-    """Point generated zone entries at the currently selected character."""
-    if persistence is None or shop is None:
-        return
-    character = persistence.selected_character()
-    if character is not None:
-        shop.character_id = int(character["id"])
-        shop.character_name = character["name"]
-
-
-def _resume_combat_map(persistence) -> int | None:
-    """Map to arm zone combat for when the startup fixture has none.
-
-    A profile character resumes in its saved map regardless of the
-    startup fixture's entry map (Pirke), so combat must arm for the
-    saved monster zone (e.g. Chico Beach after the tutorial) or that
-    zone silently has no combat driver for the whole session.
-    """
-    if persistence is None:
-        return None
-    for character in persistence.characters:
-        map_id = (character.get("world") or {}).get("map_id")
-        if map_id and int(map_id) != TUTORIAL_MAP_ID:
-            return int(map_id)
-    return None
 
 
 def run_replay(args, fixture: list[dict], out: Path, events: list, lock: threading.Lock) -> int:
@@ -149,49 +108,17 @@ def run_replay(args, fixture: list[dict], out: Path, events: list, lock: threadi
     ``unanswered`` and consumed, mirroring handle().
     """
     _assert_required_paths()
-    map_state = {"map_id": None}
-    worker, shop = open_shop(fixture, args.item_delivery, out, events, lock,
-                             appearance_updates=args.equip_appearance,
-                             map_state=map_state)
-    warps = None if args.no_portals else open_warps(
-        fixture, worker, shop, out, events, lock, self_warp=args.self_warp,
-        map_state=map_state)
-    tutorial = None if args.no_tutorial else open_tutorial(fixture, worker, out, events, lock,
-                                                             shop=shop,
-                                                             practice_dummy=args.practice_dummy,
-                                                             map_state=map_state)
-    respawn_scene, entry_state = _zone_respawn(fixture, shop)
-    combat = open_zone_combat(fixture, worker, out, events, lock,
-                              vitals=shop.vitals if shop is not None else None,
-                              respawn_scene=respawn_scene, entry_state=entry_state,
-                              map_state=map_state,
-                              clone_provider=(shop.clone_cast_info
-                                              if shop is not None else None))
-    persistence = open_persistence(None if args.no_profile else args.profile, worker,
-                                    lambda event: log(events, lock, event), fixture,
-                                    map_state=map_state, shop=shop)
-    if combat is None and (resume_map := _resume_combat_map(persistence)) is not None:
-        combat = open_zone_combat(fixture, worker, out, events, lock,
-                                  vitals=shop.vitals if shop is not None else None,
-                                  respawn_scene=respawn_scene, entry_state=entry_state,
-                                  map_state=map_state,
-                                  clone_provider=(shop.clone_cast_info
-                                                  if shop is not None else None),
-                                  map_id_override=resume_map)
-    if persistence is not None:
-        fixture = persistence.filter_steps(fixture)
-        if persistence.world is not None and shop is not None:
-            shop.apply_world(persistence.world)
-            _bind_shop_identity(persistence, shop)
-        if combat is not None:
-            combat.attach_progression(persistence.character_level(),
-                                      persistence.world_exp(),
-                                      on_level_up=persistence.record_level_up,
-                                      on_xp_loss=persistence.record_xp_loss)
-    quest = None
-    if persistence is not None:
-        quest = open_quest(fixture, worker, out, events, lock,
-                           persistence=persistence, shop=shop, map_state=map_state)
+    ctx = build_server(fixture, out, events, lock,
+                       item_delivery=args.item_delivery,
+                       appearance_updates=args.equip_appearance,
+                       no_portals=args.no_portals, self_warp=args.self_warp,
+                       no_tutorial=args.no_tutorial,
+                       practice_dummy=args.practice_dummy,
+                       profile=None if args.no_profile else args.profile)
+    shop, warps = ctx.shop, ctx.warps
+    tutorial, combat = ctx.tutorial, ctx.combat
+    persistence, quest, gm = ctx.persistence, ctx.quest, ctx.gm
+    fixture = ctx.fixture
     steps = [step for step in fixture if step.get("connection", 1) == args.replay_connection]
     frame_log = FrameLog(out / f"frames-{args.replay_connection}.jsonl")
 
@@ -199,10 +126,6 @@ def run_replay(args, fixture: list[dict], out: Path, events: list, lock: threadi
         frame_log.write(cid, frame)
         log(events, lock, {"kind": "decoded", "connection": cid, **frame})
 
-    gm = GmConsole(shop=shop, warps=warps, persistence=persistence, map_state=map_state,
-                   combat=combat,
-                   build=worker.build if worker is not None else None,
-                   log_event=lambda event: log(events, lock, event))
     peer = PurchasePeer(steps, out / f"codec-{args.replay_connection}.log", on_frame, shop,
                         warps if warps is not None
                         and warps.connection == args.replay_connection else None,
@@ -255,17 +178,7 @@ def run_replay(args, fixture: list[dict], out: Path, events: list, lock: threadi
         s2c.close()
         peer.close()
         frame_log.close()
-        if shop is not None:
-            shop.purchase_log.close()
-            shop.use_log.close()
-            shop.move_log.close()
-            shop.drop_log.close()
-            shop.delete_log.close()
-            shop.loot_log.close()
-        if worker is not None:
-            worker.close()
-        if warps is not None:
-            warps.warp_log.close()
+        ctx.close()
         # Inside finally so Ctrl-C/SIGTERM still leaves summary + digest behind.
         with (out / "summary.json").open("x") as fh:
             json.dump({"events": events}, fh, indent=2)
@@ -437,57 +350,18 @@ def main(argv=None) -> int:
 
     # Qash shop: the reply is generated per purchase from live balance/bag/cash
     # state through the Node encoder, so warm it up before the client starts.
-    map_state = {"map_id": None}
-    worker, shop = open_shop(fixture, args.item_delivery, out, events, lock,
-                             appearance_updates=args.equip_appearance,
-                             map_state=map_state)
-    if tutorial_fixture is not None and shop is not None:
-        # apply_world(None) on selecting a character without a world must
-        # restore the tutorial seed, not this startup fixture's.
-        shop.set_default_world(initial_shopping_state(tutorial_fixture))
-    warps = None if args.no_portals else open_warps(
-        fixture, worker, shop, out, events, lock, self_warp=args.self_warp,
-        map_state=map_state)
-    tutorial = None if args.no_tutorial else open_tutorial(
-        tutorial_fixture or fixture, worker, out, events, lock,
-        shop=shop, practice_dummy=args.practice_dummy, map_state=map_state)
-    respawn_scene, entry_state = _zone_respawn(fixture, shop)
-    combat = open_zone_combat(fixture, worker, out, events, lock,
-                              vitals=shop.vitals if shop is not None else None,
-                              respawn_scene=respawn_scene, entry_state=entry_state,
-                              map_state=map_state,
-                              clone_provider=(shop.clone_cast_info
-                                              if shop is not None else None))
-    persistence = open_persistence(profile, worker,
-                                    lambda event: log(events, lock, event), fixture,
-                                    map_state=map_state, shop=shop,
-                                    tutorial_fixture=tutorial_fixture)
-    if combat is None and (resume_map := _resume_combat_map(persistence)) is not None:
-        combat = open_zone_combat(fixture, worker, out, events, lock,
-                                  vitals=shop.vitals if shop is not None else None,
-                                  respawn_scene=respawn_scene, entry_state=entry_state,
-                                  map_state=map_state,
-                                  clone_provider=(shop.clone_cast_info
-                                                  if shop is not None else None),
-                                  map_id_override=resume_map)
-    if persistence is not None:
-        fixture = persistence.filter_steps(fixture)
-        if persistence.world is not None and shop is not None:
-            shop.apply_world(persistence.world)
-            _bind_shop_identity(persistence, shop)
-        if combat is not None:
-            combat.attach_progression(persistence.character_level(),
-                                      persistence.world_exp(),
-                                      on_level_up=persistence.record_level_up,
-                                      on_xp_loss=persistence.record_xp_loss)
-    quest = None
-    if persistence is not None:
-        quest = open_quest(fixture, worker, out, events, lock,
-                           persistence=persistence, shop=shop, map_state=map_state)
-    gm = GmConsole(shop=shop, warps=warps, persistence=persistence, map_state=map_state,
-                   combat=combat,
-                   build=worker.build if worker is not None else None,
-                   log_event=lambda event: log(events, lock, event))
+    ctx = build_server(fixture, out, events, lock,
+                       item_delivery=args.item_delivery,
+                       appearance_updates=args.equip_appearance,
+                       no_portals=args.no_portals, self_warp=args.self_warp,
+                       no_tutorial=args.no_tutorial,
+                       practice_dummy=args.practice_dummy,
+                       profile=profile, tutorial_fixture=tutorial_fixture)
+    worker, shop, warps = ctx.worker, ctx.shop, ctx.warps
+    tutorial, combat = ctx.tutorial, ctx.combat
+    persistence, quest, gm = ctx.persistence, ctx.quest, ctx.gm
+    fixture = ctx.fixture
+    map_state = ctx.map_state
 
     # Terminal console (HEVA> ): same domain objects as the in-game !chat
     # console, driven from stdin. start_terminal_console returns None unless
@@ -639,17 +513,7 @@ def main(argv=None) -> int:
         stop.set()
         console_stop.set()
         server.close()
-        if worker is not None:
-            worker.close()
-        if warps is not None:
-            warps.warp_log.close()
-        if shop is not None:
-            shop.purchase_log.close()
-            shop.use_log.close()
-            shop.move_log.close()
-            shop.drop_log.close()
-            shop.delete_log.close()
-            shop.loot_log.close()
+        ctx.close()
         if wine_proc is not None and wine_proc.poll() is None:
             try:
                 subprocess.run([str(wine.parent / "wineserver"), "-k"],

@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 from .common.fixture_peer import FrameLog
 
 from .constants import CONNECTION_TICK, NOTABLE_OPCODES
+from .paths import resolve_paths
 from .peer import PurchasePeer
 
 if TYPE_CHECKING:
@@ -81,6 +82,11 @@ def write_run_digest(out: Path) -> None:
     summary that was already written.
     """
     try:
+        import sys
+
+        research = resolve_paths().repo / "tools" / "research"
+        if research.is_dir() and str(research) not in sys.path:
+            sys.path.insert(0, str(research))
         from session_digest import write_digest
         result = write_digest(out)
         if "error" in result and "digest" not in result:
