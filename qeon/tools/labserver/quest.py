@@ -9,17 +9,21 @@ the separate 0x5a EXP frame. Quest state lives in the profile world
 
 Objective tracking is v1-minimal: talking (C2S 0x53) to an NPC whose
 quest group contains an active quest marks it ready, and the lab
-replies with the S2C subtype 15 grant frame the live server sent at
-that moment where its key was captured (Townstone row 2048). The
+answers with the S2C subtype 15 grant frame where a key was captured
+live for that exact NPC row (Townstone row 2048, key 0xb1332f1e). The
 client refreshes its quest window on that grant; without it the
 tracker stays on the old objective and Complete cannot be used
 (manual session 9 Dec: save point stored, quest never finished).
-For Tar (row 2052) no grant key was ever captured live; talking
-there reuses the captured Townstone key purely as the refresh
-trigger (quest-container item, never enters the bag -- verified
-against the live bag syncs) so the quest window shows first and
-the player completes manually, as with the Townstone. Completing
-straight on talk was tried and rejected by the user (9 Dec).
+NPC rows without a captured key (Tar row 2052, Kai row 2047) get NO
+grant frame: the client handler resolves the key in its item table
+keyed by the full dword, fabricating another NPC's key risks an
+unknown-item lookup in the client (unverified), and the sub15 key
+generation algorithm is unmapped (NATIVE-QUEST.md section 5). The
+quest still marks ready and completes manually from the NPC window,
+as with the Townstone. Completing straight on talk was tried and
+rejected by the user (9 Dec). An earlier lab build reused the
+Townstone key for Tar as a refresh trigger; that stopped 10 Dec
+(run 20261210-070304 showed the fabricated grant in flight).
 Kill/objective logic from the per-quest .evt tables is not
 interpreted yet.
 """
@@ -51,14 +55,12 @@ MAX_QUEST_SLOTS = 20
 # a fabricated one; the client then simply does not refresh.
 GRANT_KEYS: dict[int, int] = {2048: 0xB1332F1E}
 
-# Talk NPCs whose own sub15 grant key was never captured live: the
-# captured Townstone key above is reused as the refresh trigger only
-# (the grant lands in the client quest container, not the bag). Tar
-# row 2052 is the proven case: LV001_11_3 objective text points at
-# Tar (quest.as minimap arrow to NPC_Ha_Tar_N_Guard) and its .evt has
-# only REC/RWD records like the Townstone talk quest. Replace with
-# the real key when a live Tar talk frame is captured.
-GRANT_REFRESH_KEYS: dict[int, int] = {2052: 0xB1332F1E}
+# Talk NPCs whose own sub15 grant key was never captured live get NO
+# grant frame (10 Des, run 20261210-070304): the client resolves the
+# key dword in its item table, so another NPC's captured key is an
+# unverified fabrication, and no live Tar/Kai sub15 frame exists in
+# any capture to copy from (33 sub15 frames in 061441, none for row
+# 2052). Add the real key here when one is captured.
 
 
 def _int(text: object, default: int = 0) -> int:
@@ -353,19 +355,17 @@ class QuestHandler:
             self._save()
         # Live answered this talk with one subtype 15 grant frame; that
         # is what refreshes the client quest window after the save point
-        # popup. Send it once per quest per connection where a key is
-        # captured (or reused as refresh trigger, see
-        # GRANT_REFRESH_KEYS): a quest restored as already ready (relog
-        # after a session that ended at the save point) still needs the
-        # refresh when the player talks to the NPC again. Completion
-        # itself stays manual (Complete in the quest window).
+        # popup. Send it once per quest per connection only where a key
+        # was captured live for this exact NPC row (GRANT_KEYS): a quest
+        # restored as already ready (relog after a session that ended at
+        # the save point) still needs the refresh when the player talks
+        # to the NPC again. NPC rows without a captured key get no frame
+        # (see the module docstring). Completion itself stays manual
+        # (Complete in the quest window).
         key = GRANT_KEYS.get(npc_row or -1)
-        key_source = "captured"
-        if key is None:
-            key = GRANT_REFRESH_KEYS.get(npc_row or -1)
-            key_source = "reused:2048"
         if key is None:
             return []
+        key_source = "captured"
         replies = []
         for entry in matched:
             reply = self._send_grant(npc_row, entry["row"], key, key_source)
@@ -450,19 +450,17 @@ class QuestHandler:
                 # window (run 042219: Accept clicked 13x, every click
                 # silently rejected). Answer with the subtype 15
                 # refresh so the window rebuilds instead of the click
-                # dying quietly; the quest itself is NOT re-accepted.
-                # Repeat/request quests never reach this branch.
+                # dying quietly — only where a key was captured live
+                # for this NPC row; rows without one (Kai 2047) get no
+                # frame rather than a fabricated key (10 Des). The
+                # quest itself is NOT re-accepted. Repeat/request
+                # quests never reach this branch.
                 npc_row = self._registry(self._current_map()).get(entity)
                 if npc_row is not None:
                     key = GRANT_KEYS.get(npc_row)
-                    key_source = "captured"
-                    if key is None:
-                        key = GRANT_REFRESH_KEYS.get(npc_row)
-                        key_source = "reused:2048"
-                    if key is None:
-                        key = GRANT_KEYS[2048]
-                    reply = self._send_grant(npc_row, row, key, key_source)
-                    return [reply] if reply else []
+                    if key is not None:
+                        reply = self._send_grant(npc_row, row, key, "captured")
+                        return [reply] if reply else []
             return []
         self._save()
         self.record({"kind": "quest_accept", "quest": quest["id"], "row": row,

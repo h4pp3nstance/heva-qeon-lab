@@ -149,24 +149,22 @@ class QuestTest(unittest.TestCase):
     def test_talk_to_tar_refreshes_window_then_manual_complete(self):
         # Window first, complete by hand (user correction 9 Dec:
         # completing straight on talk is wrong). No grant key was
-        # captured for Tar (row 2052), so the talk replies with the
-        # subtype 15 refresh frame reusing the captured Townstone key
-        # as trigger (quest container only, never the bag); the quest
-        # stays active until Complete is clicked in the quest window.
+        # captured for Tar (row 2052), so the talk sends NO subtype 15
+        # grant frame (10 Des: fabricating the Townstone key risks an
+        # unknown-item lookup client-side); the quest still marks ready
+        # and stays active until Complete is clicked in the quest window.
         handler, events = make_handler()
         handler.answer(quest_frame(0, 2000, 0))
         handler.answer(talk_frame(2001))
         handler.answer(quest_frame(1, 2001, 0))
         self.assertEqual(handler.active[1]["row"], 2193)
         replies = handler.answer(talk_frame(2002))
-        self.assertEqual([step for step, _wire in replies],
-                         ["quest:grant:2193@2052"])
-        self.assertIn(b"82:0f0104081e2f33b1", replies[0][1])
+        self.assertEqual(replies, [])
         self.assertTrue(handler.active[1]["ready"])
         self.assertNotIn(2193, handler.completed)
-        grant = [event for event in events if event["kind"] == "quest_grant"
-                 and event["row"] == 2193][0]
-        self.assertEqual(grant["key_source"], "reused:2048")
+        self.assertFalse([event for event in events
+                          if event["kind"] == "quest_grant"
+                          and event["row"] == 2193])
         # Manual Complete from Tar's quest window (entity 2002, entry 0
         # in G_TAR = LV001_11_3 flag 2).
         replies = handler.answer(quest_frame(1, 2002, 0))
@@ -185,13 +183,15 @@ class QuestTest(unittest.TestCase):
         self.assertFalse(handler.active[0]["ready"])
 
     def test_talk_to_tar_restored_ready_still_refreshes(self):
+        # Tar has no captured grant key, so even a restored-ready quest
+        # gets no fabricated frame (10 Des, see GRANT_KEYS): the entry
+        # stays active and ready, complete stays manual.
         persistence = StubPersistence(
             active=[{"slot": 1, "row": 2193, "ready": True}],
             completed=[2192])
         handler, _events = make_handler(persistence)
         replies = handler.answer(talk_frame(2002))
-        self.assertEqual([step for step, _wire in replies],
-                         ["quest:grant:2193@2052"])
+        self.assertEqual(replies, [])
         self.assertEqual(handler.active[1]["row"], 2193)
         self.assertNotIn(2193, handler.completed)
 
@@ -208,17 +208,15 @@ class QuestTest(unittest.TestCase):
 
     def test_completed_quest_reject_refreshes_once(self):
         # Run 042219: completed LV001_11_2 still listed at Kai, Accept
-        # clicked 13x, every click silently rejected. The reject now
-        # answers with one subtype 15 refresh (reused trigger key for
-        # Kai row 2047, which has no captured key) so the window
-        # rebuilds instead of the click dying quietly. The quest is
-        # NOT re-accepted, and the refresh is once per connection.
+        # clicked 13x, every click silently rejected. Kai (row 2047)
+        # has no captured grant key, so since 10 Des the reject sends
+        # no fabricated subtype 15 refresh; the quest is NOT
+        # re-accepted and the click stays a quiet no-op (as live would
+        # be for an unknown key, which this lab must not invent).
         persistence = StubPersistence(completed=[2192])
         handler, events = make_handler(persistence)
         replies = handler.answer(quest_frame(0, 2000, 0))
-        self.assertEqual([step for step, _wire in replies],
-                         ["quest:grant:2192@2047"])
-        self.assertIn(b"82:0f01ff071e2f33b1", replies[0][1])
+        self.assertEqual(replies, [])
         self.assertNotIn(2192, [entry["row"]
                                 for entry in handler.active.values()])
         rejected = [event for event in events

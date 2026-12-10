@@ -723,6 +723,16 @@ class TutorialTriggers(PositionSamples):
                      "mode": "move"})
 
     def answer(self, frame: dict) -> list[tuple[str, bytes]]:
+        # Outside the tutorial map this driver is inert (user run
+        # 20261210-070304: after the skip-scroll warp to Chico at map
+        # 4, tutorial_talk events kept firing for Kasias at t=40-107).
+        # The per-helper guards below skipped sending but still recorded
+        # and processed frames; gate the whole entry point instead. The
+        # shared outbox is drained by whoever sent last, so returning
+        # empty here leaks nothing.
+        if (self.map_state is not None
+                and self.map_state.get("map_id") not in (None, TUTORIAL_MAP_ID)):
+            return []
         packed = parse_position_frame(frame.get("logicalHex", ""))
         if packed is not None:
             self.position = packed

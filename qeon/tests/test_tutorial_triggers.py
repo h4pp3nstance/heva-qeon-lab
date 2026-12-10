@@ -1104,6 +1104,24 @@ class TutorialTriggersTest(unittest.TestCase):
         self.assertIsNone(triggers.position)
         self.assertEqual(self.fires(), [])
 
+    def test_driver_is_inert_outside_the_tutorial_map(self):
+        # Run 20261210-070304: after the skip-scroll warp to Chico
+        # (map 4) the tutorial driver kept recording tutorial_talk for
+        # a Kasias at t=40-107. Outside map 36 answer() is a no-op for
+        # every frame kind, position reports included.
+        triggers = self.make_triggers()
+        frame = {"opcode": 0x48, "logicalHex": position_frame(0x48, SPAWN)}
+        self.assertIsNotNone(triggers.answer(frame))
+        self.assertEqual(triggers.position, SPAWN)
+        triggers.map_state = {"map_id": 4}
+        outside = triggers.answer(
+            {"opcode": 0x48, "logicalHex": position_frame(0x48, SPAWN)})
+        self.assertEqual(outside, [])
+        self.assertEqual(triggers.position, SPAWN)
+        talks = [event for event in self.events
+                 if event["kind"] == "tutorial_talk"]
+        self.assertEqual(talks, [])
+
 
 class OpenTutorialTest(unittest.TestCase):
     def test_open_tutorial_arms_only_for_map_36_with_a_worker(self):
