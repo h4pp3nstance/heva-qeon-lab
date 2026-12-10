@@ -1349,7 +1349,10 @@ class QashShop:
             object_id = self.next_ground_id
             self.next_ground_id = (self.next_ground_id + 1) & 0xFFFF
             ground = {"objectId": object_id, "position": self.position,
-                      "item": dict(item), "serial": GROUND_ITEM_OWNER_ID,
+                      "item": dict(item),
+                      "serial": (int(self.character_id)
+                                 if getattr(self, "character_id", None) is not None
+                                 else GROUND_ITEM_OWNER_ID),
                       "flag": GROUND_ITEM_FLAG}
             options["ground"] = ground
         try:

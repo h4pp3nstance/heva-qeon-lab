@@ -256,7 +256,10 @@ class CombatMixin:
                                        "objectId": loot["objectId"],
                                        "position": loot["position"],
                                        "item": TUTORIAL_GROUND_LOOT_ITEM,
-                                       "serial": GROUND_ITEM_OWNER_ID,
+                                       "serial": (int(self.shop.character_id)
+                                                  if self.shop is not None
+                                                  and getattr(self.shop, "character_id", None) is not None
+                                                  else GROUND_ITEM_OWNER_ID),
                                        "flag": 0})
         except (OSError, RuntimeError, ValueError) as error:
             self.record({"kind": "tutorial_loot_failed", "target": monster["key"],

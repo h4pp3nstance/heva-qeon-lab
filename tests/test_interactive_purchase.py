@@ -1296,6 +1296,20 @@ class QashShopTest(unittest.TestCase):
         self.assertEqual(ground["serial"], lab.GROUND_ITEM_OWNER_ID)
         self.assertEqual(lab.GROUND_ITEM_OWNER_ID, lab.LAB_PLAYER_WORLD_ID)
 
+    def test_drop_reply_serial_matches_selected_character_id(self):
+        # Owner u32 at body+0x22 must equal the spawn character id or
+        # the client never draws the green mine-marker (live-caught
+        # 10 Des with character id 2): serial follows character_id,
+        # with the lab constant only as the no-select fallback.
+        item = {"type": 4, "content": 1, "count": 1, "value8": 1 << 16,
+                "unique": 0, "payload": 0}
+        builder = PurchaseReplyStub()
+        shop = self.make_shop(slots={0: dict(item)}, builder=builder,
+                              spawn_body=bytes(40).hex() + "00a27f903a02c90a")
+        shop.character_id = 2
+        shop.answer({"logicalHex": "0e00510000000305000000000000"})
+        self.assertEqual(builder.calls[0]["ground"]["serial"], 2)
+
     def test_wear_move_from_the_cash_storage_keeps_the_costume(self):
         # 0x51 container 4 cmd 1: storage -> worn slot. A costume is answered as
         # an equip (item stays, appearance frame); anything else is logged and
