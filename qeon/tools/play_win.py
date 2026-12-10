@@ -9,6 +9,7 @@ Usage: double-click ``Play.bat``. No command line needed.
 
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import time
@@ -57,10 +58,12 @@ def main() -> int:
     say(f"  Server : 127.0.0.1:{PORT}")
     say("")
 
+    server_env = {**os.environ,
+                  "PYTHONPATH": str(ROOT / "qeon" / "tools")}
     server = subprocess.Popen(
         [sys.executable, "-B", str(ROOT / "qeon" / "tools" / "windows" / "lab_server_win.py"),
          "--start", "pirke", "--port", PORT, "--client-exe", str(executable)],
-        cwd=str(ROOT))
+        cwd=str(ROOT), env=server_env)
     time.sleep(2)
 
     say("  Starting the game window...")

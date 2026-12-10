@@ -92,7 +92,8 @@ The lab server and its fixtures are included. The game client is not; bring your
 own local copy and set the path yourself.
 
 ```sh
-# Python dependencies
+# Python dependencies (canonical in pyproject.toml; the requirements
+# files are thin shims that install this project editable)
 python3 -m pip install -r requirements-dev.txt
 
 # Node dependencies (windivert is optional and Windows-only)

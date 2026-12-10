@@ -1,7 +1,5 @@
-# Development dependencies for tests and lint.
-# Install with: python3 -m pip install -r requirements-dev.txt
-
--r requirements.txt
-
-ruff>=0.13
-pytest>=8.0
+# Canonical dependency source is pyproject.toml ([project] dependencies
+# plus [project.optional-dependencies] dev). This shim keeps the
+# historical install command working from the repository root:
+#   python3 -m pip install -r requirements-dev.txt
+-e .[dev]

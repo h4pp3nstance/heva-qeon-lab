@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heva-qeon-lab"
+version = "0.1.0"
+description = "Heva Online Qeon restoration lab: local single-player server and tooling"
+readme = "readme.md"
+requires-python = ">=3.11"
+dependencies = [
+    "capstone>=5.0",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.13",
+]
+
+# The labserver package lives under qeon/tools until the Fase 1 atomic
+# move relocates it to server/hevalab; this find config is updated in
+# that same commit.
+[tool.setuptools.packages.find]
+where = ["qeon/tools"]
+include = ["labserver*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["qeon/tools", "qeon/tools/windows"]

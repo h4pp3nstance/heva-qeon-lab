@@ -138,7 +138,7 @@ def _disassembler(detail: bool = False) -> capstone.Cs:
     if capstone is None:
         raise RuntimeError(
             "capstone is required for disassembly; "
-            "install it with: pip install -r requirements.txt")
+            "install it with: pip install -e .")
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     decoder.detail = detail
     return decoder
