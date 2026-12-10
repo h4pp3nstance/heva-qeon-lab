@@ -46,11 +46,13 @@ def pack_position(x: int, z: int, y: int, heading: int = 0) -> str:
     return value.to_bytes(8, "little").hex()
 
 
-def attack_frame(world_id: int) -> dict:
+def attack_frame(world_id: int, x: int = 8030, z: int = 4956) -> dict:
     # C2S 0x4d: the swing the live client sends, carrying its own packed
     # position, the attack id (0x0083) and the target's world id. C2S 0x52 is
     # only a selection announcement and must not move any hit points.
-    body = "00" + pack_position(8030, 4956, 5498) + "8300" + world_id.to_bytes(2, "little").hex()
+    # Default position is Kasias1's placement; distant targets must pass
+    # their own coordinates (the server now range-gates targeted swings).
+    body = "00" + pack_position(x, z, 5498) + "8300" + world_id.to_bytes(2, "little").hex()
     return {"opcode": 0x4D, "logicalHex": logical_frame(0x4D, body), "bodyHex": body}
 
 
@@ -180,7 +182,7 @@ class EventExecutionTest(unittest.TestCase):
                     "Key_Mon_M1_PotDesperate3"):
             monster = triggers.monsters[key]
             monster["hp"] = 1
-            triggers.answer(attack_frame(monster["id"]))
+            triggers.answer(attack_frame(monster["id"], x=int(monster["x"]), z=int(monster["z"])))
         triggers.answer(talk_frame(2003))
 
     def test_a_crystal_death_runs_its_scene_and_switches_the_objects(self):
@@ -434,7 +436,9 @@ class EventExecutionTest(unittest.TestCase):
             creature = triggers.monsters[other]
             creature["hp"] = 1
         for other in ("Key_Mon_M1_Kasias1", "Key_Mon_M1_Kasias2", "Key_Mon_M1_Kasias3"):
-            triggers.answer(attack_frame(triggers.monsters[other]["id"]))
+            creature = triggers.monsters[other]
+            triggers.answer(attack_frame(creature["id"],
+                                         x=int(creature["x"]), z=int(creature["z"])))
         self.assertEqual(triggers.monsters["Key_Mon_M1_Kasias3"]["hp"], 0)
         # The trio's fall raises the shared row once (which hands over to its
         # numbered sibling: the arrow and the tip), advances the Iris
@@ -512,7 +516,7 @@ class EventExecutionTest(unittest.TestCase):
             self.assertEqual(monster["max_hp"], 9634)
             self.assertTrue(triggers._fightable(monster))
         # The targeted swing (0x4d names the world id) lands on the first.
-        triggers.answer(attack_frame(2004))
+        triggers.answer(attack_frame(2004, x=int(wiverns[0]["x"]), z=int(wiverns[0]["z"])))
         first = wiverns[0]
         self.assertEqual(first["hp"], 9634 - lab.attack_damage(9634))
         attack = self.delivered("tutorial_attack")[-1]
@@ -529,7 +533,7 @@ class EventExecutionTest(unittest.TestCase):
         # And the first one dies through the generic kill path: EXP notice and
         # the 0x68 despawn, like every other tutorial creature.
         first["hp"] = 1
-        triggers.answer(attack_frame(2004))
+        triggers.answer(attack_frame(2004, x=int(wiverns[0]["x"]), z=int(wiverns[0]["z"])))
         self.assertEqual(first["hp"], 0)
         rewards = self.delivered("tutorial_reward")
         self.assertEqual((rewards[-1]["target"], rewards[-1]["exp"]),
