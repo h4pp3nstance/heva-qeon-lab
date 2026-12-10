@@ -299,57 +299,40 @@ class QashShop:
             "clone_storage": {},
         }
 
+    def _ground(self):
+        svc = self.__dict__.get("_ground_service")
+        if svc is None:
+            from .ground_service import GroundService
+
+            svc = self.__dict__["_ground_service"] = GroundService(self)
+        return svc
+
+    def _inventory(self):
+        svc = self.__dict__.get("_inventory_service")
+        if svc is None:
+            from .inventory import InventoryService
+
+            svc = self.__dict__["_inventory_service"] = InventoryService(self)
+        return svc
+
     def register_ground_item(self, object_id: int, position: str, item: dict,
                              money: bool = False) -> bool:
-        """Put a tutorial/event-spawned ground item into the loot store.
-
-        The tutorial kill drops its S2C 0x44 through the tutorial driver, but
-        the pickup answer (answer_loot) only knows items in ``ground_items`` --
-        run interactive-20261026-102300 t=26.1: the client picked the 0x44 loot
-        up with C2S 0x54 c509 and got ``loot_rejected unknown ground item``
-        because only the drop path appended there. The duplicate check keeps
-        the drop path (self-assigned ids) and this path (fixed TUTORIAL ids)
-        from shadowing each other.
-
-        ``money`` marks a gold bundle (the tutorial statue loot): the entry's
-        count is the gold amount and the pickup answers with the live gold
-        sync instead of an inventory AddItem (sesi-referensi
-        t=18.940: 0x45 + 0x51 28 B, wallet 4 -> 16).
-        """
-        for ground in self.ground_items:
-            if ground["objectId"] == object_id:
-                return False
-        self.ground_items.append({"objectId": int(object_id),
-                                  "position": str(position),
-                                  "entry": dict(item), "cash": False,
-                                  "money": bool(money)})
-        return True
+        return self._ground().register_ground_item(object_id, position, item, money)
 
     def next_slot(self) -> int | None:
-        for slot in range(BAG_ITEM_SLOTS):
-            if slot not in self.slots:
-                return slot
-        return None
+        return self._inventory().next_slot()
 
     def next_cash_slot(self) -> int | None:
-        """First free slot of the Spesial container itself (125 entries)."""
-        for slot in range(CASH_ITEM_SLOTS):
-            if slot not in self.cash_slots:
-                return slot
-        return None
+        return self._inventory().next_cash_slot()
 
     def _classify_entry(self, entry: dict) -> tuple[bool, str]:
-        """Route one item identity through the client's IsCashItem rule.
+        return self._inventory()._classify_entry(entry)
 
-        Uses the live-catalog classifier when the server has one; a test/stub
-        without it falls back to the bag (the client routes CASH_ rows to the
-        cash wrapper through its own table byte, and the real server always
-        passes ShopCatalog.classify).
-        """
-        if self.classify is None:
-            return False, "no-classifier"
-        container, rule = self.classify(entry["type"], entry["content"], None, False)
-        return container == CASH, rule
+    def _place_item(self, slots: dict, item: dict, cash_item: bool, stack: int = 1) -> dict:
+        return self._inventory()._place_item(slots, item, cash_item, stack)
+
+    def grant_item(self, item: dict, cash_item: bool, stack: int = 1) -> dict:
+        return self._inventory().grant_item(item, cash_item, stack)
 
     def record_drop(self, event: dict) -> None:
         self.drop_log.write(json.dumps(event) + "\n")
@@ -631,52 +614,6 @@ class QashShop:
                  "reply_bytes": len(reply["wire"]), **extra}
         self.record_use(event)
         return "use", reply["wire"]
-
-    def _place_item(self, slots: dict, item: dict, cash_item: bool,
-                    stack: int = 1) -> dict:
-        """Place an item into one container map (the AddItem merge rule).
-
-        Returns a new ``{"ok", "slot", "merged", "slots"}``; the caller commits
-        the map only after its reply was built, so a failed build leaves the lab
-        state untouched. The map is the item's only container: cash items never
-        get a same-index bag copy.
-        """
-        label = "cash full" if cash_item else "bag full"
-        capacity = CASH_ITEM_SLOTS if cash_item else BAG_ITEM_SLOTS
-        if stack > 1:
-            for existing in sorted(slots):
-                entry = slots[existing]
-                if (entry["type"], entry["content"]) == (item["type"], item["content"]):
-                    merged_count = int(entry.get("count", 0)) + int(item.get("count", 1))
-                    slots[existing] = {**entry, "count": merged_count,
-                                       "value8": merged_count << 16}
-                    return {"ok": True, "slot": existing, "merged": True,
-                            "slots": slots}
-        slot = next((index for index in range(capacity) if index not in slots), None)
-        if slot is None:
-            return {"ok": False, "reason": label}
-        count = int(item.get("count", 1))
-        slots[slot] = {"type": item["type"], "content": item["content"], "count": count,
-                       "value8": count << 16, "unique": 0, "payload": 0}
-        return {"ok": True, "slot": slot, "merged": False, "slots": slots}
-
-    def grant_item(self, item: dict, cash_item: bool, stack: int = 1) -> dict:
-        """Place a granted item in its single container, the way AddItem does.
-
-        Stackable identities (item-table max stack > 1) merge into the existing
-        stack like 0x4f45d7 does; everything else takes the next free slot of
-        that container. Returns {"ok": False, "reason": ...} when it is full.
-        """
-        source = self.cash_slots if cash_item else self.slots
-        placement = self._place_item({slot: dict(entry) for slot, entry in source.items()},
-                                     item, cash_item, stack)
-        if placement["ok"]:
-            if cash_item:
-                self.cash_slots = placement["slots"]
-            else:
-                self.slots = placement["slots"]
-        return {"ok": placement["ok"], "slot": placement.get("slot"),
-                "merged": placement.get("merged"), "reason": placement.get("reason")}
 
     def answer_random_box(self, request: dict, entry: dict, block: dict,
                           extra: dict) -> tuple | None:
