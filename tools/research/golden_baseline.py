@@ -9,7 +9,7 @@ Freezes the bytes the lab itself GENERATES, as two layers:
    plus at most one world frame, so most fixtures generate nothing here.
 
 2. ``streams`` -- the recorded C2S wire of past lab runs
-   (``qeon/artifacts/interactive-*/connection-2.c2s.bin``, named by that run's
+   (``var/artifacts/interactive-*/connection-2.c2s.bin``, named by that run's
    ``summary.json``) is replayed through the real Node decoder
    (``codec_peer.DecodedPeer``). The drivers only answer once the strict
    transcript is exhausted, so these post-transcript frames -- movement, swings,
@@ -360,7 +360,7 @@ def main() -> int:
     parser.add_argument("--check", action="store_true",
                         help="regenerate and compare against the committed baseline")
     parser.add_argument("--fixture", metavar="NAME", help="limit the sweep to one fixture")
-    parser.add_argument("--artifacts", type=Path, default=ROOT / "qeon" / "artifacts",
+    parser.add_argument("--artifacts", type=Path, default=ROOT / "var" / "artifacts",
                         help="lab run folder with interactive-*/connection-2.c2s.bin")
     parser.add_argument("--no-streams", action="store_true",
                         help="skip layer 2 (recorded-stream replay)")

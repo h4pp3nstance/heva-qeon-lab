@@ -5,7 +5,7 @@
  *   node -r ts-node/register/transpile-only qeon/tools/xtb-inspect.ts <file.xtb> [--rows N] [--from N] [--col substr]
  *   node -r ts-node/register/transpile-only qeon/tools/xtb-inspect.ts --scan <dir>   (ringkasan semua .xtb)
  *
- * Read-only terhadap qeon/work/tables/data.
+ * Read-only terhadap var/work/tables/data.
  */
 import fs from 'fs';
 import path from 'path';

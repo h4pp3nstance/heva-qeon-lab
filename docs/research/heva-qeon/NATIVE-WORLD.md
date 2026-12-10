@@ -35,7 +35,7 @@ character-selection. Klaim world-render pada catatan riset lama dikoreksi.
 ## 2. Layout spawn Qeon bukan layout pembanding
 
 Analisis memakai Capstone x86-32 pada dump primary:
-`qeon/artifacts/boot-original-04/image.bin`, SHA-256
+`var/artifacts/boot-original-04/image.bin`, SHA-256
 `2fb62235998b5acc1a53ff32ac0008e45214607f4739ecff4b36316d8032256c`.
 Alamat di sini VA; offset dump = VA − `0x400000`. Tidak ada pencarian native
 macet yang diulang. Shell disassembly dibatasi 10 detik.
@@ -150,7 +150,7 @@ Client juga **mengirim** permintaan qash lewat socket yang sama (sender
 | saldo | `f0 01 00` | dijawab push type 1 |
 | beli item | `f0 06 00 <baris u16> <harga u32>` | baris = indeks tabel `cash_store_id.xtb`; harga = kolom harga baris itu |
 
-Bukti: sesi manual pengguna (`qeon/artifacts/interactive-20261017-130902`)
+Bukti: sesi manual pengguna (`var/artifacts/interactive-20261017-130902`)
 memuat sebelas permintaan beli; baris/harga yang dikirim persis cocok dengan
 `cash_store_id.xtb` (mis. baris 380 `Avatar_eye_SiverMask_T2` → 6325, baris 470
 `Avatar_helmet_Diver_T2` → 6900). **17 Okt 2026: server lab kini menjawab**
@@ -198,7 +198,7 @@ Builder kini mengisi slot itu: `encodeItemEntry({type, content, count})`,
 menerima `--items 4:1:40,4:21:40`. `world_state.observe_world` menambah blok
 `inventory` (header halaman + item non-kosong + slot + dasar bukti).
 
-Bukti run `qeon/artifacts/boot-primary-pirke-items-01`
+Bukti run `var/artifacts/boot-primary-pirke-items-01`
 (evidence `ev_5052b118e339ecde134970ac25daccf9ba8ba3de0dff5b277ed55739073673cc`):
 dua entri (type4 content1 count40, type4 content21 count40) tersimpan di
 `world-state.json.inventory.items` slot 0/1, gold/qash tetap maksimum, tanpa
@@ -245,7 +245,7 @@ ekstraksi mana pun → fallback `4:1` (`cu_HPPotion_Small`) + log alasan.
 Kolom nama/harga ditemukan dengan nama kolom hasil pembacaan `xtbReader.ts`
 (reader membuang nama kolom pertama; data baris berpasangan dengan `names[1:]`).
 
-**Smoke server (tanpa client):** `qeon/artifacts/interactive-20261017-173834`
+**Smoke server (tanpa client):** `var/artifacts/interactive-20261017-173834`
 — mode `--server-only` pada port privat menerima replay byte-for-byte stream
 `connection-2.c2s.bin` dari sesi pengguna (indeks 0..16, 11 pembelian) dan
 membalas 11× pasangan frame; hasil decode `tools/s2cDecode.ts`: saldo turun
@@ -317,7 +317,7 @@ entri nol (daftar kosong) **sebelum** frame sync, dan urutan world entry jadi
 `0x15 -> 0x16 sub3 -> 0x16 sub0xe2 -> 0x16 sub0 -> 0x23 -> 0x01`. Opsi
 `--no-bag-sync` tetap ada; `--bag-sync-body <file.hex>` menimpa body subtipe 0.
 
-Bukti run `qeon/artifacts/bag-sync-01` (fixture `--items 4:1:40,4:21:40`,
+Bukti run `var/artifacts/bag-sync-01` (fixture `--items 4:1:40,4:21:40`,
 skenario `world-pirke-bag-open.json`, hanya tekan **I** tanpa klik ikon bag):
 
 - `screen-final.png`: jendela Inventory terbuka dengan dua potion count 40 di
@@ -340,7 +340,7 @@ pada world entry.
 
 ### Subtipe `0x17`: refresh otomatis yang belum dipakai
 
-Bongkar image primary (`qeon/artifacts/boot-original-04/image.bin`, base
+Bongkar image primary (`var/artifacts/boot-original-04/image.bin`, base
 `0x400000`) untuk subtipe berikutnya yang menyentuh jendela tas. Dispatcher
 `0x4dc5bc` memetakan `body[0]` = 3→`0x4dcb0a`, 4→`0x4dcad6`,
 `0x17`→`0x4dca9e`, `0xe0`→`0x4dca37`, `0xe2`→`0x4dc9d7`.
@@ -599,7 +599,7 @@ tidak pernah terjadi (run `use-potion-1` dan `cash-use-1/2` awal). Aksi `click`
 kini menerima `"repeat"` (1..4) dan `"delay_ms"` (1..500) dan mengirimnya dalam
 **satu** pemanggilan `xdotool click --repeat N --delay D 1`
 (`data/scenarios/world-pirke-cash-use.json`, `0e0051…` di
-`qeon/artifacts/cash-use-2/frames-2.jsonl` adalah bukti pertama klik ganda
+`var/artifacts/cash-use-2/frames-2.jsonl` adalah bukti pertama klik ganda
 otomatis yang benar-benar sampai ke client).
 
 **Log frame c2s yang bisa dibaca.** `FrameLog` (`server/hevalab/labserver/common/fixture_peer.py`)
@@ -630,7 +630,7 @@ memelihara salinan mirror same-index: `QashShop.slots` dan `QashShop.cash_slots`
 independen, `grant_item`/AddItem menempatkan item di satu mapa, dan balasan
 pakai/pindah/equip/drop hanya membawa blob kontainer itu (page-use dari cash
 tetap membawa blob tas karena header halaman hidup di sana). Bukti hidup:
-`qeon/artifacts/single-container-a-02` (Kai Bag hanya di tab Spesial, Umum
+`var/artifacts/single-container-a-02` (Kai Bag hanya di tab Spesial, Umum
 kosong) dan `single-container-a-04` (`uses.jsonl` `bag_page` container 4 slot 0
 → halaman I baru + 20 slot di Umum, item hilang dari Spesial).
 
@@ -694,7 +694,7 @@ untuk tipe 4 salah dan sudah dibuang). Call site `0x4b13d5` memakai
 nol = Umum (container 3)**; byte itu hanya bernilai 0/1 pada seluruh 13.640
 baris hidup.
 
-Dump lengkap (probe `qeon/artifacts/item-catalog-01`, observasi `item_catalog`
+Dump lengkap (probe `var/artifacts/item-catalog-01`, observasi `item_catalog`
 di `tools/research/world_state.py` via `boot_probe.py --item-catalog`):
 
 - `<type>.rows.bin` — baris mentah seluruh tabel (count × 0x7C).
@@ -762,7 +762,7 @@ sana. Tabel creature yang benar ada di manager `0x78C33C`: count `+0x10` = 3501
 (persis jumlah baris `heva_NPC`), tabel `+0x14`, stride `0xc8`; factory membaca
 word `+0x70` per baris.
 
-Bukti run `qeon/artifacts/pirke-entity-run-01` (fixture katalog MIF + 3 NPC uji
+Bukti run `var/artifacts/pirke-entity-run-01` (fixture katalog MIF + 3 NPC uji
 di dekat pemain):
 
 - `world-state.json`: 64 id (2000–2063) terdaftar di `entity_registry` dengan
@@ -807,7 +807,7 @@ Semua run memakai prefix proyek, Xvfb serta loopback dalam bwrap. Tiga wrapper
 startup diberi return sukses **di RAM**, sama dengan boot sebelumnya; tidak ada
 patch gameplay baru. Hash executable disk sebelum/sesudah run cocok.
 
-| Run di `qeon/artifacts/` | Perbedaan / hasil | Evidence REA |
+| Run di `var/artifacts/` | Perbedaan / hasil | Evidence REA |
 |---|---|---|
 | `boot-primary-native-layout-01` | Ditolak validator skenario: timeout90 > durasi80; game belum dijalankan | `ev_d95c247398264cc601072189bb8c490f6c2477ea1d30319081d55b3d9c52d259` |
 | `boot-primary-native-layout-02` | Nama layout native, ID tetap22; tetap layar karakter | `ev_e44dcb2b57b5e325c21a8140dc89f84b3b0c585680e6168f544a119366328e11` |
@@ -882,7 +882,7 @@ namespace/display privat hanya berlaku untuk probe otomatis.
 
 ```sh
 timeout 110s bash apps/boot-primary.sh \
-  --out "$PWD/qeon/artifacts/pirke-new-run" --duration 80 --lab-startup \
+  --out "$PWD/var/artifacts/pirke-new-run" --duration 80 --lab-startup \
   --world-state --decoded-replies "$PWD/data/fixtures/world-pirke-npc.json" \
   --ui-actions "$PWD/data/scenarios/world-pirke-move.json"
 ```
@@ -891,7 +891,7 @@ Output harus baru. Untuk menghasilkan ulang fixture ke path baru:
 
 ```sh
 node -r ts-node/register/transpile-only server/hevalab/common/world_packets.cjs \
-  --out qeon/artifacts/world-pirke-npc-rebuilt.json --scene pirke
+  --out var/artifacts/world-pirke-npc-rebuilt.json --scene pirke
 ```
 
 Verifikasi: **86 Python + 260 Node = 346 tes lulus**, Ruff lulus. Meliputi
@@ -919,7 +919,7 @@ authority/multiplayer.
 ## 8. Portal `[Potal]` dan device `0x3f` — investigasi 18 Okt 2026
 
 Status: **belum ada trigger portal yang hidup**. Lima probe runtime
-(`portal-device-01..05`, artefak `qeon/artifacts/`) membuktikan masuk dunia,
+(`portal-device-01..05`, artefak `var/artifacts/`) membuktikan masuk dunia,
 gerak, dan toleransi fixture, tetapi tidak ada satu pun C2S portal/warp baru
 dari client, dan device `0x3f` row 818 tidak pernah tampil di registry entitas.
 Branch `portal-investigate`, tooling baru: `world_packets.cjs --device-spawn
@@ -1316,42 +1316,42 @@ Konsekuensi praktis:
 
 **Bukti runtime:**
 
-- `qeon/artifacts/int-link-01` — spawn di cannon #1, frame `0x5e` 26 B
+- `var/artifacts/int-link-01` — spawn di cannon #1, frame `0x5e` 26 B
   dikirim pada laporan posisi pertama; klien menjalankan busur ke device
   link (TG_hand seq 6), tanpa assert; `warps.jsonl` mode `link`.
-- `qeon/artifacts/int-link-06` — `0x5e` + `0x46` (42 B total): flag pemain
+- `var/artifacts/int-link-06` — `0x5e` + `0x46` (42 B total): flag pemain
   `[player+0x6110]` dibaca langsung dari memori proses saat run:
   `0x00030001` (lompat) → `0x00010001` (setelah `0x46`) → `0x00000001`
   (mendarat). Tap gerak setelah mendarat mengubah posisi
   (7372,6508) → (4210,10893); tanpa `0x46` flag tetap `0x00020001` dan
   karakter tidak bergerak.
-- `qeon/artifacts/int-link-07/drive-flight-live-2.png` — tangkapan mid-air
+- `var/artifacts/int-link-07/drive-flight-live-2.png` — tangkapan mid-air
   membuktikan `0x46` tidak men-snap posisi saat state 9. 
-- `qeon/artifacts/int-cannon-06` — pembanding lama: `0x19` memindahkan pemain
+- `var/artifacts/int-cannon-06` — pembanding lama: `0x19` memindahkan pemain
   ke (7885,5098) tetapi bukan lompatan cannon.
-- `qeon/artifacts/replay-warp-01` — replay offline stream C2S `int-device-04`;
+- `var/artifacts/replay-warp-01` — replay offline stream C2S `int-device-04`;
   watcher portal menembak saat frame posisi pertama (22512,9576,6094) masuk
   region; 6 frame entry terkirim.
-- `qeon/artifacts/int-warp-self-02` — `--self-warp east-marimo@8` + tap tombol;
+- `var/artifacts/int-warp-self-02` — `--self-warp east-marimo@8` + tap tombol;
   klien membalas **`0x4e` baru di (1460,4498,3642)** = `Sarron_east_D_01`
   (mapId 75 `Pi_Sarron_east` / Marimo) + `0x23`, lalu jalan normal di zona baru.
-- `qeon/artifacts/int-warp-roundtrip-02` — spawn di dalam region gerbang timur
+- `var/artifacts/int-warp-roundtrip-02` — spawn di dalam region gerbang timur
   (warp menyala pada `0x4e` entry, sebelum dunia selesai dimuat — **tetap
   diterima**), lalu jalan ke portal pulang `Sarron_east_P_01`
   (902,4651,3672): warp `sarron-return` → klien di **`0x4e` (21873,8230,5372)**
   = `PirkeTown_D_02`, dengan 2 device gerbang Pirke di-spawn ulang.
-- `qeon/artifacts/int-warp-roundtrip-03` — round-trip dengan bundle katalog:
+- `var/artifacts/int-warp-roundtrip-03` — round-trip dengan bundle katalog:
   warp entry **60 frame** (16 device + 38 NPC) → Marimo, jalan ke
   `Sarron_east_P_01`, warp balik **72 frame** (2 device + 64 NPC) → Pirke
   `0x4e` (21873,8230,5372); `anomalies: []`, klien hidup dan tetap jalan.
-- `qeon/artifacts/int-warp-roundtrip-04` — jalur barat (kasus pengguna "NPC
+- `var/artifacts/int-warp-roundtrip-04` — jalur barat (kasus pengguna "NPC
   Pirke hilang setelah Avalon"): warp `west-avalon` **69 frame** (15 device +
   48 NPC) → Avalon, jalan ke `gaul_north_P_02`, warp balik **72 frame**
   (2 device + 64 NPC) → Pirke `PirkeTown_D1` (6907,10851,4560); `anomalies: []`.
-- `qeon/artifacts/probe-sarron-03` / `probe-gaul-01` / `probe-pirke-gates-01`
+- `var/artifacts/probe-sarron-03` / `probe-gaul-01` / `probe-pirke-gates-01`
   — `entity_scan.found` membuktikan device + NPC hidup per zona (tabel di
   §8.6).
-- `qeon/artifacts/int-cannon-04` — percobaan awal: cannon dikirim sebagai
+- `var/artifacts/int-cannon-04` — percobaan awal: cannon dikirim sebagai
   **entry** same-zone → dialog assert `AObjManager.cpp:415`, pemain tidak
   pindah. `int-cannon-06` — cannon yang sama dikirim sebagai S2C `0x19` →
   kamera/pemain pindah ke landing (7885,5098) **tanpa reload zona**, tanpa

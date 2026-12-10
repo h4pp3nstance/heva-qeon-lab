@@ -47,7 +47,7 @@ from labserver.tables import read_xtb  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 TABLES_DEFAULT = ROOT / "data" / "tables" / "data"
-TABLES_FALLBACK = ROOT / "qeon" / "work" / "tables" / "data"
+TABLES_FALLBACK = ROOT / "var" / "work" / "tables" / "data"
 MIF_ROOT_DEFAULT = ROOT / "extracted" / "core"
 ZONE_TABLE = "heva_zone_new.xtb"
 CATALOG_DIR = ROOT / "data" / "catalog"

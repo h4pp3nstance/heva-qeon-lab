@@ -152,7 +152,7 @@ class McpServerTests(unittest.TestCase):
             self.assertNotIn("MARKER-STALE", response["result"]["content"][0]["text"])
 
     def test_image_disasm_returns_the_annotated_call(self):
-        image = ROOT / "qeon" / "artifacts" / "boot-original-04" / "image.bin"
+        image = ROOT / "var" / "artifacts" / "boot-original-04" / "image.bin"
         if not image.is_file():
             self.skipTest("primary image dump is not present in this clone")
         response = self.call("image_disasm",

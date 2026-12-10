@@ -342,7 +342,7 @@ class WalletBodyTest(unittest.TestCase):
 class LiveChatLayoutTest(unittest.TestCase):
     """The launched HevaID client sends chat as [u8 0][text NUL], not the
     sesi-referensi [u16 0][u8 type][text] layout. Bodies below are verbatim
-    from qeon/artifacts/interactive-20261209-183511/frames-2.jsonl, where
+    from var/artifacts/interactive-20261209-183511/frames-2.jsonl, where
     the player typed status / help / !help / kick / warp in game chat and
     nothing answered because parse_chat dropped every frame."""
 

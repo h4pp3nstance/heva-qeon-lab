@@ -32,7 +32,7 @@ and copied verbatim from the record template; nothing here invents them. The
 
     u32 mask0 = 0 | u32 mask1 = 0 | u8 count | count records
 
-The profile is scratch state (``qeon/work/lab-profile/state.json`` by
+The profile is scratch state (``var/work/lab-profile/state.json`` by
 default), never a fixture.
 """
 

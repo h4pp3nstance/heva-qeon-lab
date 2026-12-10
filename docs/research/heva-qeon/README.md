@@ -10,7 +10,7 @@ knowledge teknis, evidence runtime, dan prioritas kerja berikutnya.
 
 **Sebelum memakai VA/offset apa pun, baca [CLIENT-BUILDS.md](CLIENT-BUILDS.md).**
 Ada dua build berbeda: **Qeon** (`HevaID.exe`, dengan `Hevaid-Dual.exe` sebagai
-salinan ber-patch multi-client; dump `qeon/artifacts/boot-original-04/image.bin`,
+salinan ber-patch multi-client; dump `var/artifacts/boot-original-04/image.bin`,
 sumber `NATIVE-*.md` dan `image_query.py`) dan **pembanding** (`HevaID.exe`, client
 pembanding). Alamat keduanya tidak saling berlaku; offset Qeon yang dipakai di
 pembanding menyebabkan bug `v25-seed` (client diam di awal).

@@ -15,7 +15,7 @@ ke stdout atau file run.
 | `tools/catalog-gen/catalog_build.py` | Bangun katalog dari tabel hasil ekstraksi | Tabel client |
 | `tools/catalog-gen/catalog_validate.py` | Validasi katalog terhadap tabel | Tabel client |
 | `tools/catalog-gen/cash_shop_dump.py` | Dump baris cash shop dari tabel | Tabel client |
-| `tools/research/golden_baseline.py` | Gate regresi byte-level untuk fixture | `qeon/artifacts/` |
+| `tools/research/golden_baseline.py` | Gate regresi byte-level untuk fixture | `var/artifacts/` |
 | `apps/boot-primary.sh` | Boot client terisolasi (bwrap + Xvfb) | Client lokal |
 | `server/hevalab/interactive_server.py` | Server lab untuk uji manual | Fixture + tabel |
 | `server/hevalab/labserver/` | Paket server: sesi, combat, shop, tutorial | Fixture + tabel |

@@ -19,8 +19,7 @@ function findRepoRoot(start) {
     let cur = start;
     for (;;) {
         if (fs.existsSync(path.join(cur, 'package.json'))
-            && (fs.existsSync(path.join(cur, 'qeon', 'catalog'))
-                || fs.existsSync(path.join(cur, 'data', 'catalog'))
+            && (fs.existsSync(path.join(cur, 'data', 'catalog'))
                 || fs.existsSync(path.join(cur, 'server', 'hevalab')))) {
             return cur;
         }
@@ -37,7 +36,7 @@ function contentRoot() {
         : findRepoRoot(__dirname);
     const post = path.join(repo, 'data');
     if (fs.existsSync(path.join(post, 'catalog'))) return post;
-    return path.join(repo, 'qeon');
+    return path.join(repo, 'data');
 }
 
 const CATALOG_DIR = path.join(contentRoot(), 'catalog');
@@ -1891,7 +1890,7 @@ function buildClientScriptCall({ name, position, objectId = 0xffff }) {
     // message cursor (0x627206) and calls it in the "scenario" script module
     // (0x4cfc01): scenario.<name>(hObj, fX, fY, fZ, fRotY). Only names starting
     // with "CVC_V" hit the extra tutorial-zone gate, so Z36_* call freely.
-    // Layout verified at runtime 19 Oct 2026 (run qeon/artifacts/tutorial-scene-01):
+    // Layout verified at runtime 19 Oct 2026 (run var/artifacts/tutorial-scene-01):
     // objectId 0xffff, position of Key_Eff_M1_DemonGate, name "Z36_Event002"
     // plays the full letterboxed cutscene (event camera + the
     // conversation\DUNGEON\tutorial\turorial_scn02_text0N.cvt dialogue); the
@@ -2217,7 +2216,7 @@ async function replyWorker() {
                 // S2C 0x6c (handler 0x4dbdb3): the client looks the object id up
                 // in its world manager (falling back to the packed position) and
                 // calls scenario.<name>(hObj, x, y, z, rotY) in its own script
-                // module. Verified end to end in qeon/artifacts/tutorial-scene-01
+                // module. Verified end to end in var/artifacts/tutorial-scene-01
                 // (Z36_Event002 played the full SCN02 cutscene).
                 const frame = buildClientScriptCall({ name: request.name,
                                                       position: request.position,

@@ -19,7 +19,7 @@ implementasi. Metode/status umum ada di [NOTES.md](NOTES.md), kontrak wire di
    dan `interactive_server.py --start tutorial` (lihat §10).
 2. **Tombol SKIP muncul sendiri oleh client** (bukan flag server): handler visibilitas
    membandingkan id zona dengan rentang 31..36 (6 baris `tutorial_map1..5` + row 36).
-   Bukti runtime: screenshot run lab `qeon/artifacts/boot-primary-world-id-01/screen-final.png`
+   Bukti runtime: screenshot run lab `var/artifacts/boot-primary-world-id-01/screen-final.png`
    (map 36, tombol `SKIP` tampil) — meski fixture itu belum punya NPC/device apa pun.
 3. **Tujuan SKIP terekam sebagai item, bukan pilihan kita**: init set tipe 1 baris 34 =
    `tp_Chico_Beach03`, komentarnya `귀환스크롤_괴조의 둥지(튜토리얼스킵)` ("return scroll –
@@ -36,7 +36,7 @@ implementasi. Metode/status umum ada di [NOTES.md](NOTES.md), kontrak wire di
 
 | Item | Nilai | Sumber |
 |---|---|---|
-| Zona | `tutorial_map` (row 36, komentar `튜토리얼맵`) | `qeon/work/tables/data/heva_zone_new.xtb` |
+| Zona | `tutorial_map` (row 36, komentar `튜토리얼맵`) | `var/work/tables/data/heva_zone_new.xtb` |
 | MIF | `ground/pirke/tutorial_map/tutorial_map.mif`, sha256 `c29736533dfd…a42d` | scene `tutorial` (`data/catalog/scenes.json`) |
 | Musik | `sound/music/Tutori.ogg` | `heva_zone_new` c4 |
 | Event file | `Event/Dungeon/Tutoral.evt` (c14) | `heva_zone_new` c14 |
@@ -75,12 +75,12 @@ Echo posisi client (`0x4e`) di run `boot-primary-world-id-01` dan
 `boot-primary-native-play-01` = `00fa3e9050005a09` → `(x=8061, y=4788, z=1289)`:
 client menerima posisi marker dan menggeser y turun 1 unit (snap ke lantai), bukan jatuh.
 Screenshot kedua run juga sama bentuknya dengan run map lain yang terbukti normal
-(lihat `qeon/artifacts/int-link-08/drive-final.png`), jadi artefak lama tidak bisa
+(lihat `var/artifacts/int-link-08/drive-final.png`), jadi artefak lama tidak bisa
 dipakai untuk menyimpulkan "terbang".
 
 ```bash
 # ekstrak geometri tutorial dari arsip client (35 file, ~9,9 MB)
-python3 -B server/hevalab/labserver/common/assets.py extract qeon/work/client --out $OUT/tut-res \
+python3 -B server/hevalab/labserver/common/assets.py extract var/work/client --out $OUT/tut-res \
   --match 'ground/Pirke/tutorial_map/*'
 # lalu baca <vert> dari tutorial_map.xml dan bandingkan dengan marker [Potal] MIF
 ```
@@ -91,7 +91,7 @@ Dibangun dengan tool lab yang sudah ada (tanpa kode baru):
 
 ```
 python3 -B tools/catalog-gen/mif_spawns.py \
-  --mif qeon/work/mif-check/ground/pirke/tutorial_map/tutorial_map.mif \
+  --mif var/work/mif-check/ground/pirke/tutorial_map/tutorial_map.mif \
   --zone tutorial --zone-row 36 --out $OUT/tutorial-spawns.json
 ```
 
@@ -153,7 +153,7 @@ belum dibuat; yang dipakai di laporan ini hanya string + struktur blok.
 
 - UI: `script/mainframe.xml` → `Button btnTutorialskip` (`RectName="imgBtnTutorialSkip"`,
   `Visible="false"`, `OnEvent="OnClickNewMainMenu"`).
-- Native (dump `qeon/artifacts/boot-original-04/image.bin`, base 0x400000):
+- Native (dump `var/artifacts/boot-original-04/image.bin`, base 0x400000):
   nama kontrol `btnTutorialskip` @ VA `0x6ee828`; disimpan di anggota `+0x350`
   (init `0x4b9920`…`0x4b994e`).
 - **Visibilitas**: `0x4e8d60`-blok membaca word `[[0x78c338]+0xc84]` (id zona aktif),
@@ -181,7 +181,7 @@ Teks konfirmasi yang akan dilihat pemain (rekaman, 2 bahasa):
 
 ### 3.2 Item skip (data)
 
-`qeon/work/tables/data/heva_itemetc.xtb` baris **92** `tp_Chico_Beach03`:
+`var/work/tables/data/heva_itemetc.xtb` baris **92** `tp_Chico_Beach03`:
 
 | Kolom | Nilai |
 |---|---|
@@ -242,7 +242,7 @@ Zona ini juga yang dipakai contoh `tp_Return`/`region_drop` di awal game.
 
 ### 3.5 Bukti screenshot lab
 
-`qeon/artifacts/boot-primary-world-id-01/screen-final.png`: karakter di map 36, tombol
+`var/artifacts/boot-primary-world-id-01/screen-final.png`: karakter di map 36, tombol
 **SKIP** tampil di kanan bawah (street `imgBtnTutorialSkip`), label `Tips!` tampil di kiri.
 Run itu memakai fixture tutorial tanpa NPC/device (`world-native.json`) — artinya
 tombol SKIP murni perilaku client per-zona.
@@ -352,25 +352,25 @@ membawa device + NPC + mob zona tujuan), `PortalWarps` (entry `0x15` + `0x16`×3
 
 ```bash
 # katalog spawn tutorial & chico-beach03
-python3 -B tools/catalog-gen/mif_spawns.py --mif qeon/work/mif-check/ground/pirke/tutorial_map/tutorial_map.mif \
+python3 -B tools/catalog-gen/mif_spawns.py --mif var/work/mif-check/ground/pirke/tutorial_map/tutorial_map.mif \
   --zone tutorial --zone-row 36 --out $OUT/tutorial-spawns.json
-python3 -B tools/catalog-gen/mif_spawns.py --mif qeon/work/mif-check/ground/haz/chico_beach03/chico_beach03.mif \
+python3 -B tools/catalog-gen/mif_spawns.py --mif var/work/mif-check/ground/haz/chico_beach03/chico_beach03.mif \
   --zone chico-beach03 --zone-row 4 --out $OUT/chico-beach03-spawns.json
 
 # tabel: init set, item skip, teks
-node -r ts-node/register/transpile-only tools/research/xtb-inspect.ts qeon/work/tables/data/init_setitem_id.xtb
-node -r ts-node/register/transpile-only tools/research/xtb-inspect.ts qeon/work/tables/data/heva_itemetc.xtb
+node -r ts-node/register/transpile-only tools/research/xtb-inspect.ts var/work/tables/data/init_setitem_id.xtb
+node -r ts-node/register/transpile-only tools/research/xtb-inspect.ts var/work/tables/data/heva_itemetc.xtb
 
 # image: visibilitas tombol + dialog konfirmasi
 python3 -B tools/research/image_query.py disasm 0x4e8d60 0xa0 --annotate
 python3 -B tools/research/image_query.py disasm 0x4b9b60 0x120 --annotate
 
 # event file (string + blok)
-python3 -B server/hevalab/labserver/common/assets.py extract qeon/work/client --out $OUT/evt-all --match 'Event/*'
+python3 -B server/hevalab/labserver/common/assets.py extract var/work/client --out $OUT/evt-all --match 'Event/*'
 strings -n 5 $OUT/evt-all/event/dungeon/tutoral.evt
 
 # bukti screenshot tombol SKIP
-# qeon/artifacts/boot-primary-world-id-01/screen-final.png
+# var/artifacts/boot-primary-world-id-01/screen-final.png
 
 # --- implementasi 19 Okt 2026 (Tahap A) ---
 # katalog dari extraction root (source.mif jadi path game-relatif)
@@ -387,11 +387,11 @@ node -r ts-node/register/transpile-only server/hevalab/common/world_packets.cjs 
 
 # run verifikasi (boot, tanpa display pengguna)
 timeout 130s bash apps/boot-primary.sh \
-  --out "$PWD/qeon/artifacts/tutorial-npc-01" --duration 95 --lab-startup \
+  --out "$PWD/var/artifacts/tutorial-npc-01" --duration 95 --lab-startup \
   --world-state --decoded-replies "$PWD/data/fixtures/world-tutorial-npc.json" \
   --ui-actions "$PWD/data/scenarios/world-native-move.json"
 timeout 130s bash apps/boot-primary.sh \
-  --out "$PWD/qeon/artifacts/tutorial-move-01" --duration 95 --lab-startup \
+  --out "$PWD/var/artifacts/tutorial-move-01" --duration 95 --lab-startup \
   --world-state --decoded-replies "$PWD/data/fixtures/world-tutorial-npc.json" \
   --ui-actions "$PWD/data/scenarios/world-tutorial-move.json"
 
@@ -412,7 +412,7 @@ node -r ts-node/register/transpile-only server/hevalab/common/world_packets.cjs 
 
 # run: klik SKIP (992,668) -> dialog konfirmasi -> Konfirm (576,460) -> C2S 0x50
 timeout 220s bash apps/boot-primary.sh \
-  --out "$PWD/qeon/artifacts/tutorial-skip-item-03" --duration 130 --lab-startup --shop \
+  --out "$PWD/var/artifacts/tutorial-skip-item-03" --duration 130 --lab-startup --shop \
   --world-state --decoded-replies "$PWD/data/fixtures/world-tutorial-skip.json" \
   --ui-actions "$PWD/data/scenarios/tutorial-skip-item.json"
 
@@ -422,13 +422,13 @@ timeout 220s bash apps/boot-primary.sh \
 # --- Tahap E lanjutan (19 Okt 2026, sesi malam) ---
 # scene + pause 0x22 + lepas On_EventEnd (client mengirim C2S 0x01):
 timeout 230s bash apps/boot-primary.sh \
-  --out "$PWD/qeon/artifacts/tutorial-scene-wait-01" --duration 178 --lab-startup \
+  --out "$PWD/var/artifacts/tutorial-scene-wait-01" --duration 178 --lab-startup \
   --world-state --decoded-replies "$PWD/data/fixtures/world-tutorial-npc.json" \
   --ui-actions "$PWD/data/scenarios/tutorial-scene-wait.json"
 
 # panjat tangga (C2S 0x4b) lalu scene 2 di puncak:
 timeout 230s bash apps/boot-primary.sh \
-  --out "$PWD/qeon/artifacts/tutorial-jump-02" --duration 178 --lab-startup \
+  --out "$PWD/var/artifacts/tutorial-jump-02" --duration 178 --lab-startup \
   --world-state --decoded-replies "$PWD/data/fixtures/world-tutorial-npc.json" \
   --ui-actions "$PWD/data/scenarios/tutorial-walk-jump.json"
 
@@ -440,10 +440,10 @@ node -r ts-node/register/transpile-only server/hevalab/common/world_packets.cjs 
 # durasi scene: timeline sceneseq.xtb + suara dialog (lihat §11.8)
 node -r ts-node/register/transpile-only tools/research/xtb-inspect.ts \
   extracted/core/ground/pirke/tutorial_map/sceneevt/sceneseq.xtb --rows 900
-python3 -B server/hevalab/labserver/common/assets.py extract qeon/work/client \
+python3 -B server/hevalab/labserver/common/assets.py extract var/work/client \
   --match "sound/voice/tutorial/scn02/*.wav" --verify none \
-  --out qeon/work/voice-scn02 --max-total-mib 100
-python3 -c "import wave, glob; print(sum(wave.open(p).getnframes()/wave.open(p).getframerate() for p in glob.glob('qeon/work/voice-scn02/sound/voice/tutorial/scn02/*.wav')))"
+  --out var/work/voice-scn02 --max-total-mib 100
+python3 -c "import wave, glob; print(sum(wave.open(p).getnframes()/wave.open(p).getframerate() for p in glob.glob('var/work/voice-scn02/sound/voice/tutorial/scn02/*.wav')))"
 ```
 
 Ringkasan string blok `GameStartPoint_Change` di `tutoral.evt`:
@@ -480,7 +480,7 @@ Perubahan yang menyertai dokumen ini:
 
 Tes: Node 528 lulus, Python 268 lulus, `ruff` bersih.
 
-Bukti runtime (`qeon/artifacts/tutorial-npc-01`, `tutorial-move-01`):
+Bukti runtime (`var/artifacts/tutorial-npc-01`, `tutorial-move-01`):
 
 - `world-state.json`: `current_zone = 36`, `entity_scan.alive_total = 49`
   (1 pemain vtable `0x6e9464` + **48 entitas** vtable `0x6e9a3c`) — seluruh katalog hidup.
@@ -569,7 +569,7 @@ Rantai dispatch (byte table `0x4d22f6`, dword table `0x4d2166`):
    (`strncmp(nama,"CVC_V",5)==0`); nama lain (mis. `Z36_EventNNN`) langsung
    dipanggil tanpa gerbang itu.
 
-**Terverifikasi runtime 19 Okt 2026** (run `qeon/artifacts/tutorial-scene-01`):
+**Terverifikasi runtime 19 Okt 2026** (run `var/artifacts/tutorial-scene-01`):
 frame S2C `0x6c` buatan append ke respons masuk-zona fixture
 (`data/fixtures/world-tutorial-0x6c.json`) dengan body
 
@@ -794,8 +794,8 @@ tiap stub = `mov ecx, esi; call <handler>`):
 **Berkas `.evt` (1860 buah) sudah bisa diekstrak:**
 
 ```bash
-python3 -B server/hevalab/labserver/common/assets.py extract qeon/work/client \
-  --match "*.evt" --verify none --out qeon/work/evt-raw --max-total-mib 300
+python3 -B server/hevalab/labserver/common/assets.py extract var/work/client \
+  --match "*.evt" --verify none --out var/work/evt-raw --max-total-mib 300
 ```
 
 `event/dungeon/tutoral.evt` = tabel event **sisi server** (bukan client):
@@ -943,7 +943,7 @@ punya posisi packed `00563a8055066603` yang ter-decode jadi **(7467, 1740,
 25944)**, persis marker **`Chico_Beach03_S`** (7467.40, 1740.31, 25944.38) —
 bukan marker arrival `_D_02` dari portal. Jadi scroll skip mendarat di `_S`.
 
-Bukti runtime lab (`qeon/artifacts/tutorial-skip-item-03`): klik tombol SKIP
+Bukti runtime lab (`var/artifacts/tutorial-skip-item-03`): klik tombol SKIP
 (992, 668) membuka dialog client "News … yakin ke luar dari tutorial mode?"
 (Confirm/Batal); klik **Konfirm** (576, 460) → C2S `0x50` slot 2 →
 `uses.jsonl`: `warp_item` (zone Chico_Beach03, map_id 4, 322 frame, 28.844 B)
@@ -992,7 +992,7 @@ yang sama seperti warp `[Potal]` dan scroll skip ✓ (0x15 + 0x16×3 + 0x23 + 0x
 + device + NPC + mob ✓), jadi pemain berakhir di `Chico_Beach03` pada marker
 `_S` ✓ (7467, 1740, 25944 ✓ — sama dengan capture live ✓).
 
-Bukti runtime (`qeon/artifacts/tutorial-portal-warp-02`, fixture
+Bukti runtime (`var/artifacts/tutorial-portal-warp-02`, fixture
 `world-tutorial-portal.json` = spawn di dekat portal `Key_Dev_M1_Portal`):
 `EF_WARP` → `event:WarpTown` → `tutorial_warp` (zone Chico_Beach03, map_id 4,
 322 frame, 28.844 B) → **laporan posisi client berikutnya = (7467, 1740,
@@ -1115,7 +1115,7 @@ Jadi tombol serangan = **X** (label UI "Attak" dari
 `localize/indonesia/key_icon/attack.dds`), lompat = `C`, dan `Escape`
 membatalkan cutscene.
 
-**Bukti runtime dialog Iris** (run `qeon/artifacts/tutorial-iris-talk-02`):
+**Bukti runtime dialog Iris** (run `var/artifacts/tutorial-iris-talk-02`):
 `C2S 0x53` (entitas 2003) → `tutorial_talk` (`Key_Npc_M1_IRISE`, row 2004,
 event `CL_Tu_M1_Irise`) → `tutorial_event` delivers
 `spawn:NPC_Tu_Crystal_N_1`, `handler:On_Scene04`, `object on:Key_Eff_M1_Arrow1`,
@@ -1353,7 +1353,7 @@ angkanya **total berjalan**, bukan delta. EXP mentah per monster ada di
 tampak mengalikannya dengan penalti beda level (575/3199 ≈ 0,18 untuk lv70
 vs lv60), yang belum ditiru lab.
 
-**Bukti runtime kill + reward** (`qeon/artifacts/tutorial-kill-reward-02`,
+**Bukti runtime kill + reward** (`var/artifacts/tutorial-kill-reward-02`,
 178 dtk, anomali kosong): tiga ayunan 2945 + 2945 + **2944** (dipotong,
 `killing: true`) menghabiskan 8834 HP Kasias; `tutorial_reward` mengirim
 EXP 2966; rantai death event berjalan (`Mon_M1_Kasias_Dead` →
@@ -1363,8 +1363,8 @@ EXP 2966; rantai death event berjalan (`Mon_M1_Kasias_Dead` →
 
 **Bangkai mob (catatan pengguna, 20 Okt 2026).** Di client lab, mob yang mati
 **langsung hilang** tanpa menyisakan bangkai — pengguna memastikan ini saat
-bermain manual (`qeon/artifacts/interactive-20261020-111238`, tiga kill
-Statue of Despair). Film otomatis `qeon/artifacts/tutorial-kill-film-02`
+bermain manual (`var/artifacts/interactive-20261020-111238`, tiga kill
+Statue of Despair). Film otomatis `var/artifacts/tutorial-kill-film-02`
 menunjukkan entitas Kasias masih tergambar 0,8 dtk dan 2,9 dtk setelah kill
 lalu hilang sebelum 7,4 dtk, jadi durasi bisa berbeda per creature; yang
 dicatat sebagai perilaku acuan adalah pengamatan pengguna: statue hilang
@@ -1397,7 +1397,7 @@ aksi `pending`, tepat **satu** warp dan **satu** permintaan entry
 `Chico_Beach03`. Ini pengaman bahwa seluruh rantai zona (tip, scene, objek,
 portal) tetap tersambung walau satu handler diubah.
 
-**Bukti client.** Run `qeon/artifacts/tutorial-portal-spawn-01` (178 dtk,
+**Bukti client.** Run `var/artifacts/tutorial-portal-spawn-01` (178 dtk,
 fixture `world-tutorial-inportal.json`, spawn di dalam kotak portal):
 `tutorial_warp` di **t=46,372** (`Key_Dev_M1_Portal` → `WarpTown` →
 `Chico_Beach03`, map_id 4, 322 frame / 28.844 B), `tutorial_trigger`
@@ -1437,7 +1437,7 @@ menjawab ayunan di zona mana pun yang punya spawn catalog di
   catalog **kecuali 36** (tutorial tetap milik driver sendiri), dan dipanggil
   dari server interaktif maupun `boot_probe.py`.
 
-**Bukti client.** Run `qeon/artifacts/beach-combat-04` (178 dtk, fixture
+**Bukti client.** Run `var/artifacts/beach-combat-04` (178 dtk, fixture
 `world-beach-combat.json` = spawn di dekat pool ECHINOID):
 
 | waktu | kejadian |
@@ -1458,7 +1458,7 @@ ada lagi target dalam 400 unit.
 satu S2C `0x4e` ber-arah monster → karakter (`attacker = 2100+seq`,
 `target = 1`), 24 damage, sekali per creature, dengan lantai HP yang sama
 seperti tutorial (`TUTORIAL_COUNTER_FLOOR`). Bukti run
-`qeon/artifacts/beach-combat-05`: counter pada t=49,235 dan 66,874; tangkapan
+`var/artifacts/beach-combat-05`: counter pada t=49,235 dan 66,874; tangkapan
 layar memperlihatkan HP pemain turun **407/450 → 383/450**. Angka 24 adalah
 pilihan pacing lab (live: 32–59 pada karakter 9869 HP); client tetap pemilik
 nilai HP sebenarnya.
@@ -1478,7 +1478,7 @@ perubahan. Builder sekarang **memakai `data/catalog/char-info-template.json`
 sebagai default** (opsi `--no-char-stats` untuk run kontrol), dan kedua fixture
 itu sudah diregenerasi: body spawnnya kini level 70, job 122, HP 9869, MP
 2677 — hanya frame entri yang berubah (diff 9 baris). Bukti client run
-`qeon/artifacts/tutorial-character-01` (map tutorial 36): HUD "**Lv70
+`var/artifacts/tutorial-character-01` (map tutorial 36): HUD "**Lv70
 teste**", EXP bar Lv70 "0/360.800.000", tip tutorial tetap berjalan.
 Hotbar tetap kosong sampai paket skill dari bundel masuk live dipetakan.
 
@@ -1512,7 +1512,7 @@ ditulis; offset nama dicatat, sha256 body disimpan). Builder menerima:
 Frame S2C `0x23` (ready) sekarang membawa HP/MP yang sama dengan spawn;
 sebelumnya 80/60 sehingga bar client tidak sinkron dengan karakternya.
 
-**Hasil di client.** Run `qeon/artifacts/beach-skill-03` dan `beach-skill-05`
+**Hasil di client.** Run `var/artifacts/beach-skill-03` dan `beach-skill-05`
 (fixture `world-beach-live-stats.json`): HUD menampilkan "**Lv70 teste**",
 bar HP/MP besar (9869/2677), EXP bar Lv70 "0/360.800.000", dan tombol **K**
 membuka jendela **Job Skill** berisi pohon skill warrior. Hotbar tetap kosong
@@ -1812,12 +1812,12 @@ entri bar masuk daftar `0x16` subtype `0xe2` (page 0), daftar owned masuk
 frame baru `0x16` subtype `0xe0` tepat setelahnya. Fixture default
 (`world-tutorial-npc.json`, `world-pirke-npc.json`) diregenerasi.
 
-**Bukti client.** `qeon/artifacts/mainbar2-01` (map tutorial) dan
-`qeon/artifacts/pirke-bar-01` (Santiago Village): baris `1..0` menampilkan
+**Bukti client.** `var/artifacts/mainbar2-01` (map tutorial) dan
+`var/artifacts/pirke-bar-01` (Santiago Village): baris `1..0` menampilkan
 5 ikon skill (Power Stamp, Heavy Stamp, Quad Attack, Dual Attack, Quick Move)
 + 2 potion (HP/MP, jumlah 30). Memori client: `char+0x463` = 7 record sesuai
 katalog, `char+0x5046` = `(201, 244, 246, 37, 31, 49)`. Fixture default
-`world-tutorial-npc.json` juga sudah terisi: `qeon/artifacts/tutorial-barshot-01`.
+`world-tutorial-npc.json` juga sudah terisi: `var/artifacts/tutorial-barshot-01`.
 
 **Daftar skill yang dipelajari (`char+0x33f3`) — koreksi akhir 11.25.**
 `char+0x33f3` diisi blok `0x15` body `0x308` (0x4f8 B, 318 dword, disalin
@@ -1889,7 +1889,7 @@ Jadi agar hotbar bisa dipakai: server mengirim (1) daftar skill milik karakter
 (2) daftar owned (`0x16` subtype `0xe0` -> `char+0x5046`), lalu **pengguna
 membuka jendela skill sekali** — baris itu yang membuat command.
 
-**Bukti client (21 Okt 2026).** Run `qeon/artifacts/skillhotkey-01` (fixture
+**Bukti client (21 Okt 2026).** Run `var/artifacts/skillhotkey-01` (fixture
 default + blok `0x308` berisi 6 id skill): jendela skill terbuka dan **dua
 skill tampil sebagai milik karakter** (ikon terang + panah hijau, sisanya
 still terkunci), dan setelah jendela ditutup tombol hotbar menjawab pesan
@@ -1914,7 +1914,7 @@ kepemilikan sudah benar; yang kurang adalah **target**.
   HP/MP yang sama lewat `vitals`.
 
 **Bukti live penolakan (21 Okt 2026).** Run interaktif
-`qeon/artifacts/interactive-potion-05` (server lab di display privat, login
+`var/artifacts/interactive-potion-05` (server lab di display privat, login
 ter automate): tombol `6`/`7` di bar -> `uses.jsonl` mencatat
 `use_rejected` + `hp full`/`mp full`, dan client menampilkan popup **"News:
 HP IS ALREADY FULL. (0 Sec)"**; angka di ikon bar tetap 30 (tidak ada item
@@ -1963,7 +1963,7 @@ client hanya menetapkan target itu untuk creature yang **boleh** jadi target:
 dan konstruktor `0x492bb5` menulis 3 di sana bila klasifikasi baris >= 11
 (NPC). Monster dengan level benar lolos dan target terbentuk.
 
-**Bukti client.** `qeon/artifacts/skill-final-01`: name plate "Lv58.Kasias",
+**Bukti client.** `var/artifacts/skill-final-01`: name plate "Lv58.Kasias",
 bar HP penuh, `world-state.json` melaporkan `current_target` = creature 2048
 (dummy latihan), dan pesan "butuh target" hilang.
 

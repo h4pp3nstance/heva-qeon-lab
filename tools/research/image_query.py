@@ -2,7 +2,7 @@
 """Read-only static queries over the Qeon primary image dump (Level C toolkit).
 
 Replaces the ad-hoc ``/tmp/qeon-lab/re_*.py`` scripts with one stable CLI.
-Default target: ``qeon/artifacts/boot-original-04/image.bin`` (5,922,816 bytes,
+Default target: ``var/artifacts/boot-original-04/image.bin`` (5,922,816 bytes,
 sha256 ``2fb62235998b5acc1a53ff32ac0008e45214607f4739ecff4b36316d8032256c``),
 a loaded-memory image whose file offset equals the RVA and whose base VA is
 ``0x400000``; override with ``--image`` or ``QEON_IMAGE``.
@@ -13,7 +13,7 @@ Subcommands (all read-only): ``disasm``, ``refs``, ``callsites``, ``funcstart``,
 
 Sweep cache -- used only by ``callsites``, ``backwalk`` and ``funcstart``:
 
-* path ``qeon/work/cache/disasm-<sha256[:16]>.bin`` (``qeon/work`` gitignored),
+* path ``var/work/cache/disasm-<sha256[:16]>.bin`` (``qeon/work`` gitignored),
 * ``QDASM1`` format, sections are fixed-width ``array`` blocks plus one op_str
   blob, so loading costs tens of MB of RSS instead of the ~800 MB the old
   pickle-of-tuples cache needed,
@@ -62,7 +62,7 @@ try:
 except ImportError:  # optional: only disassembly and xref commands need it
     capstone = None
 
-ROOT = Path(__file__).resolve().parents[2] / "qeon"
+ROOT = Path(__file__).resolve().parents[2] / "var"
 DEFAULT_IMAGE = ROOT / "artifacts" / "boot-original-04" / "image.bin"
 CACHE_DIR = ROOT / "work" / "cache"
 BASE = 0x400000
@@ -736,7 +736,7 @@ def _pattern_type(text: str) -> str:
 def build_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--image", metavar="PATH", default=argparse.SUPPRESS,
-                        help="image dump (default qeon/artifacts/boot-original-04/image.bin, "
+                        help="image dump (default var/artifacts/boot-original-04/image.bin, "
                              "env QEON_IMAGE)")
     common.add_argument("--json", action="store_true", default=argparse.SUPPRESS,
                         help="print one JSON object instead of text")

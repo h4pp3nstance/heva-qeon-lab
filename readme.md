@@ -50,7 +50,7 @@ offset.
 You need: your own Heva Online client copy, Python 3, and Wine if you are on
 Linux. The repository already contains the local server and its data fixtures.
 
-1. Put the game client in `qeon/work/client`. The folder must contain
+1. Put the game client in `var/work/client`. The folder must contain
    `HevaID.exe` (or `Hevaid-Dual.exe`, the same client with multi-window support)
    together with its `data` folder.
 2. Start the game with one double-click:

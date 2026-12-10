@@ -4,7 +4,7 @@ The recorded server zone script binds 26 MIF collision boxes to EF_* handlers
 (qeon/catalog/tutorial-driver.json). The lab responder tests the client's own
 position reports against those boxes and answers a rising edge with the
 handler's RunClientScript as S2C 0x6c -- the packet verified end to end in
-qeon/artifacts/tutorial-scene-01. These tests pin that logic without a socket or
+var/artifacts/tutorial-scene-01. These tests pin that logic without a socket or
 the game client.
 """
 
@@ -938,7 +938,7 @@ class TutorialTriggersTest(unittest.TestCase):
         # End-to-end guard for the whole zone script: visit every bound
         # collision box in catalog order and require that the chain resolves
         # without a single unhandled action and ends in the warp. The client
-        # proof of the same path is qeon/artifacts/tutorial-warp-01.
+        # proof of the same path is var/artifacts/tutorial-warp-01.
         spec = json.loads(SPEC.read_text())
         objects = lab.load_tutorial_objects(CATALOG)
         boxes = lab.load_tutorial_boxes(spec, objects)

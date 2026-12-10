@@ -27,15 +27,15 @@ from pathlib import Path
 
 RUN_PATTERNS = ("boot-death-*", "boot-levelup-*", "overnight-tutorial-*")
 CLASS_A_DIRS = (
-    "qeon/work/itemicons-raw",
-    "qeon/work/evt-raw",
-    "qeon/work/voice-scn02",
-    "qeon/work/icons-raw",
-    "qeon/work/char-icons-raw",
-    "qeon/work/localize-ind",
-    "qeon/work/home/.cache",
+    "var/work/itemicons-raw",
+    "var/work/evt-raw",
+    "var/work/voice-scn02",
+    "var/work/icons-raw",
+    "var/work/char-icons-raw",
+    "var/work/localize-ind",
+    "var/work/home/.cache",
 )
-KNOWN_OUTSIDE_SYMLINKS = ("qeon/work/client", "qeon/work/wineprefix")
+KNOWN_OUTSIDE_SYMLINKS = ("var/work/client", "var/work/wineprefix")
 FORBIDDEN_SUBSTRINGS = (
     "profile", "accounts.json", ".git", "qeon/catalog",
     "work/tables", "extracted", "re-v483",
@@ -105,7 +105,7 @@ def main() -> int:
 
     try:
         # Class B: old screenshot-heavy runs, slim mode (PNG only).
-        artifacts = root / "qeon" / "artifacts"
+        artifacts = root / "var" / "artifacts"
         for pattern in RUN_PATTERNS:
             # Order by run name, not mtime: names carry a sequence number or
             # timestamp, and mtime changes whenever a folder is touched.
@@ -137,7 +137,7 @@ def main() -> int:
                           "delete tree; regenerate from client extract tooling")
 
         # Class A: old disasm cache bins only.
-        cache = root / "qeon" / "work" / "cache"
+        cache = root / "var" / "work" / "cache"
         if cache.is_dir():
             for entry in sorted(cache.glob("disasm-*.bin")):
                 if entry.is_symlink() or age_days(entry) < args.min_age_days:

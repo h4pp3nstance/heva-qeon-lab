@@ -2,8 +2,8 @@
 """Generate complete cash shop items dump (JSON & Markdown) from Qeon client data.
 
 Sources:
-- qeon/work/tables/data/cash_store_id.xtb (primary row structure & pricing)
-- qeon/work/tables/localize/indonesia/str_item.xtb (Indonesian/English/Korean item names & descriptions)
+- var/work/tables/data/cash_store_id.xtb (primary row structure & pricing)
+- var/work/tables/localize/indonesia/str_item.xtb (Indonesian/English/Korean item names & descriptions)
 - qeon/catalog/cash-shop-offline.json (container classification)
 
 Usage:
@@ -25,8 +25,8 @@ sys.path.insert(0, str(REPO_ROOT / "server" / "hevalab"))
 from labserver.tables import read_xtb  # noqa: E402
 from skill_wiki import read_xtb_localized  # noqa: E402
 
-STORE_TABLE_PATH = REPO_ROOT / "qeon/work/tables/data/cash_store_id.xtb"
-STR_ITEM_PATH = REPO_ROOT / "qeon/work/tables/localize/indonesia/str_item.xtb"
+STORE_TABLE_PATH = REPO_ROOT / "var/work/tables/data/cash_store_id.xtb"
+STR_ITEM_PATH = REPO_ROOT / "var/work/tables/localize/indonesia/str_item.xtb"
 OFFLINE_CATALOG_PATH = REPO_ROOT / "data/catalog/cash-shop-offline.json"
 
 OUT_JSON_PATH = REPO_ROOT / "data/catalog/cash-shop-items-qeon.json"
@@ -183,8 +183,8 @@ def build_dump() -> dict:
         items.append(item_entry)
 
     summary = {
-        "source": "qeon/work/tables/data/cash_store_id.xtb",
-        "localization": "qeon/work/tables/localize/indonesia/str_item.xtb",
+        "source": "var/work/tables/data/cash_store_id.xtb",
+        "localization": "var/work/tables/localize/indonesia/str_item.xtb",
         "client_oracle": "HevaID-Dual.exe / image.bin (Qeon Indonesia)",
         "total_store_rows": len(store_table["rows"]),
         "named_items": len(items),

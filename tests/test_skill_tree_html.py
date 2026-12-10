@@ -20,8 +20,8 @@ from labserver.constants import TABLES as _TABLES_DIR
 
 ROOT = Path(__file__).resolve().parents[1] / "data"
 CATALOG = ROOT / "catalog" / "skill-catalog.json"
-SKILL_ICONS = Path(__file__).resolve().parents[1] / "qeon" / "work" / "icons-raw"
-CHAR_ICONS = Path(__file__).resolve().parents[1] / "qeon" / "work" / "char-icons-raw"
+SKILL_ICONS = Path(__file__).resolve().parents[1] / "var" / "work" / "icons-raw"
+CHAR_ICONS = Path(__file__).resolve().parents[1] / "var" / "work" / "char-icons-raw"
 TABLES = _TABLES_DIR
 OUTPUT = ROOT.parent / "docs" / "live-pembanding" / "wiki" / "skills-html" / "index.html"
 BUILD_READY = (CATALOG.is_file() and SKILL_ICONS.is_dir()

@@ -32,7 +32,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2] / "qeon"  # legacy content husk (pre-var)
+ROOT = Path(__file__).resolve().parents[2] / "var"  # runtime root (artifacts)
 ARTIFACTS = ROOT / "artifacts"
 RUNNER = Path(__file__).resolve().parent / "s2c_decode_cli.cjs"
 

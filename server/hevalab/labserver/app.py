@@ -23,7 +23,7 @@ button/evt progression is not answered by this responder yet.
 Purchases: qash-shop buys ("f0 06 00 <row> <price>" in an opcode-0x01 body)
 are answered with the new balance (0x01 subtype 0xf0 type 1) plus the bought
 item, keeping balance and container state between purchases and appending each
-buy to purchases.jsonl. The item is resolved best-effort from qeon/work/tables
+buy to purchases.jsonl. The item is resolved best-effort from var/work/tables
 (cash_store_id.xtb -> item table row); an unresolvable row falls back to 4:1
 (cu_HPPotion_Small) and is logged as unresolved. Delivery is either the native
 acquisition path (0x54 subtype 5, AddItem: the client routes to the cash
@@ -323,10 +323,10 @@ def main(argv=None) -> int:
     parser.add_argument("--profile", type=Path,
                         help="Persistent lab profile directory (state.json): the character "
                              "list survives runs. Interactive mode defaults to "
-                             "qeon/work/lab-profile; --replay stays stateless unless set.")
+                             "var/work/lab-profile; --replay stays stateless unless set.")
     parser.add_argument("--no-profile", action="store_true",
                         help="Disable the profile (scripted runs that expect the create "
-                             "form must not inherit qeon/work/lab-profile).")
+                             "form must not inherit var/work/lab-profile).")
     parser.add_argument("--item-delivery", choices=DELIVERIES, default="additem",
                         help="Grant purchases through the native 0x54 subtype-5 AddItem "
                              "(client routes container + notifies) or a container blob.")
@@ -407,10 +407,10 @@ def main(argv=None) -> int:
     try:
         client = (_PATHS.work / "client").resolve(strict=True)
     except FileNotFoundError:
-        parser.error("client not found at qeon/work/client; see qeon/README.md")
+        parser.error("client not found at var/work/client; see qeon/README.md")
     executable = client / args.executable
     if executable.parent != client or not executable.is_file():
-        parser.error("executable must sit directly inside qeon/work/client")
+        parser.error("executable must sit directly inside var/work/client")
     prefix = _PATHS.work / "wineprefix"
     wine = Path(os.environ.get(
         "QEON_WINE", Path.home() /

@@ -20,14 +20,13 @@ def _find_repo() -> Path:
     for cand in (cur, *cur.parents):
         if (cand / "package.json").is_file() and (
                 (cand / "data" / "catalog").is_dir()
-                or (cand / "qeon" / "catalog").is_dir()):
+                ):
             return cand
     return cur.parent
 
 
 def _work_dir(repo: Path) -> Path:
-    moved = repo / "var" / "work"
-    return moved if moved.is_dir() else repo / "qeon" / "work"
+    return repo / "var" / "work"
 
 
 ROOT = _find_repo()

@@ -74,7 +74,7 @@ def _resolve_run(value) -> Path:
         return target
     latest = find_latest()
     if latest is None:
-        raise ToolError("no finished run found under qeon/artifacts "
+        raise ToolError("no finished run found under var/artifacts "
                         "(pass run=... or finish an interactive/probe session first)")
     return latest
 
@@ -140,7 +140,7 @@ def _session_tail(arguments: dict) -> dict:
         latest = find_latest(require_summary=False)
         if latest is not None:
             candidates.append(latest)
-        artifacts = ROOT / "qeon" / "artifacts"
+        artifacts = ROOT / "var" / "artifacts"
         if artifacts.is_dir():
             others = sorted((entry for entry in artifacts.iterdir() if entry.is_dir()),
                             key=lambda path: path.stat().st_mtime, reverse=True)

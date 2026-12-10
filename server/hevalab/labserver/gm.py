@@ -3,7 +3,7 @@
 The client sends normal chat as C2S 0x33. Two body layouts are seen: the
 sesi-referensi capture's ``[u16 0][u8 type][text NUL]`` and the layout the
 launched HevaID client actually sends today, ``[u8 0][text NUL]`` (live in
-qeon/artifacts/interactive-20261209-183511 frames-2: ``00`` + "status",
+var/artifacts/interactive-20261209-183511 frames-2: ``00`` + "status",
 "!help", "warp pirke"). ``parse_chat`` accepts both; the old 3-byte-only
 check silently dropped every real chat frame. The
 console runs only normal-chat commands, logs them, and answers through S2C 0x33

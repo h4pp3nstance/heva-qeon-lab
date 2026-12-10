@@ -5,9 +5,9 @@ for the logs. No command line needed: run ``bash play.sh`` or double-click it
 from a file manager that offers "Run in terminal".
 
 What it does:
-  1. checks that the client is at qeon/work/client (asks where it is otherwise);
+  1. checks that the client is at var/work/client (asks where it is otherwise);
   2. picks the Wine binary (QEON_WINE, then common Lutris/system paths);
-  3. starts qeon/tools/labserver/app.py on 127.0.0.1:50000.
+  3. starts server/hevalab/labserver/app.py on 127.0.0.1:50000.
 
 Exits with a readable message instead of a traceback when something is missing.
 """
@@ -24,14 +24,13 @@ def _find_repo() -> Path:
     for cand in (cur, *cur.parents):
         if (cand / "package.json").is_file() and (
                 (cand / "data" / "catalog").is_dir()
-                or (cand / "qeon" / "catalog").is_dir()):
+                ):
             return cand
     return cur.parent
 
 
 def _work_dir(repo: Path) -> Path:
-    moved = repo / "var" / "work"
-    return moved if moved.is_dir() else repo / "qeon" / "work"
+    return repo / "var" / "work"
 
 
 ROOT = _find_repo()
@@ -72,7 +71,7 @@ def default_tables_dir() -> Path:
     # only, no loose .xtb) silently empties every catalog lookup. Prefer
     # the catalog extraction when present.
     for catalog_tables in (ROOT / "data" / "tables" / "data",
-                           ROOT / "qeon" / "catalog" / "tables" / "data"):
+                           ):
         if (catalog_tables / "cash_store_id.xtb").is_file():
             return catalog_tables
     return CLIENT / "data"

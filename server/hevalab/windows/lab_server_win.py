@@ -22,7 +22,7 @@ Two inert placeholders exist only because ``labserver/app.py`` resolves them
 before it looks at ``--server-only`` (that resolution is otherwise useful: the
 run records the client hash):
 
-* ``qeon/work/client/<exe>`` — copy your client here, or pass ``--client-exe``;
+* ``var/work/client/<exe>`` — copy your client here, or pass ``--client-exe``;
 * ``$QEON_WINE`` — a marker file; nothing in a server-only run executes it.
 
 Nothing in ``qeon/tools/labserver`` or ``qeon/tools/codec_peer.py`` is modified.
@@ -46,8 +46,8 @@ import pipe_compat  # noqa: E402
 
 
 def _prepare_client(client_exe: Path | None) -> str | None:
-    """Make ``qeon/work/client/<exe>`` resolvable; return the exe name, if known."""
-    client_dir = ROOT / "qeon" / "work" / "client"
+    """Make ``var/work/client/<exe>`` resolvable; return the exe name, if known."""
+    client_dir = ROOT / "var" / "work" / "client"
     client_dir.mkdir(parents=True, exist_ok=True)
     if client_exe is not None:
         if not client_exe.is_file():
@@ -63,7 +63,7 @@ def _prepare_client(client_exe: Path | None) -> str | None:
 
 def _wine_placeholder() -> Path:
     """A file that satisfies app.py's wine check without being runnable."""
-    marker = ROOT / "qeon" / "work" / "windows" / "no-wine-native-windows"
+    marker = ROOT / "var" / "work" / "windows" / "no-wine-native-windows"
     marker.parent.mkdir(parents=True, exist_ok=True)
     if not marker.is_file():
         marker.write_text(
@@ -89,7 +89,7 @@ def main(argv: list[str] | None = None) -> int:
         epilog="Opsi lain diteruskan ke qeon/tools/interactive_server.py "
                "(lihat --start, --fixture, --item-delivery, --no-portals, ...).")
     parser.add_argument("--client-exe", type=Path,
-                        help="client .exe to record (copied into qeon/work/client)")
+                        help="client .exe to record (copied into var/work/client)")
     parser.add_argument("--port", type=int, default=50000)
     parser.add_argument("--no-hints", action="store_true")
     parser.add_argument("-h", "--help", action="store_true")
@@ -110,7 +110,7 @@ def main(argv: list[str] | None = None) -> int:
     if exe_name and not has_exec_arg:
         forwarded = ["--executable", exe_name, *forwarded]
     elif not has_exec_arg:
-        print("client belum ada di qeon/work/client.\n"
+        print("client belum ada di var/work/client.\n"
               "  taruh client .exe di sana, atau jalankan ulang dengan\n"
               "  --client-exe 'C:\\\\path\\\\ke\\\\HevaID.exe' (disalin otomatis).",
               flush=True)

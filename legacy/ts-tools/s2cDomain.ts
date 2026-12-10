@@ -29,7 +29,7 @@ export function loadSummonSkills(): Map<number, SummonSkillEntry> | null
     if (summonSkills !== undefined) return summonSkills;
     try
     {
-        const file = path.join(__dirname, '..', '..', 'qeon', 'work', 'pembanding-catalog', 'summon-skills.json');
+        const file = path.join(__dirname, '..', '..', 'var', 'work', 'pembanding-catalog', 'summon-skills.json');
         const raw = JSON.parse(fs.readFileSync(file, 'utf8')) as { skills?: Record<string, SummonSkillEntry> };
         if (!raw.skills) { summonSkills = null; return null; }
         summonSkills = new Map(Object.entries(raw.skills).map(([id, entry]) => [Number(id), entry]));

@@ -37,15 +37,20 @@ def _make_repo(root: Path, layout: str) -> Path:
 
 
 class ResolvePathsTest(unittest.TestCase):
-    def test_legacy_layout_resolves_under_qeon(self):
+    def test_missing_content_resolves_to_data_and_fails_loud(self):
+        # Dual-layout fallback removed in the Fase 1 var step: a repo
+        # with only the legacy qeon/ layout resolves to data/ and the
+        # required check names the missing paths instead of silently
+        # pointing at the husk.
         with tempfile.TemporaryDirectory() as td, mock.patch.dict(os.environ, CLEAN_ENV, clear=True):
             repo = Path(td)
-            content = _make_repo(repo, "legacy")
+            _make_repo(repo, "legacy")
             paths = resolve_paths(repo=repo)
-            self.assertEqual(paths.data, content)
-            self.assertEqual(paths.tables, content / "catalog" / "tables" / "data")
-            self.assertEqual(paths.catalog, content / "catalog")
+            self.assertEqual(paths.data, repo / "data")
             self.assertFalse(paths.is_post_move)
+            with self.assertRaises(FileNotFoundError) as ctx:
+                assert_required(paths)
+            self.assertIn("portals.json", str(ctx.exception))
 
     def test_post_move_layout_resolves_under_data(self):
         with tempfile.TemporaryDirectory() as td, mock.patch.dict(os.environ, CLEAN_ENV, clear=True):
@@ -68,8 +73,8 @@ class ResolvePathsTest(unittest.TestCase):
     def test_find_repo_root_walks_up_by_marker(self):
         with tempfile.TemporaryDirectory() as td, mock.patch.dict(os.environ, CLEAN_ENV, clear=True):
             repo = Path(td)
-            _make_repo(repo, "legacy")
-            deep = repo / "qeon" / "tools" / "labserver"
+            _make_repo(repo, "post")
+            deep = repo / "server" / "hevalab" / "labserver"
             deep.mkdir(parents=True)
             self.assertEqual(find_repo_root(deep / "paths.py"), repo)
 
@@ -78,11 +83,14 @@ class ResolvePathsTest(unittest.TestCase):
             repo = Path(td)
             _make_repo(repo, "legacy")
             paths = resolve_paths(repo=repo)
+            paths.tables.mkdir(parents=True, exist_ok=True)
             (paths.tables / "cash_store_id.xtb").write_bytes(b"x")
             with self.assertRaises(FileNotFoundError) as ctx:
                 assert_required(paths)
             self.assertIn("portals.json", str(ctx.exception))
+            paths.catalog.mkdir(parents=True, exist_ok=True)
             (paths.catalog / "portals.json").write_text("{}\n")
+            paths.fixtures.mkdir(parents=True, exist_ok=True)
             self.assertIs(assert_required(paths), paths)
 
 

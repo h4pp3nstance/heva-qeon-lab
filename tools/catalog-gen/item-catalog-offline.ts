@@ -14,14 +14,14 @@
  *     [--schema-out qeon/catalog/item-tables-offline.json]
  *
  * Default (tanpa flag): --tables --scan --out --schema-out.
- * Read-only terhadap qeon/work/tables/data; hanya menulis ke path --out.
+ * Read-only terhadap var/work/tables/data; hanya menulis ke path --out.
  */
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { xtbReader } from '../../legacy/ts-server/libs/hevaReader/xtbReader';
 
-const TABLES_DIR = path.join(__dirname, '..', '..', 'qeon', 'work', 'tables', 'data');
+const TABLES_DIR = path.join(__dirname, '..', '..', 'var', 'work', 'tables', 'data');
 const STORE_FILE = 'cash_store_id.xtb';
 /** type -> file tabel (indeks = `type` pada key 24 B entri inventory). */
 const ITEM_TABLES: Record<number, string> = {
@@ -328,7 +328,7 @@ function main() {
         'Tabel tipe 4 client berisi 5051 baris (2732 bernama) = heva_itemetc 3311 (1942 bernama) + 690 baris kosong + quest_item baris 1..1050 di content 4001..5050 (lihat docs/research/heva-qeon/ITEM-CATALOG.md).',
       ],
       source: {
-        store_table: `qeon/work/tables/data/${STORE_FILE}`,
+        store_table: `var/work/tables/data/${STORE_FILE}`,
         store_sha256: sha256(fs.readFileSync(tablePath(STORE_FILE))),
         store_rows_total: store.rows.length,
         store_rows_with_item_name: entries.length,

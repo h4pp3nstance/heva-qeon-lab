@@ -21,7 +21,7 @@ repo. Ekstrak ke `data/catalog/tables/data/`, atau arahkan variabel lingkungan
 `QEON_TABLES` ke folder hasil ekstraksi:
 
 ```sh
-export QEON_TABLES="$PWD/qeon/work/tables/data"
+export QEON_TABLES="$PWD/var/work/tables/data"
 ```
 
 Tanpa tabel, unit test yang membutuhkannya otomatis di-skip dan server lab
@@ -38,13 +38,13 @@ Variabel lingkungan yang dipakai lab:
 
 ## Eksperimen client lokal
 
-Membutuhkan salinan `qeon/work/client`, Wine GE, prefix 32-bit khusus proyek,
+Membutuhkan salinan `var/work/client`, Wine GE, prefix 32-bit khusus proyek,
 Bubblewrap, Xvfb, xdotool, dan ImageMagick. Sumber arsip tidak dijalankan langsung.
 Jangan menjalankan dua eksperimen pada prefix yang sama secara bersamaan.
 
 ```sh
 bash apps/boot-primary.sh \
-  --out "$PWD/qeon/artifacts/my-new-run" \
+  --out "$PWD/var/artifacts/my-new-run" \
   --duration 35 --lab-startup \
   --decoded-replies "$PWD/data/fixtures/server-channel.json" \
   --ui-actions "$PWD/data/scenarios/select-channel.json"
@@ -91,7 +91,7 @@ pada probe privat. Gerak/AI NPC dan simulasi server penuh belum tersedia.
 Konfirmasi SKIP tertangkap sebagai `0x50 [3][slot]` untuk item skip di tas.
 
 **Profil persisten antar run:** `--profile <dir>` (default mode interaktif:
-`qeon/work/lab-profile/`) menyimpan daftar karakter ke `0x12` dan state dunia
+`var/work/lab-profile/`) menyimpan daftar karakter ke `0x12` dan state dunia
 per karakter (posisi terakhir, wallet, tas, halaman, owned skill) di dalam
 record karakter pada `state.json` (versi 3). Run berikutnya menampilkan
 karakter itu di layar pilih (bukan form Buat Karakter) dan memulihkan state
@@ -129,7 +129,7 @@ di folder output. Tambahkan `--dump-image` untuk snapshot image memori.
 
 ```sh
 timeout 110s bash apps/boot-primary.sh \
-  --out "$PWD/qeon/artifacts/pirke-new-run" --duration 80 --lab-startup \
+  --out "$PWD/var/artifacts/pirke-new-run" --duration 80 --lab-startup \
   --world-state --decoded-replies "$PWD/data/fixtures/world-pirke-npc.json" \
   --ui-actions "$PWD/data/scenarios/world-pirke-move.json"
 ```

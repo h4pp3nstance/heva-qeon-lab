@@ -19,7 +19,7 @@ import portal_catalog  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "data" / "catalog" / "portals.json"
 TABLES = ROOT / "data" / "tables" / "data"
-TABLES_FALLBACK = ROOT / "qeon" / "work" / "tables" / "data"
+TABLES_FALLBACK = ROOT / "var" / "work" / "tables" / "data"
 MIF_ROOT = ROOT / "extracted" / "core"
 
 

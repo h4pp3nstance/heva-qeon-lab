@@ -7,7 +7,7 @@ consumed by other lab tools: per type, ``{c, id, cash}`` per named row plus
 counts. Rows without a resolved name are omitted from ``types`` but counted.
 
     python3 -B qeon/tools/catalog_build.py \
-        --run qeon/artifacts/item-catalog-01 --out qeon/catalog/item-catalog.json
+        --run var/artifacts/item-catalog-01 --out qeon/catalog/item-catalog.json
 """
 
 from __future__ import annotations

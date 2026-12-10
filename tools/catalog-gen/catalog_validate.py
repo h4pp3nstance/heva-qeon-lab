@@ -6,7 +6,7 @@ classification is already known from other evidence, then writes a small report
 (and exits nonzero when any expectation fails, so the run can gate CI).
 
     python3 -B qeon/tools/catalog_validate.py \
-        --run qeon/artifacts/item-catalog-01 \
+        --run var/artifacts/item-catalog-01 \
         --report qeon/catalog/item-catalog-validation.json
 """
 

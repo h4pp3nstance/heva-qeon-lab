@@ -9,9 +9,9 @@ sebagai **“Format huruf salah”**. Ini bukan larangan huruf besar/kecil.
 
 | Artefak | SHA-256 |
 |---|---|
-| `qeon/work/client/HevaID.exe` | `8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f` |
-| `qeon/artifacts/boot-original-04/image.bin` | `2fb62235998b5acc1a53ff32ac0008e45214607f4739ecff4b36316d8032256c` |
-| `qeon/work/tables/localize/indonesia/str_message.xtb` | `9131cd14c3174e7fea822ee6f4db3b64a604b200053ef560e59ca72f31a71b6d` |
+| `var/work/client/HevaID.exe` | `8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f` |
+| `var/artifacts/boot-original-04/image.bin` | `2fb62235998b5acc1a53ff32ac0008e45214607f4739ecff4b36316d8032256c` |
+| `var/work/tables/localize/indonesia/str_message.xtb` | `9131cd14c3174e7fea822ee6f4db3b64a604b200053ef560e59ca72f31a71b6d` |
 | Payload terurai `localize/indonesia/filter_unicode_ch.dat` | `029f2a33b1f9a69db8a389c28f676615139ef5c438a1115a44024528e9454075` |
 | Payload terurai `localize/indonesia/filter_unicode.dat` | `7c3eb39706815d8ab18d61b580586de7e81ee7a49fce3442255d29417bfc4e13` |
 
@@ -142,7 +142,7 @@ lalu **`0x40f93c → 0x529f35`**, memuatnya ke objek filter karakter. Filter umu
 
 ## 4. Dictionary terindeks: `Qeon` pada baris 32
 
-`AssetStore` memakai salinan kerja `qeon/work/client`; path arsip sumber lama
+`AssetStore` memakai salinan kerja `var/work/client`; path arsip sumber lama
 `$CLIENT` tidak tersedia saat pemeriksaan ini. Hash
 `FileBuster.db1` salinan kerja tetap cocok dengan baseline:
 `ce18b23484ba82b164a36951b63376cb18f884de35db6281334fb88a9be5371f`.
@@ -189,9 +189,9 @@ tersebut adalah prediksi dari kode dan dictionary, bukan screenshot/memory trace
 ## 5. Korelasi runtime dari pengamatan runtime
 
 Run awal menolak `QeonLab` dan `qeonlab` sebelum request `0x11`; screenshot
-antara lain `qeon/artifacts/boot-primary-create-request-01/screen-final.png`.
+antara lain `var/artifacts/boot-primary-create-request-01/screen-final.png`.
 
-Pada **`qeon/artifacts/boot-primary-create-request-03`**, pengamatan runtime menunjukkan:
+Pada **`var/artifacts/boot-primary-create-request-03`**, pengamatan runtime menunjukkan:
 
 1. Nama **`teste`** lolos filter/validasi dan menghasilkan C2S **opcode `0x11`**,
    **index 2**:
@@ -224,7 +224,7 @@ from qeon.tools.assets import AssetStore
 import hashlib
 
 for index in ('FileBuster.db1', 'patch.fdb'):
-    store = AssetStore(Path('qeon/work/client'), index)
+    store = AssetStore(Path('var/work/client'), index)
     print(index, store.index.sha256)
     for e in store.select(['*/filter_unicode_ch.dat', '*/filter_unicode.dat']):
         data = store.payload(e, max_bytes=65536)  # validates size and CRC
@@ -250,7 +250,7 @@ from pathlib import Path
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 import hashlib
 
-b = Path('qeon/artifacts/boot-original-04/image.bin').read_bytes()
+b = Path('var/artifacts/boot-original-04/image.bin').read_bytes()
 assert hashlib.sha256(b).hexdigest() == (
     '2fb62235998b5acc1a53ff32ac0008e45214607f4739ecff4b36316d8032256c')
 md = Cs(CS_ARCH_X86, CS_MODE_32)

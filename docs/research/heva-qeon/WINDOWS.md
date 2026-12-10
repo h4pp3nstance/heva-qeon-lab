@@ -38,9 +38,9 @@ sendiri), lalu meneruskan sisa argumen ke CLI asli (`--start`, `--fixture`,
 Dua hal disiapkan otomatis karena `labserver/app.py` mengeceknya sebelum melihat
 `--server-only`:
 
-* `qeon/work/client/<exe>`: `--client-exe` menyalin client ke sini supaya run
+* `var/work/client/<exe>`: `--client-exe` menyalin client ke sini supaya run
   mencatat sha256 yang bermakna;
-* `$QEON_WINE`: file penanda `qeon/work/windows/no-wine-native-windows`. Tidak
+* `$QEON_WINE`: file penanda `var/work/windows/no-wine-native-windows`. Tidak
   ada proses yang mengeksekusinya pada mode server-only.
 
 Client dijalankan terpisah dari folder client:

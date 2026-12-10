@@ -1314,7 +1314,7 @@ test('Pirke entity batch encodes and decodes byte-identically on the wire', asyn
 });
 
 test('qash purchase request parsing matches the captured client bodies', () => {
-    // Bodies captured in qeon/artifacts/interactive-20261017-130902: row is the
+    // Bodies captured in var/artifacts/interactive-20261017-130902: row is the
     // cash_store_id.xtb index and price the table's own price column.
     const samples = [
         ['f00600c600f41a0000', { row: 198, price: 6900 }],

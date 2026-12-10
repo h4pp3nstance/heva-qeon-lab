@@ -7,7 +7,7 @@ visual oleh pengguna masih menunggu sesi manual.
 
 Sumber bukti:
 
-- Disasm dump `qeon/artifacts/overnight-tutorial-20261209-03/image.bin`
+- Disasm dump `var/artifacts/overnight-tutorial-20261209-03/image.bin`
   (SHA-256 `a1b6a259…`; dump primary tercatat `2fb62235…` tidak ada di disk
   sesudah slim). VA di bawah cocok dengan katalog
   `data/catalog/opcode-handlers.json` dan handler `0x50` yang sudah

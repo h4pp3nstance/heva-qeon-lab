@@ -30,8 +30,7 @@ function findRepoRoot(start) {
     let cur = start;
     for (;;) {
         if (fs.existsSync(path.join(cur, 'package.json'))
-            && (fs.existsSync(path.join(cur, 'qeon', 'catalog'))
-                || fs.existsSync(path.join(cur, 'data', 'catalog'))
+            && (fs.existsSync(path.join(cur, 'data', 'catalog'))
                 || fs.existsSync(path.join(cur, 'server', 'hevalab')))) {
             return cur;
         }
@@ -52,7 +51,7 @@ function catalogDir() {
     if (fs.existsSync(path.join(postMove, 'codec-lookup-tables.bin'))) {
         return postMove;
     }
-    return path.resolve(__dirname, '../catalog');
+    return postMove;
 }
 
 const CATALOG = catalogDir();

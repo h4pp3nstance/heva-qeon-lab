@@ -22,13 +22,12 @@ def _repo_root() -> Path:
     for cand in (cur, *cur.parents):
         if not (cand / "package.json").is_file():
             continue
-        if ((cand / "qeon" / "catalog").is_dir()
-                or (cand / "data" / "catalog").is_dir()
+        if ((cand / "data" / "catalog").is_dir()
                 or (cand / "server" / "hevalab").is_dir()):
             return cand
     # Fallback only: marker walk-up above is the real resolution. From
     # labserver/common/ the repo root is four parents up (common ->
-    # labserver -> tools -> qeon -> repo).
+    # labserver -> hevalab -> server -> repo).
     return cur.parents[4] if len(cur.parents) > 4 else cur.parents[-1]
 
 
@@ -51,10 +50,9 @@ class DecodedPeer:
                 raise ValueError("Decoded transcript steps require request_logical_hex")
         self.log = log_path.open("xb")
         root = _repo_root()
-        script = next((c for c in (root / "qeon" / "tools" / "wire_codec.cjs",
-                                   root / "server" / "hevalab" / "common" / "wire_codec.cjs",
+        script = next((c for c in (root / "server" / "hevalab" / "common" / "wire_codec.cjs",
                                    root / "server" / "hevalab" / "game" / "wire_codec.cjs")
-                       if c.is_file()), root / "qeon" / "tools" / "wire_codec.cjs")
+                       if c.is_file()), root / "server" / "hevalab" / "common" / "wire_codec.cjs")
         env = {**os.environ, "HEVALAB_REPO": str(root)}
         self.worker = subprocess.Popen(
             ["node", str(script)],

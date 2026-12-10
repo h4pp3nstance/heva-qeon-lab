@@ -4,7 +4,7 @@ The interactive lab server answers Item-Shop purchases with a freshly built S2C
 reply. These tests pin the request bytes captured from the live client, the
 cash_store_id row -> item-table row mapping from the extracted tables, and the
 balance/bag state machine without opening a socket or the game client. Table
-tests skip when qeon/work/tables has not been extracted on this clone.
+tests skip when var/work/tables has not been extracted on this clone.
 """
 
 from pathlib import Path
@@ -23,7 +23,7 @@ STORE_PRESENT = (TABLES / lab.STORE_TABLE).is_file()
 
 class PurchaseFrameTest(unittest.TestCase):
     def test_captured_buy_requests_parse_to_row_and_price(self):
-        # Decoded frames from qeon/artifacts/interactive-20261017-130902.
+        # Decoded frames from var/artifacts/interactive-20261017-130902.
         samples = {
             "0f0001000000f00600c600f41a0000": {"row": 198, "price": 6900},
             "0f0001000000f006007c01b5180000": {"row": 380, "price": 6325},
@@ -1901,7 +1901,7 @@ class CostumePetEquipTest(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(lab.costume_part_bit(name), bit)
 
-    @unittest.skipUnless(STORE_PRESENT, "qeon/work/tables not extracted on this clone")
+    @unittest.skipUnless(STORE_PRESENT, "var/work/tables not extracted on this clone")
     def test_real_catalog_classifies_costumes_and_pets_by_table(self):
         catalog = lab.ShopCatalog(TABLES)
         self.assertEqual(catalog.equip_info(3, 1268)["kind"], "costume")   # Diver T2
@@ -1912,7 +1912,7 @@ class CostumePetEquipTest(unittest.TestCase):
         self.assertEqual(catalog.equip_info(4, 619)["kind"], None)         # CASH_Bag2_etc
         self.assertEqual(catalog.equip_info(4, 1)["kind"], None)           # HP potion
 
-    @unittest.skipUnless(STORE_PRESENT, "qeon/work/tables not extracted on this clone")
+    @unittest.skipUnless(STORE_PRESENT, "var/work/tables not extracted on this clone")
     def test_real_catalog_stack_limit_reads_the_item_table_column(self):
         # Only heva_itemetc (type 4) carries 중첩 갯수; potions report their real
         # cap (999) and costume/equipment rows stay None so a move falls back to

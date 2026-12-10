@@ -355,7 +355,7 @@ def __getattr__(name: str):
 # zone script script/zone/tutorial_map.gm drives the whole tutorial: InitZone
 # turns the boxes/gates/arrows/mobs off, SetEventFunction binds each MIF
 # collision box to an EF_* handler, and the handlers call RunClientScript
-# (delivered as S2C 0x6c, verified in qeon/artifacts/tutorial-scene-01),
+# (delivered as S2C 0x6c, verified in var/artifacts/tutorial-scene-01),
 # DoUserEventTrigger (tip/message triggers), SetObjectActivate, LinkToDevice and
 # AddTimeEventFuncion timers. qeon/catalog/tutorial-driver.json is the
 # machine-readable form of that script (qeon/tools/tutorial_driver_spec.py,

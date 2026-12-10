@@ -2,7 +2,7 @@
 """Parse the tutorial zone event table into qeon/catalog/tutorial-events.json.
 
 The recorded server keeps the tutorial's event table in
-Event/Dungeon/Tutoral.evt (extracted copy under qeon/work/evt-raw). The table
+Event/Dungeon/Tutoral.evt (extracted copy under var/work/evt-raw). The table
 is a list of records; each record is one trigger name and the actions the
 server runs when that trigger fires. The recorded zone script
 (script/zone/tutorial_map.gm) raises the triggers by name
@@ -39,7 +39,7 @@ import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2] / "data"
-DEFAULT_EVT = Path(__file__).resolve().parents[2] / "qeon" / "work" / "evt-raw" / "event" / "dungeon" / "tutoral.evt"
+DEFAULT_EVT = Path(__file__).resolve().parents[2] / "var" / "work" / "evt-raw" / "event" / "dungeon" / "tutoral.evt"
 DEFAULT_OUT = ROOT / "catalog" / "tutorial-events.json"
 
 # A printable, NUL terminated run inside a record payload.
@@ -160,7 +160,7 @@ def build_table(evt_path: Path) -> dict:
     return {
         "source": {
             "table": "Event/Dungeon/Tutoral.evt",
-            "extracted": "qeon/work/evt-raw/event/dungeon/tutoral.evt",
+            "extracted": "var/work/evt-raw/event/dungeon/tutoral.evt",
             "records": len(table),
             "note": ("Zone event table of tutorial_map. The recorded zone script raises the "
                      "triggers by name (DoUserEventTrigger(hZone, \"TIP_CONRTOL2\")) and the "

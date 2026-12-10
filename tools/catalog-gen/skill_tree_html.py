@@ -4,9 +4,9 @@
 Inputs:
 
 * ``qeon/catalog/skill-catalog.json`` — built by ``qeon/tools/skill_wiki.py``.
-* ``qeon/work/icons-raw/interface/icon/skill/**.dds`` — skill icons extracted
+* ``var/work/icons-raw/interface/icon/skill/**.dds`` — skill icons extracted
   from the client archive (32x32 DDS).
-* ``qeon/work/char-icons-raw/interface/icon/char_image/*.dds`` — job icons.
+* ``var/work/char-icons-raw/interface/icon/char_image/*.dds`` — job icons.
 
 The page embeds every icon as a base64 PNG, so the output is one file that
 works offline (no CDN, no fonts, no external images). Nodes are positioned by
@@ -37,9 +37,9 @@ from interactive_server import read_xtb  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2] / "data"
 CATALOG = ROOT / "catalog" / "skill-catalog.json"
-TABLES = Path(__file__).resolve().parents[2] / "qeon" / "work" / "tables"
-ICONS = Path(__file__).resolve().parents[2] / "qeon" / "work" / "icons-raw"
-CHAR_ICONS = Path(__file__).resolve().parents[2] / "qeon" / "work" / "char-icons-raw"
+TABLES = Path(__file__).resolve().parents[2] / "var" / "work" / "tables"
+ICONS = Path(__file__).resolve().parents[2] / "var" / "work" / "icons-raw"
+CHAR_ICONS = Path(__file__).resolve().parents[2] / "var" / "work" / "char-icons-raw"
 DEFAULT_OUT = ROOT.parent / "docs" / "live-pembanding" / "wiki" / "skills-html" / "index.html"
 
 CLASS_TITLES = {

@@ -31,7 +31,7 @@ CATALOG = lab.TUTORIAL_CATALOG
 SPEC = lab.TUTORIAL_DRIVER
 EVENTS = lab.TUTORIAL_EVENTS
 STATS = lab.TUTORIAL_NPC_STATS
-EVT = Path("qeon/work/evt-raw/event/dungeon/tutoral.evt")
+EVT = Path("var/work/evt-raw/event/dungeon/tutoral.evt")
 
 
 def logical_frame(proto: int, body_hex: str) -> str:

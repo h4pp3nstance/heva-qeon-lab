@@ -24,7 +24,7 @@ Usage:
 
     python3 -B qeon/tools/skill_wiki.py
     python3 -B qeon/tools/skill_wiki.py --check
-    python3 -B qeon/tools/skill_wiki.py --tables qeon/work/tables \
+    python3 -B qeon/tools/skill_wiki.py --tables var/work/tables \
         --out-json qeon/catalog/skill-catalog.json \
         --out-wiki docs/live-pembanding/wiki/skills
 """
@@ -44,7 +44,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "server" / "hevalab
 from interactive_server import read_xtb  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2] / "data"
-DEFAULT_TABLES = Path(__file__).resolve().parents[2] / "qeon" / "work" / "tables"
+DEFAULT_TABLES = Path(__file__).resolve().parents[2] / "var" / "work" / "tables"
 DEFAULT_JSON = ROOT / "catalog" / "skill-catalog.json"
 DEFAULT_WIKI = ROOT.parent / "docs" / "live-pembanding" / "wiki" / "skills"
 

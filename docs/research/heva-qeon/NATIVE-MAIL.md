@@ -9,14 +9,14 @@ duplikasi item. Semua alamat adalah **VA** pada dump primary.
 
 | Artefak | SHA-256 |
 |---|---|
-| `qeon/work/client/HevaID.exe` | `8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f` |
-| `qeon/artifacts/boot-original-04/image.bin` | `2fb62235998b5acc1a53ff32ac0008e45214607f4739ecff4b36316d8032256c` |
+| `var/work/client/HevaID.exe` | `8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f` |
+| `var/artifacts/boot-original-04/image.bin` | `2fb62235998b5acc1a53ff32ac0008e45214607f4739ecff4b36316d8032256c` |
 
 Semua query memakai tooling resmi (tanpa script ad-hoc):
 
 ```sh
 # UI surat (diextrak dari resource.pbz, indeks utama)
-python3 -B server/hevalab/labserver/common/assets.py extract "qeon/work/client" \
+python3 -B server/hevalab/labserver/common/assets.py extract "var/work/client" \
   --match "*communityframe*" --match "*mainframe*" --out $OUT/qeon-mail
 
 # kode native
@@ -26,7 +26,7 @@ python3 -B tools/research/image_query.py jumptable 0x4e46c8 --count 18 --width 4
 
 # teks STRID (ID + Korea + Inggris + Jepang + Mandarin + Indonesia)
 node -r ts-node/register/transpile-only tools/research/xtb-inspect.ts \
-  "qeon/work/tables/localize/indonesia/str_message.xtb"
+  "var/work/tables/localize/indonesia/str_message.xtb"
 ```
 
 `HevaID.exe` di disk terpack; string surat muncul di **dump memori** setelah
@@ -92,7 +92,7 @@ Model dua tab (terverifikasi dari pemetaan list/vector): **mode 1 = tab terima**
 ### 2.2 Bukti runtime yang sudah ada (C2S `0xe3/7`)
 
 Frame C2S `0xe3` **sudah terekam** di banyak run lab, contoh
-`qeon/artifacts/interactive-20261018-131105/frames-1.jsonl` (conn 1, t≈15,6 s):
+`var/artifacts/interactive-20261018-131105/frames-1.jsonl` (conn 1, t≈15,6 s):
 
 ```text
 logical_hex 1b00 e300 0000 07 0000...00   (27 byte logis, 31 byte wire)

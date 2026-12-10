@@ -9,7 +9,7 @@ case-insensitive, because the live table stores names upper-cased
 ("cu_HPPotion_Small"). Usage:
 
     python3 -B qeon/tools/cash_shop_catalog.py \
-        --run qeon/artifacts/item-catalog-01 \
+        --run var/artifacts/item-catalog-01 \
         --out data/catalog/cash-shop-catalog.json
 """
 
@@ -23,7 +23,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "server" / "hevalab"))
 from interactive_server import read_xtb
 
-STORE_TABLE = "qeon/work/tables/data/cash_store_id.xtb"  # pre-var extracted-tables input
+STORE_TABLE = "var/work/tables/data/cash_store_id.xtb"  # pre-var extracted-tables input
 NAME_COLUMN = "아이템 ID"
 PRICE_COLUMN = "가격"
 ICON_COLUMN = "아이콘"

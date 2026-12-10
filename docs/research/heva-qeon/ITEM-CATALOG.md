@@ -26,7 +26,7 @@ yang sama dengan `[0x78C0E4 + type*4]`; kolom pertama setiap tabel adalah **nama
 item (string)**, bukan angka (mis. `heva_itemetc.xtb` baris 1 =
 `cu_HPPotion_Small`, baris 619 = `CASH_Bag2_etc`).
 
-| type | berkas (`qeon/work/tables/data/`) | baris | bernama | cash (dump hidup) | kolom |
+| type | berkas (`var/work/tables/data/`) | baris | bernama | cash (dump hidup) | kolom |
 |---:|---|---:|---:|---:|---:|
 | 0 | `heva_weapon_new.xtb` | 2401 | 1336 | **0** | 31 |
 | 1 | `heva_armor_new.xtb` | 2273 | 1486 | **0** | 25 |
@@ -264,10 +264,10 @@ node -r ts-node/register/transpile-only tools/catalog-gen/item-catalog-offline.t
 
 # lihat kolom/contoh baris satu tabel
 node -r ts-node/register/transpile-only tools/research/xtb-inspect.ts \
-  qeon/work/tables/data/heva_itemetc.xtb --rows 5
+  var/work/tables/data/heva_itemetc.xtb --rows 5
 
 # ukur count/used tabel hidup dari dump lama (offline)
-node -r ts-node/register/transpile-only tools/research/live-table-count.ts qeon/artifacts/bag-sync-01
+node -r ts-node/register/transpile-only tools/research/live-table-count.ts var/artifacts/bag-sync-01
 ```
 
 `cash_store_id.xtb` sha256: lihat `source.store_sha256` pada

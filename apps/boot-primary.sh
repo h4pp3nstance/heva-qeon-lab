@@ -3,14 +3,12 @@
 set -euo pipefail
 # Repository root by marker walk-up (apps/ is one level below the root).
 base="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-while [ "$base" != "/" ] && ! { [ -f "$base/package.json" ] && { [ -d "$base/data/catalog" ] || [ -d "$base/qeon/catalog" ]; }; do
+while [ "$base" != "/" ] && ! { [ -f "$base/package.json" ] && { [ -d "$base/data/catalog" ]; }; do
   base="$(dirname -- "$base")"
 done
 wine="${QEON_WINE:-$HOME/.local/share/lutris/runners/wine/wine-GE-Proton8-26/bin/wine}"
-# Runtime dirs probe the post-move var/ layout first, then the legacy
-# qeon/ layout that still holds them until the Fase 1 var step.
-if [ -d "$base/var/work" ]; then work="$base/var/work"; else work="$base/qeon/work"; fi
-if [ -d "$base/var/artifacts" ]; then artifacts="$base/var/artifacts"; else artifacts="$base/qeon/artifacts"; fi
+work="$base/var/work"
+artifacts="$base/var/artifacts"
 mkdir -p "$work" "$artifacts"
 if [ ! -d "$work/client" ]; then
   echo "client not found at $work/client; see docs/lab-readme.md" >&2

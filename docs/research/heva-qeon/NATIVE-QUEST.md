@@ -1,12 +1,12 @@
 # Quest (accept → progress → complete) — kontrak wire dan model data
 
 Riset 9 Desember 2026. Bukti: disassembly client Qeon
-(`qeon/artifacts/overnight-tutorial-20261209-03/image.bin`, dump base
+(`var/artifacts/overnight-tutorial-20261209-03/image.bin`, dump base
 `0x400000`, sha256 `a1b6a259…`), capture live referensi
 `captures/sesi-referensi` (segmen Chico t=390–405: accept →
 talk → complete → auto-accept quest berikutnya) dan
 `captures/sesi-referensi` (accept quest repeatable), tabel
-client ter-ekstrak (`qeon/work/tables/data/**`, `qeon/work/evt-raw/**`,
+client ter-ekstrak (`var/work/tables/data/**`, `var/work/evt-raw/**`,
 `script/quest.as` + `script/ui.as` dari `core.pbz`).
 Mini-game hadiah RPS di opcode yang sama dibahas terpisah di
 [NATIVE-RPS.md](NATIVE-RPS.md); dokumen ini yang umum.
@@ -138,7 +138,7 @@ wallet `0x51` seperti pickup uang (belum terbukti).
   mendaftarkan panah minimap
   (`QF_MiniMapEffectToNPC(1, …, "NPC_Ha_ReturnStone_N_ChicoBeach")`).
   Murni client (panah), bukan penentu objective server.
-- **`.evt` per quest** (`Event/Level/…/*.evt` di `qeon/work/evt-raw/`):
+- **`.evt` per quest** (`Event/Level/…/*.evt` di `var/work/evt-raw/`):
   logika sisi-server. Record dibaca parser yang sama seperti
   tutorial (`u8 kind | u32 id | u32 id2 | u16 namelen | nama | payload`):
   - `LV001_11_2.evt`: `LV001_11_2_REC` (payload numerik 21 B) dan
@@ -240,23 +240,23 @@ complete ber-`보상금액`, encoding dword sub15/sub5.
 
 | Berkas | SHA-256 |
 |---|---|
-| `qeon/artifacts/overnight-tutorial-20261209-03/image.bin` | `a1b6a2590c1b0e0b4abdfadc12a23d7b7653a446b57b9006b20725023f47a607` |
+| `var/artifacts/overnight-tutorial-20261209-03/image.bin` | `a1b6a2590c1b0e0b4abdfadc12a23d7b7653a446b57b9006b20725023f47a607` |
 | `captures/sesi-referensi.txt` | `a1262b7d24c3c6f8d3044699af37765cb16df954a3db3b1b6fded826c78f5f05` |
 | `captures/sesi-referensi.txt` | `d67ac28de1eb059164e6ebaa174f1d22043dbddddb09bbced12d08bca67363bc` |
-| `qeon/work/tables/data/quest_ep2_id.xtb` | `470a1b8324b29fc1fe79ee18fed157a05abdbc3138a219ae3e0b124472e7f7e6` |
-| `qeon/work/tables/data/quest_ep2.xtb` | `51b1a5a9ceed9e4318f634c7c1b7a26dcac53caf1274794985b2bcc06a26c254` |
-| `qeon/work/tables/data/quest_group.xtb` | `7393ebfdb657b0bd815bba59f2496cd703de18e2168cef0cd96638ddf5f745d0` |
-| `qeon/work/tables/data/heva_npc.xtb` | `6fbedf6e1c4a67212e34a6f492d2260909230f5fc78c731f8550a1c75c451b47` |
-| `qeon/work/tables/data/quest_item.xtb` | `0979b39d7e22f1860d1fd669c5646421d6aa8d8ecd267848043ac43baf472253` |
+| `var/work/tables/data/quest_ep2_id.xtb` | `470a1b8324b29fc1fe79ee18fed157a05abdbc3138a219ae3e0b124472e7f7e6` |
+| `var/work/tables/data/quest_ep2.xtb` | `51b1a5a9ceed9e4318f634c7c1b7a26dcac53caf1274794985b2bcc06a26c254` |
+| `var/work/tables/data/quest_group.xtb` | `7393ebfdb657b0bd815bba59f2496cd703de18e2168cef0cd96638ddf5f745d0` |
+| `var/work/tables/data/heva_npc.xtb` | `6fbedf6e1c4a67212e34a6f492d2260909230f5fc78c731f8550a1c75c451b47` |
+| `var/work/tables/data/quest_item.xtb` | `0979b39d7e22f1860d1fd669c5646421d6aa8d8ecd267848043ac43baf472253` |
 
 Reproduksi cepat:
 
 ```sh
 python3 -B tools/research/image_query.py \
-  --image qeon/artifacts/overnight-tutorial-20261209-03/image.bin \
+  --image var/artifacts/overnight-tutorial-20261209-03/image.bin \
   disasm 0x4e7668 0x120
 python3 -B tools/research/image_query.py \
-  --image qeon/artifacts/overnight-tutorial-20261209-03/image.bin \
+  --image var/artifacts/overnight-tutorial-20261209-03/image.bin \
   callsites 0x4ed5da --args
 grep -E "proto=0x0052|proto=0x0053|proto=0x003c" \
   captures/sesi-referensi.txt

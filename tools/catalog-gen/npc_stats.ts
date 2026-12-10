@@ -14,14 +14,14 @@
  * Usage:
  *   node -r ts-node/register/transpile-only qeon/tools/npc_stats.ts [--out PATH]
  *
- * Read-only against qeon/work/tables/data.
+ * Read-only against var/work/tables/data.
  */
 import fs from 'fs';
 import path from 'path';
 import { xtbReader } from '../../legacy/ts-server/libs/hevaReader/xtbReader';
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const TABLE = path.join(ROOT, 'qeon', 'work', 'tables', 'data', 'heva_npc.xtb');
+const TABLE = path.join(ROOT, 'var', 'work', 'tables', 'data', 'heva_npc.xtb');
 
 const COLUMN = {
   name: 0,
@@ -94,7 +94,7 @@ function main(argv: string[]) {
   const payload = {
     source: {
       table: 'data/heva_npc.xtb',
-      extracted: 'qeon/work/tables/data/heva_npc.xtb',
+      extracted: 'var/work/tables/data/heva_npc.xtb',
       note: ('Creature table facts the tutorial server needs: hit points (column 10), '
              + 'the event raised on death (column 35), the conversation file (column 42) '
              + 'and the click event (column 45), plus the reward columns 7 (경험치, the '

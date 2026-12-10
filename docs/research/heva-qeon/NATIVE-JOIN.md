@@ -8,8 +8,8 @@ dijalankan ulang dalam investigasi ini.
 
 | Artefak | SHA-256 |
 |---|---|
-| `qeon/work/client/HevaID.exe` | `8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f` |
-| `qeon/artifacts/boot-original-04/image.bin` | `2fb62235998b5acc1a53ff32ac0008e45214607f4739ecff4b36316d8032256c` |
+| `var/work/client/HevaID.exe` | `8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f` |
+| `var/artifacts/boot-original-04/image.bin` | `2fb62235998b5acc1a53ff32ac0008e45214607f4739ecff4b36316d8032256c` |
 
 Kedua hash diperiksa langsung. Dump berukuran **5.922.816 byte**, image base
 `0x400000`; seluruh alamat di bawah adalah **VA**, dengan offset dump = VA −
@@ -139,7 +139,7 @@ tidak diganti oleh handler acknowledgment ini.
 
 ## 4. Korelasi runtime dan koreksi codec — catatan pengamatan runtime
 
-- `qeon/artifacts/boot-primary-characters-06`: setelah acknowledgment `0x0c`
+- `var/artifacts/boot-primary-characters-06`: setelah acknowledgment `0x0c`
   body `0001000000`, primary mengirim **`ae44c132b4e0af8955`** (9 byte).
 - Pada index 1 dan seed default, header terurai menjadi **`0920412b6a`**:
   panjang logis 6, opcode `0x12`; CRC header **`e0`** cocok dengan byte wire
@@ -169,10 +169,10 @@ from pathlib import Path
 import hashlib
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
-dump = Path('qeon/artifacts/boot-original-04/image.bin').read_bytes()
+dump = Path('var/artifacts/boot-original-04/image.bin').read_bytes()
 assert hashlib.sha256(dump).hexdigest() == (
     '2fb62235998b5acc1a53ff32ac0008e45214607f4739ecff4b36316d8032256c')
-exe = Path('qeon/work/client/HevaID.exe').read_bytes()
+exe = Path('var/work/client/HevaID.exe').read_bytes()
 assert hashlib.sha256(exe).hexdigest() == (
     '8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f')
 md = Cs(CS_ARCH_X86, CS_MODE_32)

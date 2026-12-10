@@ -109,8 +109,8 @@ repo publik. Path tersebut valid hanya di checkout kerja pemilik proyek:
 | Path | Isi | Alasan tidak dipublikasikan |
 |---|---|---|
 | `captures/` | pcap, decode, dan laporan live | besar dan memuat data sesi |
-| `qeon/work/` | ekstraksi tabel dan prefix uji | dihasilkan ulang dari client |
-| `qeon/artifacts/` | dump dan output run | besar dan machine-specific |
+| `var/work/` | ekstraksi tabel dan prefix uji | dihasilkan ulang dari client |
+| `var/artifacts/` | dump dan output run | besar dan machine-specific |
 | `data/catalog/tables/` | tabel mentah client | konten game pihak ketiga |
 | `extracted/` | hasil ekstraksi PBZ | konten game pihak ketiga |
 

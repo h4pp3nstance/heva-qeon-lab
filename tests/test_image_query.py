@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "server" / "hevalab
 import image_query  # noqa: E402
 from image_query import Image, cache_path, load_sweep, main, open_sweep  # noqa: E402
 
-PRIMARY_IMAGE = Path(__file__).resolve().parents[1] / "qeon" / "artifacts" / "boot-original-04" / "image.bin"
+PRIMARY_IMAGE = Path(__file__).resolve().parents[1] / "var" / "artifacts" / "boot-original-04" / "image.bin"
 
 
 def synthetic_image() -> bytes:
@@ -272,7 +272,7 @@ class SweepCacheTest(unittest.TestCase):
 @unittest.skipUnless(PRIMARY_IMAGE.exists(), "primary Qeon image dump not present")
 @unittest.skipUnless(image_query.capstone, "capstone not installed")
 class PrimaryImageTest(unittest.TestCase):
-    """Integration against qeon/artifacts/boot-original-04/image.bin."""
+    """Integration against var/artifacts/boot-original-04/image.bin."""
 
     def test_disasm_assert_path_contains_expected_call(self):
         code, out, _ = Cli.run(["disasm", "0x4f7546", "0x40", "--image", str(PRIMARY_IMAGE)])

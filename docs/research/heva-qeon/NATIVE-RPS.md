@@ -1,8 +1,8 @@
 # Quest reward mini-game "Jan Ken Pon" (가위바위보 / RPS)
 
 Analisis statis 17 Oktober 2026. Semua temuan berasal dari arsip client Qeon
-yang sudah terekstrak (`qeon/work/tables/**`) dan dump memori client
-`qeon/artifacts/boot-original-04/image.bin` (base image `0x400000`, offset file =
+yang sudah terekstrak (`var/work/tables/**`) dan dump memori client
+`var/artifacts/boot-original-04/image.bin` (base image `0x400000`, offset file =
 RVA). Tidak ada server asli yang tersedia; perilaku jaringan di bawah ini
 dibuktikan dari sisi **client** (sender + handler), bukan dari server.
 
@@ -440,7 +440,7 @@ python3 -B -c '
 import sys; sys.path.insert(0, "server/hevalab")
 from pathlib import Path
 from interactive_server import read_xtb
-t = read_xtb(Path("qeon/work/tables/data/quest_ep2.xtb"))
+t = read_xtb(Path("var/work/tables/data/quest_ep2.xtb"))
 cols = t["columns"]; ci = cols.index
 for r in t["rows"]:
     v = r[ci("도전 여부(2 4 8 …64)")].strip()
@@ -449,11 +449,11 @@ for r in t["rows"]:
 '
 
 # teks UTF-16LE (str_*.xtb) — reader varian: panjang string = byte, decode utf-16-le
-# (lihat implementasi kecil di bawah; file lokal qeon/work/debug/read_xtb16.py)
+# (lihat implementasi kecil di bawah; file lokal var/work/debug/read_xtb16.py)
 python3 -B - <<'EOF'
 import struct
 from pathlib import Path
-data = Path('qeon/work/tables/localize/indonesia/str_message.xtb').read_bytes()
+data = Path('var/work/tables/localize/indonesia/str_message.xtb').read_bytes()
 _, row_count, column_count = struct.unpack_from('<iii', data, 4)
 pos = 20 + 2*column_count + 2 + 2 + 2*(column_count-1)
 def s():
@@ -472,13 +472,13 @@ for _ in range(row_count-2):
 EOF
 
 # dump client: string + xref (capstone)
-python3 -B qeon/work/debug/find_xrefs.py qeon/artifacts/boot-original-04/image.bin \
+python3 -B var/work/debug/find_xrefs.py var/artifacts/boot-original-04/image.bin \
   'CSRPSGame' 'frmChallengeReward' 'Server_OP_Challenge'
 
 # ekstrak UI/evt dari arsip client
-python3 -B server/hevalab/labserver/common/assets.py extract qeon/work/client --out qeon/work/rps-extract2 \
+python3 -B server/hevalab/labserver/common/assets.py extract var/work/client --out var/work/rps-extract2 \
   --match 'script/*frame*.xml' --match 'script/mainframe.xml' --match 'script/mainmenu.xml'
-python3 -B server/hevalab/labserver/common/assets.py extract qeon/work/client --out qeon/work/rps-extract \
+python3 -B server/hevalab/labserver/common/assets.py extract var/work/client --out var/work/rps-extract \
   --match 'event/event/hq_challenge*.evt' --match 'event/level/lv10/lv004_01_1.evt' \
   --match 'event/level/repeat/rp004_01_1.evt'
 ```
@@ -491,27 +491,27 @@ opcode; `0x63` = invalid) dan jump table `0x4d2166` (dword per indeks) pada
 
 | Berkas | SHA-256 |
 |---|---|
-| `qeon/artifacts/boot-original-04/image.bin` | `2fb62235998b5acc1a53ff32ac0008e45214607f4739ecff4b36316d8032256c` |
-| `qeon/work/client/FileBuster.db1` | `ce18b23484ba82b164a36951b63376cb18f884de35db6281334fb88a9be5371f` |
-| `qeon/work/client/core.pbz` | `49e4433ffb21083198c3eb335cd90f8d501206c05c7d152147241137381bc7b9` |
-| `qeon/work/tables/data/quest_ep2.xtb` | `51b1a5a9ceed9e4318f634c7c1b7a26dcac53caf1274794985b2bcc06a26c254` |
-| `qeon/work/tables/data/heva_itemetc.xtb` | `bed3e58bb2a033e2d35f53ba10c7e9176469e8a2d3fc93708db12ac6bacc9658` |
-| `qeon/work/tables/data/heva_gamble_id.xtb` | `67fad01324bdd069662789a5c910a2b2ad5d19384c43ca127e31be2bb673ef0b` |
-| `qeon/work/tables/data/system_option.xtb` | `1cb5ac4ef0d30be2511388d34c2af1b36d489d9d4c110da45b06895ba5965675` |
-| `qeon/work/tables/data/heva_dailytitle.xtb` | `49e4b59cc9f9767bdf8c1bf2cbb139f45edc659ebfcf4ada5c7d478f1063c957` |
-| `qeon/work/tables/data/heva_title_id.xtb` | `c0e3b46ebf195c924e0341bf484d0de6dcb50faa1973ea8a2c16b07a760915b4` |
-| `qeon/work/tables/data/quest_item.xtb` | `0979b39d7e22f1860d1fd669c5646421d6aa8d8ecd267848043ac43baf472253` |
-| `qeon/work/tables/data/quest_group.xtb` | `7393ebfdb657b0bd815bba59f2496cd703de18e2168cef0cd96638ddf5f745d0` |
-| `qeon/work/tables/data/heva_npc.xtb` | `6fbedf6e1c4a67212e34a6f492d2260909230f5fc78c731f8550a1c75c451b47` |
-| `qeon/work/tables/localize/indonesia/str_message.xtb` | `9131cd14c3174e7fea822ee6f4db3b64a604b200053ef560e59ca72f31a71b6d` |
-| `qeon/work/tables/localize/indonesia/str_quest.xtb` | `9a15591bd2d87b393739295010a65a740a02731000ecce2cf765617d1f0ecdea` |
-| `qeon/work/rps-extract2/script/questframe.xml` | `085bfc262a2ae4df35f604e52ef19de61ed6c19b7d3bc5f18dfd5035d711d97b` |
+| `var/artifacts/boot-original-04/image.bin` | `2fb62235998b5acc1a53ff32ac0008e45214607f4739ecff4b36316d8032256c` |
+| `var/work/client/FileBuster.db1` | `ce18b23484ba82b164a36951b63376cb18f884de35db6281334fb88a9be5371f` |
+| `var/work/client/core.pbz` | `49e4433ffb21083198c3eb335cd90f8d501206c05c7d152147241137381bc7b9` |
+| `var/work/tables/data/quest_ep2.xtb` | `51b1a5a9ceed9e4318f634c7c1b7a26dcac53caf1274794985b2bcc06a26c254` |
+| `var/work/tables/data/heva_itemetc.xtb` | `bed3e58bb2a033e2d35f53ba10c7e9176469e8a2d3fc93708db12ac6bacc9658` |
+| `var/work/tables/data/heva_gamble_id.xtb` | `67fad01324bdd069662789a5c910a2b2ad5d19384c43ca127e31be2bb673ef0b` |
+| `var/work/tables/data/system_option.xtb` | `1cb5ac4ef0d30be2511388d34c2af1b36d489d9d4c110da45b06895ba5965675` |
+| `var/work/tables/data/heva_dailytitle.xtb` | `49e4b59cc9f9767bdf8c1bf2cbb139f45edc659ebfcf4ada5c7d478f1063c957` |
+| `var/work/tables/data/heva_title_id.xtb` | `c0e3b46ebf195c924e0341bf484d0de6dcb50faa1973ea8a2c16b07a760915b4` |
+| `var/work/tables/data/quest_item.xtb` | `0979b39d7e22f1860d1fd669c5646421d6aa8d8ecd267848043ac43baf472253` |
+| `var/work/tables/data/quest_group.xtb` | `7393ebfdb657b0bd815bba59f2496cd703de18e2168cef0cd96638ddf5f745d0` |
+| `var/work/tables/data/heva_npc.xtb` | `6fbedf6e1c4a67212e34a6f492d2260909230f5fc78c731f8550a1c75c451b47` |
+| `var/work/tables/localize/indonesia/str_message.xtb` | `9131cd14c3174e7fea822ee6f4db3b64a604b200053ef560e59ca72f31a71b6d` |
+| `var/work/tables/localize/indonesia/str_quest.xtb` | `9a15591bd2d87b393739295010a65a740a02731000ecce2cf765617d1f0ecdea` |
+| `var/work/rps-extract2/script/questframe.xml` | `085bfc262a2ae4df35f604e52ef19de61ed6c19b7d3bc5f18dfd5035d711d97b` |
 
 Catatan: `image.bin` adalah dump memori proses (base `0x400000`), bukan PE di
 disk; alamat di dokumen ini = VA dump. Ekstraksi tabel/UI/evt memakai
 `server/hevalab/labserver/common/assets.py` (indeks DB1 client Qeon); arsip mentah dan dump
 merupakan artefak lokal (di-gitignore) dan dapat direproduksi ulang dari arsip
-client di `$CLIENT` atau salinan `qeon/work/client`.
+client di `$CLIENT` atau salinan `var/work/client`.
 
 ## 11. Peta field runtime `CSRPSGame`
 

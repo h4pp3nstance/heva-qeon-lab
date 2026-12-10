@@ -4,8 +4,8 @@ Dokumen ini berisi dump lengkap item cash shop berdasarkan **client Heva Qeon In
 
 ## Ringkasan Ekstraksi
 
-- **Tabel Utama**: `qeon/work/tables/data/cash_store_id.xtb`
-- **Tabel Lokalisasi**: `qeon/work/tables/localize/indonesia/str_item.xtb`
+- **Tabel Utama**: `var/work/tables/data/cash_store_id.xtb`
+- **Tabel Lokalisasi**: `var/work/tables/localize/indonesia/str_item.xtb`
 - **Total Baris Toko**: 601 baris
 - **Total Item Bernama**: 471 item
 - **Item Aktif (`사용여부 = 1`)**: 217 item

@@ -13,7 +13,7 @@
  *
  * Pakai:
  *   node -r ts-node/register/transpile-only qeon/tools/object_rows.ts \
- *     [--table qeon/work/tables/data/list_object.xtb] \
+ *     [--table var/work/tables/data/list_object.xtb] \
  *     [--out qeon/catalog/list-object-rows.json]
  */
 import crypto from 'crypto';
@@ -28,7 +28,7 @@ function option(name: string, fallback: string): string {
     return index >= 0 && args[index + 1] ? args[index + 1] : fallback;
 }
 
-const table = path.resolve(ROOT, option('--table', 'qeon/work/tables/data/list_object.xtb'));
+const table = path.resolve(ROOT, option('--table', 'var/work/tables/data/list_object.xtb'));
 const out = path.resolve(ROOT, option('--out', 'data/catalog/list-object-rows.json'));
 
 const numbers = (value: string | undefined): number | null => {

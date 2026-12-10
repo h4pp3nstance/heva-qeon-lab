@@ -1,18 +1,16 @@
 """Central path resolution for the lab (Fase 1 step 3 of the modular refactor).
 
 One resolver replaces the per-file ``parents[N]`` derivations that meant
-three different directories depending on which file asked. Dual-layout:
-before the atomic top-level move the content root is ``qeon/`` (catalog,
-fixtures and scenarios are siblings there); after the move it is ``data/``
-at the repository root. ``resolve_paths`` probes both layouts so
-intermediate commits stay runnable, and the legacy fallback is removed
-in the final Fase 1 commit.
+three different directories depending on which file asked. Canonical
+layout since the Fase 1 atomic move: content root ``data/`` at the
+repository root, runtime root ``var/``. The pre-move dual-layout probe
+was removed in the Fase 1 var step; a missing data/catalog now fails
+loud in assert_required instead of silently pointing at qeon/.
 
 Environment overrides:
 - ``HEVALAB_REPO``: repository root (else marker walk-up from this file).
 - ``HEVALAB_DATA``: content root holding catalog/fixtures/scenarios.
-- ``HEVALAB_VAR``: local-runtime root (defaults to <repo>/var when that
-  directory exists, else the legacy <repo>/qeon/work).
+- ``HEVALAB_VAR``: local-runtime root (defaults to <repo>/var).
 - ``QEON_TABLES`` / ``QOEN_TABLES``: pinned client tables directory.
 """
 
@@ -26,9 +24,9 @@ from pathlib import Path
 def find_repo_root(start: Path | None = None) -> Path:
     """Walk up from ``start`` (default: this file) to the repository root.
 
-    The marker is a ``package.json`` beside a ``qeon/catalog``,
-    ``data/catalog`` or ``server/hevalab`` directory, so depth changes
-    from later moves cannot silently point at the wrong tree.
+    The marker is a ``package.json`` beside a ``data/catalog`` or
+    ``server/hevalab`` directory, so depth changes from later moves
+    cannot silently point at the wrong tree.
     """
     env = os.environ.get("HEVALAB_REPO")
     if env:
@@ -39,13 +37,12 @@ def find_repo_root(start: Path | None = None) -> Path:
     for cand in (cur, *cur.parents):
         if not (cand / "package.json").is_file():
             continue
-        if ((cand / "qeon" / "catalog").is_dir()
-                or (cand / "data" / "catalog").is_dir()
+        if ((cand / "data" / "catalog").is_dir()
                 or (cand / "server" / "hevalab").is_dir()):
             return cand
     raise FileNotFoundError(
         f"repository root not found walking up from {cur} "
-        "(looked for package.json beside qeon/catalog, data/catalog, "
+        "(looked for package.json beside data/catalog, "
         "or server/hevalab; set HEVALAB_REPO to override)")
 
 
@@ -88,25 +85,13 @@ def resolve_paths(repo: Path | None = None,
     env_data = os.environ.get("HEVALAB_DATA")
     if env_data:
         content = Path(env_data).expanduser().resolve()
-    elif (repo_root / "data" / "catalog").is_dir():
-        content = repo_root / "data"
     else:
-        content = repo_root / "qeon"
+        content = repo_root / "data"
     env_var = os.environ.get("HEVALAB_VAR")
     if env_var:
         var = Path(env_var).expanduser().resolve()
-    elif (repo_root / "var").is_dir() and content == repo_root / "data":
-        var = repo_root / "var"
     else:
-        var = repo_root / "qeon" / "work"
-    # Work/artifacts probe by existence, not layout flag: between the
-    # atomic move and the later var/ move the runtime dirs still live
-    # under qeon/ even though content already lives under data/.
-    def _runtime(name: str) -> Path:
-        moved = repo_root / "var" / name
-        legacy = repo_root / "qeon" / name
-        return moved if moved.is_dir() else legacy
-
+        var = repo_root / "var"
     return Paths(
         repo=repo_root,
         data=content,
@@ -115,8 +100,8 @@ def resolve_paths(repo: Path | None = None,
         catalog=content / "catalog",
         fixtures=content / "fixtures",
         scenarios=content / "scenarios",
-        artifacts=_runtime("artifacts"),
-        work=_runtime("work"),
+        artifacts=var / "artifacts",
+        work=var / "work",
     )
 
 

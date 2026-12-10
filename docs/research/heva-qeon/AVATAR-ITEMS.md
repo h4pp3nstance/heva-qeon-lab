@@ -3,7 +3,7 @@
 Daftar ini diekstrak dari tabel client Qeon, bukan dari server live mana pun:
 
 - `data/catalog/tables/data/heva_costume_id.xtb` (1901 baris, 1249 bernama) - semua item di sini `type = 3`, jadi semuanya masuk kantung cash (Spesial), terverifikasi 1249/1249 di dump hidup `data/catalog/item-catalog.json` (lihat `ITEM-CATALOG.md` §1-2).
-- Nama Indonesia/Inggris/Korea dari `qeon/work/tables/localize/indonesia/str_item.xtb`.
+- Nama Indonesia/Inggris/Korea dari `var/work/tables/localize/indonesia/str_item.xtb`.
 - `content` = indeks baris 0-based di tabel type 3, sama dengan `content` di `data/catalog/item-catalog.json` dan di hasil `catalog_query.py --type 3`.
 - Kolom `Tipe` = kolom 아이템 타입 (`heva_costume_id.xtb` c9). Digit kedua `1` = senjata avatar, `4` = armor costume. Baris `2xxx` adalah versi T2 (`[신]` = baru) dari baris `1xxx` yang sepadan; mesh/resource-nya umumnya sama.
 

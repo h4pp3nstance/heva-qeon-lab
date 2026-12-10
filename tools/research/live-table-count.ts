@@ -12,7 +12,7 @@
  *
  * Pakai:
  *   node -r ts-node/register/transpile-only qeon/tools/live-table-count.ts \
- *     qeon/artifacts/bag-sync-01 [artifacts...]
+ *     var/artifacts/bag-sync-01 [artifacts...]
  */
 import fs from 'fs';
 import path from 'path';
