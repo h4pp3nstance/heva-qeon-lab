@@ -20,13 +20,13 @@ import sys
 import threading
 import time
 
-from assets import new_directory, sha256
-from codec_peer import DecodedPeer
-from fixture_peer import FixturePeer, FrameLog, load_steps
+from labserver.common.assets import new_directory, sha256
+from labserver.common.codec_peer import DecodedPeer
+from labserver.common.fixture_peer import FixturePeer, FrameLog, load_steps
 from interactive_server import (DeferredReplies, PurchasePeer, entry_spawn, open_quest,
                                 open_reply_worker, open_shop, open_tutorial, open_zone_combat,
                                 open_persistence, portal_state, TUTORIAL_MAP_ID)
-from lab_startup import apply_startup
+from labserver.common.lab_startup import apply_startup
 from process_image import dump_image
 
 

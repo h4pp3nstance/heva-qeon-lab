@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from fixture_peer import FrameLog
+from .common.fixture_peer import FrameLog
 
 from .constants import CONNECTION_TICK, NOTABLE_OPCODES
 from .peer import PurchasePeer

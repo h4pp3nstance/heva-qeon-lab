@@ -82,9 +82,9 @@ import threading
 import time
 from pathlib import Path
 
-from assets import sha256
-from fixture_peer import FrameLog, load_steps
-from lab_startup import apply_startup
+from .common.assets import sha256
+from .common.fixture_peer import FrameLog, load_steps
+from .common.lab_startup import apply_startup
 
 from .constants import DELIVERIES, ROOT, START_FIXTURES, TUTORIAL_MAP_ID
 from .console import (SessionHandle, SessionRegistry, TerminalContext,

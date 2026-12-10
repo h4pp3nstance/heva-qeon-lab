@@ -26,7 +26,10 @@ def _repo_root() -> Path:
                 or (cand / "data" / "catalog").is_dir()
                 or (cand / "server" / "hevalab").is_dir()):
             return cand
-    return cur.parents[1]
+    # Fallback only: marker walk-up above is the real resolution. From
+    # labserver/common/ the repo root is four parents up (common ->
+    # labserver -> tools -> qeon -> repo).
+    return cur.parents[4] if len(cur.parents) > 4 else cur.parents[-1]
 
 
 class DecodedPeer:

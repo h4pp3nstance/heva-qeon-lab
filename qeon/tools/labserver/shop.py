@@ -9,7 +9,7 @@ import threading
 import time
 from pathlib import Path
 
-from item_container import BAG, CASH, ItemContainers
+from .common.item_container import BAG, CASH, ItemContainers
 
 from .constants import (
     BAG_ITEM_SLOTS, BAG_PAGE_HEADERS, BAG_PAGE_HEADER_VALUE8,

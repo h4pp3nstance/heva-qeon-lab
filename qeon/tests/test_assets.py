@@ -8,7 +8,7 @@ import unittest
 import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from assets import AssetError, AssetStore, MAGIC, RECORD, read_index  # noqa: E402
+from labserver.common.assets import AssetError, AssetStore, MAGIC, RECORD, read_index  # noqa: E402
 
 
 class AssetsTest(unittest.TestCase):

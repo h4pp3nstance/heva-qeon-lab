@@ -19,10 +19,15 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from ..paths import resolve_paths
+
 BAG = "bag"
 CASH = "cash"
 
-ROOT = Path(__file__).resolve().parents[1]
+# Content root via the central resolver (this module moved one level
+# deeper into labserver/common/ during Fase 1 hygiene, so a parents[1]
+# derivation here would silently point at labserver/ instead).
+ROOT = resolve_paths().data
 CATALOG_PATH = ROOT / "catalog" / "item-catalog.json"
 STORE_CATALOG_PATH = ROOT / "catalog" / "cash-shop-catalog.json"
 

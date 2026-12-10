@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from codec_peer import DecodedPeer
+from .common.codec_peer import DecodedPeer
 from pathlib import Path
 
 from .persistence import Persistence

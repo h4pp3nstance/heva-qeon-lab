@@ -56,7 +56,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TOOLS_DIR = ROOT / "qeon" / "tools"
 sys.path.insert(0, str(TOOLS_DIR))
 
-from codec_peer import DecodedPeer  # noqa: E402
+from labserver.common.codec_peer import DecodedPeer  # noqa: E402
 from interactive_server import (DeferredReplies, open_shop, open_tutorial,  # noqa: E402
                                 open_warps, open_zone_combat)
 

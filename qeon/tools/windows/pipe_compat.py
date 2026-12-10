@@ -149,7 +149,7 @@ def install() -> bool:
         return True
     try:
         from labserver import worker as worker_module
-        import codec_peer
+        from labserver.common import codec_peer
     except ImportError:  # pragma: no cover - entry point puts qeon/tools on sys.path
         return False
     wrapped = _wrap_init(worker_module, "PurchaseReplyWorker")

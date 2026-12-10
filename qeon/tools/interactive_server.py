@@ -21,11 +21,11 @@ import time  # noqa: F401
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from assets import sha256  # noqa: F401
-from codec_peer import DecodedPeer  # noqa: F401
-from fixture_peer import FrameLog, load_steps  # noqa: F401
-from item_container import BAG, CASH, ItemContainers  # noqa: F401
-from lab_startup import apply_startup  # noqa: F401
+from labserver.common.assets import sha256  # noqa: F401
+from labserver.common.codec_peer import DecodedPeer  # noqa: F401
+from labserver.common.fixture_peer import FrameLog, load_steps  # noqa: F401
+from labserver.common.item_container import BAG, CASH, ItemContainers  # noqa: F401
+from labserver.common.lab_startup import apply_startup  # noqa: F401
 
 from labserver.constants import (
     APPEARANCE_OPCODE, BAG_ITEM_SLOTS, BAG_PAGE_HEADERS, BAG_PAGE_HEADER_VALUE8,  # noqa: F401

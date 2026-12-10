@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from lab_startup import ORIGINAL_SHA256  # noqa: E402
+from labserver.common.lab_startup import ORIGINAL_SHA256  # noqa: E402
 from world_state import (CASH_MANAGER, CASH_MANAGER_BYTES, CASH_MANAGER_CASH_OFFSET,  # noqa: E402
                          CATALOG_READ_BYTES, CREATURE_COUNT_FIELD, CREATURE_POINTER,
                          CREATURE_SAMPLE_ROWS, CREATURE_STRIDE, CREATURE_TABLE_FIELD,

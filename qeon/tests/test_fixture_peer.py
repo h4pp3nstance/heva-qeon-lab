@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from fixture_peer import FixturePeer, FrameLog, load_steps  # noqa: E402
+from labserver.common.fixture_peer import FixturePeer, FrameLog, load_steps  # noqa: E402
 
 
 class FixturePeerTest(unittest.TestCase):

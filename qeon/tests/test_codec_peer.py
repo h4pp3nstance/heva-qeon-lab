@@ -8,7 +8,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from codec_peer import DecodedPeer  # noqa: E402
+from labserver.common.codec_peer import DecodedPeer  # noqa: E402
 
 
 class MemoryPeer(DecodedPeer):

@@ -12,7 +12,7 @@ from pathlib import Path
 import signal
 import time
 
-from assets import sha256
+from .assets import sha256
 
 ORIGINAL_SHA256 = "8d6c0a81f006fb3a29648449991737687e866c0b15c6404c6386ccb2a795216f"
 PATCHES = (

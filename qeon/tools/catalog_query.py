@@ -35,7 +35,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from item_container import BAG, CASH  # noqa: E402
+from labserver.common.item_container import BAG, CASH  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "catalog" / "item-catalog.json"

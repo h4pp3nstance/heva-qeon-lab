@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 import struct
 
-from lab_startup import ORIGINAL_SHA256
+from labserver.common.lab_startup import ORIGINAL_SHA256
 
 ROOTS = {
     "application": (0x78C130, 0x140),
