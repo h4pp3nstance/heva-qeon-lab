@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import os
 import threading
 import time
 from typing import Callable
@@ -1088,9 +1089,17 @@ def open_persistence(profile: Path | None, worker,
         print("Persistence disabled: reply worker unavailable.", flush=True)
         return None
 
+    backend = os.environ.get("HEVALAB_PROFILE_BACKEND", "json")
+    if backend not in ("json", "sqlite"):
+        raise ValueError(f"unknown HEVALAB_PROFILE_BACKEND {backend!r} (want json|sqlite)")
+    store = None
+    if backend == "sqlite":
+        from .database.sqlite_store import SqliteProfileStore
+
+        store = SqliteProfileStore(profile / "state.db", profile / "state.json")
     try:
         persistence = Persistence(profile / "state.json", worker.build, log_event,
-                                  map_state=map_state, shop=shop)
+                                  map_state=map_state, shop=shop, store=store)
     except (OSError, ValueError, json.JSONDecodeError) as error:
         log_event({"kind": "persist_unavailable", "error": str(error)})
         print(f"Persistence disabled: {error}", flush=True)
