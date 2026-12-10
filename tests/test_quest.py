@@ -269,6 +269,23 @@ class QuestTest(unittest.TestCase):
         self.assertIn(b"82:010290080000", replies[0][1])
         self.assertIn("quest_entry_restore", [event["kind"] for event in events])
 
+    def test_entry_reload_drops_previous_character_quests(self):
+        # Regression (live-caught 10 Des): the process-long handler kept
+        # jagur's active quest and restored it into yanto's tutorial
+        # entry after delete/create/select inside one server process.
+        persistence = StubPersistence(active=[{"slot": 1, "row": 2193, "ready": True}])
+        handler, _events = make_handler(persistence)
+        first = handler.answer({"opcode": 0x0B, "bodyHex": ""})
+        self.assertEqual([step for step, _wire in first], ["quest:restore"])
+        persistence._active = []
+        persistence._completed = []
+        second = handler.answer({"opcode": 0x0B, "bodyHex": ""})
+        self.assertEqual(second, [])
+        self.assertEqual(handler.active, {})
+        persistence._active = [{"slot": 1, "row": 2193, "ready": True}]
+        third = handler.answer({"opcode": 0x0B, "bodyHex": ""})
+        self.assertEqual([step for step, _wire in third], ["quest:restore"])
+
     @unittest.skipUnless(
         LEVEL_TABLE.is_file(),
         "level table not present in this checkout (provision qeon/catalog/tables)")

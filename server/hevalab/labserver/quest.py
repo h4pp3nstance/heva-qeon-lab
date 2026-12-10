@@ -302,6 +302,16 @@ class QuestHandler:
         return []
 
     def _on_entry(self) -> list[tuple[str, bytes]]:
+        # Reload per world entry (live-caught 10 Des): this handler is
+        # process-long, so the one-time _ensure_state cache leaked the
+        # previous character's active quests across delete/create/select
+        # into the next character's entry (jagur's row 2193 restored
+        # into yanto's tutorial). Mutations already persist immediately,
+        # so reloading loses nothing.
+        self.active.clear()
+        self.completed.clear()
+        self._grant_sent.clear()
+        self._state_loaded = False
         self._ensure_state()
         self._registry(self._current_map())
         if not self.active:
