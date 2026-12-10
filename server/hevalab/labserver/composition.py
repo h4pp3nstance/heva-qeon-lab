@@ -42,6 +42,8 @@ from .tutorial import open_tutorial
 from .warps import open_warps
 from .worker import open_reply_worker
 
+_UNSET_RESPAWN_SCENE = object()  # distinguishes "no override" from explicit None
+
 
 def _zone_respawn(fixture: list[dict], shop):
     """Respawn scene (the session's entry map) and the live entry state."""
@@ -115,20 +117,26 @@ def build_server(fixture: list[dict], out: Path, events: list, lock: threading.L
                  enable_tutorial: bool = True, enable_combat: bool = True,
                  enable_persistence: bool = True, enable_quest: bool = True,
                  enable_gm: bool = True, counter_damage: int | None = None,
-                 respawn_scene_override: str | None = None,
-                 attach_xp_loss: bool = True) -> ServerContext:
+                 share_map_state: bool = True, tutorial_map_state: bool = True,
+                 combat_entry_state: bool = True, combat_clone_provider: bool = True,
+                 combat_map_state: bool = True,
+                 respawn_scene_override=_UNSET_RESPAWN_SCENE,
+                 progression_exp_bonus: int = 0,
+                 attach_xp_loss: bool = True, log_event=None) -> ServerContext:
     """Wire the lab drivers exactly as app.main/run_replay used to inline.
 
     ``enable_*`` flags encode the per-caller subsets (golden, boot_probe);
     defaults reproduce the live app wiring byte for byte.
     """
     assert_required()
+    _log = log_event if log_event is not None else (lambda event: log(events, lock, event))
     if map_state is None:
         map_state = CurrentMap()
+    driver_map = map_state if share_map_state else None
     if enable_shop:
         worker, shop = open_shop(fixture, item_delivery, out, events, lock,
                                  appearance_updates=appearance_updates,
-                                 clock=clock, map_state=map_state)
+                                 clock=clock, map_state=driver_map)
     else:
         worker, shop = open_reply_worker(out, events, lock), None
     if tutorial_fixture is not None and shop is not None:
@@ -138,15 +146,21 @@ def build_server(fixture: list[dict], out: Path, events: list, lock: threading.L
     warps = None
     if enable_warps and not no_portals:
         warps = open_warps(fixture, worker, shop, out, events, lock,
-                           self_warp=self_warp, clock=clock, map_state=map_state)
+                           self_warp=self_warp, clock=clock, map_state=driver_map)
     tutorial = None
     if enable_tutorial and not no_tutorial and worker is not None:
         tutorial = open_tutorial(tutorial_fixture or fixture, worker, out, events, lock,
                                  shop=shop, practice_dummy=practice_dummy,
-                                 clock=clock, map_state=map_state)
+                                 clock=clock,
+                                 map_state=driver_map if tutorial_map_state else None)
     respawn_scene, entry_state = _zone_respawn(fixture, shop)
-    if respawn_scene_override is not None:
+    if respawn_scene_override is not _UNSET_RESPAWN_SCENE:
         respawn_scene = respawn_scene_override
+    if not combat_entry_state:
+        respawn_scene, entry_state = None, None
+    combat_map = driver_map if combat_map_state else None
+    clone_provider = (shop.clone_cast_info
+                      if shop is not None and combat_clone_provider else None)
     combat = None
     if enable_combat and worker is not None:
         combat = open_zone_combat(fixture, worker, out, events, lock,
@@ -154,14 +168,13 @@ def build_server(fixture: list[dict], out: Path, events: list, lock: threading.L
                                   respawn_scene=respawn_scene,
                                   entry_state=entry_state, clock=clock,
                                   counter_damage=counter_damage,
-                                  map_state=map_state,
-                                  clone_provider=(shop.clone_cast_info
-                                                  if shop is not None else None))
+                                  map_state=combat_map,
+                                  clone_provider=clone_provider)
     persistence = None
     if enable_persistence:
         persistence = open_persistence(profile, worker,
-                                       lambda event: log(events, lock, event), fixture,
-                                       map_state=map_state, shop=shop,
+                                       _log, fixture,
+                                       map_state=driver_map, shop=shop,
                                        tutorial_fixture=tutorial_fixture)
     if combat is None and enable_combat and worker is not None \
             and (resume_map := _resume_combat_map(persistence)) is not None:
@@ -170,9 +183,8 @@ def build_server(fixture: list[dict], out: Path, events: list, lock: threading.L
                                   respawn_scene=respawn_scene,
                                   entry_state=entry_state, clock=clock,
                                   counter_damage=counter_damage,
-                                  map_state=map_state,
-                                  clone_provider=(shop.clone_cast_info
-                                                  if shop is not None else None),
+                                  map_state=combat_map,
+                                  clone_provider=clone_provider,
                                   map_id_override=resume_map)
     if persistence is not None:
         fixture = persistence.filter_steps(fixture)
@@ -181,19 +193,20 @@ def build_server(fixture: list[dict], out: Path, events: list, lock: threading.L
             _bind_shop_identity(persistence, shop)
         if combat is not None:
             combat.attach_progression(
-                persistence.character_level(), persistence.world_exp(),
+                persistence.character_level(),
+                persistence.world_exp() + progression_exp_bonus,
                 on_level_up=persistence.record_level_up,
                 on_xp_loss=persistence.record_xp_loss if attach_xp_loss else None)
     quest = None
     if enable_quest and persistence is not None:
         quest = open_quest(fixture, worker, out, events, lock,
-                           persistence=persistence, shop=shop, map_state=map_state)
+                           persistence=persistence, shop=shop, map_state=driver_map)
     gm = None
     if enable_gm:
         gm = GmConsole(shop=shop, warps=warps, persistence=persistence,
-                       map_state=map_state, combat=combat,
+                       map_state=driver_map, combat=combat,
                        build=worker.build if worker is not None else None,
-                       log_event=lambda event: log(events, lock, event))
+                       log_event=_log)
     return ServerContext(worker=worker, shop=shop, warps=warps, tutorial=tutorial,
                          combat=combat, persistence=persistence, quest=quest,
                          gm=gm, fixture=fixture, map_state=map_state)

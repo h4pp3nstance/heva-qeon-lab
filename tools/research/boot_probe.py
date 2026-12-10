@@ -25,9 +25,9 @@ from labserver.common.assets import new_directory, sha256
 from labserver.map_state import CurrentMap
 from labserver.common.codec_peer import DecodedPeer
 from labserver.common.fixture_peer import FixturePeer, FrameLog, load_steps
-from interactive_server import (DeferredReplies, PurchasePeer, entry_spawn, open_quest,
-                                open_reply_worker, open_shop, open_tutorial, open_zone_combat,
-                                open_persistence, portal_state, TUTORIAL_MAP_ID)
+from interactive_server import (DeferredReplies, PurchasePeer, entry_spawn,
+                                TUTORIAL_MAP_ID)
+from labserver.composition import build_server
 from labserver.common.lab_startup import apply_startup
 from process_image import dump_image
 
@@ -177,74 +177,53 @@ def run(args: argparse.Namespace) -> dict:
     frame_logs = {}
     held_keys = set()
     lock = threading.Lock()
-    shop = None
-    reply_worker = None
     map_state = CurrentMap()
-    if args.shop:
-        if not args.decoded_replies:
-            raise RuntimeError("--shop requires --decoded-replies to seed lab state")
-        reply_worker, shop = open_shop(fixture, args.item_delivery, out, events, lock,
-                                       map_state=map_state)
-        if shop is None:
-            raise RuntimeError("--shop could not start the Node reply worker")
-        summary["shop"] = {"delivery": args.item_delivery, "cash": shop.cash, "gold": shop.gold,
-                           "bag_items": len(shop.slots), "cash_items": len(shop.cash_slots)}
-    tutorial = None
-    tutorial_worker = None
-    combat = None
-    if fixture and args.decoded_replies and not args.no_tutorial:
-        spawn = entry_spawn(fixture)
-        if spawn is not None and spawn[1] == TUTORIAL_MAP_ID:
-            # The tutorial driver answers a collision box with the recorded
-            # handler's S2C 0x6c frame; --shop already provides the Node encoder.
-            worker = reply_worker if reply_worker is not None else open_reply_worker(
-                out, events, lock, "tutorial-worker.log")
-            if worker is not None and worker is not reply_worker:
-                tutorial_worker = worker
-            tutorial = open_tutorial(fixture, worker, out, events, lock, shop=shop,
-                                     practice_dummy=args.practice_dummy) if worker else None
-            summary["tutorial_driver"] = bool(tutorial)
-    if fixture and args.decoded_replies and tutorial is None:
-        # Any zone other than the tutorial answers swings from its own spawn
-        # table, so the client keeps fighting after the final warp.
-        worker = reply_worker if reply_worker is not None else open_reply_worker(
-            out, events, lock, "zone-combat-worker.log")
-        if worker is not None and worker is not reply_worker:
-            tutorial_worker = worker
-        if worker is not None:
-            combat = open_zone_combat(fixture, worker, out, events, lock,
-                                      counter_damage=args.counter_damage,
-                                      respawn_scene=args.respawn_scene,
-                                      entry_state=(lambda: portal_state(shop))
-                                      if shop is not None else None,
-                                      map_state=map_state)
-        summary["zone_combat"] = bool(combat)
 
     def event(kind, **data):
         events.append({"seconds": round(time.monotonic() - started, 3), "kind": kind, **data})
 
-    persistence = None
-    quest = None
-    if args.profile is not None:
-        if reply_worker is None:
-            event("persist_unavailable", reason="--profile needs --shop for the reply worker")
-        else:
-            persistence = open_persistence(
-                args.profile, reply_worker, lambda entry: event(**entry),
-                fixture, map_state=map_state, shop=shop)
-        if persistence is not None:
-            fixture = persistence.filter_steps(fixture)
-            if persistence.world is not None and shop is not None:
-                shop.apply_world(persistence.world)
-            if combat is not None:
-                combat.attach_progression(persistence.character_level(),
-                                          persistence.world_exp() + args.levelup_exp,
-                                          on_level_up=persistence.record_level_up)
-            quest = open_quest(fixture, reply_worker, out, events, lock,
-                               persistence=persistence, shop=shop, map_state=map_state)
-            summary["persistence"] = {"profile": str(args.profile),
-                                      "characters": len(persistence.characters),
-                                      "world": persistence.has_world()}
+    if args.shop and not args.decoded_replies:
+        raise RuntimeError("--shop requires --decoded-replies to seed lab state")
+    # One composition root (Gate B): the flags below reproduce this
+    # probe's historical conditional wiring exactly, except the shared
+    # worker (was a separate tutorial/combat worker when --shop was off)
+    # and progression now also attaches the XP-loss callback and binds
+    # shop identity (known boot_probe divergences, deliberately fixed).
+    spawn = entry_spawn(fixture) if fixture else None
+    tutorial_on = bool(fixture and args.decoded_replies and not args.no_tutorial
+                       and spawn is not None and spawn[1] == TUTORIAL_MAP_ID)
+    combat_on = bool(fixture and args.decoded_replies and not tutorial_on)
+    ctx = build_server(fixture, out, events, lock,
+                       item_delivery=args.item_delivery,
+                       practice_dummy=args.practice_dummy, profile=args.profile,
+                       map_state=map_state,
+                       enable_shop=args.shop,
+                       enable_tutorial=tutorial_on, enable_combat=combat_on,
+                       enable_persistence=bool(args.profile is not None and args.shop),
+                       enable_quest=True, enable_gm=False,
+                       counter_damage=args.counter_damage,
+                       respawn_scene_override=args.respawn_scene,
+                       tutorial_map_state=False, combat_clone_provider=False,
+                       progression_exp_bonus=args.levelup_exp,
+                       log_event=lambda entry: event(**entry))
+    shop, tutorial, combat = ctx.shop, ctx.tutorial, ctx.combat
+    persistence, quest = ctx.persistence, ctx.quest
+    fixture = ctx.fixture
+    if args.shop:
+        if shop is None:
+            raise RuntimeError("--shop could not start the Node reply worker")
+        summary["shop"] = {"delivery": args.item_delivery, "cash": shop.cash, "gold": shop.gold,
+                           "bag_items": len(shop.slots), "cash_items": len(shop.cash_slots)}
+    if tutorial_on:
+        summary["tutorial_driver"] = bool(tutorial)
+    if combat_on:
+        summary["zone_combat"] = bool(combat)
+    if args.profile is not None and not args.shop:
+        event("persist_unavailable", reason="--profile needs --shop for the reply worker")
+    if persistence is not None:
+        summary["persistence"] = {"profile": str(args.profile),
+                                  "characters": len(persistence.characters),
+                                  "world": persistence.has_world()}
 
     def snapshot(label):
         result = subprocess.run(["xdotool", "search", "--onlyvisible", "--name", "."],
@@ -535,19 +514,9 @@ def run(args: argparse.Namespace) -> dict:
                     summary["persistence_error"] = str(error)
             for frame_log in frame_logs.values():
                 frame_log.close()
-            if shop is not None:
-                shop.purchase_log.close()
-                shop.use_log.close()
-                shop.move_log.close()
-                shop.drop_log.close()
-                shop.delete_log.close()
-                shop.loot_log.close()
-            if reply_worker is not None:
-                reply_worker.close()
             if tutorial is not None:
                 tutorial.trigger_log.close()
-            if tutorial_worker is not None:
-                tutorial_worker.close()
+            ctx.close()
             if wine is not None:
                 try:
                     cleanup = subprocess.run([str(args.wine.parent / "wineserver"), "-k"],

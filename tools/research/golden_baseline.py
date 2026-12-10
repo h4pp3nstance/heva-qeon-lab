@@ -57,8 +57,9 @@ TOOLS_DIR = ROOT / "server" / "hevalab"
 sys.path.insert(0, str(TOOLS_DIR))
 
 from labserver.common.codec_peer import DecodedPeer  # noqa: E402
-from interactive_server import (DeferredReplies, open_shop, open_tutorial,  # noqa: E402
-                                open_warps, open_zone_combat)
+from interactive_server import DeferredReplies  # noqa: E402
+from labserver.composition import build_server  # noqa: E402
+from labserver.dispatch import Dispatcher, FrameContext  # noqa: E402
 
 FIXTURES = ROOT / "data" / "fixtures"
 BASELINE = ROOT / "tests" / "golden_baseline.json"
@@ -114,19 +115,19 @@ class Responder:
         lock = threading.Lock()
         self.lock = lock
         self.clock = clock or FrameClock()
-        self.worker, self.shop = open_shop(fixture, "additem", out, events, lock,
-                                           clock=self.clock)
+        ctx = build_server(fixture, out, events, lock, clock=self.clock,
+                           practice_dummy=False, profile=None,
+                           share_map_state=False, combat_entry_state=False,
+                           combat_clone_provider=False, combat_map_state=False,
+                           respawn_scene_override=None,
+                           enable_persistence=False, enable_quest=False,
+                           enable_gm=False)
+        self.ctx = ctx
+        self.worker, self.shop = ctx.worker, ctx.shop
+        self.warps, self.tutorial, self.combat = ctx.warps, ctx.tutorial, ctx.combat
         if self.shop is not None:
             # Deterministic gamble / random-box rolls; live uses os.urandom seed.
             self.shop.rng = random.Random(0)
-        self.warps = open_warps(fixture, self.worker, self.shop, out, events, lock,
-                                clock=self.clock)
-        self.tutorial = open_tutorial(fixture, self.worker, out, events, lock,
-                                      shop=self.shop, clock=self.clock)
-        self.combat = open_zone_combat(fixture, self.worker, out, events, lock,
-                                       vitals=self.shop.vitals
-                                       if self.shop is not None else None,
-                                       clock=self.clock)
         if self.combat is not None:
             # Deterministic damage rolls; the recorded server seeds os.urandom.
             self.combat.rng = random.Random(0)
@@ -134,23 +135,25 @@ class Responder:
         for driver in (self.tutorial, self.combat):
             if driver is not None:
                 driver.set_scheduler(self.deferred.schedule)
+        # Core dispatcher (Gate B): golden subset only, connection-gated
+        # exactly like the hand-copied fan-out this replaces.
+        self.frame_context = FrameContext(connection_id=REPLAY_CONNECTION,
+                                          role="world")
+        self.dispatcher = Dispatcher.from_drivers(
+            shop=self.shop, warps=self.warps, tutorial=self.tutorial,
+            combat=self.combat,
+            whens={
+                "warps": lambda ctx: self.warps is not None
+                and self.warps.connection == REPLAY_CONNECTION,
+                "tutorial": lambda ctx: self.tutorial is not None
+                and self.tutorial.connection == REPLAY_CONNECTION,
+                "combat": lambda ctx: self.combat is not None
+                and self.combat.connection == REPLAY_CONNECTION,
+            })
 
     def answers(self, frame: dict) -> list[tuple[str, bytes]]:
-        """Route one decoded frame to every armed driver, like PurchasePeer.feed."""
-        found: list[tuple[str, bytes]] = []
-        if self.shop is not None:
-            generated = self.shop.answer(frame)
-            if generated is not None:
-                found.append(("shop", generated[1]))
-        if self.warps is not None and self.warps.connection == REPLAY_CONNECTION:
-            warped = self.warps.answer(frame)
-            if warped is not None:
-                found.append(("warps", warped[1]))
-        if self.tutorial is not None and self.tutorial.connection == REPLAY_CONNECTION:
-            found.extend(("tutorial", reply) for _step, reply in self.tutorial.answer(frame))
-        if self.combat is not None and self.combat.connection == REPLAY_CONNECTION:
-            found.extend(("combat", reply) for _step, reply in self.combat.answer(frame))
-        return found
+        """Route one decoded frame through the core dispatcher."""
+        return self.dispatcher.feed_grouped(frame, self.frame_context)
 
     def feed_frame(self, frame: dict) -> list[tuple[str, bytes]]:
         """Advance the frame clock, answer, and flush what is due — the same
@@ -165,17 +168,7 @@ class Responder:
         return [("deferred", reply) for _step, reply in self.deferred.flush_all()]
 
     def close(self) -> None:
-        if self.shop is not None:
-            self.shop.purchase_log.close()
-            self.shop.use_log.close()
-            self.shop.move_log.close()
-            self.shop.drop_log.close()
-            self.shop.delete_log.close()
-            self.shop.loot_log.close()
-        if self.worker is not None:
-            self.worker.close()
-        if self.warps is not None:
-            self.warps.warp_log.close()
+        self.ctx.close()
 
     def entry(self, replies: list[tuple[str, bytes]]) -> dict:
         blob = b"".join(reply for _source, reply in replies)
