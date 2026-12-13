@@ -8,7 +8,7 @@ import unittest
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "server" / "hevalab"))
-from labserver import combat  # noqa: E402
+from labserver import combat, skill_responder  # noqa: E402
 from labserver.common.catalog_files import FileCatalog, get_file_catalog  # noqa: E402
 from labserver.common.xtb import XtbStore, get_xtb_store  # noqa: E402
 from labserver.constants import TABLES  # noqa: E402
@@ -36,12 +36,12 @@ class XtbStoreTest(unittest.TestCase):
 class SkillStatusPoisonTest(unittest.TestCase):
     def test_missing_table_does_not_poison_cache(self):
         with tempfile.TemporaryDirectory() as td:
-            with mock.patch.object(combat, "TABLES", Path(td)):
-                combat._SKILL_STATUSES = None
+            with mock.patch.object(skill_responder, "TABLES", Path(td)):
+                skill_responder._SKILL_STATUSES = None
                 try:
                     self.assertEqual(combat.skill_status_slots(547), ())
                 finally:
-                    combat._SKILL_STATUSES = None
+                    skill_responder._SKILL_STATUSES = None
             # Real table now loads for real; the earlier failure must
             # not have stuck as an empty cache.
             self.assertTrue(combat.skill_status_slots(547))

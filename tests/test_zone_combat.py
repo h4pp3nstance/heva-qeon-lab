@@ -110,10 +110,15 @@ class ZoneCombatTest(unittest.TestCase):
         self.assertEqual([hit["flags"] for hit in hits if hit["attackerId"] == 1], [0])
         self.assertEqual({hit["targetId"] for hit in hits if hit["attackerId"] == 1},
                          {monster["id"]})
-        # The surviving creature bites back once.
+        # The surviving creature bites back once. The bite is the
+        # row's Cal_Damage ceiling (heva_npc col12 atk 12, player DEF
+        # unproven so 0), not the old pool//10 lab fallback (24 at the
+        # 80 HP test pool, 16 at the novice 160 pool in runs
+        # 141812/145906/152040).
+        self.assertEqual(monster["atk"], 12)
         self.assertEqual([hit["damage"] for hit in hits
                           if hit["attackerId"] == monster["id"]],
-                         [lab.ZONE_COUNTER_DAMAGE])
+                         [12])
         combat.answer(frame)
         combat.answer(frame)
         self.assertEqual(monster["hp"], 0)
@@ -219,6 +224,212 @@ class ZoneCombatTest(unittest.TestCase):
         # The profile must record the respawn map, not the zone that died in.
         self.assertEqual(combat.map_state, {"map_id": 4})
 
+    def test_same_map_respawn_moves_in_place_without_entry(self):
+        # Run 131628: dying at Chico Beach and respawning to the same
+        # map sent a fresh 0x15 entry inside the loaded zone and the
+        # client asserted AObjManager.cpp:415. Same-map respawn now
+        # moves the player entity in place (0x19) and syncs full HP
+        # (0x56); cross-map respawn keeps the entry (death test above).
+        # Run 141812 proved the 0x56 words are ratios x65000 (handler
+        # 0x4e2fc3: word * max / 65000), so the absolute pool the lab
+        # used to send scaled to 0, re-applied death, and left the EXP
+        # bar at the pre-death total. The move-mode answer therefore
+        # asserts the ratio contract (65000 = full) plus a 0x5a carrying
+        # the post-loss EXP total.
+        combat, mobs = self.make_combat(rng=random.Random(0))
+        losses = []
+        combat.attach_progression(1, 100, thresholds=[0, 1000, 2000],
+                                  on_xp_loss=losses.append)
+        combat.respawn_scene = "chico-beach03"
+        combat.map_state = {"map_id": 4}
+        combat.entry_state = lambda: {"gold": 7, "cash": 9, "headers": [], "items": []}
+        combat.player_hp = 1
+        monster = next(mob for mob in mobs.values() if mob["row"] == 27)
+        frame = swing_frame(pack_position(monster["x"], monster["z"] - 100, 1000),
+                            target=monster["id"])
+        combat.answer(frame)
+        self.assertTrue(combat.dead)
+
+        replies = combat.answer({"opcode": 0x3b, "bodyHex": "03"})
+        names = [name for name, _ in replies]
+        self.assertIn("zone:xp-loss:100", names)
+        self.assertIn("zone:respawn-move", names)
+        self.assertIn("zone:respawn-stats", names)
+        self.assertIn("zone:respawn-exp", names)
+        self.assertNotIn("zone:respawn-entry", names)
+        self.assertEqual([request for request in self.worker.requests
+                          if request["kind"] == "entry"], [])
+        moves = [request for request in self.worker.requests
+                 if request["kind"] == "entity-move"]
+        self.assertEqual(moves[-1]["entityId"], lab.LAB_PLAYER_WORLD_ID)
+        self.assertEqual(moves[-1]["position"], SCENE["position"])
+        stats = [request for request in self.worker.requests
+                 if request["kind"] == "player-stats"]
+        # Ratio contract: 65000 is full regardless of the pool size;
+        # the absolute max_hp sent before (run 141812) scaled to ~0 in
+        # the client handler and kept the character dead.
+        self.assertEqual(stats[-1]["hp"], 65000)
+        self.assertEqual(stats[-1]["actorId"], lab.LAB_PLAYER_WORLD_ID)
+        exp_frames = [request for request in self.worker.requests
+                      if request["kind"] == "exp"]
+        self.assertEqual(exp_frames[-1]["total"], 0)
+        self.assertEqual(losses, [100])
+        self.assertFalse(combat.dead)
+        self.assertEqual(combat.player_hp, combat.vitals["max_hp"])
+        self.assertEqual(combat.map_state, {"map_id": 4})
+        respawned = [event for event in self.events
+                     if event["kind"] == "zone_respawn"]
+        self.assertEqual(respawned[-1]["mode"], "move")
+
+    def _die_same_map(self):
+        combat, mobs = self.make_combat(rng=random.Random(0))
+        combat.attach_progression(1, 100, thresholds=[0, 1000, 2000],
+                                  on_xp_loss=lambda amount: None)
+        combat.respawn_scene = "chico-beach03"
+        combat.map_state = {"map_id": 4}
+        combat.entry_state = lambda: {"gold": 7, "cash": 9, "headers": [], "items": []}
+        combat.player_hp = 1
+        monster = next(mob for mob in mobs.values() if mob["row"] == 27)
+        frame = swing_frame(pack_position(monster["x"], monster["z"] - 100, 1000),
+                            target=monster["id"])
+        combat.answer(frame)
+        self.assertTrue(combat.dead)
+        return combat
+
+    def test_respawn_variant_ready_inserts_0x23_after_stats(self):
+        # Manual run 161115: the lab order (0x33 -> 0x19 -> 0x56 -> 0x5a)
+        # left the Qeon character prone latched-dead (HP bar full, no
+        # C2S 0x48 after). The 0x23 handler (0x4e8349) clears
+        # char+0x6110 bit31 in its alive path; QC_RESPAWN_VARIANT=ready
+        # inserts that frame after the stats sync for acceptance runs.
+        import os
+        import struct
+        from unittest import mock
+
+        combat = self._die_same_map()
+        with mock.patch.dict(os.environ, {"QC_RESPAWN_VARIANT": "ready"}):
+            replies = combat.answer({"opcode": 0x3b, "bodyHex": "03"})
+        names = [name for name, _ in replies]
+        self.assertEqual(names, ["zone:xp-loss:100", "zone:respawn-move",
+                                 "zone:respawn-stats", "zone:respawn-ready",
+                                 "zone:respawn-exp"])
+        ready = [r for r in self.worker.requests
+                 if r["kind"] == "encode" and r["frames"][0]["proto"] == 0x23]
+        self.assertEqual(len(ready), 1)
+        body = bytes.fromhex(ready[0]["frames"][0]["body_hex"])
+        self.assertEqual(len(body), 259)
+        self.assertEqual(struct.unpack_from("<HII", body, 0),
+                         (lab.LAB_PLAYER_WORLD_ID,
+                          combat.vitals["max_hp"], combat.vitals["mp"]))
+        self.assertEqual(body[10:], bytes(249))
+
+    def test_respawn_variant_ready0_sends_handle_zero(self):
+        # The 0x23 receiver asserts GetServerObject(handle) == NULL
+        # mid-zone (unattended-c-ready assert 2643); handle 0 keeps
+        # the lookup NULL so the handler alive path can proceed.
+        import os
+        import struct
+        from unittest import mock
+
+        combat = self._die_same_map()
+        with mock.patch.dict(os.environ, {"QC_RESPAWN_VARIANT": "ready0"}):
+            replies = combat.answer({"opcode": 0x3b, "bodyHex": "03"})
+        self.assertIn("zone:respawn-ready",
+                      [name for name, _ in replies])
+        ready = [r for r in self.worker.requests
+                 if r["kind"] == "encode" and r["frames"][0]["proto"] == 0x23]
+        body = bytes.fromhex(ready[0]["frames"][0]["body_hex"])
+        self.assertEqual(struct.unpack_from("<H", body, 0)[0], 0)
+
+    def test_respawn_variant_ready0x2_sends_ready_twice_handle_zero(self):
+        import os
+        import struct
+        from unittest import mock
+
+        combat = self._die_same_map()
+        with mock.patch.dict(os.environ, {"QC_RESPAWN_VARIANT": "ready0x2"}):
+            replies = combat.answer({"opcode": 0x3b, "bodyHex": "03"})
+        names = [name for name, _ in replies]
+        self.assertEqual(names.count("zone:respawn-ready"), 1)
+        self.assertEqual(names.count("zone:respawn-ready2"), 1)
+        ready = [r for r in self.worker.requests
+                 if r["kind"] == "encode" and r["frames"][0]["proto"] == 0x23]
+        self.assertEqual(len(ready), 2)
+        for req in ready:
+            body = bytes.fromhex(req["frames"][0]["body_hex"])
+            self.assertEqual(struct.unpack_from("<H", body, 0)[0], 0)
+
+    def test_respawn_variant_statsfirst_orders_stats_before_move(self):
+        import os
+        from unittest import mock
+
+        combat = self._die_same_map()
+        with mock.patch.dict(os.environ,
+                             {"QC_RESPAWN_VARIANT": "statsfirst"}):
+            replies = combat.answer({"opcode": 0x3b, "bodyHex": "03"})
+        names = [name for name, _ in replies]
+        self.assertEqual(names, ["zone:xp-loss:100", "zone:respawn-stats",
+                                 "zone:respawn-move", "zone:respawn-exp"])
+
+    def test_respawn_variant_live23_replays_live_order(self):
+        # Live 130722 after C2S 0x3b: 0x23 -> 0x33 -> 0x23, no 0x19/0x56.
+        import os
+        from unittest import mock
+
+        combat = self._die_same_map()
+        with mock.patch.dict(os.environ, {"QC_RESPAWN_VARIANT": "live23"}):
+            replies = combat.answer({"opcode": 0x3b, "bodyHex": "03"})
+        names = [name for name, _ in replies]
+        self.assertEqual(names, ["zone:respawn-ready", "zone:xp-loss:100",
+                                 "zone:respawn-ready2"])
+        self.assertEqual([r for r in self.worker.requests
+                          if r["kind"] == "entity-move"], [])
+        respawned = [e for e in self.events if e["kind"] == "zone_respawn"]
+        self.assertEqual(respawned[-1]["mode"], "live23")
+
+    def test_respawn_variant_entry_forces_entry_bundle_same_map(self):
+        # Live 130722 same-connection respawn is a full re-entry bundle
+        # (0x15 first), not the lab's 0x19 move. The entry variant
+        # forces that branch even same-map; run 131628 asserted on the
+        # then-current bundle, so this only pins the wire choice.
+        import os
+        from unittest import mock
+
+        combat = self._die_same_map()
+        with mock.patch.dict(os.environ, {"QC_RESPAWN_VARIANT": "entry"}):
+            replies = combat.answer({"opcode": 0x3b, "bodyHex": "03"})
+        names = [name for name, _ in replies]
+        self.assertIn("zone:respawn-entry", names)
+        self.assertNotIn("zone:respawn-move", names)
+        respawned = [e for e in self.events if e["kind"] == "zone_respawn"]
+        self.assertEqual(respawned[-1]["mode"], "entry")
+
+    def test_kill_listener_credits_only_the_killing_blow(self):
+        combat, mobs = self.make_combat(rng=random.Random(0))
+        credited = []
+        combat.attach_kill_listener(lambda row: credited.append(row) or [])
+        monster = mobs[lab.ZONE_MOB_ID_BASE]
+        frame = swing_frame(pack_position(monster["x"], monster["z"] - 100, 1000),
+                            target=monster["id"])
+        for _ in range(3):
+            combat.answer(frame)
+        self.assertEqual(credited, [21])
+
+        def boom(_row):
+            raise RuntimeError("quest listener down")
+
+        combat2, mobs2 = self.make_combat(rng=random.Random(0))
+        combat2.attach_kill_listener(boom)
+        monster2 = mobs2[lab.ZONE_MOB_ID_BASE]
+        frame2 = swing_frame(pack_position(monster2["x"], monster2["z"] - 100, 1000),
+                             target=monster2["id"])
+        for _ in range(3):
+            combat2.answer(frame2)
+        self.assertEqual(monster2["hp"], 0)
+        failed = [event for event in self.events
+                  if event["kind"] == "zone_kill_credit_failed"]
+        self.assertEqual(len(failed), 1)
+
     def test_no_level_up_frames_without_attached_progression(self):
         combat, mobs = self.make_combat(rng=random.Random(0))
         monster = mobs[lab.ZONE_MOB_ID_BASE]
@@ -249,20 +460,28 @@ class ZoneCombatTest(unittest.TestCase):
         combat.answer(frame)
         counters = [request for request in self.worker.requests
                     if request["kind"] == "damage" and request["attackerId"] == monster["id"]]
+        # Row 27's physical attack column is 19; with no proven player
+        # DEF the bite is the Cal_Damage ceiling 19, replacing the old
+        # ZONE_COUNTER_DAMAGE fallback (24) this test used to lock.
+        self.assertEqual(monster["atk"], 19)
         self.assertEqual(counters, [{"kind": "damage", "attackerId": monster["id"],
                                      "targetId": 1, "flags": 0,
-                                     "damage": lab.ZONE_COUNTER_DAMAGE}])
-        self.assertEqual(combat.player_hp, lab.TUTORIAL_LAB_PLAYER_HP - lab.ZONE_COUNTER_DAMAGE)
+                                     "damage": 19}])
+        self.assertEqual(combat.player_hp, lab.TUTORIAL_LAB_PLAYER_HP - 19)
         combat.answer(frame)
         self.assertEqual([request for request in self.worker.requests
                           if request["kind"] == "damage"
                           and request["attackerId"] == monster["id"]], counters)
-        self.assertEqual(combat.player_hp, lab.TUTORIAL_LAB_PLAYER_HP - lab.ZONE_COUNTER_DAMAGE)
+        self.assertEqual(combat.player_hp, lab.TUTORIAL_LAB_PLAYER_HP - 19)
 
     def test_the_counter_stops_above_the_survival_floor(self):
+        # Floor semantics unchanged (lab pacing for profile-less
+        # sessions); the setup now sits one point under the floor for
+        # the row's actual Cal_Damage bite (atk 19 at DEF 0) instead of
+        # the retired ZONE_COUNTER_DAMAGE fallback.
         combat, mobs = self.make_combat(rng=random.Random(0))
         monster = next(mob for mob in mobs.values() if mob["row"] == 27)
-        combat.player_hp = lab.TUTORIAL_COUNTER_FLOOR + lab.ZONE_COUNTER_DAMAGE - 1
+        combat.player_hp = lab.TUTORIAL_COUNTER_FLOOR + monster["atk"] - 1
         combat.answer(swing_frame(pack_position(monster["x"], monster["z"] - 100, 1000),
                                   target=monster["id"]))
         self.assertEqual([request for request in self.worker.requests
@@ -413,13 +632,24 @@ class OpenZoneCombatTest(unittest.TestCase):
         map_state["map_id"] = 4
         combat.answer({})
         self.assertEqual(combat.respawn_scene, "chico-beach03")
-        combat._respawn()
-        entries = [request for request in worker.requests
-                   if request["kind"] == "entry"]
-        self.assertEqual(entries[-1]["scene"], "chico-beach03")
+        combat.dead = True
+        replies = combat.answer({"opcode": 0x3b, "bodyHex": "03"})
+        names = [name for name, _ in replies]
+        # Same-map respawn (run 131628): an S2C 0x19 entity move to
+        # the beach arrival point plus the stat sync, never a second
+        # 0x15 entry inside the loaded zone (AObjManager.cpp:415).
+        self.assertIn("zone:respawn-move", names)
+        self.assertIn("zone:respawn-stats", names)
+        self.assertNotIn("zone:respawn-entry", names)
+        self.assertEqual([request for request in worker.requests
+                          if request["kind"] == "entry"], [])
+        moves = [request for request in worker.requests
+                 if request["kind"] == "entity-move"]
+        self.assertEqual(moves[-1]["position"], SCENE["position"])
         self.assertEqual(map_state["map_id"], 4)
         self.assertEqual(events[-1]["kind"], "zone_respawn")
         self.assertEqual(events[-1]["scene"], "chico-beach03")
+        self.assertEqual(events[-1]["mode"], "move")
 
 
 class ZoneRoamTest(unittest.TestCase):

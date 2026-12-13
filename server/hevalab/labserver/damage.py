@@ -59,3 +59,23 @@ def zone_damage_roll(monster: dict, rng, max_damage: int | None = None) -> tuple
     killing = damage >= monster["hp"]
     monster["hp"] -= damage
     return damage, killing
+
+
+def monster_bite_damage(monster: dict, defense: int = 0) -> int | None:
+    """One creature bite on the player, from the client's Cal_Damage.
+
+    The attack total is the creature row's physical attack (heva_npc
+    column 12, carried as ``atk`` by npc-stats.json); there is no roll
+    span in the client data for creature objects, so the column value
+    itself is the total. ``defense`` is the player's physical defence:
+    the lab has no proven derivation for it (no DEF column in
+    list_level.xtb, statHead words are unmapped, vitals carry no def),
+    so callers pass 0 and the result reads as the Cal_Damage ceiling
+    for that row — echinoid/crab (atk 12) bite for at most 12 before
+    defence. Returns None when the row carries no attack value, so
+    drivers fall back to their pacing arithmetic.
+    """
+    atk = int(monster.get("atk") or 0)
+    if atk <= 0:
+        return None
+    return basic_attack_damage(atk, defense)

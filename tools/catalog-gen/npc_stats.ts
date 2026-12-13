@@ -31,6 +31,11 @@ const COLUMN = {
   moneyLevel: 9,
   hp: 10,
   mp: 11,
+  // Physical attack (물리 공격력): the attacker's Cal_Damage total base
+  // (heva_formula.as GetPhysicalMinAtkPOW reads this column for creature
+  // objects). Used by the zone driver's bite roll; the tutorial driver
+  // keeps its live-fitted per-9869 pacing instead.
+  atk: 12,
   // 방어력: the defender's physical defence the open-world damage formula
   // subtracts half of (heva_formula.as Cal_Damage, fit against the 25 Oct
   // live capture; see NOTES.md).
@@ -78,6 +83,7 @@ function main(argv: string[]) {
       moneyLevel: Number(data[COLUMN.moneyLevel] ?? 0),
       hp,
       mp: Number(data[COLUMN.mp] ?? 0),
+      atk: Number(data[COLUMN.atk] ?? 0),
       def: Number(data[COLUMN.def] ?? 0),
       range: Number(data[COLUMN.range] ?? 0),
       walk: Number(data[COLUMN.walk] ?? 0),
